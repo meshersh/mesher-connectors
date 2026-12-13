@@ -18,7 +18,7 @@
  * this repository's main branch on raw.githubusercontent.com, or from wherever
  * `MESHER_PUBLIC_CATALOG_URL` points. Its `repositories` array is the shape
  * `PublicList` deserialises in `crates/infrastructure/src/github_catalog.rs` of
- * `agentrq/mesher`, field for field — **that is a compatibility contract, and
+ * `meshersh/mesher`, field for field — **that is a compatibility contract, and
  * the one thing here that cannot change freely.**
  *
  * Everything else this publishes — the ranking, the warnings, the connectors

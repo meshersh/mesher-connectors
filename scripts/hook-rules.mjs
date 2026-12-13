@@ -6,7 +6,7 @@
  * The files a hooks repository publishes, and whether they are those files.
  *
  * A hook is a WASI command a host runs for every webhook delivery
- * (agentrq/mesher-hooks). A repository with the `mesher-hook` topic lists its
+ * (meshersh/mesher-hooks). A repository with the `mesher-hook` topic lists its
  * hooks in a `mesher-hooks.json` at its root, each by its `hook.json`: what the
  * hook prints for `<name> manifest`, with `icon` naming the icon file next to
  * it instead of a `data:` URI, plus the `group` and `category` the catalog
@@ -14,7 +14,7 @@
  * vendor at the hook. The hook rules below are mesher's
  * (`crates/domain/src/hook/manifest.rs`, `HookManifest::check`), word for
  * word, so a hook listed here is one a host accepts; the index rules are
- * `crates/hook-file` of agentrq/mesher-hooks. When those change, this changes
+ * `crates/hook-file` of meshersh/mesher-hooks. When those change, this changes
  * with them.
  */
 
@@ -64,7 +64,7 @@ export const HOOK_STEP_KEYS = new Set(['text', 'copy', 'events', 'input', 'templ
 /** The keys of a box in a step's `events` that says which of the hook's events it sends. */
 export const HOOK_BOX_KEYS = new Set(['name', 'sends'])
 
-/** `crates/hook-file/src/setup.rs` limits of agentrq/mesher-hooks. */
+/** `crates/hook-file/src/setup.rs` limits of meshersh/mesher-hooks. */
 export const MAX_VENDOR = 64
 export const MAX_STEPS = 12
 export const MAX_TEMPLATE = 4096
@@ -273,7 +273,7 @@ function stepProblem(step, inputs, events, sent) {
 }
 
 /**
- * agentrq/mesher-hooks' `setup::check` (`crates/hook-file/src/setup.rs`):
+ * meshersh/mesher-hooks' `setup::check` (`crates/hook-file/src/setup.rs`):
  * null, or why `setup` is refused, given the hook's inputs (`{ name, secret }`)
  * and the names of its events.
  *

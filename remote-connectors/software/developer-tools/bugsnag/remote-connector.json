@@ -7,7 +7,7 @@
   "description": "List projects and errors, read errors, events and their stack traces, performance traces and releases in BugSnag. SmartBear's hosted BugSnag MCP server, signed in with your SmartBear ID (OAuth). BugSnag On-premise runs its own SmartBear MCP server, set up in its admin console, not this one.",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/agentrq/mesher-connectors/main/remote-connectors/software/developer-tools/bugsnag/icon.png",
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/bugsnag/icon.png",
       "mimeType": "image/png",
       "sizes": [
         "48x48"

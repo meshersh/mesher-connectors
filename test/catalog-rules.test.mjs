@@ -6,7 +6,7 @@
  * Tests for the readers of a connector repository's documents.
  *
  * Every rule here exists to match one in `crates/domain/src/catalog/` of
- * `agentrq/mesher` or in the SDK's `mesher-manifest` crate, except the
+ * `meshersh/mesher` or in the SDK's `mesher-manifest` crate, except the
  * listing bar — `icons` and `instructions` are required to be listed, and an
  * index must order its connectors and its remotes alphanumerically — which
  * is this catalog's own rule, stricter than the server on purpose. The
@@ -740,24 +740,24 @@ test('a remote file may say how to send an API key, as mesher reads its apiKey',
   }
 })
 
-test('an apiKey.check is taken only in a file reviewed in agentrq/mesher-connectors', () => {
+test('an apiKey.check is taken only in a file reviewed in meshersh/mesher-connectors', () => {
   const check = { tool: 'list_workspaces', arguments: { limit: 1 } }
   const apiKey = apiKeyDoc({ prefix: 'Bearer ', check })
   const own = parseRemoteFile(remoteDoc({ apiKey }), { repo: KEY_CHECK_REPO })
   assert.equal(own.ok, true, own.reason)
   assert.deepEqual(own.warnings.filter((w) => /check/.test(w)), [])
   // GitHub names are case-insensitive.
-  assert.deepEqual(remoteApiKey(apiKey, 'x.json', { repo: 'AgentRQ/Mesher-Connectors' }), { ok: true })
-  assert.equal(KEY_CHECK_REPO, 'agentrq/mesher-connectors')
+  assert.deepEqual(remoteApiKey(apiKey, 'x.json', { repo: 'MesherSH/Mesher-Connectors' }), { ok: true })
+  assert.equal(KEY_CHECK_REPO, 'meshersh/mesher-connectors')
 
   // mesher reads the file itself, so a check the catalog dropped would still
   // be called: a third party's file with one is left out.
-  for (const repo of ['someone/their-servers', 'agentrq/mesher-connectors-fork', 'someone/agentrq/mesher-connectors', 'agentrq/mesher', '']) {
+  for (const repo of ['someone/their-servers', 'meshersh/mesher-connectors-fork', 'someone/meshersh/mesher-connectors', 'meshersh/mesher', '']) {
     const other = parseRemoteFile(remoteDoc({ apiKey }), { path: 'servers/x.json', repo })
     assert.equal(other.ok, false, repo)
     assert.equal(
       other.reason,
-      'servers/x.json: "apiKey.check" is allowed only in files reviewed in agentrq/mesher-connectors: mesher calls that ' +
+      'servers/x.json: "apiKey.check" is allowed only in files reviewed in meshersh/mesher-connectors: mesher calls that ' +
         'tool with a user\'s key and reads it from the file itself, so the catalog cannot drop it. Remove "check", or ask there to add it.',
       repo,
     )

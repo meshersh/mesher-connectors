@@ -6,7 +6,7 @@ members = ["crates/*", "connectors/*/*/*"] # connectors/<group>/<category>/<conn
 edition = "2024"
 rust-version = "1.100"
 license = "Apache-2.0"
-repository = "https://github.com/agentrq/mesher-connectors"
+repository = "https://github.com/meshersh/mesher-connectors"
 publish = false
 
 [workspace.dependencies]
