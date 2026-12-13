@@ -7,7 +7,7 @@
   "description": "Checks, check results, test sessions, status pages and their incidents, and error groups in Checkly, for AI tools and agents. Checkly's own hosted MCP server; connects with a Checkly API key and acts with that key's role. A service key works in its one account; with a user key, name the account in your prompt. Accounts that require mTLS can't use it.",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/agentrq/mesher-connectors/main/remote-connectors/software/developer-tools/checkly/icon.png",
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/checkly/icon.png",
       "mimeType": "image/png",
       "sizes": [
         "48x48"

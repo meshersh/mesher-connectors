@@ -12,7 +12,7 @@
  *
  * The first test is the important one. `repositories` is a compatibility
  * contract with `PublicList` in `crates/infrastructure/src/github_catalog.rs`
- * of `agentrq/mesher`, and a change that breaks it would otherwise only show
+ * of `meshersh/mesher`, and a change that breaks it would otherwise only show
  * up as a server that cannot read the file.
  */
 
@@ -601,7 +601,7 @@ test('readConnectors reads every remote server file the index lists', async () =
   assert.match(read.warnings.join('\n'), /remote\/b\.json has no "description"/, 'a remote file\'s warnings ride along')
 })
 
-test('a remote file with an apiKey.check is listed only from agentrq/mesher-connectors, by index or at the root', async () => {
+test('a remote file with an apiKey.check is listed only from meshersh/mesher-connectors, by index or at the root', async () => {
   const apiKey = {
     header: 'Authorization',
     prefix: 'Bearer ',
@@ -609,7 +609,7 @@ test('a remote file with an apiKey.check is listed only from agentrq/mesher-conn
     docsUrl: 'https://docs.acme.test/keys',
     check: { tool: 'list_workspaces' },
   }
-  const refused = /remote\/a\.json: "apiKey\.check" is allowed only in files reviewed in agentrq\/mesher-connectors/
+  const refused = /remote\/a\.json: "apiKey\.check" is allowed only in files reviewed in meshersh\/mesher-connectors/
   // Listed by a third party's index: that server is left out, its author told.
   const theirs = suiteWithRemotes(['remote/a.json'], { 'remote/a.json': remoteFile({ apiKey }) })
   const read = await readConnectors(repoOf(), theirs.fetchText)
@@ -617,7 +617,7 @@ test('a remote file with an apiKey.check is listed only from agentrq/mesher-conn
   assert.deepEqual(read.remotes, [])
   assert.match(read.warnings.join('\n'), refused)
   // Listed by this repository's index: kept, nothing to say.
-  const ours = 'agentrq/mesher-connectors'
+  const ours = 'meshersh/mesher-connectors'
   const reviewed = fakeGitHub({
     files: repoFiles(ours, ['gmail'], { index: { remotes: [{ file: 'remote/a.json' }] }, extra: { 'remote/a.json': remoteFile({ apiKey }) } }),
   })
@@ -985,7 +985,7 @@ test('this repository\'s own index and documents pass the rules the catalog read
     const path = String(url).split('/main/')[1]
     return existsSync(join(root, path)) ? readFile(join(root, path), 'utf8') : null
   }
-  const read = await readConnectors(repoOf({ full_name: 'agentrq/mesher-connectors' }), fetchText)
+  const read = await readConnectors(repoOf({ full_name: 'meshersh/mesher-connectors' }), fetchText)
   assert.equal(read.ok, true, read.reason)
   assert.deepEqual(read.warnings, [])
   assert.ok(read.connectors.length > 0)

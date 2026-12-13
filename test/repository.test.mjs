@@ -176,13 +176,13 @@ for (const dir of remotes) {
     assert.deepEqual(keys, ['category', 'description', 'group', 'icons', 'name', 'title', 'url'])
     assert.deepEqual(remoteOAuth(file.oauth, remotePath(dir)), { ok: true }, 'oauth is one mesher takes')
     // Read as the catalog reads this repository's files: a `check` is taken.
-    assert.deepEqual(remoteApiKey(file.apiKey, remotePath(dir), { repo: 'agentrq/mesher-connectors' }), { ok: true }, 'apiKey is one mesher takes')
+    assert.deepEqual(remoteApiKey(file.apiKey, remotePath(dir), { repo: 'meshersh/mesher-connectors' }), { ok: true }, 'apiKey is one mesher takes')
     assert.deepEqual(remoteIcons(file.icons, remotePath(dir)), { ok: true }, 'icons are ones mesher takes')
     // Most servers declare no icon of their own: the one beside the file, as
     // a connector's manifest points at its icon.svg.
     assert.deepEqual(
       file.icons.map((icon) => icon.src),
-      [`https://raw.githubusercontent.com/agentrq/mesher-connectors/main/remote-connectors/${dir}/icon.png`],
+      [`https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/${dir}/icon.png`],
     )
     const url = new URL(file.url)
     assert.equal(url.protocol, 'https:')
@@ -210,7 +210,7 @@ test('the README\'s apiKey examples are files mesher takes', () => {
   const [check] = [...read('README.md').matchAll(/```json\n *("check": \{[^\n]*\})\n *```/g)].map((match) => JSON.parse(`{${match[1]}}`).check)
   assert.deepEqual(check, { tool: 'list_monitors' })
   const withCheck = { ...keys[0], check }
-  assert.deepEqual(remoteApiKey(withCheck, 'README.md', { repo: 'agentrq/mesher-connectors' }), { ok: true })
+  assert.deepEqual(remoteApiKey(withCheck, 'README.md', { repo: 'meshersh/mesher-connectors' }), { ok: true })
   assert.equal(remoteApiKey(withCheck, 'README.md', { repo: 'someone/servers' }).ok, false)
 })
 

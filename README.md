@@ -107,7 +107,7 @@ with the same logo, and both entries name their region in the title:
 "New Relic (US)" and "New Relic (EU)". The other sites (Datadog US3, US5,
 AP1, AP2 and UK1, New Relic JP) are named in the descriptions, to add by URL
 in Advanced mode. Their `icons` are the logos the hooks in
-agentrq/mesher-hooks use (Netlify's from its own site, a white mark on a
+meshersh/mesher-hooks use (Netlify's from its own site, a white mark on a
 dark tile that stays visible on dark backgrounds), 48x48.
 
 The incident and on-call servers are each vendor's own hosted MCP server
@@ -182,7 +182,7 @@ sign-in asks for `offline_access` with `prompt=consent`
 ([Login & tokens](https://docs.railway.com/integrations/oauth/login-and-tokens)),
 so its `oauth` asks for `workspace:member` (the scope the server names) and
 `offline_access`, with `prompt=consent`. Its icon is the logo of the
-`railway` hook in agentrq/mesher-hooks, 48x48.
+`railway` hook in meshersh/mesher-hooks, 48x48.
 
 The `clickhouse`, `cockroachdb`, `neon` and `planetscale` servers are the database vendors' own hosted MCP servers
 ([ClickHouse Cloud](https://clickhouse.com/docs/products/cloud/features/ai-ml/remote-mcp),
@@ -267,19 +267,19 @@ A server that takes two keys, each in a header of its own, with no prefix:
   server lists it and doesn't mark it destructive; a result marked
   `isError`, or a 401 or 403, refuses the key. Since it chooses which tool
   is called with a user's key, the catalog takes `check` only in files
-  reviewed in agentrq/mesher-connectors. mesher reads a listed server's file
+  reviewed in meshersh/mesher-connectors. mesher reads a listed server's file
   itself, not a copy in `catalog.json`, so the catalog cannot drop a
   `check`: a file in any other repository that has one is left out of the
   catalog, with the reason. A mesher host older than the one that reads it
-  (agentrq/mesher#84) refuses a file that has one.
+  (meshersh/mesher#84) refuses a file that has one.
 - No other key, in `apiKey` or in `second`.
 
 A file may give `apiKey` beside `oauth`, for a server that takes either: the
 user picks how to connect, the OAuth sign-in first, and each profile keeps
 one credential. Give a key only where it helps: a server whose OAuth mesher
 can use with no setup needs none. A mesher host older than the one that
-reads `apiKey` (agentrq/mesher#80) refuses a file that has one, and one
-older than the one that takes both (agentrq/mesher#104) refuses a file with
+reads `apiKey` (meshersh/mesher#80) refuses a file that has one, and one
+older than the one that takes both (meshersh/mesher#104) refuses a file with
 `apiKey` and `oauth`; either leaves just that server out of its list.
 
 The `checkly`, `hcp-terraform`, `render`, `sonarqube-cloud` and
@@ -330,7 +330,7 @@ first call (mesher#84 and later; an older mesher refuses the file and
 leaves Render out). Their icons are
 the vendors' own marks (Render's and HashiCorp's brand kits, Checkly's site
 logo; SonarQube Cloud's, from Simple Icons, as its hook in
-agentrq/mesher-hooks uses), 48x48.
+meshersh/mesher-hooks uses), 48x48.
 
 Every tool comes with:
 
@@ -358,8 +358,8 @@ from Discover in the mesher web UI (search for the connector or the
 `<name>-v<version>`, see [Release](#release)):
 
 ```sh
-gh release list -R agentrq/mesher-connectors | grep anthropic-v   # its releases
-gh release download anthropic-v0.2.0 -R agentrq/mesher-connectors -p anthropic.wasm
+gh release list -R meshersh/mesher-connectors | grep anthropic-v   # its releases
+gh release download anthropic-v0.2.0 -R meshersh/mesher-connectors -p anthropic.wasm
 mesher install ./anthropic.wasm
 mesher anthropic tools auth          # paste the API key
 mesher anthropic tools createMessage -b '{"prompt":"Say hi"}'
@@ -488,7 +488,7 @@ topic (or the former `meshersh-connector` and `meshersh-remote-connector`)
 that passes the listing rules, ranked. mesher's public discovery reads it from
 
 ```
-https://raw.githubusercontent.com/agentrq/mesher-connectors/main/catalog.json
+https://raw.githubusercontent.com/meshersh/mesher-connectors/main/catalog.json
 ```
 
 unless `MESHER_PUBLIC_CATALOG_URL` points elsewhere. mesher reads nine of
@@ -549,7 +549,7 @@ Each connector on a row carries its `release` (tag and asset).
 ### Hooks catalog
 
 [hooks-catalog.json](hooks-catalog.json) lists webhook hooks (WASI commands a
-host runs for each delivery, such as agentrq/mesher-hooks): every public
+host runs for each delivery, such as meshersh/mesher-hooks): every public
 repository with the `mesher-hook` topic, built by
 [`scripts/build-hooks-catalog.mjs`](scripts/build-hooks-catalog.mjs) in the
 same Update catalog run (`npm run build:hooks-catalog` locally). Its rows hold

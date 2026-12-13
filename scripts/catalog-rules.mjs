@@ -11,7 +11,7 @@
  * category: one category at the root, or one category index per category. An
  * index may also list remote MCP servers, each in a file shaped like a
  * `remote-connector.json`. These formats are defined by the server, in
- * `crates/domain/src/catalog/` of `agentrq/mesher` and in the SDK's
+ * `crates/domain/src/catalog/` of `meshersh/mesher` and in the SDK's
  * `mesher-manifest` crate (`taxonomy.rs`) — this module is a second reader of
  * the same documents, and every rule below is there to match a rule in
  * `index.rs`, `remote_file.rs`, `connector_id.rs`, the manifest's
@@ -183,7 +183,7 @@ export const REMOTE_API_KEY_CHECK_ARGUMENTS_MAX_BYTES = 4096
  * calls that tool with a user's key, so only a file reviewed here chooses it.
  * A file elsewhere with one is left out of the catalog.
  */
-export const KEY_CHECK_REPO = 'agentrq/mesher-connectors'
+export const KEY_CHECK_REPO = 'meshersh/mesher-connectors'
 export const REMOTE_API_KEY_RESERVED_HEADERS = new Set([
   'host',
   'content-length',

@@ -7,7 +7,7 @@
   "description": "Pipelines, builds, jobs, logs, artifacts and Test Engine data from Buildkite, for AI tools and agents. Buildkite's own remote MCP server, built on the Buildkite REST API; signs in with your Buildkite account. If your organization restricts API access by IP address, allow Buildkite's egress IP addresses first.",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/agentrq/mesher-connectors/main/remote-connectors/software/developer-tools/buildkite/icon.png",
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/buildkite/icon.png",
       "mimeType": "image/png",
       "sizes": [
         "48x48"

@@ -8,7 +8,7 @@ name: CI
 # cargo packages in CI_PACKAGES (default: the whole workspace).
 # rustup reads rust-toolchain.toml: the toolchain, clippy, rustfmt,
 # llvm-tools and the wasm32-wasip2 target. The connectors build against the
-# real mesher-sdk (agentrq/mesher-sdks, pinned by Cargo.lock).
+# real mesher-sdk (meshersh/mesher-sdks, pinned by Cargo.lock).
 #
 # Which packages: on a pull request, `changes` asks scripts/affected.mjs what
 # the branch touched. A connector's files check that connector; crates/, a

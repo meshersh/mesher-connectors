@@ -7,7 +7,7 @@
   "description": "Connect AI assistants to your Better Stack incidents and telemetry data: check monitors that are down, create and acknowledge incidents, see who is on call, post status page updates, and analyze logs, metrics and errors. Sign in with full or read-only access (sending feedback needs full access); the read-only endpoint is https://mcp.betterstack.com/readonly.",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/agentrq/mesher-connectors/main/remote-connectors/software/developer-tools/betterstack/icon.png",
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/betterstack/icon.png",
       "mimeType": "image/png",
       "sizes": [
         "48x48"
