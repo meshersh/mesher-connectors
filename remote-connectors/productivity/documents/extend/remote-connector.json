@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.extend.ai/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "extend",
+  "title": "Extend",
+  "description": "Extend is a document processing platform. The hosted MCP server lets AI tools and agents parse, extract, classify and split documents (PDFs, images, Office files, spreadsheets), fill PDF forms, build and test reusable extractors, classifiers and workflows, and run them at scale in an Extend workspace. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/extend/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

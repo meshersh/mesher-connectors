@@ -1,0 +1,17 @@
+{
+  "url": "https://supraise.com/api/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "shopping-by-supraise",
+  "title": "Shopping by Supraise",
+  "description": "Shopping by Supraise's hosted MCP server for shopping across major US retailers. AI tools and agents can search the catalog, compare products and prices from each seller, and create and update carts and checkouts, with payment completed on Supraise. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/shopping-by-supraise/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

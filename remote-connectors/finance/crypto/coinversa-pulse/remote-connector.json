@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.coinversa.ai/mcp",
+  "group": "finance",
+  "category": "crypto",
+  "name": "coinversa-pulse",
+  "title": "Coinversa Pulse",
+  "description": "Coinversa Pulse is a hosted MCP server for live trading data from Hyperliquid, covering crypto markets plus stocks, gold and oil. Its 101 tools, such as builder_leaderboard, builder_fills and builder_profile, show what top traders and whales are doing, including long and short positioning and liquidation clusters. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/coinversa-pulse/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

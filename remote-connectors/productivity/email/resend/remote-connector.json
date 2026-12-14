@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.resend.com/",
+  "group": "productivity",
+  "category": "email",
+  "name": "resend",
+  "title": "Resend",
+  "description": "Resend's hosted MCP server gives AI tools access to the Resend email platform. Agents can send, list, cancel and batch send emails, compose broadcasts and templates, manage contacts and segments, create automations and API keys, using 85 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/email/resend/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

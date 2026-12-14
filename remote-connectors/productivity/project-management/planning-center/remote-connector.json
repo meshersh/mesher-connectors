@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.planningcenteronline.com/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "planning-center",
+  "title": "Planning Center",
+  "description": "Planning Center's hosted MCP server lets AI tools and agents interact with church and ministry data in Planning Center. Tools cover groups, group events, memberships and attendance, and people records, and access follows the user's Planning Center permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/planning-center/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

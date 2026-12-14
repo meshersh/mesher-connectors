@@ -1,0 +1,17 @@
+{
+  "url": "https://dmmcp.virtuoso.ai/",
+  "group": "commerce",
+  "category": "real-estate",
+  "name": "yardi-deal-manager",
+  "title": "Yardi Deal Manager",
+  "description": "Yardi Deal Manager is Yardi's commercial leasing pipeline product. The hosted MCP server lets AI tools and agents query deals, deal activities, economics and stage history, plus tenants, properties, vacancies and CRM records. It works within the security and governance controls of the user's Yardi configuration. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/real-estate/yardi-deal-manager/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

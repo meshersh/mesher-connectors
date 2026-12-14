@@ -1,0 +1,17 @@
+{
+  "url": "https://merchants.agent.razorpay.com/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "shop-by-razorpay",
+  "title": "Shop by Razorpay",
+  "description": "Shop by Razorpay lets shoppers buy from Indian D2C brands across Shopify, Fynd and other commerce-platform stores. The hosted MCP server lets AI tools and agents browse and compare products, manage the cart, apply offers, handle addresses, and check out through Razorpay's hosted checkout pages. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/shop-by-razorpay/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

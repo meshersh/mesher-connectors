@@ -1,0 +1,17 @@
+{
+  "url": "https://www.grtwo.app/api/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "grtwo-docs",
+  "title": "grtwo-docs",
+  "description": "grtwo-docs is a document publishing service. Its hosted MCP server lets AI tools and agents publish Markdown or HTML as public or restricted shareable links, list documents, get content by slug, update titles and body text, and delete documents. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/grtwo-docs/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

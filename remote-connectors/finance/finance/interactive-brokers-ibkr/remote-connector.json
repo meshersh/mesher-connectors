@@ -1,0 +1,17 @@
+{
+  "url": "https://api.ibkr.com/v1/api/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "interactive-brokers-ibkr",
+  "title": "Interactive Brokers (IBKR)",
+  "description": "Interactive Brokers' hosted MCP server lets AI tools manage an Interactive Brokers account. Agents can read positions, balances, P&L, allocations and open orders, get real-time quotes and historical market data, and draft trade instructions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/interactive-brokers-ibkr/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

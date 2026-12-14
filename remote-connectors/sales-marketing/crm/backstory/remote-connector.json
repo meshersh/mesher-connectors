@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.backstory.ai/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "backstory",
+  "title": "Backstory",
+  "description": "Backstory connects a team's deal and account history, including emails, meetings, calls and CRM records. The hosted MCP server lets AI tools and agents find accounts, fetch records, read company news and ask a sales AI about an account or opportunity, covering pipeline risk, stakeholder engagement and next steps. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/backstory/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

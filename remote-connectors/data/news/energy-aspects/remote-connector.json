@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.energyaspects.com/mcp",
+  "group": "data",
+  "category": "news",
+  "name": "energy-aspects",
+  "title": "Energy Aspects",
+  "description": "Energy Aspects is an independent energy market research firm. The hosted MCP server gives AI tools and agents access to its research publications, EA Live intraday analyst posts, insights and timeseries data across oil, gas, power and related markets. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/news/energy-aspects/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

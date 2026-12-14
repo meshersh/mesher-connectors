@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.tryprofound.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "profound",
+  "title": "Profound",
+  "description": "Profound's hosted MCP server gives AI tools and agents access to Profound data on visibility, citations and AI bot traffic. Agents can search the docs and run queries to build automated reports, alerts and other marketing data workflows. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/profound/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

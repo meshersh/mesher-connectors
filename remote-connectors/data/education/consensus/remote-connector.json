@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.consensus.app/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "consensus",
+  "title": "Consensus",
+  "description": "Consensus's hosted MCP server lets AI tools search peer-reviewed scientific literature of more than 400 million papers from Semantic Scholar, OpenAlex and PubMed. Agents can get full text, references and citations, and keep research threads. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/consensus/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

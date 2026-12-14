@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.gong.io/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "gong",
+  "title": "Gong",
+  "description": "Gong's hosted MCP server brings Gong revenue data to AI tools. Agents can ask questions about an account or deal and generate briefs that surface risks, objections, next steps and stakeholder context. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/gong/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

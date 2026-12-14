@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mollie.com/mcp",
+  "group": "finance",
+  "category": "payments",
+  "name": "mollie",
+  "title": "Mollie",
+  "description": "Mollie's hosted MCP server for payments. AI tools and agents can create payments, payment links, customers, mandates, subscriptions, captures and sales invoices, aggregate payment data, and search Mollie's documentation and support library through 68 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/mollie/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

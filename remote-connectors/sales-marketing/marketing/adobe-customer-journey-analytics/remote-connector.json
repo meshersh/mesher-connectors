@@ -1,0 +1,17 @@
+{
+  "url": "https://cja-mcp.adobe.io/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "adobe-customer-journey-analytics",
+  "title": "Adobe Customer Journey Analytics",
+  "description": "Adobe's hosted MCP server for Customer Journey Analytics. It lets AI tools and agents find and describe data views, metrics, dimensions, segments, calculated metrics and projects, and pull metric data for cross-channel journey analysis. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/adobe-customer-journey-analytics/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

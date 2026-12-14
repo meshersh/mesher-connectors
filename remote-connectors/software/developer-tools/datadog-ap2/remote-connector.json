@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.ap2.datadoghq.com/v1/mcp?toolsets=all,visualizations",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "datadog-ap2",
+  "title": "Datadog (AP2)",
+  "description": "Datadog's hosted MCP server lets AI tools analyze and act on Datadog telemetry. Agents can search and analyze logs and events, query metrics and search monitors to investigate production issues, with a large tool set of 182 tools. This server serves the AP2 option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/datadog-ap2/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

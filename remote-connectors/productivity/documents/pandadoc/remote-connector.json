@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.pandadoc.com/v1/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "pandadoc",
+  "title": "PandaDoc",
+  "description": "PandaDoc's hosted MCP server lets AI tools and agents create, send and track documents for signature. They can create documents from templates or markdown, update and send them, check status and pull details or the audit trail. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/pandadoc/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

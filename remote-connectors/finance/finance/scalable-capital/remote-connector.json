@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.scalable.capital/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "scalable-capital",
+  "title": "Scalable Capital",
+  "description": "Scalable Capital's hosted MCP server lets AI tools and agents review portfolios, holdings, performance, cash, transactions, Overnight Savings and fixed-term accounts. It also manages watchlists, price alerts, portfolio groups and savings plans, and prepares supported buy and sell orders with a preview and required acknowledgements. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/scalable-capital/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

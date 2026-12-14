@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.tldv.io/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "tl-dv-ai-note-taker-and-meeting-recorder-transcripts-summaries",
+  "title": "tl;dv - AI Note Taker & Meeting Recorder: Transcripts, Summaries & Meeting Minutes",
+  "description": "tl;dv's hosted MCP server gives AI tools and agents read access to meetings recorded by tl;dv, the notetaker for Google Meet, Zoom and Microsoft Teams. They can search meetings and get metadata, transcripts, AI notes, summaries and highlights. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/tl-dv-ai-note-taker-and-meeting-recorder-transcripts-summaries/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

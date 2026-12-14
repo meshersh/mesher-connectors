@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.shapes.co/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "shapes",
+  "title": "Shapes",
+  "description": "Shapes is an HR platform. Its hosted MCP server lets AI tools and agents read live people data such as employees, reporting chains, hierarchy, entities and field values, and get employee insights on headcount, attrition risk, compensation and time off, within a user's existing permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/shapes/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

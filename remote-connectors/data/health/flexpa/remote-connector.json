@@ -1,0 +1,17 @@
+{
+  "url": "https://api.flexpa.com/mcp/consent",
+  "group": "data",
+  "category": "health",
+  "name": "flexpa",
+  "title": "Flexpa",
+  "description": "Flexpa retrieves a person's health records, from doctors and health insurers, as one normalized FHIR record. Its hosted MCP server lets AI tools and agents read coverage, claims, allergies, care team, documents, financial and health summaries, and search within the record. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/flexpa/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

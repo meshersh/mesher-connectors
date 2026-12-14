@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.nimbleway.com/mcp",
+  "group": "software",
+  "category": "search",
+  "name": "nimble",
+  "title": "Nimble",
+  "description": "Nimble's hosted MCP server connects AI agents to the live web with search, extraction, mapping and crawling tools. Queries are routed to suitable sources and returned as structured JSON, with headless browsers rendering JavaScript-heavy sites and focus modes such as shopping, social, news and geo. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/search/nimble/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

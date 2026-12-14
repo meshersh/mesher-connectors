@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.vuetifyjs.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "vuetify-mcp",
+  "title": "Vuetify MCP",
+  "description": "Vuetify MCP is the official hosted MCP server for the Vuetify ecosystem. It lets AI tools and agents query Vuetify 3 and 4 component and directive APIs, guides, FAQs, release notes and upgrade guidance, and create bins, links and playgrounds or bug reports. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/vuetify-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

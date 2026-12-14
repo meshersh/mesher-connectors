@@ -1,0 +1,17 @@
+{
+  "url": "https://api.actively.ai/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "actively",
+  "title": "Actively",
+  "description": "Actively's hosted MCP server for per-account agents for go-to-market teams. It lets AI tools and agents read agent decisions and memory for accounts, get recent account activity, work with smart fields and fetch workflow instructions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/actively/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

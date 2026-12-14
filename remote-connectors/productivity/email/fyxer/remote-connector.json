@@ -1,0 +1,17 @@
+{
+  "url": "https://app.fyxer.com/mcp",
+  "group": "productivity",
+  "category": "email",
+  "name": "fyxer",
+  "title": "Fyxer",
+  "description": "Fyxer's hosted MCP server lets AI tools and agents search an inbox and meeting notes. Its eight tools search context and meetings, fetch recordings, meeting details and transcripts, resolve people and draft email replies in the user's voice. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/email/fyxer/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

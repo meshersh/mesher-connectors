@@ -1,0 +1,17 @@
+{
+  "url": "https://gw.mcp.bindg.ai/blaw/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "bloomberg-law",
+  "title": "Bloomberg Law",
+  "description": "Bloomberg Law's hosted MCP server for federal and state court dockets. It lets AI tools and agents search cases, parties, courts, judges and filings, get docket entries, metadata and outcome predictions, and create alerts and tracks to monitor matters. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/bloomberg-law/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

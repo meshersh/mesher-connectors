@@ -1,0 +1,17 @@
+{
+  "url": "https://agent.enrichlabs.ai/api/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "helena-by-enrich-labs",
+  "title": "Helena by Enrich Labs",
+  "description": "Enrich Labs' Helena hosted MCP server for an AI marketing agent. It lets AI tools and agents send requests to Helena to analyze and manage paid ads on Google Ads, Meta and TikTok, research SEO keywords, draft or publish content, schedule social posts and track analytics. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/helena-by-enrich-labs/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

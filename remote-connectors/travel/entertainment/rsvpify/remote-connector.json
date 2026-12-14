@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.rsvpify.com/",
+  "group": "travel",
+  "category": "entertainment",
+  "name": "rsvpify",
+  "title": "RSVPify",
+  "description": "RSVPify is an event management platform. Its hosted MCP server lets AI tools build event websites and registration forms, manage guests, parties, tags and groups, assign seating and tables, send campaigns, and generate reports, with about 159 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/entertainment/rsvpify/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

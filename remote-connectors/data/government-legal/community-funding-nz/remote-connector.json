@@ -1,0 +1,17 @@
+{
+  "url": "https://funding.alltoohuman.nz/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "community-funding-nz",
+  "title": "Community Funding NZ",
+  "description": "Community Funding NZ is a free database of more than 380 New Zealand community grant funders. Its hosted MCP server lets AI tools search funders, get funder details, list filters, find rounds opening or closing soon, and suggest funders or report outcomes. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/community-funding-nz/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

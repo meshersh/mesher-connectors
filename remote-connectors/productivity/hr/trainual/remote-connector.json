@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.trainual.com/",
+  "group": "productivity",
+  "category": "hr",
+  "name": "trainual",
+  "title": "Trainual",
+  "description": "Trainual's hosted MCP server for training, operations and performance data. AI tools and agents can fetch curriculums and assignments, goals, scorecards, meetings and transcripts, responsibilities, groups and profile documents. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/trainual/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

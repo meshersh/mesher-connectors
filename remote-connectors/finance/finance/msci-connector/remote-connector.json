@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.msci.com/mcp/v1.0/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "msci-connector",
+  "title": "MSCI Connector",
+  "description": "MSCI's hosted MCP server for its index, portfolio risk, sustainability, climate and private assets data and analytics. AI tools and agents can search index methodologies, indexes, datapoints and securities, fetch index data and time series, and calculate metrics. Access is entitlement-based. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/msci-connector/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

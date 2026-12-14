@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.corraldata.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "corraldata",
+  "title": "CorralData",
+  "description": "CorralData's hosted MCP server for its AI analytics platform. It lets AI tools and agents run, lint and validate SQL, explore schemas, tables and relationships, and build and manage boards, widgets, datasets and data apps. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/corraldata/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

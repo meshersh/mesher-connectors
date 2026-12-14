@@ -1,0 +1,17 @@
+{
+  "url": "https://connect.qualia.com/mcp",
+  "group": "commerce",
+  "category": "real-estate",
+  "name": "qualia-connect",
+  "title": "Qualia Connect",
+  "description": "Qualia Connect is where real estate agents, lenders and other parties to a closing work with their title company. The hosted MCP server lets AI tools and agents list orders, check order status, tasks and messages, read shared documents, draft and send messages, and place new title orders. Messages and orders are sent only after confirmation. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/real-estate/qualia-connect/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

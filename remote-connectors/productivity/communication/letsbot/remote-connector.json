@@ -1,0 +1,17 @@
+{
+  "url": "https://letsbot.net/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "letsbot",
+  "title": "LetsBot",
+  "description": "LetsBot's hosted MCP server lets AI tools and agents read and act on data in LetsBot, a WhatsApp Business management platform. Its 58 tools send text, image, video, audio, file, location, contact card and template messages, and work with contacts, conversations, labels, bot settings and campaigns to produce reports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/letsbot/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

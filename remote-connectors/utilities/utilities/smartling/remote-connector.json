@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.smartling.com/mcp",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "smartling",
+  "title": "Smartling",
+  "description": "Smartling's hosted MCP server for its translation management platform. It lets AI tools and agents translate text, manage projects, strings and translation jobs, raise and resolve quality issues, and look up glossaries, style guides and translation memory. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/smartling/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

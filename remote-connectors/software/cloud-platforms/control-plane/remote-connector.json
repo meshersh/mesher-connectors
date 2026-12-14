@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.cpln.io/mcp",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "control-plane",
+  "title": "Control Plane",
+  "description": "Control Plane runs containerized apps across AWS, GCP, Azure, Oracle Cloud and customer hardware as one platform. The hosted MCP server lets AI tools and agents build and deploy apps to a live HTTPS URL, including from GitHub or GitLab repositories, add databases, create domains, manage workloads and access, and debug deployments. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/control-plane/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

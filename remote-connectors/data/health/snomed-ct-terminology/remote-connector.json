@@ -1,0 +1,17 @@
+{
+  "url": "https://snowstorm-mcp.snomedtools.org/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "snomed-ct-terminology",
+  "title": "SNOMED CT Terminology",
+  "description": "SNOMED CT Terminology is SNOMED International's clinical terminology server. Its hosted MCP server lets AI tools and agents look up concepts by code or name, validate codes, expand value sets, and get ancestors, children, descendants and subsumption relations. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/snomed-ct-terminology/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

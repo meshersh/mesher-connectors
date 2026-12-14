@@ -1,0 +1,17 @@
+{
+  "url": "https://app.lemlist.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "lemlist",
+  "title": "lemlist",
+  "description": "lemlist's hosted MCP server lets AI tools and agents manage lemlist outreach campaigns. They can create campaigns with sequences, get campaign details, search leads with lemleads filters, read inbox conversations and analyze performance. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/lemlist/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

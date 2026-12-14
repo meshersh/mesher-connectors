@@ -1,0 +1,17 @@
+{
+  "url": "https://www.expensify.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "expensify",
+  "title": "Expensify",
+  "description": "Expensify's hosted MCP server lets AI tools and agents search and analyze Expensify data. Its three tools (GetCurrentUser, GetWorkspaceList and Search) support questions about expenses, reports, reimbursements, receipts, trips, chats, tasks, invoices and spending trends. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/expensify/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.ibisworld.com",
+  "group": "data",
+  "category": "news",
+  "name": "ibisworld",
+  "title": "IBISWorld",
+  "description": "IBISWorld's hosted MCP server for industry research. It lets AI tools and agents search industries, regional industries, companies, procurement, business environment and segment benchmarks, and fetch industry metadata and report chapters with revenue, financial, risk and trade statistics. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/news/ibisworld/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

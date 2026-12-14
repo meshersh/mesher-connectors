@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.saily.com/mcp",
+  "group": "travel",
+  "category": "travel",
+  "name": "saily",
+  "title": "Saily",
+  "description": "Saily is an eSIM store offering mobile data plans for travel in 190+ countries. The hosted MCP server lets AI tools and agents browse plans by country, compare prices and data allowances, create checkout sessions and complete purchases with Shared Payment Tokens via Stripe, or redirect users to the Saily website to check out. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/travel/saily/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

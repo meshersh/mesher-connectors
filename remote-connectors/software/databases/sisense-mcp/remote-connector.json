@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.sisense.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "sisense-mcp",
+  "title": "Sisense MCP",
+  "description": "Sisense is an analytics platform for governed company data. The hosted MCP server lets AI tools and agents list data sources and fields, preview data, build queries, and create widgets and dashboards so users can ask questions in plain language and get visuals and insights. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/sisense-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

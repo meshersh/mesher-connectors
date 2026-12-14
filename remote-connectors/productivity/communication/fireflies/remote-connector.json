@@ -1,0 +1,17 @@
+{
+  "url": "https://api.fireflies.ai/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "fireflies",
+  "title": "Fireflies",
+  "description": "Fireflies' hosted MCP server gives AI tools access to Fireflies meetings from Zoom, Google Meet, Microsoft Teams and more. Agents can search and fetch transcripts, summaries, action items and analytics, including meetings in progress, and share meetings. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/fireflies/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

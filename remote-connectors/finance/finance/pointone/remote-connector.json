@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.pointone.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "pointone",
+  "title": "PointOne",
+  "description": "PointOne is a timekeeping and billing-compliance platform for law firms. The hosted MCP server lets AI tools and agents find clients and matters, review billing guidelines and codes, summarize time, check compliance findings, view timers, and create, update and archive the user's own time entries and start and stop timers. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/pointone/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

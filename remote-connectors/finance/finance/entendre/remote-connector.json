@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.entendre.finance/api/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "entendre",
+  "title": "Entendre",
+  "description": "Entendre is an accounting data platform with a unified API. Its hosted MCP server lets AI tools browse accounts, query transactions, review balances, classify activity, create journal entries and generate reports, through directory, file read and code execution tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/entendre/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

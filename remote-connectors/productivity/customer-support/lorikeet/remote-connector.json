@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.lorikeetcx.ai",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "lorikeet",
+  "title": "Lorikeet",
+  "description": "Lorikeet's hosted MCP server for its customer concierge platform with AI agents across voice, chat and email. It lets AI tools and agents inspect brands, workflows, workflow guidelines, tools and integrations, through 106 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/lorikeet/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

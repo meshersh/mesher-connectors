@@ -1,0 +1,17 @@
+{
+  "url": "https://context.era.app",
+  "group": "finance",
+  "category": "finance",
+  "name": "era-context",
+  "title": "Era Context",
+  "description": "Era Context's hosted MCP server lets AI tools and agents manage personal finances. They can check account balances, connect bank accounts, analyze and compare spending, and view billing plans, giving the agent the user's financial context. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/era-context/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

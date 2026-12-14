@@ -1,0 +1,17 @@
+{
+  "url": "https://public-api.wordpress.com/wpcom/v2/mcp/v1",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "wordpress",
+  "title": "WordPress",
+  "description": "WordPress.com's hosted MCP server from Automattic lets AI tools build and manage WordPress sites. Agents can create and edit content items and pages, update menus and design, attach domains, check traffic and checkout URLs, using 181 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/wordpress/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

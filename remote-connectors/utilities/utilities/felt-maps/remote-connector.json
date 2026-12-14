@@ -1,0 +1,17 @@
+{
+  "url": "https://felt.com/mcp",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "felt-maps",
+  "title": "Felt Maps",
+  "description": "Felt's hosted MCP server for its GIS mapping platform. AI tools and agents can create, update, share and delete maps, manage and style map layers with Felt Style Language, upload files, manage annotations, and run spatial SQL against connected databases such as Databricks, Snowflake, BigQuery, PostgreSQL and S3. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/felt-maps/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

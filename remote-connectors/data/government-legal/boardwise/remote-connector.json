@@ -1,0 +1,17 @@
+{
+  "url": "https://uakozrqrztgrgwoywxkx.supabase.co/functions/v1/mcp-server",
+  "group": "data",
+  "category": "government-legal",
+  "name": "boardwise",
+  "title": "BoardWise",
+  "description": "BoardWise is a read-only educational server for licensed professionals facing state licensing-board matters. Its hosted MCP server lets AI tools look up jurisdiction-specific response deadlines, get response letter outlines, search guides, and find resources. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/boardwise/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

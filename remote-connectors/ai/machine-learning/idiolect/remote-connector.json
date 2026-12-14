@@ -1,0 +1,17 @@
+{
+  "url": "https://idiolect.app/api/mcp",
+  "group": "ai",
+  "category": "machine-learning",
+  "name": "idiolect",
+  "title": "Idiolect",
+  "description": "Idiolect's hosted MCP server lets AI tools and agents write in a user's own writing voice. It builds a voice profile from the user's writing samples and offers tools to draft and rewrite text in that voice and score voice fidelity. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/machine-learning/idiolect/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

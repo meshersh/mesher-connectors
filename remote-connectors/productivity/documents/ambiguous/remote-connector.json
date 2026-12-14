@@ -1,0 +1,17 @@
+{
+  "url": "https://app.ambiguous.ai/mcp/anthropic",
+  "group": "productivity",
+  "category": "documents",
+  "name": "ambiguous",
+  "title": "Ambiguous",
+  "description": "Ambiguous is a workspace of 17 productivity apps covering Docs, Mail, Chat, Sheets, CRM, Calendar and more, where AI agents work on the same data as the team. The hosted MCP server exposes its tools (940 in all, such as mail threads, pipelines and deals, conditional formats) so AI tools and agents can act in those apps. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/ambiguous/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

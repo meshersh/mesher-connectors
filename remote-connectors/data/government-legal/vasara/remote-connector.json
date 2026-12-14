@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.vasara.ai/",
+  "group": "data",
+  "category": "government-legal",
+  "name": "vasara",
+  "title": "Vasara",
+  "description": "Vasara is a legal research service for Lithuania and the EU. Its hosted MCP server lets AI tools and agents search legislation, legal acts, EU regulations, and case law from Lithuanian courts, the CJEU and the ECtHR, and look up decisions by case number, with verifiable citations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/vasara/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

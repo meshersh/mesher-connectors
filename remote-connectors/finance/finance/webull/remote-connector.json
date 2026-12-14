@@ -1,0 +1,17 @@
+{
+  "url": "https://api.webull.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "webull",
+  "title": "Webull",
+  "description": "Webull's hosted MCP server lets AI tools and agents work with a Webull account and market data. They can get account balances and positions, real-time quotes, historical bars, futures and options data, analyst ratings and price targets, and manage watchlists. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/webull/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

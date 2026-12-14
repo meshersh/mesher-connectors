@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mail.superhuman.com/mcp",
+  "group": "productivity",
+  "category": "email",
+  "name": "superhuman-mail",
+  "title": "Superhuman Mail",
+  "description": "Superhuman Mail's hosted MCP server lets AI tools manage email and calendar in Superhuman Mail for Gmail and Outlook. Agents can create and update drafts and events, check availability, manage labels and splits, get attachments and mark spam, with 44 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/email/superhuman-mail/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

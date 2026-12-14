@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.coinmarketcap.com/mcp",
+  "group": "finance",
+  "category": "crypto",
+  "name": "coinmarketcap",
+  "title": "CoinMarketCap",
+  "description": "CoinMarketCap's hosted MCP server gives AI tools and agents crypto market and on-chain data. It offers real-time quotes, global metrics such as Fear and Greed Index and BTC/ETH dominance, technical analysis, crypto news and on-chain metrics. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/coinmarketcap/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

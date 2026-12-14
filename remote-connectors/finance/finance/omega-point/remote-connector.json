@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.ompnt.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "omega-point",
+  "title": "Omega Point",
+  "description": "Omega Point is an investment intelligence platform for hedge funds, asset managers and allocators. Its hosted MCP server lets AI tools and agents list, describe and run risk, performance and factor analytics tools, including write tools, grounded in a user's portfolio positions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/omega-point/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

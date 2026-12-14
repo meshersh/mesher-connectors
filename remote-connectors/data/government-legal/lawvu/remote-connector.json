@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.lawvu.com/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "lawvu",
+  "title": "LawVu",
+  "description": "LawVu's hosted MCP server for its legal operating system for in-house teams. It lets AI tools and agents search, create and update matters, contracts, legal notes and tasks, and retrieve answers from the internal legal knowledge base. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/lawvu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.gowindmill.com/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "windmill-hr",
+  "title": "Windmill HR",
+  "description": "Windmill's hosted MCP server for its performance review platform. It lets AI tools and agents query and update employees, track review cycles, give and request feedback, manage 1:1s and agendas, and create and analyze pulse surveys. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/windmill-hr/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

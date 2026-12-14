@@ -1,0 +1,17 @@
+{
+  "url": "https://api.dashboard.plaid.com/mcp/sse",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "plaid-developer-tools",
+  "title": "Plaid Developer Tools",
+  "description": "Plaid's hosted MCP server for developers. AI tools and agents can fetch Plaid Link conversion analytics, usage metrics and Item diagnostics, and list teams to monitor and debug a Plaid integration. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/plaid-developer-tools/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

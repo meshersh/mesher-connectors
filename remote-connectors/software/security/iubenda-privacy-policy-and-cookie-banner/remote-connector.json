@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp-server.iubenda.com/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "iubenda-privacy-policy-and-cookie-banner",
+  "title": "iubenda: Privacy policy & cookie banner",
+  "description": "iubenda's hosted MCP server for website privacy compliance. AI tools and agents can create sites, privacy and cookie policies, terms and conditions and cookie consent solutions, and get or delete them, through 28 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/iubenda-privacy-policy-and-cookie-banner/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

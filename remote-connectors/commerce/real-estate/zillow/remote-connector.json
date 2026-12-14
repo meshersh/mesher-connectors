@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.zillow.com/api/v2",
+  "group": "commerce",
+  "category": "real-estate",
+  "name": "zillow",
+  "title": "Zillow",
+  "description": "Zillow's hosted MCP server lets AI tools search U.S. homes and rentals with filters for price, home type, commute, schools, pets and amenities. Agents can get property details, Zestimate and rent estimates, neighborhood insights and mortgage and affordability calculations. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/real-estate/zillow/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

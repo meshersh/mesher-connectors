@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.railcore.tech/mcp",
+  "group": "travel",
+  "category": "travel",
+  "name": "railcore",
+  "title": "RailCore",
+  "description": "RailCore provides live and timetable data for Indian Railways. Its hosted MCP server lets AI tools and agents check live train running status, find trains and stations, list trains between stations, check seat availability, fares, coach position and PNR status, find confirmed seats, and look up food at halts. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/travel/railcore/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

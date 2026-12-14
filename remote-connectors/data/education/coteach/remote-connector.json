@@ -1,0 +1,17 @@
+{
+  "url": "https://coteach.ai/api/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "coteach",
+  "title": "Coteach",
+  "description": "Coteach's hosted MCP server for K-12 math educators. Its CreateDiagrams tool lets AI tools and agents generate up to four classroom-ready math diagrams, such as number lines, tape diagrams, arrays, area models, coordinate planes and fraction models, from a plain-language description. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/coteach/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

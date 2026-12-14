@@ -1,0 +1,17 @@
+{
+  "url": "https://docs.superhuman.com/apis/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "superhuman-docs",
+  "title": "Superhuman Docs",
+  "description": "Superhuman Docs' hosted MCP server lets AI tools and agents create, search and update docs and tables. They can create documents and pages from descriptions, outline and delete documents, update tables and charts, and find content in a workspace. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/superhuman-docs/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.windsor.ai/paid_media",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "windsor-ai-for-paid-media",
+  "title": "Windsor.ai for Paid Media",
+  "description": "Windsor.ai for Paid Media's hosted MCP server lets AI tools and agents create, manage and report on ad campaigns in Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads and Amazon Ads. Uses include building campaigns, finding wasted search spend and adding negative keywords. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/windsor-ai-for-paid-media/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

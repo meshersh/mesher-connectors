@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.manufact.com/mcp",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "manufact",
+  "title": "Manufact",
+  "description": "Manufact's hosted MCP server for its cloud for MCP servers and MCP Apps. It lets AI tools and agents deploy servers, read deployment build and runtime logs, view observability and client breakdowns, and manage organization invitations and server domains. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/manufact/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

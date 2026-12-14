@@ -1,0 +1,17 @@
+{
+  "url": "https://v0.app/api/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "v0",
+  "title": "v0",
+  "description": "v0 is Vercel's hosted MCP server for its AI app builder. Its eight tools let AI tools and agents create and list chats, send prompts and messages, import designs, resolve tasks and get live previews of generated apps. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/v0/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

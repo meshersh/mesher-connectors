@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.pipe17.com/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "pipe17",
+  "title": "Pipe17",
+  "description": "Pipe17's hosted MCP server for its order management system for brands and 3PLs. It lets AI tools and agents read orders, shipments, fulfillments, inventory, products, customers, routing rules, automations and exceptions, and take actions such as creating, fulfilling and cancelling orders. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/pipe17/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

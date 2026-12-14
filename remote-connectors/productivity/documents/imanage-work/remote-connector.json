@@ -1,0 +1,17 @@
+{
+  "url": "https://cloudimanage.com/mcp/work",
+  "group": "productivity",
+  "category": "documents",
+  "name": "imanage-work",
+  "title": "iManage Work",
+  "description": "iManage Work's hosted MCP server connects AI tools and agents to governed content in iManage. They can get libraries, workspaces and recent documents, read document profiles and versions, and download documents while documents stay in iManage and permissions apply. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/imanage-work/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

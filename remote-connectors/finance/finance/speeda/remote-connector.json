@@ -1,0 +1,17 @@
+{
+  "url": "https://speeda-mcp.ub-speeda.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "speeda",
+  "title": "Speeda",
+  "description": "Speeda, from Uzabase, provides business intelligence on companies, industries and markets. Its hosted MCP server lets AI tools and agents look up companies and KPIs, fetch company reports, insights and industry reports, and get as-reported financial statements and business segments. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/speeda/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

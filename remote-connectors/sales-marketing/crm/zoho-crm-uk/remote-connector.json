@@ -1,0 +1,17 @@
+{
+  "url": "https://crm.zohomcp.uk/mcp/message",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "zoho-crm-uk",
+  "title": "Zoho CRM, UK Region (.uk)",
+  "description": "Zoho CRM's hosted MCP server lets AI tools and agents work with CRM data in natural language, including leads, contacts, accounts, deals, tasks and other sales records. With the required permissions it can search, create, update and manage records and sales activities through four tools, such as ZohoMCP_executeTool and ZohoMCP_getSchema. This server serves the UK Region (.uk) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/zoho-crm-uk/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://cloud.plotly.com/_mcp",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "plotly-cloud",
+  "title": "Plotly Cloud",
+  "description": "Plotly Cloud hosts interactive Dash data apps. The hosted MCP server lets AI tools and agents create, deploy and manage Dash apps, with tools to create and delete apps and get their status, logs, thumbnail and list, returning a live URL to open and share. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/plotly-cloud/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

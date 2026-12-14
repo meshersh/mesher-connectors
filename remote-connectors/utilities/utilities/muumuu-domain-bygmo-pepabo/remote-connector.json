@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.muumuu-domain.com/mcp",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "muumuu-domain-bygmo-pepabo",
+  "title": "MuuMuu Domain byGMO Pepabo",
+  "description": "Muumuu Domain is a domain registration service from GMO Pepabo. The hosted MCP server lets AI tools and agents search available domains and prices, start a purchase (payment is completed by the user on the Muumuu Domain site), list owned domains, and view or change nameservers and DNS records and renewal settings. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/muumuu-domain-bygmo-pepabo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

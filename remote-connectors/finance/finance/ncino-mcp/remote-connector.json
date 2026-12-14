@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.ncino.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "ncino-mcp",
+  "title": "nCino MCP",
+  "description": "nCino is banking software. The hosted MCP server gives administrators two tools, search and execute, to list accessible sandbox orgs, search help documentation and known issues, review release contents and package dependencies, inspect configuration such as Apex classes, flows and validation rules, and change feature flags or system properties. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/ncino-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

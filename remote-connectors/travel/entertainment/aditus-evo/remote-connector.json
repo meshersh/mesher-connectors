@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.aditus.com/mcp",
+  "group": "travel",
+  "category": "entertainment",
+  "name": "aditus-evo",
+  "title": "ADITUS Evo",
+  "description": "ADITUS Evo is an event management platform. Its hosted MCP server lets AI tools work with event operations, attendee analytics, ticketing, access control, booths and articles in natural language, through a large set of create, read, update and delete tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/entertainment/aditus-evo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

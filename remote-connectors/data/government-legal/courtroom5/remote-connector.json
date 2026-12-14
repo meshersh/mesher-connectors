@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.courtroom5.com/v1",
+  "group": "data",
+  "category": "government-legal",
+  "name": "courtroom5",
+  "title": "Courtroom5",
+  "description": "Courtroom5's hosted MCP server for civil legal guidance for self-represented litigants. It offers three tools: a case intake assessment, a deadline calculator by state and court level, and next-step guidance for users mid-litigation. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/courtroom5/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

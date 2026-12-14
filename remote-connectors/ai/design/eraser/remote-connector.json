@@ -1,0 +1,17 @@
+{
+  "url": "https://app.eraser.io/api/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "eraser",
+  "title": "Eraser",
+  "description": "Eraser's hosted MCP server lets AI tools and agents generate, create, read, update and delete diagrams, documents and files in an Eraser workspace. Its ten tools include get, list, search, generate, generateEdit, create, update and delete, so an agent can generate a diagram from a natural-language description of a system. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/eraser/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

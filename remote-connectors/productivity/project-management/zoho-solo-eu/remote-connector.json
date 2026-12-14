@@ -1,0 +1,17 @@
+{
+  "url": "https://solopreneur.zohomcp.eu/mcp/message",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "zoho-solo-eu",
+  "title": "Zoho Solo, Europe Region (.eu)",
+  "description": "Zoho Solo is Zoho's business management product for individuals. Its hosted MCP server lets AI tools work with contacts, tasks, events, expenses, invoices, payments and other business data, and create or update records, through tools to list, inspect and execute actions. This server serves the Europe Region (.eu) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/zoho-solo-eu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

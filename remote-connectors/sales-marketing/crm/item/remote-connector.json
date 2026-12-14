@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.item.app/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "item",
+  "title": "item",
+  "description": "item is a CRM. Its hosted MCP server lets AI tools search, view, create, update and delete records such as contacts, companies and deals, read object schemas, run saved views, work with lists, and ask the item assistant about accounts and relationship history. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/item/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

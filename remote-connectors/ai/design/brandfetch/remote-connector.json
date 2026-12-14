@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.brandfetch.io/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "brandfetch",
+  "title": "Brandfetch",
+  "description": "Brandfetch's hosted MCP server pulls a brand's identity, including logos, colors, fonts and voice, into AI tools and agents, backed by Brandfetch's index of 50M+ brands. Its six tools include brand_search, get_brand, get_brand_context, build_logo_urls, get_asset_base64 and enrich_transaction. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/brandfetch/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

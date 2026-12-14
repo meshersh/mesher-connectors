@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.giscloud.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "gis-cloud",
+  "title": "GIS Cloud",
+  "description": "GIS Cloud's hosted MCP server for its cloud GIS platform. It lets AI tools and agents create and style maps and layers, add, edit and query features, build data collection forms, manage tables and bookmarks, run spatial analysis and generate reports. Writes use a propose-confirm model. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/gis-cloud/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

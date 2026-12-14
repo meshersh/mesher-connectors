@@ -1,0 +1,17 @@
+{
+  "url": "https://api.mantic.com/mcp",
+  "group": "data",
+  "category": "news",
+  "name": "mantic",
+  "title": "Mantic",
+  "description": "Mantic provides judgemental forecasts. Its hosted MCP server lets AI tools find forecasting questions, inspect probabilistic forecasts and their reasoning, view forecast history and cumulative distributions, compare forecast changes, and manage dashboards and question drafts. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/news/mantic/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

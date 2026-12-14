@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.thenational.academy/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "oak-national-academy",
+  "title": "Oak National Academy",
+  "description": "Oak National Academy's hosted MCP server for free teaching resources aligned to England's national curriculum. It lets AI tools and agents browse the curriculum, explore topics, and fetch lessons, units, quiz questions and assets for Key Stages 1 to 4. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/oak-national-academy/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

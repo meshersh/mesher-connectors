@@ -1,0 +1,17 @@
+{
+  "url": "https://app.tropicapp.io/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "tropic",
+  "title": "Tropic",
+  "description": "Tropic is a software and AI procurement platform that benchmarks contract pricing against verified technology transactions. Its hosted MCP server lets AI tools and agents get supplier intelligence and negotiation playbooks, run price benchmarks, list contracts and supplier products, and query contract documents. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/tropic/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

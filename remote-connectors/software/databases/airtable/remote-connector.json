@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.airtable.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "airtable",
+  "title": "Airtable",
+  "description": "Airtable's hosted MCP server lets AI tools work with structured data in Airtable bases. Agents can list bases and tables, read table schemas, list and create records, and create tables and fields. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/airtable/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

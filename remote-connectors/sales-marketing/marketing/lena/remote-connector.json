@@ -1,0 +1,17 @@
+{
+  "url": "https://www.letlena.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "lena",
+  "title": "Lena",
+  "description": "Lena, from Extuitive, is a hosted MCP server for paid social on Meta (Facebook and Instagram). Its 36 tools bulk-upload ad creative and create campaigns, ad sets, ads, ad creatives and custom audiences; the vendor states every ad lands paused, ready to review. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/lena/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

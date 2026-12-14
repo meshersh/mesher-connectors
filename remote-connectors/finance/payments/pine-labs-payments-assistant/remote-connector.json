@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.pinelabs.com/mcp",
+  "group": "finance",
+  "category": "payments",
+  "name": "pine-labs-payments-assistant",
+  "title": "Pine Labs Payments Assistant",
+  "description": "Pine Labs Payments Assistant works with a Pine Labs merchant account. Its hosted MCP server lets AI tools look up orders, refunds and transactions, get payment links, plans and BIN details, check merchant success rate, and read API documentation for integration help. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/pine-labs-payments-assistant/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://my.trussi.ai/api/mcp/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "trussi-ai",
+  "title": "Trussi AI",
+  "description": "Trussi is a CRM for roofing businesses. Its hosted MCP server lets AI tools find projects and customers, check the pipeline, dashboard and leaderboard, pull revenue, collections and marketing channel reports, create quotes, comments and calendar events, and log updates. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/trussi-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

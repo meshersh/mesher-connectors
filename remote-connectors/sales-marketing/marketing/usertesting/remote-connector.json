@@ -1,0 +1,17 @@
+{
+  "url": "https://ai.usertesting.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "usertesting",
+  "title": "UserTesting",
+  "description": "UserTesting is a customer insight platform. Its hosted MCP server lets AI tools and agents generate test plans, create and launch tests, check approval status, list accounts, audiences and workspaces, and retrieve test results and summaries. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/usertesting/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

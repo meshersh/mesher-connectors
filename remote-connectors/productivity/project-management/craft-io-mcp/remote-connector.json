@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.craft.io/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "craft-io-mcp",
+  "title": "Craft.io (mcp.craft.io)",
+  "description": "Craft.io is a product management platform. Its hosted MCP server lets AI tools and agents create, read, update and delete work items, manage customer feedback and portal categories, add comments, and work with roadmaps and strategic OKRs, including bulk create and update operations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/craft-io-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

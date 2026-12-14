@@ -1,0 +1,17 @@
+{
+  "url": "https://api.trychaser.com/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "chaser",
+  "title": "Chaser",
+  "description": "Chaser's hosted MCP server for its Slack-native task management app. It lets AI tools and agents create, list, assign, complete, reopen, delete and log time on tasks and get task details. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/chaser/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

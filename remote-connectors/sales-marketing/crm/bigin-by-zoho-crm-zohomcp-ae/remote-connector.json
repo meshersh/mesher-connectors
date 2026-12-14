@@ -1,0 +1,17 @@
+{
+  "url": "https://bigin.zohomcp.ae/mcp/message",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "bigin-by-zoho-crm-zohomcp-ae",
+  "title": "Bigin by Zoho CRM (bigin.zohomcp.ae)",
+  "description": "Bigin by Zoho CRM's hosted MCP server lets AI tools and agents manage a small business sales pipeline: contacts, companies, deals, pipelines, tasks, notes and follow-ups. It can create, update, search and retrieve customer records and track deal stages through four tools, such as ZohoMCP_executeTool and ZohoMCP_getSchema. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/bigin-by-zoho-crm-zohomcp-ae/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

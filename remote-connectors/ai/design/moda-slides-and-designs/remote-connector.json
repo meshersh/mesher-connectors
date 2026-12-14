@@ -1,0 +1,17 @@
+{
+  "url": "https://agents.moda.app/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "moda-slides-and-designs",
+  "title": "Moda - Slides and Designs",
+  "description": "Moda's hosted MCP server gives AI tools and agents a design canvas for presentations, sales collateral and marketing assets. They can create and edit canvases, apply brand settings and produce editable PowerPoint or Google Slides exports, PDFs, social posts and ads. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/moda-slides-and-designs/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

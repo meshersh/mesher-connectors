@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.trivago.com/mcp",
+  "group": "travel",
+  "category": "travel",
+  "name": "trivago",
+  "title": "Trivago",
+  "description": "trivago's hosted MCP server lets AI tools and agents search hotels and other accommodations by dates and location. Results include prices from multiple booking sites, photos and key details, and there are radius search and destination price trend tools. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/travel/trivago/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

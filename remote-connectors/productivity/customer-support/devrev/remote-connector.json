@@ -1,0 +1,17 @@
+{
+  "url": "https://api.devrev.ai/mcp/v1",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "devrev",
+  "title": "DevRev",
+  "description": "DevRev's hosted MCP server for a DevRev workspace. It lets AI tools and agents search the enterprise knowledge graph with hybrid search, and create, update, get and list issues, tickets and enhancements, along with customer and product data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/devrev/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

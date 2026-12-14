@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.stewdio.ai/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "stewdio",
+  "title": "Stewdio",
+  "description": "Stewdio's hosted MCP server lets AI tools and agents create motion graphics, animations and brand assets. They can create and edit files and assets and capture previews, with results refined in Stewdio's visual editor. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/stewdio/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.cora.ai/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "cora",
+  "title": "Cora",
+  "description": "Cora is a customer operations platform whose Account Brain holds memory across CRM, support tickets, product usage, calls and Slack. The hosted MCP server lets AI tools and agents search and call tools, load custom skills, and query that data to find at-risk accounts, generate QBR summaries and account briefs, and update the CRM. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/cora/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

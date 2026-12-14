@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.webflow.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "webflow",
+  "title": "Webflow",
+  "description": "Webflow's hosted MCP server lets AI tools design and manage Webflow sites. Agents can build pages and components, manage CMS content, assets and comments, analyze data and ask Webflow AI, working with the site's existing design system and content. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/webflow/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

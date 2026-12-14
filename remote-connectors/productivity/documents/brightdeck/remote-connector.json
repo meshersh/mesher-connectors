@@ -1,0 +1,17 @@
+{
+  "url": "https://api.brightdeck.ai/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "brightdeck",
+  "title": "Brightdeck",
+  "description": "Brightdeck's hosted MCP server for AI slides. AI tools and agents can create presentations, approve plans, answer questions, check task status, list presentations and permissions, and get share links and PPTX or PDF export URLs. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/brightdeck/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

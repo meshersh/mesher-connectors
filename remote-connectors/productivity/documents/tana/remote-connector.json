@@ -1,0 +1,17 @@
+{
+  "url": "https://home.tana.inc/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "tana",
+  "title": "Tana",
+  "description": "Tana is a knowledge graph and meeting notes workspace. Its hosted MCP server lets AI tools and agents retrieve meeting transcripts, decisions, documents and action items, create, read and delete items, create events, artifacts, agents and skills, and approve proposals. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/tana/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

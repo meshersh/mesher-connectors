@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.public.bitpanda.com/read",
+  "group": "finance",
+  "category": "crypto",
+  "name": "bitpanda",
+  "title": "Bitpanda",
+  "description": "Bitpanda is a crypto trading platform. Its hosted MCP server lets AI tools and agents analyze portfolio holdings and history, monitor live crypto markets and ticker prices, list assets and currencies, query operation history, cards and earn configurations, and evaluate trading performance. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/bitpanda/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

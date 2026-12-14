@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp-demo.airwallex.com/developer",
+  "group": "finance",
+  "category": "payments",
+  "name": "airwallex-developer",
+  "title": "Airwallex Developer",
+  "description": "Airwallex's hosted MCP server for developers integrating with the Airwallex platform. It lets AI tools and agents search documentation and API references and use sandbox tools to create and simulate transfers, get FX quotes, list balances, beneficiaries and global accounts, and create payment links. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/airwallex-developer/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

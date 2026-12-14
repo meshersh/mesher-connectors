@@ -1,0 +1,17 @@
+{
+  "url": "https://api.fathom.ai/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "fathom-your-meeting-intelligence-layer",
+  "title": "Fathom – Your Meeting Intelligence Layer",
+  "description": "Fathom's hosted MCP server gives AI tools access to meeting summaries, transcripts and action items. Agents can list teams and meetings, search meetings, find people, and fetch a meeting's summary or transcript. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/fathom-your-meeting-intelligence-layer/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

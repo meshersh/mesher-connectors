@@ -1,0 +1,17 @@
+{
+  "url": "https://gbdmcp.healthdata.org/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "ihme-gbd",
+  "title": "IHME GBD",
+  "description": "IHME GBD is the Institute for Health Metrics and Evaluation's Global Burden of Disease database. Its hosted MCP server lets AI tools and agents retrieve results on causes of death, disease burden, risk factors and child mortality trends for any country, region or cause, and build profiles and maps. It retrieves results and does not model data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/ihme-gbd/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

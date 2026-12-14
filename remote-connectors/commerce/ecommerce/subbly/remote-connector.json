@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.subbly.dev/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "subbly",
+  "title": "Subbly",
+  "description": "Subbly is an ecommerce platform for one-time and subscription businesses. Its hosted MCP server lets AI tools manage the store through about 150 tools, including products, bundles, plans, collections, coupons, inventory, orders and subscription discounts. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/subbly/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

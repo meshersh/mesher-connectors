@@ -1,0 +1,17 @@
+{
+  "url": "https://api.ca.integrator.io/celigo-mcp",
+  "group": "productivity",
+  "category": "automation",
+  "name": "celigo-ca",
+  "title": "Celigo (CA region)",
+  "description": "Celigo's hosted MCP server for its integrator.io automation platform. AI tools and agents can list, cancel and inspect flow runs and errors, manage resources, install templates, list APIs and AI agents, and read audit log entries through 62 tools. This server serves the CA region option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/automation/celigo-ca/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

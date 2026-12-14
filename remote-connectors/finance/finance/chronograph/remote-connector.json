@@ -1,0 +1,17 @@
+{
+  "url": "https://ai.chronograph.pe/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "chronograph",
+  "title": "Chronograph",
+  "description": "Chronograph is a portfolio analytics platform for private investment workflows. Its hosted MCP server lets AI tools and agents query portfolio data, run queries, search entities, look up top exposures, commitment history and investment metrics, and search the Chronograph help center. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/chronograph/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

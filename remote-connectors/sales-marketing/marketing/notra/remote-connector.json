@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.usenotra.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "notra",
+  "title": "Notra",
+  "description": "Notra helps teams track how their brand appears in AI search. The hosted MCP server lets AI tools and agents create buyer personas, prompts and scans that test AI assistant conversations, see who is cited instead of the brand, and approve content briefs and suggest backlinks to improve the outcome. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/notra/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

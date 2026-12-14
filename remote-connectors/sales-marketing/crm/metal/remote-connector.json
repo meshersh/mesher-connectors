@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.metal.ai/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "metal",
+  "title": "Metal",
+  "description": "Metal's hosted MCP server for deal intelligence. It lets AI tools and agents search and list companies, documents, people, users, teams and workflows, inspect source documents and deal context, and run approved workflows, respecting each user's Metal permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/metal/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

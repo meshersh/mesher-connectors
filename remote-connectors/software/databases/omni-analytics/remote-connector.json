@@ -1,0 +1,17 @@
+{
+  "url": "https://callbacks.omniapp.co/callback/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "omni-analytics",
+  "title": "Omni Analytics",
+  "description": "Omni Analytics' hosted MCP server lets AI tools and agents ask questions of business data through Omni's governed semantic model. They can run queries and saved queries, search and explore existing content and documents, and build dashboards, apps and schedules. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/omni-analytics/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

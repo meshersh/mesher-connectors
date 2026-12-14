@@ -1,0 +1,17 @@
+{
+  "url": "https://ramp-mcp-remote.ramp.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "ramp",
+  "title": "Ramp",
+  "description": "Ramp's hosted MCP server lets AI tools analyze spend and handle expenses, bills and approvals in a Ramp account. Agents can run queries and load spend exports, purchase orders, cards, limits and entities, and admins can manage approvals, cards and accounting. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/ramp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

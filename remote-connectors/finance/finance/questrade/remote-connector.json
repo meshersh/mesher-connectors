@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.questrade.com/v1/brokerage/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "questrade",
+  "title": "Questrade",
+  "description": "Questrade's hosted MCP server gives AI tools and agents a natural-language interface to a Questrade brokerage account. Its 33 tools read portfolio and account activities, get market data, create and edit watchlists and custom indexes, and create order instructions to discuss potential trades. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/questrade/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

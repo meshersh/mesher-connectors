@@ -1,0 +1,17 @@
+{
+  "url": "https://billing.zohomcp.jp/mcp/message",
+  "group": "finance",
+  "category": "finance",
+  "name": "zoho-billing-jp",
+  "title": "Zoho Billing, Japan (.jp)",
+  "description": "Zoho Billing's hosted MCP server for billing and subscription data. It lets AI tools and agents manage customers, subscriptions, invoices, payments, plans and related billing records through a small set of tools to list, describe and execute Zoho tools, with create and update available given the required permissions. This server serves the Japan (.jp) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/zoho-billing-jp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

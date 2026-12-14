@@ -1,0 +1,17 @@
+{
+  "url": "https://api.eu.ontora.com/mcp/directory",
+  "group": "productivity",
+  "category": "hr",
+  "name": "ontora-europe-eu",
+  "title": "Ontora, Europe (EU)",
+  "description": "Ontora gathers knowledge about how a company works through AI-led conversations with employees. Its hosted MCP server lets AI tools find people, teams and processes, aggregate facts, run campaigns, add contacts, and export reports and transcripts as Markdown. This server serves the Europe (EU) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/ontora-europe-eu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

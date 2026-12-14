@@ -1,0 +1,17 @@
+{
+  "url": "https://app.hanoverpark.com/api/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "hanover-park",
+  "title": "Hanover Park",
+  "description": "Hanover Park's hosted MCP server for investment firm data. It lets AI tools and agents read fund performance, capital activity, management fees, investors, portfolio companies and KPI values to support analyses and investor reports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/hanover-park/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

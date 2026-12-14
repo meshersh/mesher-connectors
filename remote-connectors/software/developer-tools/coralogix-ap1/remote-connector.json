@@ -1,0 +1,17 @@
+{
+  "url": "https://api.ap1.coralogix.com/mgmt/api/v1/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "coralogix-ap1",
+  "title": "Coralogix (AP1)",
+  "description": "Coralogix's hosted MCP server lets AI tools and agents explore and debug Coralogix observability data. They can query logs, metrics and traces, read DataPrime docs and schemas, and inspect incidents and alert event details. This server serves the AP1 option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/coralogix-ap1/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

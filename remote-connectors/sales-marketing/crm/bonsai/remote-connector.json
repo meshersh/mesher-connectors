@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.hellobonsai.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "bonsai",
+  "title": "Bonsai",
+  "description": "Bonsai's hosted MCP server for freelancers and consultants. AI tools and agents can create and manage companies, contacts, deals, projects, tasks, invoices, notes and docs, and project budgets through 55 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/bonsai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mixpanel.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "mixpanel",
+  "title": "Mixpanel",
+  "description": "Mixpanel's hosted MCP server lets AI tools query and analyze Mixpanel product data. Agents can run segmentation, funnel and retention analyses, explore event taxonomy, manage Lexicon metadata, analyze session replays and resolve data quality issues. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/mixpanel/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

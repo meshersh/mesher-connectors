@@ -1,0 +1,17 @@
+{
+  "url": "https://orchestrate-mcp-eqd.epiqglobal.com/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "epiq-discover",
+  "title": "Epiq Discover",
+  "description": "Epiq Discover is an eDiscovery platform. Its hosted MCP server lets AI tools list and create projects, browse files, assess data, analyze domains, create productions and download documents, resolving projects, searches, folders and tags by name. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/epiq-discover/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

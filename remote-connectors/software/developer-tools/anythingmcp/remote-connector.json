@@ -1,0 +1,17 @@
+{
+  "url": "https://cloud.anythingmcp.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "anythingmcp",
+  "title": "AnythingMCP",
+  "description": "AnythingMCP's hosted MCP server lets AI tools and agents use business APIs as tools. It lists connectors, searches and describes tools, and runs read and write tools, and it can turn REST, SOAP, GraphQL or SQL APIs into MCP tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/anythingmcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

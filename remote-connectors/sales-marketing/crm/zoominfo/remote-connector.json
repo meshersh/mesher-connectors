@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.zoominfo.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "zoominfo",
+  "title": "ZoomInfo",
+  "description": "ZoomInfo's hosted MCP server brings its B2B company and professional data to AI tools. Agents can search and enrich contacts and companies, research accounts and contacts, use intent signals and conversation intelligence, and build prospect and account lists. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/zoominfo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

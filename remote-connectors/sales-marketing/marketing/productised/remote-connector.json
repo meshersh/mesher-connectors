@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.productised.ai/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "productised",
+  "title": "Productised",
+  "description": "Productised is a platform for AI-powered lead magnets. Its hosted MCP server lets AI tools create, edit and clone lead magnets and pages, apply themes, add knowledge sources, review submissions, surface leads, and track analytics. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/productised/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

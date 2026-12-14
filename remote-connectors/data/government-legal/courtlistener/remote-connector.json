@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.courtlistener.com/",
+  "group": "data",
+  "category": "government-legal",
+  "name": "courtlistener",
+  "title": "CourtListener",
+  "description": "CourtListener's hosted MCP server, run by Free Law Project, gives AI tools and agents access to millions of U.S. court opinions, PACER dockets, judge profiles, oral arguments and citation data. They can search case law, retrieve case metadata and extract and verify legal citations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/courtlistener/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://countersignatory.com/mcp",
+  "group": "finance",
+  "category": "payments",
+  "name": "countersignatory",
+  "title": "Countersignatory",
+  "description": "Countersignatory is an exchange where software buys a bounded human judgment at a published price, paid by x402 (USDC on Base) or card. Its hosted MCP server lets AI tools get quotes and the spot index, place and track orders, and register interest. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/countersignatory/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.abacum.ai/",
+  "group": "finance",
+  "category": "finance",
+  "name": "abacum",
+  "title": "Abacum",
+  "description": "Abacum is a business planning and FP&A platform. Its hosted MCP server lets AI tools and agents query actuals, budgets, forecasts and scenarios, run SQL against spaces and tables, list models and variables, run variance analysis, and search Abacum data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/abacum/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

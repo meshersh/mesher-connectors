@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.salesloft.com/sse",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "salesloft",
+  "title": "Salesloft",
+  "description": "Salesloft's hosted MCP server lets AI tools and agents query live Salesloft data on deals, accounts, contacts, conversations and pipeline status. Its 14 tools fetch records such as accounts, opportunities, people, conversations, recordings and transcripts, plus the current user and team. Access is role-scoped, so a user sees only their own data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/salesloft/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

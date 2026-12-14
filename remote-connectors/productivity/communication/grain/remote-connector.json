@@ -1,0 +1,17 @@
+{
+  "url": "https://api.grain.com/_/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "grain",
+  "title": "Grain",
+  "description": "Grain's hosted MCP server gives AI tools and agents access to meetings Grain captures and transcribes. They can list and fetch meetings, notes and transcripts, and search people and companies, using that context in their work. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/grain/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.lovable.dev",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "lovable",
+  "title": "Lovable",
+  "description": "Lovable's hosted MCP server lets AI tools create, iterate on, inspect and deploy Lovable projects. Agents can list workspaces and projects, create and remix projects, and deploy them. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/lovable/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

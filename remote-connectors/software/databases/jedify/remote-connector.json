@@ -1,0 +1,17 @@
+{
+  "url": "https://be.jedify.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "jedify",
+  "title": "Jedify",
+  "description": "Jedify's hosted MCP server for a governed business context layer over organizational data. It lets AI tools and agents ask data questions, check question status, get semantic layer entities, contextualize requests and create share links. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/jedify/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

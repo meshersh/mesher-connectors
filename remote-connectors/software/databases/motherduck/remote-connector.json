@@ -1,0 +1,17 @@
+{
+  "url": "https://api.motherduck.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "motherduck",
+  "title": "MotherDuck",
+  "description": "MotherDuck's hosted MCP server connects AI tools and agents to a MotherDuck data warehouse. Its 15 tools list databases, shares, tables and columns, search the catalog, run queries, answer documentation questions and create Dives, which are interactive visualizations that can be saved and shared. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/motherduck/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

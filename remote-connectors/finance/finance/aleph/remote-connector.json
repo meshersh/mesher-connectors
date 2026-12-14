@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.getaleph.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "aleph",
+  "title": "Aleph",
+  "description": "Aleph is an FP&A platform that connects finance data from 200+ integrations such as ERP, CRM, HRIS, spreadsheets and data warehouses. Its hosted MCP server lets AI tools and agents ask questions, build reports, edit spreadsheets, tables and dashboards, and manage automations and checks. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/aleph/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

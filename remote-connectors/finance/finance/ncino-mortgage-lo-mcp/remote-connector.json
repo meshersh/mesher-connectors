@@ -1,0 +1,17 @@
+{
+  "url": "https://ncinomortgage.com/mcp/lo",
+  "group": "finance",
+  "category": "finance",
+  "name": "ncino-mortgage-lo-mcp",
+  "title": "nCino Mortgage LO MCP",
+  "description": "nCino Mortgage is a mortgage lending platform. This hosted MCP server lets loan officers' AI tools search and triage loans, check loan status and detail, reassign loans, update borrowers, and check verification status, running within existing permissions and recorded in the audit trail. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/ncino-mortgage-lo-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

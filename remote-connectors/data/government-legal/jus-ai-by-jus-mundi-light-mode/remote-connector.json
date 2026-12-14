@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.jusmundi.com/",
+  "group": "data",
+  "category": "government-legal",
+  "name": "jus-ai-by-jus-mundi-light-mode",
+  "title": "Jus AI by Jus Mundi (Light Mode)",
+  "description": "Jus Mundi's hosted MCP server for international arbitration research, in its Light AI mode. Its legal_research tool lets AI tools and agents find precedents and arguments across a curated arbitration database and get verified citations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/jus-ai-by-jus-mundi-light-mode/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

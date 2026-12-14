@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.tryspecter.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "specter",
+  "title": "Specter",
+  "description": "Specter provides data and live signals on companies, founders and investors. Its hosted MCP server lets AI tools and agents find companies, investors and people, get company funding rounds, acquisitions and competitors, and create and manage lists and saved searches for investment, hiring or prospecting. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/specter/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

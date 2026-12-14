@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.ai.consilio.com",
+  "group": "data",
+  "category": "government-legal",
+  "name": "aurora",
+  "title": "Aurora",
+  "description": "Aurora is a read-only server for Consilio engagement and document data. Its hosted MCP server lets AI tools search matters by client or alpha-code, list workspaces in a matter, run full-text document search, and search tickets. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/aurora/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

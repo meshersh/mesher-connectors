@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.roboflow.com/mcp",
+  "group": "ai",
+  "category": "machine-learning",
+  "name": "roboflow",
+  "title": "Roboflow",
+  "description": "Roboflow's hosted MCP server for computer vision. AI agents can manage datasets and annotation batches and jobs, start autolabeling, train models, run inference, build and publish workflows, and manage devices through 67 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/machine-learning/roboflow/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

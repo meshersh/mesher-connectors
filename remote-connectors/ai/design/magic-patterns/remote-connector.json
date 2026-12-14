@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.magicpatterns.com/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "magic-patterns",
+  "title": "Magic Patterns",
+  "description": "Magic Patterns' hosted MCP server lets AI tools and agents discuss and iterate on designs made in Magic Patterns, an AI agent for frontend design. Its three tools are get_design, read_files and update_design. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/magic-patterns/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

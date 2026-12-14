@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.meridian-ai.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "meridian-ai",
+  "title": "Meridian AI",
+  "description": "Meridian AI is a platform for investment firms' deal and relationship data. The hosted MCP server lets AI tools and agents search deals, companies, people, documents, emails, interactions, meetings, notes and reports, and pull report data, with the firm's data security and privacy settings kept intact. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/meridian-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

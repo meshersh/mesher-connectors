@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.pdf.net/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "pdf-net",
+  "title": "PDF.net",
+  "description": "PDF.net is a PDF editing and generation service. Its hosted MCP server lets AI tools and agents edit PDFs in place, generate new PDFs, convert, compress, copy and download documents, search within documents, and manage folders and resources. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/pdf-net/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

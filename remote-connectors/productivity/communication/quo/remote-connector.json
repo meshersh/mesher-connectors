@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.quo.com/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "quo",
+  "title": "Quo",
+  "description": "Quo is a business phone system, and its hosted MCP server gives AI tools and agents access to calls, text messages and contacts. They can fetch call transcripts and messages, list inboxes and users, create and update contacts, send messages and analyze customer conversations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/quo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

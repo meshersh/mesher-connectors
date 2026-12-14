@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.fundraiseup.com/org",
+  "group": "finance",
+  "category": "finance",
+  "name": "fundraise-up-for-organizations",
+  "title": "Fundraise Up for Organizations",
+  "description": "Fundraise Up's hosted MCP server for nonprofit fundraising data. It lets AI tools and agents get campaigns, donations and donation stats, and fundraising insights by breakdown, day and time and fundraiser, to compare giving, donors, recurring giving and sources. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/fundraise-up-for-organizations/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

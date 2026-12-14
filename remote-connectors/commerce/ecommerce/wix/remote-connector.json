@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.wix.com/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "wix",
+  "title": "Wix",
+  "description": "Wix's hosted MCP server lets AI tools create and manage Wix websites and online stores. Agents can search Wix documentation and manage the site and business features such as selling products, taking payments, appointments, events, customers, content and forms. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/wix/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

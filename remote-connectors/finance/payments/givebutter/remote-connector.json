@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.givebutter.com/mcp",
+  "group": "finance",
+  "category": "payments",
+  "name": "givebutter",
+  "title": "Givebutter",
+  "description": "Givebutter's hosted MCP server for fundraising and donor management. AI tools and agents can query donation and fundraising data, load entity context, and search the Givebutter help center for a nonprofit's account. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/givebutter/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

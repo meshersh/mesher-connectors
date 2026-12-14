@@ -1,0 +1,17 @@
+{
+  "url": "https://attentive-ui-mcp.attentivemobile.com/mcp?readOnly=false",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "attentive-read-write",
+  "title": "Attentive (Read + Write)",
+  "description": "Attentive's hosted MCP server for its messaging platform. AI tools and agents can create and manage campaigns, campaign messages, journeys, segments, email templates and short links through 71 tools. Available channels and features depend on the Attentive account. This server serves the Read + Write option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/attentive-read-write/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

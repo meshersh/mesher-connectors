@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.firecrawl.dev/v2/mcp-search",
+  "group": "software",
+  "category": "search",
+  "name": "firecrawl",
+  "title": "Firecrawl",
+  "description": "Firecrawl's hosted MCP server lets AI agents search the web and scrape or extract page and document content. It also supports browser interactions, multi-page crawls, research on scientific papers and developer documentation, website change monitoring, and credit-usage checks. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/search/firecrawl/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

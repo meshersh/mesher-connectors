@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.frontify-integrations.com/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "frontify",
+  "title": "Frontify",
+  "description": "Frontify's hosted MCP server for brand management. AI tools and agents can search brand guidelines, assets and templates, generate creative from approved templates, upload assets, and manage collections, tags, metadata, comments and workflows through 53 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/frontify/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -80,6 +80,24 @@ whose file has an `apiKey`: see below).
 | [`google-workspace-search`](remote-connectors/software/search/google-workspace-search/remote-connector.json) | software/search | `https://workspacemcp.googleapis.com/mcp/v1self` | Search across Gmail, Drive, Calendar and Chat (Developer Preview) |
 | [`snyk-evo`](remote-connectors/software/security/snyk-evo/remote-connector.json) | software/security | `https://evo.snyk.io/mcp` | Evo by Snyk AI governance: read data, change policies |
 
+A further 960 vendor-hosted servers, from the public
+[Anthropic connector directory](https://api.anthropic.com/api/directory/plugins),
+sit in the same folders, each filed under its group and category, and are not
+in the table above. Each was probed live before it was added, with an
+unauthenticated MCP `initialize` call, and only two kinds were kept: 898
+answer `401` and publish OAuth metadata whose authorization server registers
+clients on the fly, so their files have no `oauth` or `apiKey`: mesher signs in
+with the server's own OAuth, like `linear`. 62 answer MCP and list their
+tools with no credentials at all, and the directory lists them without
+sign-in; their descriptions end with "Needs no sign-in" (a tool that needs a
+login may still ask for one when it is called). A server whose authorization
+server registers no clients (client ID metadata documents only, or a
+pre-registered client), that needs an API key, that is built for one AI
+client (a `claude` or `anthropic` path or host), that could not be reached,
+or that needs credentials the file cannot describe (AWS SigV4) is not listed.
+A server with regional endpoints is one entry per endpoint, for example
+`zoho-crm-eu`.
+
 The `gmail` and `google-*` servers are Google's own Workspace MCP servers
 ([list](https://docs.cloud.google.com/mcp/supported-products)), on their
 `/mcp/v1self` endpoints: those leave out the tools that need form
@@ -515,7 +533,7 @@ A repository is listed when:
   mesher's fixed table: a root names a `group` and `category` and lists
   `connectors` and `remotes`, or links one category index per category under
   `categories` and lists nothing itself; `bundles` go at the root only. Each
-  list is in alphanumeric path order; up to 1000 connectors and 1000 remote
+  list is in alphanumeric path order; up to 1000 connectors and 5000 remote
   servers over all categories, 20 bundles of 1 to 100 connectors or named
   remote servers;
 - each listed manifest has a `group` and `category` matching its index, plus

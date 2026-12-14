@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.vanta.com/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "vanta",
+  "title": "Vanta",
+  "description": "Vanta's hosted MCP server lets AI tools and agents read from and manage a trust management program in Vanta through about 170 tools. They can work with evidence requests, the answer library, the knowledge base, tags and test ownership. Available tools depend on the organization's enabled features and the user's permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/vanta/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

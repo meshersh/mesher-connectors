@@ -1,0 +1,17 @@
+{
+  "url": "https://patient.elf.care/api/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "elfcare",
+  "title": "Elfcare",
+  "description": "Elfcare provides health test results to patients. Its hosted MCP server lets AI tools read a user's published results, including the doctor summary, biomarkers, imaging, body composition and trends over time. Access is read-only. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/elfcare/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

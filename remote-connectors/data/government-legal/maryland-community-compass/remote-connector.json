@@ -1,0 +1,17 @@
+{
+  "url": "https://compass.maryland.gov/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "maryland-community-compass",
+  "title": "Maryland Community Compass",
+  "description": "Maryland Community Compass is the State of Maryland's free neighborhood development platform. The hosted MCP server offers more than 20 read-only tools for questions about any Maryland address, parcel or geography, including funding programs, statistics, community plans, zoning and environmental lookups. Requests must come from a US-based network. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/maryland-community-compass/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

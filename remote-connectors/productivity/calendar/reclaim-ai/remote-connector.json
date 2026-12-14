@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.reclaim.ai",
+  "group": "productivity",
+  "category": "calendar",
+  "name": "reclaim-ai",
+  "title": "Reclaim.ai",
+  "description": "Reclaim.ai's hosted MCP server lets AI tools and agents manage Microsoft Outlook and Google Calendar schedules. Its 28 tools add, cancel and RSVP to events, add video conferences, find open time, and create and delete Reclaim tasks, supporting conflict resolution and time blocking. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/calendar/reclaim-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

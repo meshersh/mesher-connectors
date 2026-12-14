@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.rocketreach.co/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "rocketreach",
+  "title": "RocketReach",
+  "description": "RocketReach's hosted MCP server lets AI tools and agents find verified work emails, phone numbers and company data. They can search and look up people and companies across 700M+ profiles and 60M companies to build prospect lists for sales, recruiting and research. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/rocketreach/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

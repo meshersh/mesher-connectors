@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.coworker.experience.adobe.io",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "adobe-cx-enterprise-coworker",
+  "title": "Adobe CX Enterprise Coworker",
+  "description": "Adobe CX Enterprise Coworker lets marketers use natural language across Adobe CX Enterprise. Its hosted MCP server lets AI tools and agents ask the AEP agent questions, and list and set organizations, sub-organizations, sandboxes and data views to analyze customer experiences. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/adobe-cx-enterprise-coworker/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

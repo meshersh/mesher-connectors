@@ -1,0 +1,17 @@
+{
+  "url": "https://matrixmcp.virtuoso.ai/mcp",
+  "group": "commerce",
+  "category": "real-estate",
+  "name": "yardi-matrix",
+  "title": "Yardi Matrix",
+  "description": "Yardi Matrix is a real estate market intelligence product for analysts, investors and asset managers. The hosted MCP server lets AI tools and agents search properties by location, owner or risk profile, fetch unit mix, rent trends and occupancy metrics, benchmark portfolios, and generate market intelligence reports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/real-estate/yardi-matrix/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

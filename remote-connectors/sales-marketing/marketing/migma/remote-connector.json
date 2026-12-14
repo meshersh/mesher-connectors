@@ -1,0 +1,17 @@
+{
+  "url": "https://migma.ai/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "migma",
+  "title": "Migma",
+  "description": "Migma's hosted MCP server for email marketing. It lets AI tools and agents build brand profiles, create and cancel campaigns, manage contacts and imports, check and buy domains, add DNS records and keep a knowledge base, with 69 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/migma/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

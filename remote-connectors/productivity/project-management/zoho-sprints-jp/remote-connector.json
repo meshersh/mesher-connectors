@@ -1,0 +1,17 @@
+{
+  "url": "https://sprints.zohomcp.jp/mcp/message",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "zoho-sprints-jp",
+  "title": "Zoho Sprints, Japan (.jp)",
+  "description": "Zoho Sprints is Zoho's agile project management software. Its hosted MCP server lets AI tools and agents work with projects, sprints, work items and users, through tools to list, inspect and execute Zoho Sprints actions. This server serves the Japan (.jp) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/zoho-sprints-jp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

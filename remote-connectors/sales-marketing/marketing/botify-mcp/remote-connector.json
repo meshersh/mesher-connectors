@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.botify.com/",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "botify-mcp",
+  "title": "Botify MCP",
+  "description": "Botify is a GEO and SEO platform. Its hosted MCP server lets AI tools and agents view AI visibility campaigns, see how AI assistants cite a brand, check which pages AI bots reach using crawler, log file and Google Search Console data, and run batch jobs and action boards. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/botify-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

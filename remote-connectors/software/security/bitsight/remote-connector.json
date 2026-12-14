@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.bitsighttech.com/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "bitsight",
+  "title": "Bitsight",
+  "description": "Bitsight is a security ratings and cyber risk platform. Its hosted MCP server lets AI tools and agents search, read the schema of and call the Bitsight API (1,000+ endpoints) for security ratings, findings, alerts, vendor risk and threat intelligence, and search the knowledge base. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/bitsight/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://api.twinkleai.tw/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "twinkle-hub",
+  "title": "Twinkle Hub",
+  "description": "Twinkle AI's Twinkle Hub hosted MCP server for government and parliamentary open data from seven jurisdictions, including legislation, court rulings, parliamentary records, SEC filings and census data. It lets AI tools and agents discover, inspect and execute tools over normalised public records. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/twinkle-hub/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

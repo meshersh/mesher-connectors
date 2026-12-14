@@ -1,0 +1,17 @@
+{
+  "url": "https://pagesense.zohomcp.ae/mcp/message",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "zoho-pagesense-ae",
+  "title": "Zoho PageSense, UAE Region (.ae)",
+  "description": "Zoho PageSense is a website optimization product. The hosted MCP server lets AI tools and agents analyze visitor behavior through experiments, heatmaps, funnels, polls and visitor analytics, and, with the required permissions, manage experiments and personalization workflows. This server serves the UAE Region (.ae) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/zoho-pagesense-ae/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

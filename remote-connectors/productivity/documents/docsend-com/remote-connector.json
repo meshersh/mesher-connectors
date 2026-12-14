@@ -1,0 +1,17 @@
+{
+  "url": "https://docsend.com/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "docsend-com",
+  "title": "docsend.com",
+  "description": "DocSend's hosted MCP server lets AI tools and agents manage document workflows and data rooms in DocSend. Its 19 tools create spaces, folders, groups and secure links, list space content and permissions, and review events, supporting use cases such as M&A due diligence and engagement tracking. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/docsend-com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.pi.security/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "pi-security",
+  "title": "Pi Security",
+  "description": "Pi Security is an agentic product security platform. Its hosted MCP server lets AI tools list and read design reviews, create design reviews from Markdown or URLs, and list and get security findings and gatekeeper issues. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/pi-security/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

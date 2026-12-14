@@ -1,0 +1,17 @@
+{
+  "url": "https://exp-app-mcp.prod.ep.viator.com/mcp",
+  "group": "travel",
+  "category": "travel",
+  "name": "viator",
+  "title": "Viator",
+  "description": "Viator's hosted MCP server lets AI tools and agents search Viator's catalog of tours, attractions and experiences in natural language. Its two tools, search_experiences and get_experience_details, narrow results by destination, dates, price range and category. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/travel/viator/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

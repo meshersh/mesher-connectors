@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.metaview.ai/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "metaview",
+  "title": "Metaview",
+  "description": "Metaview's hosted MCP server lets AI tools and agents search, analyze and extract insights from recruiting data in Metaview, an AI platform for recruiting. Its 16 tools search and group conversations, list fields and values, return chart data, and create AI fields and reports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/metaview/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://api.dualentry.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "dualentry",
+  "title": "DualEntry",
+  "description": "DualEntry is an accounting platform. The hosted MCP server lets AI tools and agents search and create ledger records, draft revenue recognition contracts, capitalize fixed assets with depreciation schedules, review bank-match suggestions, and look up transactions by number or trace their audit history. Access follows the user's DualEntry role and permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/dualentry/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://robutler.ai/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "robutler",
+  "title": "Robutler",
+  "description": "Robutler is a platform where apps are built, remixed and run by people and their agents. Its hosted MCP server lets AI tools create apps from templates, remix apps, edit files, publish them, and manage agents, chats, channels, documents and widgets. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/robutler/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

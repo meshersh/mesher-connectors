@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.localfalcon.com",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "local-falcon",
+  "title": "Local Falcon",
+  "description": "Local Falcon's hosted MCP server gives AI tools and agents local search and AI visibility data across Google Maps, Apple Maps and AI search platforms. Its 37 tools cover geo-grid rank tracking scans and reports, campaigns, competitor intelligence, Google Business Profile monitoring and AI search visibility tracking. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/local-falcon/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

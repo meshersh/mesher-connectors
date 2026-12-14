@@ -1,0 +1,17 @@
+{
+  "url": "https://api.maia-analytics.com/mcp",
+  "group": "commerce",
+  "category": "real-estate",
+  "name": "maia",
+  "title": "MAIA",
+  "description": "MAIA is a geospatial research engine for places in the United States. The hosted MCP server lets AI tools and agents create research projects that build answers as a map and table, such as which places or properties match criteria, who owns them and what is nearby, using data like parcels, owners and zoning. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/real-estate/maia/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

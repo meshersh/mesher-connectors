@@ -1,0 +1,17 @@
+{
+  "url": "https://ai-api.weweb.io/v1/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "weweb",
+  "title": "WeWeb",
+  "description": "WeWeb's hosted MCP server for its no-code editor. AI tools and agents can add sections and elements, manage tables, columns and constraints, theme and design system classes, icon sets, and create app and API backend workflows through 125 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/weweb/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.kindora.co/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "kindora-funder-discovery",
+  "title": "Kindora Funder Discovery",
+  "description": "Kindora's hosted MCP server for funder discovery. AI tools and agents can search foundations, get funder profiles and Form 990 summaries, look up foundation grants and funder stats, and browse NTEE codes to find funders aligned with a cause. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/kindora-funder-discovery/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

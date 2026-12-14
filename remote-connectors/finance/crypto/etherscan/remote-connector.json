@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp-keyless.etherscan.io/mcp",
+  "group": "finance",
+  "category": "crypto",
+  "name": "etherscan",
+  "title": "Etherscan",
+  "description": "Etherscan's hosted MCP server gives AI tools and agents read-only onchain data from 60+ EVM chains, including Ethereum, BNB Chain, Polygon, Arbitrum, Optimism and Base, through the Etherscan API V2. Its 17 tools include native balances, contract ABI, source and creation, internal transactions, logs, blocks by timestamp and the gas oracle. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/etherscan/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

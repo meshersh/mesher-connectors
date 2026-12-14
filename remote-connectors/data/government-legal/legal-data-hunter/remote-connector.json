@@ -1,0 +1,17 @@
+{
+  "url": "https://legaldatahunter.com/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "legal-data-hunter",
+  "title": "Legal Data Hunter",
+  "description": "Legal Data Hunter's hosted MCP server gives AI tools and agents access to a legal database of 23M+ documents from 160+ jurisdictions. It ingests from official registries and offers search, citation resolution, document retrieval and discovery of countries, sources and filters. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/legal-data-hunter/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

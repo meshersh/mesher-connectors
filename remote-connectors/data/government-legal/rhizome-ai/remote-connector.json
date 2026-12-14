@@ -1,0 +1,17 @@
+{
+  "url": "https://rhizomeai.com/api/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "rhizome-ai",
+  "title": "Rhizome AI",
+  "description": "Rhizome AI is a regulatory research agent for life sciences, indexing data from regulators such as the FDA, EMA, MHRA and PMDA. The hosted MCP server lets AI tools and agents search and read regulatory documents and run Rhizome conversations to research precedents and regulator expectations on clinical endpoints, trial design and labeling. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/rhizome-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://api.light.inc/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "light",
+  "title": "Light",
+  "description": "Light is a finance platform for spend, bills, cards and accounting. Its hosted MCP server lets AI tools and agents search bills and vendors, manage payables, look up cards and card transactions, attach receipts and files, approve tasks, and create support tickets. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/light/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

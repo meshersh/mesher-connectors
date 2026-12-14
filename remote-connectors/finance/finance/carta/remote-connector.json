@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.app.carta.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "carta",
+  "title": "Carta",
+  "description": "Carta's hosted MCP server gives AI tools and agents access to cap table and investor data. Cap table customers can pull ownership, 409A valuations and stakeholder details and model pro-forma rounds and exit scenarios. Investors can access investment metrics, fund performance, accounting data and company financials. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/carta/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

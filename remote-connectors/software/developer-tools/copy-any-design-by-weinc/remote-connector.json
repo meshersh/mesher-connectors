@@ -1,0 +1,17 @@
+{
+  "url": "https://my.we.inc/api/design/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "copy-any-design-by-weinc",
+  "title": "Copy Any Design by WeInc",
+  "description": "Copy Any Design by WeInc rebuilds a website design you like as your own site. Its hosted MCP server lets AI tools and agents copy a design from a link, create one from a screenshot, refine it, read design details, list websites, check and connect domains, and publish. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/copy-any-design-by-weinc/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

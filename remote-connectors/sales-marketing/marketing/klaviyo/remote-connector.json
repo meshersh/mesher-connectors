@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.klaviyo.com/mcp?include-mcp-app=true",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "klaviyo",
+  "title": "Klaviyo",
+  "description": "Klaviyo's hosted MCP server lets AI tools work with Klaviyo marketing data. Agents can get account details, campaigns, catalog items, events and metrics, create campaigns and assign templates, and produce performance summaries, copy and profile insights. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/klaviyo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

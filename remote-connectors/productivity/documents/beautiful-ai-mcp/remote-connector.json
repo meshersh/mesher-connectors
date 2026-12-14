@@ -1,0 +1,17 @@
+{
+  "url": "https://agent-mcp-696419881849.us-central1.run.app/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "beautiful-ai-mcp",
+  "title": "Beautiful.ai MCP",
+  "description": "Beautiful.ai's hosted MCP server lets AI tools and agents build and edit presentations in a Beautiful.ai workspace on the user's Brand Kit. Its 38 tools create presentations and slides, find templates and image assets, export decks, and create public or password-protected links. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/beautiful-ai-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

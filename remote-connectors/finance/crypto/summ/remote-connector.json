@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.summ.com/mcp",
+  "group": "finance",
+  "category": "crypto",
+  "name": "summ",
+  "title": "Summ",
+  "description": "Summ turns transaction history from exchanges, wallets and blockchains into crypto tax reports. Its hosted MCP server lets AI tools and agents review and edit transactions, add manual transactions, connect exchanges and wallets, create rules, resolve reconciliation issues, and export reports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/summ/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

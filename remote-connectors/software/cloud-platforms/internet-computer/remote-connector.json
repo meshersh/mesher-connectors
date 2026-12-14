@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.internetcomputer.org/mcp",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "internet-computer",
+  "title": "Internet Computer",
+  "description": "Internet Computer (ICP) MCP connects AI tools to Internet Computer applications and Cloud Engines. The server lets agents discover apps and services, query app data, make authorized updates using the user's Internet Identity, and create and deploy new ICP apps. Existing apps must enable agent access. Financial transactions are unsupported. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/internet-computer/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

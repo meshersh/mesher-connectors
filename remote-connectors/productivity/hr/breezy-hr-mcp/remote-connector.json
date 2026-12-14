@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.breezy.hr/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "breezy-hr-mcp",
+  "title": "Breezy HR MCP",
+  "description": "Breezy HR is a hiring platform. Its hosted MCP server lets AI tools and agents add and view candidates and positions, add candidate documents and scorecards, get assessments and background checks, email candidates, manage webhook endpoints, and report on hiring activity. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/breezy-hr-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

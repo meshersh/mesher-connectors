@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.app.klue.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "klue",
+  "title": "Klue",
+  "description": "Klue is a competitive intelligence and win-loss platform. Its hosted MCP server lets AI tools and agents extract, create, update and delete cards and battlecards, and search and list win-loss transcripts to answer questions on positioning, objections and deals. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/klue/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.taplio.com/",
+  "group": "social-media",
+  "category": "social-media",
+  "name": "taplio",
+  "title": "Taplio",
+  "description": "Taplio's hosted MCP server lets AI tools and agents manage a LinkedIn presence through Taplio. Its 19 tools create, get and delete drafts, attach media, schedule content, fetch posts and return analytics, and it draws inspiration from Taplio's collection of viral posts. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/social-media/social-media/taplio/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

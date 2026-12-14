@@ -1,0 +1,17 @@
+{
+  "url": "https://api.polaranalytics.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "polar-analytics",
+  "title": "Polar Analytics",
+  "description": "Polar Analytics's hosted MCP server for commerce data. AI tools and agents can list dashboards, dimensions and views, get metrics, and generate reports across connected sources such as Shopify, Meta, Google and Klaviyo, for metrics like ROAS and CAC. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/polar-analytics/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

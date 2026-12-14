@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.api.xweather.com/mcp",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "vaisala-xweather",
+  "title": "Vaisala Xweather",
+  "description": "Vaisala Xweather's hosted MCP server for weather data. AI tools and agents can get current, forecast and historical weather, air quality, active weather alerts, tropical systems, hail threats and precipitation timing. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/vaisala-xweather/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

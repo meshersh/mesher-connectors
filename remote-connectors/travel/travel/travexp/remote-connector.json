@@ -1,0 +1,17 @@
+{
+  "url": "https://travexpserver-1-5480123242.us-central1.run.app/mcp-standard",
+  "group": "travel",
+  "category": "travel",
+  "name": "travexp",
+  "title": "TravExp",
+  "description": "TravExp's hosted MCP server for travel planning. It lets AI tools and agents generate interactive travel itineraries from a trip description with generate_itinerary, or convert existing itinerary text into a TravExp itinerary with text_to_itinerary. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/travel/travexp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

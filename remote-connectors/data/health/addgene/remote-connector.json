@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp-server.addgene.org/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "addgene",
+  "title": "Addgene",
+  "description": "Addgene is a nonprofit repository for plasmids, viral vectors and other materials from the research community. The hosted MCP server lets AI tools and agents list and search plasmids and viral preps, get details for a plasmid or viral prep, and get GenBank URLs. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/addgene/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

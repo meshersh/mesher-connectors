@@ -1,0 +1,28 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "commerce",
+  "category": "ecommerce",
+  "remotes": [
+    { "file": "remote-connectors/commerce/ecommerce/aftership-channels-for-tiktok-shop/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/aftership-post-purchase/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/bling-mcp/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/cargoai/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/flexport/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/helium-10/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/katana-cloud-inventory/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/merchkit/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/pipe17/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/shipbob/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/shippo/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/shop-by-razorpay/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/shopify/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/shopping-by-supraise/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/squarespace/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/subbly/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/subtotal-for-shoppers/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/triple-whale/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/wix/remote-connector.json" },
+    { "file": "remote-connectors/commerce/ecommerce/wordpress/remote-connector.json" }
+  ]
+}

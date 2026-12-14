@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.numbersgame.xyz/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "numbersgame-mcp",
+  "title": "NumbersGame MCP",
+  "description": "Numbers Game connects QuickBooks Online and Xero accounting data. Its hosted MCP server lets AI tools and agents pull financials such as P&L, balance sheet and aging reports, create accounts and transactions, book and approve bank transactions, apply credit memos, and run bulk operations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/numbersgame-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

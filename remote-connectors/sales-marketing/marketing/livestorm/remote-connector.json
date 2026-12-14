@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.livestorm.co/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "livestorm",
+  "title": "Livestorm",
+  "description": "Livestorm is a webinar and online events platform. Its hosted MCP server lets AI tools and agents create, update and delete events and sessions, register and tag people, manage users and webhooks, and pull attendance, chat and contact data from past sessions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/livestorm/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

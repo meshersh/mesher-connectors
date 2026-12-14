@@ -1,0 +1,17 @@
+{
+  "url": "https://ai.theysaid.io/api/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "theysaid",
+  "title": "Theysaid",
+  "description": "TheySaid's hosted MCP server for AI usability testing. It lets AI tools and agents launch usability tests on live URLs, Figma prototypes and designs, check test status, explore results and themes, compare across projects and inspect individual responses. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/theysaid/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.ws.sonos.com/mcp",
+  "group": "travel",
+  "category": "entertainment",
+  "name": "sonos",
+  "title": "Sonos",
+  "description": "Sonos' hosted MCP server lets AI tools and agents control a Sonos system. They can play music and radio from services, favorites and playlists, group and ungroup rooms, move playback, see what is playing, and set volume and mute. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/entertainment/sonos/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

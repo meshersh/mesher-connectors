@@ -1,0 +1,17 @@
+{
+  "url": "https://ploy.ai/api/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "ploy",
+  "title": "Ploy",
+  "description": "Ploy's hosted MCP server for its AI marketing platform. It lets AI tools and agents build and update website pages, work on search and AI visibility, review visitors and form submissions, and run marketing workflows, with tools to list, read, answer and publish items. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/ploy/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

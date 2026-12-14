@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.fpjs.io/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "fingerprint",
+  "title": "Fingerprint",
+  "description": "Fingerprint's hosted MCP server for its device intelligence and fraud prevention platform. It lets AI tools and agents search and get identification events, and list, create and update API keys and environments in a Fingerprint workspace. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/fingerprint/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

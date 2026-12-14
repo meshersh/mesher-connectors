@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.growsurf.com/",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "growsurf",
+  "title": "GrowSurf",
+  "description": "GrowSurf is a referral and affiliate program platform. Its hosted MCP server lets AI tools create and clone programs, configure rewards, manage participants, track referrals and affiliate sales, read analytics, troubleshoot tracking, and get install snippets for web, iOS and Android. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/growsurf/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

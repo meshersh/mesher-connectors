@@ -1,0 +1,17 @@
+{
+  "url": "https://openlens.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "openlens",
+  "title": "OpenLens",
+  "description": "OpenLens measures how a brand appears in AI-generated answers across platforms such as ChatGPT, Perplexity, Google AI, Gemini, Grok and DeepSeek. The hosted MCP server lets AI tools and agents manage prompts, topics and competitors, run checks, compare against competitors and see which sources are cited, for generative engine optimization. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/openlens/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

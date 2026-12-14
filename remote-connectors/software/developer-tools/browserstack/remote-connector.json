@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.browserstack.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "browserstack",
+  "title": "BrowserStack",
+  "description": "BrowserStack's hosted MCP server lets AI tools and agents plan, run, debug and fix tests on the BrowserStack Test Platform. Its 37 tools create test cases, runs and projects, launch sessions on real browsers and devices, run accessibility and visual checks, fetch accessibility issues and record test results. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/browserstack/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.crossbeam.com/",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "crossbeam",
+  "title": "Crossbeam",
+  "description": "Crossbeam is a partner ecosystem platform. Its hosted MCP server lets AI tools and agents find overlapping accounts, leads and partners, get partner and account context, find new accounts and partner recommendations, see shared contacts, and review ecosystem activity and partner opportunities. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/crossbeam/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

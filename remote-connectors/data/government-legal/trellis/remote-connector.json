@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.trellis.law/anthropic",
+  "group": "data",
+  "category": "government-legal",
+  "name": "trellis",
+  "title": "Trellis",
+  "description": "Trellis's hosted MCP server for US state trial court data. AI tools and agents can search cases, dockets, documents, rulings and verdicts, get case complaints, and use analytics for legal research through 24 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/trellis/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

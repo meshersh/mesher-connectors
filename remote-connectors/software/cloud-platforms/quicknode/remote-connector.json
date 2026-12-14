@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.quicknode.com/mcp",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "quicknode",
+  "title": "QuickNode",
+  "description": "QuickNode is a blockchain infrastructure provider. Its hosted MCP server lets AI tools and agents list, create and delete endpoints across 80+ chains, configure security rules and rate limits, monitor logs and usage, and view billing. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/quicknode/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

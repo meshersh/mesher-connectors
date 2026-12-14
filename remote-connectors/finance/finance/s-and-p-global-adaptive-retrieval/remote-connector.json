@@ -1,0 +1,17 @@
+{
+  "url": "https://grounding.kensho.com/integrations/v2/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "s-and-p-global-adaptive-retrieval",
+  "title": "S&P Global - Adaptive Retrieval",
+  "description": "S&P Global Adaptive Retrieval takes a natural language query and routes it across S&P Global data sources, from Market Intelligence to Energy data. Its hosted MCP server lets AI tools and agents generate queries and assemble cited results for open-ended, complex workflows. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/s-and-p-global-adaptive-retrieval/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

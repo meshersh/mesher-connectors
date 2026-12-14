@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.optilogic.app/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "optilogic",
+  "title": "Optilogic",
+  "description": "Optilogic is a supply chain design and decision platform with a digital twin that combines optimization, simulation and demand modeling. The hosted MCP server lets AI tools and agents run what-if scenarios on network design and sourcing models, analyze SKU and location demand, and manage databases, files and agent sessions on the platform. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/optilogic/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

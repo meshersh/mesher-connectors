@@ -1,0 +1,17 @@
+{
+  "url": "https://connect.haloo.ai/trademark-search/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "haloo-trademark-clearance",
+  "title": "Haloo Trademark Clearance",
+  "description": "Haloo's hosted MCP server for trademark clearance. It lets AI tools and agents run a full trademark clearance search across global registries and retrieve a clearance report with conflicts ranked by likelihood of confusion. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/haloo-trademark-clearance/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

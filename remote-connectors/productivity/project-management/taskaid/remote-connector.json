@@ -1,0 +1,17 @@
+{
+  "url": "https://taskaid.ai/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "taskaid",
+  "title": "Taskaid",
+  "description": "Taskaid is a personal workspace for task management and day planning shared across assistants. Its hosted MCP server lets AI tools and agents save and search tasks, lists, comments and the daily plan, and view lists, tasks and plans. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/taskaid/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

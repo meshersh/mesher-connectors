@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.expo.dev/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "expo",
+  "title": "Expo",
+  "description": "Expo's hosted MCP server lets AI tools build, ship and monitor React Native apps with Expo and EAS. Agents can search the Expo docs, start cloud builds and workflows, read build info and logs, submit to the App Store and Google Play, and read and reply to store reviews. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/expo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

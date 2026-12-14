@@ -1,0 +1,17 @@
+{
+  "url": "https://ajo-mcp.adobe.io/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "adobe-journey-optimizer",
+  "title": "Adobe Journey Optimizer",
+  "description": "Adobe Journey Optimizer is Adobe's journey and campaign orchestration product. The hosted MCP server (in beta) lets AI tools and agents list and inspect sandboxes, journeys, campaigns, channel configurations and loyalty challenges, to check statuses and find stopped or orphaned drafts and configuration issues. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/adobe-journey-optimizer/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.allium.so/",
+  "group": "finance",
+  "category": "crypto",
+  "name": "allium",
+  "title": "Allium",
+  "description": "Allium is a blockchain data platform. The hosted MCP server lets AI tools and agents browse schemas and docs, run SQL across 135+ chains, pull metrics for stablecoins, DEXes, lending and RWAs, save Explorer queries, add charts, build and schedule dashboards, and read token prices, wallet balances and Hyperliquid markets. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/allium/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

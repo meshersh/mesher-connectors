@@ -1,0 +1,17 @@
+{
+  "url": "https://wisdom-api.enterpret.com/server/mcp",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "enterpret",
+  "title": "Enterpret",
+  "description": "Enterpret's hosted MCP server for customer feedback analysis. AI tools and agents can query the Enterpret customer context graph, search its fields and values, find user quotes and resolve taxonomy scope across feedback from support tickets, calls, reviews, surveys and Slack. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/enterpret/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://app.spara.co/mcp/customer/stream",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "spara",
+  "title": "Spara",
+  "description": "Spara is a platform for building AI agents for go-to-market teams. Its agents talk to buyers by chat, phone, email and text to qualify website visitors, run product demos and follow up on leads. The hosted MCP server lets AI tools and agents create and configure agents, folders and channels, and analyze results. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/spara/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

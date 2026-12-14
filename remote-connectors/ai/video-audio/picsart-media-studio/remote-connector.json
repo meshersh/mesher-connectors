@@ -1,0 +1,17 @@
+{
+  "url": "https://api.picsart.com/connectors/media-tools/mcp",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "picsart-media-studio",
+  "title": "Picsart Media Studio",
+  "description": "Picsart Media Studio's hosted MCP server lets AI tools create, edit and render videos and images from clips, photos and Picsart Drive files. Agents can apply scene templates, looks, effects, gradients, motion presets and text animations, and analyze audio, saving results to Picsart Drive. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/picsart-media-studio/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

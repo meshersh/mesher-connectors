@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mavenbio.com/",
+  "group": "data",
+  "category": "health",
+  "name": "maven-bio",
+  "title": "Maven Bio",
+  "description": "Maven Bio's hosted MCP server for life sciences data. It lets AI tools and agents match entities and fetch related records across drug products, companies, clinical trials, indications, deals, financings, mechanisms and targets, and read the primary source documents behind them. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/maven-bio/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

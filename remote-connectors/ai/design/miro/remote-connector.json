@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.miro.com/",
+  "group": "ai",
+  "category": "design",
+  "name": "miro",
+  "title": "Miro",
+  "description": "Miro's hosted MCP server lets AI tools read and build content on Miro boards. Agents can list and explore board items, summarize boards, and create diagrams, docs, tables, sticky notes and other layouts for workshops and planning. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/miro/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

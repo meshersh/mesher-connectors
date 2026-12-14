@@ -1,0 +1,17 @@
+{
+  "url": "https://asset-management.mcp.cloudinary.com/sse",
+  "group": "ai",
+  "category": "design",
+  "name": "cloudinary",
+  "title": "Cloudinary",
+  "description": "Cloudinary's hosted MCP server lets AI tools and agents manage media assets. They can upload, download, rename, delete and list images and videos, generate archives, transform assets and analyze them. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/cloudinary/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

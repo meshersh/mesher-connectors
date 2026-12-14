@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.alpic.ai/mcp",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "alpic",
+  "title": "Alpic",
+  "description": "Alpic hosts MCP servers and MCP Apps. Its hosted MCP server lets AI tools list teams and projects, read deployment logs to debug deployments, and view analytics for the servers and apps hosted on Alpic. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/alpic/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

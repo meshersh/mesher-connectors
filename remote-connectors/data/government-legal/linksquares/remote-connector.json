@@ -1,0 +1,17 @@
+{
+  "url": "https://ai-chat-service.linksquares.com/v1/mcp/external",
+  "group": "data",
+  "category": "government-legal",
+  "name": "linksquares",
+  "title": "LinkSquares",
+  "description": "LinkSquares is a contract lifecycle management and contract intelligence product. The hosted MCP server lets AI tools and agents create and download agreements, list contract templates, search the contract repository, read full document text, and list, comment on and act on legal requests. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/linksquares/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

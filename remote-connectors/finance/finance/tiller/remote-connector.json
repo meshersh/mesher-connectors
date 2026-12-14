@@ -1,0 +1,17 @@
+{
+  "url": "https://ai-tools.tillermoney.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "tiller",
+  "title": "Tiller",
+  "description": "Tiller's hosted MCP server lets AI tools and agents access transactions in a user's Tiller spreadsheet to answer questions about spending. Its four tools are list_spreadsheets, list_categories, query_transactions and update_transactions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/tiller/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

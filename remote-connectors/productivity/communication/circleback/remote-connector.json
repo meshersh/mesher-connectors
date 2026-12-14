@@ -1,0 +1,17 @@
+{
+  "url": "https://circleback.ai/api/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "circleback",
+  "title": "Circleback",
+  "description": "Circleback's hosted MCP server lets AI tools and agents search and read context from Circleback. It covers meeting notes and transcripts, calendar events, emails, people and companies. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/circleback/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

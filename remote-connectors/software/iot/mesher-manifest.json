@@ -1,0 +1,12 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "software",
+  "category": "iot",
+  "remotes": [
+    { "file": "remote-connectors/software/iot/mygeotab-mcp/remote-connector.json" },
+    { "file": "remote-connectors/software/iot/samsara-ca/remote-connector.json" },
+    { "file": "remote-connectors/software/iot/samsara-eu/remote-connector.json" },
+    { "file": "remote-connectors/software/iot/samsara-us/remote-connector.json" }
+  ]
+}

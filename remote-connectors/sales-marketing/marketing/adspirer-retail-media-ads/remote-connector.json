@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.adspirer.com/retail-ads",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "adspirer-retail-media-ads",
+  "title": "Adspirer Retail Media Ads",
+  "description": "Adspirer Retail Media Ads is a retail media advertising agent for Amazon Ads and Walmart Connect. The hosted MCP server lets AI tools and agents read and write Amazon and Walmart ad campaigns (Sponsored Products, Sponsored Brands, Sponsored Display), check connected ad accounts and usage, and plan, launch and optimize campaigns. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/adspirer-retail-media-ads/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

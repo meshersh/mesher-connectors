@@ -1,0 +1,17 @@
+{
+  "url": "https://services.oxfordeconomics.com/mcp",
+  "group": "data",
+  "category": "news",
+  "name": "oxford-economics",
+  "title": "Oxford Economics",
+  "description": "Oxford Economics' hosted MCP server for economic research. Its EconomicAnalysis tool returns narrative answers grounded in Oxford Economics reports, and its EconomicData tool returns economic data and forecasts for single indicators or cross-region comparisons. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/news/oxford-economics/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

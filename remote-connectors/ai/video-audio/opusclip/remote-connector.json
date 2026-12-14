@@ -1,0 +1,17 @@
+{
+  "url": "https://api.opus.pro/api/mcp",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "opusclip",
+  "title": "OpusClip",
+  "description": "OpusClip's hosted MCP server turns long videos into short clips for AI tools. Agents can submit a video file or YouTube URL for clipping, read clips and transcripts, refine edits such as reframing and captions, organize collections, and generate social copy and schedule or publish clips. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/opusclip/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

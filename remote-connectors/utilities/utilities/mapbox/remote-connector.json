@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mapbox.com/mcp",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "mapbox",
+  "title": "Mapbox",
+  "description": "Mapbox's hosted MCP server gives AI tools and agents live geocoding, place search, routing and isochrones. It also provides geospatial tools such as area, buffer and centroid calculations and renders static map images. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/mapbox/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

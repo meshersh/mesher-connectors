@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.smarterdrafter.com/",
+  "group": "data",
+  "category": "government-legal",
+  "name": "smarter-drafter-mcp-smarterdrafter-2",
+  "title": "Smarter Drafter (mcp.smarterdrafter.com)",
+  "description": "Smarter Drafter, from Tensis, is a document automation engine for law firms. Its hosted MCP server lets AI tools search the firm's forms, read their field schemas, create and update submissions, submit them, and get the generated documents URL for client-ready legal documents. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/smarter-drafter-mcp-smarterdrafter-2/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

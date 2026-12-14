@@ -1,0 +1,17 @@
+{
+  "url": "https://scispace.com/mcp-kls34hjb",
+  "group": "data",
+  "category": "education",
+  "name": "scispace",
+  "title": "SciSpace",
+  "description": "SciSpace's hosted MCP server lets AI tools search more than 280 million scholarly papers. Agents can run literature searches and add AI columns to build evidence tables covering methods, results, limitations and datasets. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/scispace/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

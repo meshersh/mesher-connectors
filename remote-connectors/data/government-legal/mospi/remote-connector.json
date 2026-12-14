@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mospi.gov.in/",
+  "group": "data",
+  "category": "government-legal",
+  "name": "mospi",
+  "title": "MoSPI",
+  "description": "MoSPI is India's Ministry of Statistics and Programme Implementation. Its hosted MCP server gives AI tools and agents access to national official statistics such as GDP, inflation, employment, industrial production, health, energy and trade, through a four-step flow of API info, indicators, metadata and data. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/mospi/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.stytch.dev/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "stytch",
+  "title": "Stytch",
+  "description": "Stytch is an authentication platform. The hosted MCP server lets AI tools and agents manage a Stytch Project programmatically, including creating and listing projects, managing redirect URLs and email templates, and creating public tokens. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/stytch/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

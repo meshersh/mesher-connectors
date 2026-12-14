@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.strandai.com/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "strand-ai",
+  "title": "Strand AI",
+  "description": "Strand AI builds models that predict biological readouts from existing data. Its hosted MCP server lets AI tools use Lattice to predict spatial protein-marker channels from H&E histology slides, list samples and markers, segment samples, and submit, track, cancel and download jobs. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/strand-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

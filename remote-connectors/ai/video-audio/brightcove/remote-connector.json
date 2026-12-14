@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.brightcove.com/mcp",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "brightcove",
+  "title": "Brightcove",
+  "description": "Brightcove is a video platform for hosting, managing and delivering video. The hosted MCP server lets AI tools and agents search, create and update videos, playlists, folders and labels, run ingests, manage captions and metadata, configure players and embeds, manage live streams, and read analytics including ad insights. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/brightcove/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

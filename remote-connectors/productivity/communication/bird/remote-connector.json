@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.bird.com/",
+  "group": "productivity",
+  "category": "communication",
+  "name": "bird",
+  "title": "Bird",
+  "description": "Bird's hosted MCP server gives AI agents communications infrastructure with 337 tools. Agents can send email, SMS and WhatsApp, place calls, verify users, manage audiences and contacts, and run an agent inbox. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/bird/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

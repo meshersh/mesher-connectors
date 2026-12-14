@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.fiverr.com/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "fiverr",
+  "title": "Fiverr",
+  "description": "Fiverr's hosted MCP server lets AI tools find and hire freelancers. Agents can search talent by skill or project type, check seller profiles, ratings, reviews, gigs and pricing, and hand a brief to Mira, Fiverr's AI headhunter. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/fiverr/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

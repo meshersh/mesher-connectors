@@ -1,0 +1,17 @@
+{
+  "url": "https://api.us2.coralogix.com/mgmt/api/v1/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "coralogix-us2",
+  "title": "Coralogix (US2)",
+  "description": "Coralogix's hosted MCP server lets AI tools and agents explore and debug Coralogix observability data. They can query logs, metrics and traces, read DataPrime docs and schemas, and inspect incidents and alert event details. This server serves the US2 option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/coralogix-us2/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

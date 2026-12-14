@@ -1,0 +1,17 @@
+{
+  "url": "https://api.thunderphone.com/v1/mcp",
+  "group": "ai",
+  "category": "ai",
+  "name": "thunderphone",
+  "title": "ThunderPhone",
+  "description": "ThunderPhone's hosted MCP server for voice AI phone agents. AI tools and agents can create and deploy agents, attach knowledge bases, manage phone numbers, run campaigns and test scenarios, and review call recordings and transcripts through 59 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/ai/thunderphone/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

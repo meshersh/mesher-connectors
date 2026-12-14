@@ -1,0 +1,17 @@
+{
+  "url": "https://www.rampify.dev/api/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "rampify",
+  "title": "Rampify",
+  "description": "Rampify's hosted MCP server for SEO and AI search visibility. AI tools and agents can crawl sites, create keyword clusters, campaigns, tracked links and content or feature specs, and get Search Console insights, through 67 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/rampify/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

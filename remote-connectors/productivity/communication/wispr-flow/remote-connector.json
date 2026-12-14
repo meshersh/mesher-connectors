@@ -1,0 +1,17 @@
+{
+  "url": "https://api.wisprflow.ai/connect/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "wispr-flow",
+  "title": "Wispr Flow",
+  "description": "Wispr Flow's hosted MCP server gives AI tools access to recorded meetings, transcripts, scratchpad notes, calendar events and action items. Agents can look up meetings and notes, check upcoming meetings, and add and read tasks. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/wispr-flow/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

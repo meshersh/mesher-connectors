@@ -1,0 +1,17 @@
+{
+  "url": "https://api.fiscal.ai/mcp/sse",
+  "group": "finance",
+  "category": "finance",
+  "name": "fiscal-ai",
+  "title": "Fiscal.ai",
+  "description": "Fiscal.ai's hosted MCP server for public equity fundamental data. AI tools and agents can read the API docs and execute code to retrieve fundamental metrics, ratios, company-specific KPIs and revenue segments linked to source filings. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/fiscal-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

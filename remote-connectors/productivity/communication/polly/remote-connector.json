@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.polly.ai/",
+  "group": "productivity",
+  "category": "communication",
+  "name": "polly",
+  "title": "Polly",
+  "description": "Polly is a tool for team engagement and participation. The hosted MCP server lets AI tools and agents draft, create and close polls, surveys, quizzes, recurring standups, live Q&A and team check-ins, then retrieve and analyze the results. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/polly/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

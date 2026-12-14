@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.luminpdf.com/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "lumin",
+  "title": "Lumin",
+  "description": "Lumin is a platform for contracts, templates, e-signatures and PDFs. Its hosted MCP server lets AI tools and agents upload files, convert markdown to PDF, generate documents from templates, send signature requests with a signing order and due date, and check signing status. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/lumin/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

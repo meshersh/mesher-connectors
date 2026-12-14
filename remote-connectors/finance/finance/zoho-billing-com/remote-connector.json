@@ -1,0 +1,17 @@
+{
+  "url": "https://billing.zohomcp.com/mcp/message",
+  "group": "finance",
+  "category": "finance",
+  "name": "zoho-billing-com",
+  "title": "Zoho Billing, US Region (.com)",
+  "description": "Zoho Billing's hosted MCP server for billing and subscription data. It lets AI tools and agents manage customers, subscriptions, invoices, payments, plans and related billing records through a small set of tools to list, describe and execute Zoho tools, with create and update available given the required permissions. This server serves the US Region (.com) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/zoho-billing-com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

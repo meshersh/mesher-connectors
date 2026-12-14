@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.rippit.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "rippit",
+  "title": "Rippit",
+  "description": "Rippit is a data platform for loading, storing and analyzing large datasets. Its hosted MCP server lets AI tools and agents describe and aggregate tables, create worksheets and templates, add formula columns, enrich and export worksheets, and run AI analysis across every row of a dataset. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/rippit/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

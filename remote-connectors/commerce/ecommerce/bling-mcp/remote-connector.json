@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.bling.com.br/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "bling-mcp",
+  "title": "Bling MCP",
+  "description": "Bling MCP is the official MCP server for Bling, a Brazilian e-commerce and ERP platform. AI tools and agents can query and manage sales orders, products, contacts, accounts payable and receivable and invoices (NF-e) across 49 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/bling-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

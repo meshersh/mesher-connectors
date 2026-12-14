@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.amass.tech/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "amass-connector",
+  "title": "Amass Connector",
+  "description": "Amass's hosted MCP server for cross-linked life sciences records. AI tools and agents can search and retrieve publications, clinical trials, drugs, genes, regulatory approval documents and patents from a unified biomedical knowledge base. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/amass-connector/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

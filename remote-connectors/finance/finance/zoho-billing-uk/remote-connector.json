@@ -1,0 +1,17 @@
+{
+  "url": "https://billing.zohomcp.uk/mcp/message",
+  "group": "finance",
+  "category": "finance",
+  "name": "zoho-billing-uk",
+  "title": "Zoho Billing, UK Region (.uk)",
+  "description": "Zoho Billing's hosted MCP server for billing and subscription data. It lets AI tools and agents manage customers, subscriptions, invoices, payments, plans and related billing records through a small set of tools to list, describe and execute Zoho tools, with create and update available given the required permissions. This server serves the UK Region (.uk) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/zoho-billing-uk/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

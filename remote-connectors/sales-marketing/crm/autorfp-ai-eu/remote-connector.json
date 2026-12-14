@@ -1,0 +1,17 @@
+{
+  "url": "https://api.eu.autorfp.ai/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "autorfp-ai-eu",
+  "title": "AutoRFP.ai (api.eu.autorfp.ai)",
+  "description": "AutoRFP.ai is RFP software with source-grounded answers. The hosted MCP server lets AI tools and agents list RFP, DDQ and security questionnaire projects and their requirements, check what is outstanding, and search the content library to draft answers from content the team has already approved. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/autorfp-ai-eu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

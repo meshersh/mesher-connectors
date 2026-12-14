@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.services.biorender.com/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "biorender",
+  "title": "BioRender",
+  "description": "BioRender's hosted MCP server lets AI tools and agents search BioRender's library of scientific templates and find a user's files. They can also generate custom first-draft scientific figures with previews linking back to BioRender. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/biorender/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

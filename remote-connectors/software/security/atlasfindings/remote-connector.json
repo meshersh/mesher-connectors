@@ -1,0 +1,17 @@
+{
+  "url": "https://api.esentire.com/mcp/rpc",
+  "group": "software",
+  "category": "security",
+  "name": "atlasfindings",
+  "title": "atlasFindings",
+  "description": "eSentire's atlasFindings hosted MCP server for its Atlas environment. It lets AI tools and agents investigate findings, vulnerabilities and signal data, query assets and organizations, and create and read tickets and their comments. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/atlasfindings/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

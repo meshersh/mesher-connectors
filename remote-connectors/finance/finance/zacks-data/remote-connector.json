@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.zacksdata.com/",
+  "group": "finance",
+  "category": "finance",
+  "name": "zacks-data",
+  "title": "Zacks Data",
+  "description": "Zacks's hosted MCP server for Zacks Investment Research data. AI tools and agents can get company snapshots, balance sheets, cash flow and income statements, with Zacks Rank, estimates, fundamentals and market news. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/zacks-data/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

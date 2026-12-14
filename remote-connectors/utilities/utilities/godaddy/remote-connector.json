@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.godaddy.com/",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "godaddy",
+  "title": "GoDaddy",
+  "description": "GoDaddy's hosted MCP server lets AI tools and agents check whether a domain name is available and get domain name suggestions based on ideas and keywords. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/godaddy/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

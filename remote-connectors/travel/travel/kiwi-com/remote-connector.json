@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.kiwi.com/",
+  "group": "travel",
+  "category": "travel",
+  "name": "kiwi-com",
+  "title": "Kiwi.com",
+  "description": "Kiwi.com's hosted MCP server brings flight search to AI tools. Agents can search one-way and round-trip flights with flexible dates, multiple passengers and all cabin classes. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/travel/kiwi-com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

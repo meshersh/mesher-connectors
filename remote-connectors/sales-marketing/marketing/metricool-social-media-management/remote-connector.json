@@ -1,0 +1,17 @@
+{
+  "url": "https://ai.metricool.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "metricool-social-media-management",
+  "title": "Metricool Social Media Management",
+  "description": "Metricool's hosted MCP server lets AI tools manage social media across networks including Instagram, Facebook, X, LinkedIn, TikTok, YouTube, Pinterest, Bluesky, Threads, Twitch and Google Business Profile. Agents can create, update and schedule posts, send posts for review, and pull analytics and best-time-to-post recommendations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/metricool-social-media-management/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

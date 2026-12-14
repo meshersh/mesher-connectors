@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.airwallex.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "airwallex",
+  "title": "Airwallex",
+  "description": "Airwallex's hosted MCP server for global financial operations. AI tools and agents can manage cards, cardholders, beneficiaries and billing customers, invoices, products, prices and subscriptions, and check cash position across currencies through 64 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/airwallex/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

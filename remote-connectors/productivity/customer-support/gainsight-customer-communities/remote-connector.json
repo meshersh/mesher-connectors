@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.insided.com/mcp",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "gainsight-customer-communities",
+  "title": "Gainsight (Customer Communities)",
+  "description": "Gainsight's hosted MCP server for Customer Communities. It lets AI tools and agents surface unanswered questions, community health and content performance analytics, user trends, moderation queues, leaderboards and community structure. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/gainsight-customer-communities/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

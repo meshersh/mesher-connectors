@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.phished.io/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "phished",
+  "title": "Phished",
+  "description": "Phished's hosted MCP server for its security awareness platform. It lets AI tools and agents manage a Phished tenant through its API, with 96 tools to create administrators, departments, domains, recipients, landing pages, simulation templates, SMTP profiles and SSO configurations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/phished/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

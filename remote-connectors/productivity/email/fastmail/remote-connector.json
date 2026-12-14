@@ -1,0 +1,17 @@
+{
+  "url": "https://api.fastmail.com/mcp",
+  "group": "productivity",
+  "category": "email",
+  "name": "fastmail",
+  "title": "Fastmail",
+  "description": "Fastmail's hosted MCP server lets AI tools and agents work with a Fastmail account. They can manage email, such as drafting and archiving, create and manage calendar events and contacts, and create and edit notes. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/email/fastmail/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

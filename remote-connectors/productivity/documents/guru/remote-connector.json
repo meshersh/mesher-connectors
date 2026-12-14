@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.api.getguru.com/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "guru",
+  "title": "Guru",
+  "description": "Guru's hosted MCP server lets AI tools and agents search and use company knowledge stored in Guru. They can search documents, generate answers, get and update cards, create drafts and list knowledge agents. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/guru/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

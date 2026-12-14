@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.lumonic.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "lumonic",
+  "title": "Lumonic",
+  "description": "Lumonic's hosted MCP server for portfolio monitoring and reporting data. It lets AI tools and agents discover entities, fields, dimensions and metrics, build portfolio tables, summarize reporting status, validate LX expressions and generate refreshable Excel formulas, limited to the user's workspaces. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/lumonic/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

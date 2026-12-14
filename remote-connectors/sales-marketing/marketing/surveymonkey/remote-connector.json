@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.surveymonkey.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "surveymonkey",
+  "title": "SurveyMonkey",
+  "description": "SurveyMonkey's hosted MCP server lets AI tools and agents design surveys, collect responses and analyze results. Its 20 tools include creating surveys, adding pages and questions, editing and deleting questions, creating weblink collectors and generating a survey plan. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/surveymonkey/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

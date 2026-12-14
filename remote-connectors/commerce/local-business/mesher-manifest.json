@@ -1,0 +1,12 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "commerce",
+  "category": "local-business",
+  "remotes": [
+    { "file": "remote-connectors/commerce/local-business/domino-s-india/remote-connector.json" },
+    { "file": "remote-connectors/commerce/local-business/order-by-cash-app/remote-connector.json" },
+    { "file": "remote-connectors/commerce/local-business/verisk-xactrestore/remote-connector.json" },
+    { "file": "remote-connectors/commerce/local-business/zomato/remote-connector.json" }
+  ]
+}

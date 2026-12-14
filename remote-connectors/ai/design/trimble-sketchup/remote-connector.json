@@ -1,0 +1,17 @@
+{
+  "url": "https://api.sketchup.com/mcp/v1/sketchup/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "trimble-sketchup",
+  "title": "Trimble SketchUp",
+  "description": "Trimble SketchUp's hosted MCP server lets AI tools generate 3D models for SketchUp. Agents can build a model from a description, read the documentation and save the model to open and refine. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/trimble-sketchup/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

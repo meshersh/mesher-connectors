@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.wisdom.ai/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "wisdomai",
+  "title": "WisdomAI",
+  "description": "WisdomAI is an enterprise data platform that answers analytical questions using governed data, catalogs and semantic layers, applying row- and column-level security for the asking user. The hosted MCP server lets AI tools and agents ask questions and manage domain knowledge such as metrics, relationships, synonym sets and reviewed queries. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/wisdomai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

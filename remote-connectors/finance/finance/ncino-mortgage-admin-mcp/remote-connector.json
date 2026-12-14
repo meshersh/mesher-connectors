@@ -1,0 +1,17 @@
+{
+  "url": "https://ncinomortgage.com/mcp/admin",
+  "group": "finance",
+  "category": "finance",
+  "name": "ncino-mortgage-admin-mcp",
+  "title": "nCino Mortgage Admin MCP",
+  "description": "nCino Mortgage Admin manages users and organization structure in nCino Mortgage. Its hosted MCP server lets administrators' AI tools onboard loan officers and team members, add and update state licenses, create organizations and partners, and assign people to branches and regions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/ncino-mortgage-admin-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

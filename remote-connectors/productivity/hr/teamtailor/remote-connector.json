@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.teamtailor.com/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "teamtailor",
+  "title": "Teamtailor",
+  "description": "Teamtailor's hosted MCP server lets AI tools and agents work with recruitment data in Teamtailor: jobs, candidates, pipelines and todos. Its 48 tools can summarize candidates, move applications between stages, add tags and comments, set custom fields, manage todos and add job questions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/teamtailor/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

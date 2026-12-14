@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.webmcp-eval.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "webmcp-evaluator",
+  "title": "WebMCP Evaluator",
+  "description": "WebMCP Evaluator reviews one public HTTPS page for AI agent readiness. Its hosted MCP server lets AI tools get a build plan listing keep, rename or fix notes for registered WebMCP tools, recommended tools to add, and actions not to expose, and check or reload credits. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/webmcp-evaluator/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mercury.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "mercury",
+  "title": "Mercury",
+  "description": "Mercury's hosted MCP server lets AI tools and agents work with a Mercury business banking account. They can view accounts, list and update transactions, summarize cash flow, and request money sends and transfers that are set up for approval. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/mercury/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://gateway.oriondenali.ai/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "orion",
+  "title": "Orion",
+  "description": "Orion's hosted MCP server for Orion Connect portfolio accounting and Redtail CRM. AI tools and agents can search accounts and households, generate reports, get current values, and add Redtail notes, activities and opportunities. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/orion/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

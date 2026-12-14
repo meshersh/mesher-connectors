@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.viberate.com/v1/sse",
+  "group": "travel",
+  "category": "entertainment",
+  "name": "viberate-music-data",
+  "title": "Viberate music data",
+  "description": "Viberate's hosted MCP server for music industry data. AI tools and agents can get artist, track and festival details, metrics, audience, playlists, events and charts, covering streaming and social data from platforms such as Spotify, YouTube and TikTok. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/entertainment/viberate-music-data/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

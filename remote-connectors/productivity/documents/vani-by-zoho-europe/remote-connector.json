@@ -1,0 +1,17 @@
+{
+  "url": "https://app.vanihq.eu/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "vani-by-zoho-europe",
+  "title": "Vani by Zoho (Europe)",
+  "description": "Zoho Vani's hosted MCP server for its visual workspace. It lets AI tools and agents create diagrams, shapes, text, links between shapes and Kanban boards in Spaces, manage database tables and records, handle team and Space requests and share content, through 164 tools. This server serves the Europe option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/vani-by-zoho-europe/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

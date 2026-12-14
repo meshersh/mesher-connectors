@@ -1,0 +1,17 @@
+{
+  "url": "https://backend.recip.to/api/mcp/bills",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "mybiils-ai",
+  "title": "MyBiils AI",
+  "description": "MyBills AI, from Recipto, checks household bills in India. Its hosted MCP server lets AI tools send a bill type or company, choose from options, and fetch electricity, water, piped gas, mobile postpaid and broadband bills with the amount and due date. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/mybiils-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

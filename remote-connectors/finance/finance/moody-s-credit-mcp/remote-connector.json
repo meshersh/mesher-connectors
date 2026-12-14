@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.moodys.com/genai-ready-data/Credit/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "moody-s-credit-mcp",
+  "title": "Moody's Credit MCP",
+  "description": "Moody's Credit MCP provides credit data and research from Moody's Analytics. Its hosted MCP server lets AI tools and agents find entities and peers, get ratings, credit opinion summaries, upgrade and downgrade factors, sector outlooks and country profiles, and search documents and earnings calls. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/moody-s-credit-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

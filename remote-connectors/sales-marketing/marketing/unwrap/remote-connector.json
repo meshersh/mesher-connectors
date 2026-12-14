@@ -1,0 +1,17 @@
+{
+  "url": "https://nlp.api.production.unwrap.ai/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "unwrap",
+  "title": "Unwrap",
+  "description": "Unwrap is a customer feedback analysis platform. Its hosted MCP server lets AI tools and agents list views and feedback integrations, search feedback segments and groups, filter by metadata, sample feedback entries, and plot charts of issues over time. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/unwrap/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

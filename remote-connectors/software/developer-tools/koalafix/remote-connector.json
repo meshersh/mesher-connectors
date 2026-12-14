@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.koalafix.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "koalafix",
+  "title": "KoalaFix",
+  "description": "KoalaFix is a shared memory for software teams that use several AI tools. Its hosted MCP server lets AI tools recall what the team knows, save and share notes and facts, search and read docs, and see who is working on what, with ten tools in total. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/koalafix/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

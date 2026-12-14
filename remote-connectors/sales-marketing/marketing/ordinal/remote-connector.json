@@ -1,0 +1,17 @@
+{
+  "url": "https://app.tryordinal.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "ordinal",
+  "title": "Ordinal",
+  "description": "Ordinal's hosted MCP server for LinkedIn-first social media for B2B teams. AI tools and agents can draft and schedule posts for LinkedIn, X, Instagram, TikTok and YouTube Shorts, create ideas and uploads, review approvals, and pull post analytics. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/ordinal/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

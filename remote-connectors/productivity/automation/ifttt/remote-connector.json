@@ -1,0 +1,17 @@
+{
+  "url": "https://ifttt.com/mcp",
+  "group": "productivity",
+  "category": "automation",
+  "name": "ifttt",
+  "title": "IFTTT",
+  "description": "IFTTT's hosted MCP server lets AI tools and agents use IFTTT across 1,000+ services. They can search services, get triggers, actions and queries, run actions and queries, and create or update Applets. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/automation/ifttt/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

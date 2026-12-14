@@ -1,0 +1,17 @@
+{
+  "url": "https://app.brighthire.ai/mcp/v1",
+  "group": "productivity",
+  "category": "hr",
+  "name": "brighthire",
+  "title": "BrightHire",
+  "description": "BrightHire's hosted MCP server for hiring data. AI tools and agents can search and get scheduled interviews and context, summaries, AI notes, transcripts, scorecards, candidate summaries, job descriptions, interview guides and coaching reports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/brighthire/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

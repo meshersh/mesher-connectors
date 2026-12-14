@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp2.readwise.io/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "readwise",
+  "title": "Readwise",
+  "description": "Readwise's hosted MCP server lets AI tools and agents work with Readwise highlights and Reader documents. They can search semantically, create, update and delete highlights, save and tag documents, and get the daily review. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/readwise/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

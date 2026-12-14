@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.areta.ai/mcp",
+  "group": "ai",
+  "category": "ai",
+  "name": "areta",
+  "title": "Areta",
+  "description": "Areta turns conversations captured with a wearable into memories. Its hosted MCP server lets AI tools search and list memory, read memory notes, fetch transcripts, and get live context to recall what was said and connect ideas across conversations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/ai/areta/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

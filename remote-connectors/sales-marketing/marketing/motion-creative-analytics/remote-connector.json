@@ -1,0 +1,17 @@
+{
+  "url": "https://projects.motionapp.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "motion-creative-analytics",
+  "title": "Motion Creative Analytics",
+  "description": "Motion Creative Analytics' hosted MCP server lets AI tools and agents analyze Meta ad creative performance. They can get creative insights and demographic breakdowns, surface top and declining creatives, and research competitor ad libraries and brands. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/motion-creative-analytics/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

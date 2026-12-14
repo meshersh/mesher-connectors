@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mailerlite.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "mailerlite",
+  "title": "MailerLite",
+  "description": "MailerLite's hosted MCP server lets AI tools run email marketing in MailerLite. Agents can build emails, analyze campaign performance, and add, get, update, list and delete subscribers and check subscriber activity, using 45 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/mailerlite/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

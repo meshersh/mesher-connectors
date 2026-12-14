@@ -1,0 +1,12 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "social-media",
+  "category": "social-media",
+  "remotes": [
+    { "file": "remote-connectors/social-media/social-media/lunarcrush/remote-connector.json" },
+    { "file": "remote-connectors/social-media/social-media/restream/remote-connector.json" },
+    { "file": "remote-connectors/social-media/social-media/superme/remote-connector.json" },
+    { "file": "remote-connectors/social-media/social-media/taplio/remote-connector.json" }
+  ]
+}

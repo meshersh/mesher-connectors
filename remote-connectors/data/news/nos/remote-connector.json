@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp-app.nos.nl/mcp",
+  "group": "data",
+  "category": "news",
+  "name": "nos",
+  "title": "NOS",
+  "description": "NOS is the Dutch public broadcaster's news service at nos.nl. The hosted MCP server gives AI tools and agents two tools, latest_articles and search_articles, to read the latest news and search articles from NOS. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/news/nos/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

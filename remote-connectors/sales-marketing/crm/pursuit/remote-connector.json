@@ -1,0 +1,17 @@
+{
+  "url": "https://api.pursuit.us/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "pursuit",
+  "title": "Pursuit",
+  "description": "Pursuit's hosted MCP server for finding public sector opportunities early. It lets AI tools and agents research public sector entities, read documents and radar profiles, manage products, worksheets and filters, and invite users, using buying signals from council meetings, budgets and procurement data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/pursuit/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

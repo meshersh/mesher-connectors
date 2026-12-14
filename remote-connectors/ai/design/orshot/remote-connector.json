@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.orshot.com/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "orshot",
+  "title": "Orshot",
+  "description": "Orshot's hosted MCP server lets AI tools and agents generate images, PDFs and videos from templates. They can create and refine studio templates, render templates with data singly or in batches, create dynamic URLs and manage brand colors, through nearly 100 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/orshot/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

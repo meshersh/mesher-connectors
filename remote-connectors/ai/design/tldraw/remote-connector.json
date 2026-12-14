@@ -1,0 +1,17 @@
+{
+  "url": "https://tldraw-mcp-app.tldraw.workers.dev/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "tldraw",
+  "title": "tldraw",
+  "description": "tldraw's hosted MCP server lets AI tools and agents draw and diagram on a tldraw canvas, such as flowcharts, architecture diagrams, wireframes and mind maps. Its six tools create, update and delete shapes, and save and read checkpoints, and the AI sees the user's edits in real time. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/tldraw/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

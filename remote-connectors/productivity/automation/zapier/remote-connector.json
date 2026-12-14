@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.zapier.com/api/v1/connect",
+  "group": "productivity",
+  "category": "automation",
+  "name": "zapier",
+  "title": "Zapier",
+  "description": "Zapier's hosted MCP server connects AI tools to 10k+ apps. Agents can discover, inspect and run app actions as one-off read or write calls, and create, test and run Zap workflows that use triggers, schedules or webhooks. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/automation/zapier/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.revealed.ai/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "revealed",
+  "title": "Revealed",
+  "description": "Revealed is an account intelligence product for commercial teams selling into healthcare and life sciences. The hosted MCP server lets AI tools and agents list accounts and people, get account briefs and buying-group maps, read company change signals, and get ranked next-best-action recommendations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/revealed/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.pipedrive.ai/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "pipedrive",
+  "title": "Pipedrive",
+  "description": "Pipedrive's hosted MCP server lets AI tools work with live Pipedrive CRM data. Agents can find and add deals, persons, organizations, notes and activities, and convert leads to deals, using 79 tools within the user's existing permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/pipedrive/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

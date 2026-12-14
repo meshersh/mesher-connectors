@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.spacefast.com/",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "spacefast",
+  "title": "Spacefast",
+  "description": "Spacefast's hosted MCP server for publishing web content. AI tools and agents can build and publish websites, dashboards, reports and small web tools, manage spaces, teams, custom domains, labels and sharing through 423 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/spacefast/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

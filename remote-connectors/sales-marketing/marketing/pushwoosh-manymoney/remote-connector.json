@@ -1,0 +1,17 @@
+{
+  "url": "https://manymoney.pushwoosh.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "pushwoosh-manymoney",
+  "title": "Pushwoosh ManyMoney",
+  "description": "Pushwoosh ManyMoney connects AI clients to a Pushwoosh project for cross-channel messaging. The hosted MCP server lets AI tools and agents build audience segments and events, draft push, email, SMS and in-app presets, build and adjust Customer Journeys, diagnose failed messages, generate campaign and revenue analytics, and manage apps and API tokens. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/pushwoosh-manymoney/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

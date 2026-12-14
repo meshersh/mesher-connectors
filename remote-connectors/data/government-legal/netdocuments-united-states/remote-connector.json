@@ -1,0 +1,17 @@
+{
+  "url": "https://web-api.us.netdocuments.app/connect/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "netdocuments-united-states",
+  "title": "NetDocuments (United States)",
+  "description": "NetDocuments' hosted MCP server lets AI tools and agents search and retrieve documents from a NetDocuments repository using two tools, search and fetch. Agents can answer questions, generate playbooks and draft new documents from precedents, respecting the organization's permissions and governance policies. This server serves the United States option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/netdocuments-united-states/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

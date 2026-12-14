@@ -1,0 +1,17 @@
+{
+  "url": "https://adobe-creativity.adobe.io/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "adobe",
+  "title": "Adobe",
+  "description": "Adobe's hosted MCP server brings creative and document tools from Acrobat, Photoshop, Lightroom, Illustrator, Firefly, Premiere, Adobe Express, InDesign and Stock to AI tools. Agents can create and edit images, video and designs, and manage assets and folders. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/adobe/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

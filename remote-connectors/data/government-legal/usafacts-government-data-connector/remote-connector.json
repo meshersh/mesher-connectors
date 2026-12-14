@@ -1,0 +1,17 @@
+{
+  "url": "https://data.mcp.usafacts.org/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "usafacts-government-data-connector",
+  "title": "USAFacts Government Data Connector",
+  "description": "USAFacts organizes and maintains US government data from federal sources such as the Census Bureau, BLS and Treasury. Its hosted MCP server lets AI tools and agents list data sources, get their tools, and call source tools to answer questions with government data. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/usafacts-government-data-connector/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

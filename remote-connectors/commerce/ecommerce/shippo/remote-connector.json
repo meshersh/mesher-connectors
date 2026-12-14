@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.shippo.com/",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "shippo",
+  "title": "Shippo",
+  "description": "Shippo's hosted MCP server for multi-carrier shipping across USPS, UPS, FedEx, DHL and 40+ more carriers. It lets AI tools and agents compare real-time rates, create shipments, buy or refund labels, validate addresses and track packages through list, describe and execute tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/shippo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

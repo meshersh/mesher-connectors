@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.neimo.ai/api/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "neimo",
+  "title": "neimo.",
+  "description": "neimo. is k-ID's regulatory research assistant for children's digital safety. The hosted MCP server lets AI tools and agents look up and compare regulations on age thresholds, parental consent, data protection, advertising limits and enforcement across 200+ markets, using a knowledge base maintained by k-ID's legal team, with sources cited. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/neimo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

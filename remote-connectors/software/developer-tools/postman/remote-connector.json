@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.postman.com/minimal",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "postman",
+  "title": "Postman",
+  "description": "Postman's hosted MCP server lets AI tools automate work across Postman collections, environments and workspaces. Agents can create, update, get and delete collections and folders, using 42 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/postman/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

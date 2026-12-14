@@ -1,0 +1,17 @@
+{
+  "url": "https://airfield.directory/mcp",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "airfield-directory",
+  "title": "Airfield Directory",
+  "description": "Airfield Directory's hosted MCP server for pilots. It lets AI tools and agents search airfields worldwide by ICAO code, name or city, get airfield details, live weather and webcam images, and run geographic searches. The vendor states it is free and public. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/airfield-directory/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

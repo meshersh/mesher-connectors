@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.turquoise.health/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "turquoise",
+  "title": "Turquoise",
+  "description": "Turquoise Health provides healthcare pricing data. Its hosted MCP server lets AI tools explore a knowledge graph of healthcare entities and analyze in-network rates for medical services, drugs, professional services, labs and devices, for benchmarking and market sizing. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/turquoise/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

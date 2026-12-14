@@ -4,6 +4,11 @@
   "group": "software",
   "category": "search",
   "remotes": [
-    { "file": "remote-connectors/software/search/google-workspace-search/remote-connector.json" }
+    { "file": "remote-connectors/software/search/carbon-arc/remote-connector.json" },
+    { "file": "remote-connectors/software/search/firecrawl/remote-connector.json" },
+    { "file": "remote-connectors/software/search/google-workspace-search/remote-connector.json" },
+    { "file": "remote-connectors/software/search/microsoft-learn/remote-connector.json" },
+    { "file": "remote-connectors/software/search/nimble/remote-connector.json" },
+    { "file": "remote-connectors/software/search/tavily/remote-connector.json" }
   ]
 }

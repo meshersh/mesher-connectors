@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.exparte.com/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "ex-parte",
+  "title": "Ex Parte",
+  "description": "Ex Parte is a U.S. patent litigation research product. Its hosted MCP server lets AI tools find cases, patents and reexaminations, explore parties, attorneys, law firms and judges, inspect dockets, and read source documents with page references. Ex Parte Enterprise is required. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/ex-parte/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

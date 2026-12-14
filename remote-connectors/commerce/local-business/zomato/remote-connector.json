@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp-server.zomato.com/mcp",
+  "group": "commerce",
+  "category": "local-business",
+  "name": "zomato",
+  "title": "Zomato",
+  "description": "Zomato's hosted MCP server lets AI tools and agents order food through Zomato. Its 11 tools include discovering restaurants, browsing menus by category, building and checking out a cart, viewing offers and saved addresses, order history and live order tracking. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/local-business/zomato/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

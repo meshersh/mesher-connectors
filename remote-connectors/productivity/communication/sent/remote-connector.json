@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.sent.dm/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "sent",
+  "title": "Sent",
+  "description": "Sent's hosted MCP server lets AI tools and agents send messages over SMS, WhatsApp and RCS, including notifications, reminders, alerts and one-time passcodes. Its 25 tools send template messages to one or many recipients, with channel choice or smart routing and scheduling, and manage contacts and account data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/sent/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

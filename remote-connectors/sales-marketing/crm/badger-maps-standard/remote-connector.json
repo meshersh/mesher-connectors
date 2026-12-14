@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.badgermapping.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "badger-maps-standard",
+  "title": "Badger Maps (Standard)",
+  "description": "Badger Maps' hosted MCP server for its field sales platform. It lets AI tools and agents create and read accounts, check-ins and routes, get account briefs and accounts in an area, and use Badger AI route planning and CRM update features. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/badger-maps-standard/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

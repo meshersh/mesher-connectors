@@ -1,0 +1,18 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "commerce",
+  "category": "real-estate",
+  "remotes": [
+    { "file": "remote-connectors/commerce/real-estate/appfolio-realm-x/remote-connector.json" },
+    { "file": "remote-connectors/commerce/real-estate/biggerpockets/remote-connector.json" },
+    { "file": "remote-connectors/commerce/real-estate/creparser-deal-review/remote-connector.json" },
+    { "file": "remote-connectors/commerce/real-estate/creparser-lease-abstraction/remote-connector.json" },
+    { "file": "remote-connectors/commerce/real-estate/maia/remote-connector.json" },
+    { "file": "remote-connectors/commerce/real-estate/qualia-connect/remote-connector.json" },
+    { "file": "remote-connectors/commerce/real-estate/yardi-deal-manager/remote-connector.json" },
+    { "file": "remote-connectors/commerce/real-estate/yardi-matrix/remote-connector.json" },
+    { "file": "remote-connectors/commerce/real-estate/yardi-virtuoso/remote-connector.json" },
+    { "file": "remote-connectors/commerce/real-estate/zillow/remote-connector.json" }
+  ]
+}

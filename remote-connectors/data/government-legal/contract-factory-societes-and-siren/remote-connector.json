@@ -1,0 +1,17 @@
+{
+  "url": "https://www.contract-factory.com/mcp.php",
+  "group": "data",
+  "category": "government-legal",
+  "name": "contract-factory-societes-and-siren",
+  "title": "Contract-Factory — Sociétés & SIREN",
+  "description": "Contract-Factory's hosted MCP server for official data on French companies from the Registre National des Entreprises (RNE). AI tools and agents can search companies by name or SIREN, get company records, list establishments and SIRET numbers, find directors' companies and check name availability. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/contract-factory-societes-and-siren/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

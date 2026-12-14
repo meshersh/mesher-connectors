@@ -1,0 +1,17 @@
+{
+  "url": "https://app.prophecy.ai/datagpt/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "prophecy-datagpt",
+  "title": "Prophecy DataGPT",
+  "description": "Prophecy DataGPT is a governed data work platform for business teams. Its hosted MCP server lets AI tools add connections, create pipelines, projects and analyses, analyze Excel files, run AI data tasks, and audit charts, from raw data to checkable answers. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/prophecy-datagpt/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.jam.dev/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "jam",
+  "title": "Jam",
+  "description": "Jam's hosted MCP server hands AI coding tools the context of a Jam bug recording. Its six tools return a recording's details, console logs, network requests, screenshot and user events, and can analyze the video, so repro steps need not be typed by hand. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/jam/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

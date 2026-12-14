@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.voltn.io/mcp",
+  "group": "productivity",
+  "category": "cloud-storage",
+  "name": "voltn",
+  "title": "Voltn",
+  "description": "Voltn is a European file sharing and collaboration platform. The hosted MCP server lets AI tools and agents find files by name, full text or meaning, read and summarize Word, PDF and text documents, browse and organize folders, and create upload, deposit and sharing links, with each user's own permissions and an audit trail. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/cloud-storage/voltn/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

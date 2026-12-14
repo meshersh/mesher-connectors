@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.flexport.com/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "flexport",
+  "title": "Flexport",
+  "description": "Flexport is a global logistics and freight platform. Its hosted MCP server lets AI tools and agents search logistics reference data such as ports, HS codes and addresses, browse shipments, review quote requests and pricing, request rates, and create freight bookings. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/flexport/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

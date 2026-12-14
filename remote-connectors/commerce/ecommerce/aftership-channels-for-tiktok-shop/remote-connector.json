@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.aftership.com/channels",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "aftership-channels-for-tiktok-shop",
+  "title": "AfterShip Channels for TikTok Shop",
+  "description": "AfterShip Channels for TikTok Shop is a hosted MCP server for AI tools and agents to run a TikTok Shop business. Its 36 tools publish DTC or Amazon products to TikTok Shop, sync inventory, orders and fulfillment, track shop performance, and find creators and influencers for affiliate promotion. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/aftership-channels-for-tiktok-shop/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

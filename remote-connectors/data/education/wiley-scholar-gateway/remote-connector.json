@@ -1,0 +1,17 @@
+{
+  "url": "https://connector.scholargateway.ai/v2/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "wiley-scholar-gateway",
+  "title": "Wiley Scholar Gateway",
+  "description": "Wiley Scholar Gateway's hosted MCP server gives AI tools and agents full-text search of Wiley journals. Results come with source metadata and DOI links so answers can be grounded in peer-reviewed research with verifiable citations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/wiley-scholar-gateway/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

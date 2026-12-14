@@ -1,0 +1,17 @@
+{
+  "url": "https://api.popcorn.space/mcp",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "popcorn",
+  "title": "Popcorn",
+  "description": "Popcorn is a phone service. Its hosted MCP server lets AI tools read voicemail summaries and transcripts, place phone calls after the user approves the call plan, review call outcomes, and check data usage, phone numbers and plan details. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/popcorn/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

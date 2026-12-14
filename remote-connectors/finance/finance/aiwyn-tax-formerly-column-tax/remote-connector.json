@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.columnapi.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "aiwyn-tax-formerly-column-tax",
+  "title": "Aiwyn Tax (formerly Column Tax)",
+  "description": "Aiwyn Tax (formerly Column Tax) is a tax engine from Aiwyn. The hosted MCP server lets AI tools and agents estimate federal and state taxes, look up tax years, jurisdictions and schemas, build a simple return from documents such as W-2s, and generate a 1040 PDF. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/aiwyn-tax-formerly-column-tax/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

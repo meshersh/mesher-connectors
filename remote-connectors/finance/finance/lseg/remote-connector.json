@@ -1,0 +1,17 @@
+{
+  "url": "https://api.analytics.lseg.com/lfa/mcp/server-cl",
+  "group": "finance",
+  "category": "finance",
+  "name": "lseg",
+  "title": "LSEG",
+  "description": "LSEG's hosted MCP server for financial market data and analytics. It lets AI tools and agents get FX, bond and option prices, swap and curve data, IBES consensus estimates and macroeconomic data across asset classes. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/lseg/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

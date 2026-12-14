@@ -1,0 +1,17 @@
+{
+  "url": "https://api.vibe.co/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "vibe-co",
+  "title": "Vibe.co",
+  "description": "Vibe.co is a self-serve streaming TV advertising platform with 500+ premium channels. Its hosted MCP server lets AI tools and agents create and update campaigns, list advertisers and campaigns, and get campaign, creative, strategy and advertiser details, business rules and the activity log. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/vibe-co/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.revnu.com/lite",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "revnu",
+  "title": "Revnu",
+  "description": "Revnu's hosted MCP server for its AI growth agent for go-to-market work. It lets AI tools and agents delegate marketing, sales, SEO and content tasks to Revnu, check agent status and threads, manage leads and blocklists, and sync customers. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/revnu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

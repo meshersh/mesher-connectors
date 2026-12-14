@@ -1,0 +1,17 @@
+{
+  "url": "https://catalystbyzoho.zohomcp.ca/mcp/message",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "catalyst-by-zoho-catalystbyzoho-zohomcp-ca",
+  "title": "Catalyst by Zoho (catalystbyzoho.zohomcp.ca)",
+  "description": "Catalyst by Zoho is a full-stack development platform for building web applications, APIs, automation workflows and AI software. Its hosted MCP server lets AI tools and agents use Catalyst services to create backends, manage databases and storage, and deploy applications, through tools to list, inspect and execute actions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/catalyst-by-zoho-catalystbyzoho-zohomcp-ca/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

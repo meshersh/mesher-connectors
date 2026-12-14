@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.adobeaemcloud.com/adobe/mcp/aem",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "adobe-experience-manager",
+  "title": "Adobe Experience Manager",
+  "description": "Adobe Experience Manager's hosted MCP server lets AI tools and agents create, edit, search and publish pages and content fragments, and search assets and generate renditions. Its five tools list AEM environments, look up API specs, and read, write and delete through the AEM APIs. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/adobe-experience-manager/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

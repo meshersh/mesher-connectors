@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.calendly.com/",
+  "group": "productivity",
+  "category": "calendar",
+  "name": "calendly",
+  "title": "Calendly",
+  "description": "Calendly's hosted MCP server lets AI tools manage scheduling in Calendly. Agents can create, update and list event types, check available times and availability schedules, share scheduling links, book meetings, and find meeting recaps, action items and transcripts. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/calendar/calendly/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

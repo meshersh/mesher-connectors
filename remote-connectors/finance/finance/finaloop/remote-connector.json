@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.finaloop.com/",
+  "group": "finance",
+  "category": "finance",
+  "name": "finaloop",
+  "title": "Finaloop",
+  "description": "Finaloop's hosted MCP server for accrual-grade accounting data. It lets AI tools and agents list datasets and schemas, run queries across connected sources, view sample rows and open transactions needing input, to answer questions on sales, margins and cash. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/finaloop/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

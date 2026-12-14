@@ -1,0 +1,17 @@
+{
+  "url": "https://playmcp.kakao.com/mcp",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "playmcp",
+  "title": "PlayMCP",
+  "description": "PlayMCP's hosted MCP server from Kakao lets AI tools add and use MCP servers, including Kakao services registered in PlayMCP, in a single toolbox. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/playmcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

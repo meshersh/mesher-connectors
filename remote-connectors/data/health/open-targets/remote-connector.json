@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.platform.opentargets.org/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "open-targets",
+  "title": "Open Targets",
+  "description": "Open Targets' hosted MCP server gives AI tools and agents access to the Open Targets Platform, which integrates public datasets to identify and prioritise potential therapeutic drug targets. Its four tools get the GraphQL schema, search entities and run single or batch GraphQL queries. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/open-targets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

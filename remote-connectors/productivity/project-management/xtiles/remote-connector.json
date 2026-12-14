@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.xtiles.app/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "xtiles",
+  "title": "xTiles",
+  "description": "xTiles is a project and notes workspace. Its hosted MCP server lets AI tools and agents create projects, views, tiles and tasks from markdown, delete tasks, read collection content, and pull a project's current state back into a conversation. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/xtiles/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

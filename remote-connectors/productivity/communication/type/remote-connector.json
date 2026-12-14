@@ -1,0 +1,17 @@
+{
+  "url": "https://api.type.com/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "type",
+  "title": "Type",
+  "description": "Type is a shared team workspace for conversations, documents, skills and business tools. Its hosted MCP server lets AI tools search discussions, work with team documents, bring in data from connected tools, and build, deploy and publish apps. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/type/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.candid.org/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "candid",
+  "title": "Candid",
+  "description": "Candid provides data on nonprofits and funders. Its hosted MCP server lets AI tools and agents search organizations, identify mentioned organizations and locations, look up taxonomy terms, and access Candid's knowledge resources and social sector news to research nonprofits and funding opportunities. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/candid/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

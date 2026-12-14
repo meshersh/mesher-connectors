@@ -1,0 +1,17 @@
+{
+  "url": "https://my.we.inc/api/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "weinc",
+  "title": "WeInc",
+  "description": "WeInc is a website builder and host. Its hosted MCP server lets AI tools and agents create, edit, import and publish websites, browse styles, check and connect domains, add contact buttons, booking and items, and read a user's existing sites. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/weinc/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

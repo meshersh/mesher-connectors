@@ -1,0 +1,17 @@
+{
+  "url": "https://api.scite.ai/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "scite",
+  "title": "Scite",
+  "description": "Scite's hosted MCP server gives AI tools and agents a literature search tool that returns answers grounded in peer-reviewed research. Results come with citations showing how studies have been supported, disputed or contextualized by other researchers. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/scite/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

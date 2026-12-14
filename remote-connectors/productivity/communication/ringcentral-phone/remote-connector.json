@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.labs.ringcentral.com/ringex/phone",
+  "group": "productivity",
+  "category": "communication",
+  "name": "ringcentral-phone",
+  "title": "RingCentral Phone",
+  "description": "RingCentral Phone's hosted MCP server lets AI tools and agents manage an individual user's RingCentral communications. They can review call activity, recordings and insights, search SMS threads, read voicemail and message details, look up contacts and check presence. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/ringcentral-phone/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

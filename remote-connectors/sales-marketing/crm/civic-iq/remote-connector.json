@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.civiciq.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "civic-iq",
+  "title": "Civic IQ",
+  "description": "Civic IQ's hosted MCP server for selling to US state and local government. It lets AI tools and agents search RFPs and pre-RFP meeting signals, find agency contacts, vendors and nearby agencies, discover contracts, and manage alerts and digest workspace signals. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/civic-iq/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

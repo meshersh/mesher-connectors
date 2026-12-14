@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.jotform.com/mcp-jotform-apps-v1",
+  "group": "productivity",
+  "category": "automation",
+  "name": "jotform-app-builder",
+  "title": "Jotform App Builder",
+  "description": "Jotform's hosted MCP server for its no-code App Builder. AI tools and agents can create and edit apps such as CRM, event and school apps and internal tools, search and fetch data, list submissions and download mobile app exports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/automation/jotform-app-builder/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -4,6 +4,19 @@
   "group": "productivity",
   "category": "cloud-storage",
   "remotes": [
-    { "file": "remote-connectors/productivity/cloud-storage/google-drive/remote-connector.json" }
+    { "file": "remote-connectors/productivity/cloud-storage/egnyte/remote-connector.json" },
+    { "file": "remote-connectors/productivity/cloud-storage/google-drive/remote-connector.json" },
+    { "file": "remote-connectors/productivity/cloud-storage/papermark/remote-connector.json" },
+    { "file": "remote-connectors/productivity/cloud-storage/voltn/remote-connector.json" },
+    { "file": "remote-connectors/productivity/cloud-storage/wetransfer/remote-connector.json" },
+    { "file": "remote-connectors/productivity/cloud-storage/zoho-workdrive-ae/remote-connector.json" },
+    { "file": "remote-connectors/productivity/cloud-storage/zoho-workdrive-ca/remote-connector.json" },
+    { "file": "remote-connectors/productivity/cloud-storage/zoho-workdrive-com-au/remote-connector.json" },
+    { "file": "remote-connectors/productivity/cloud-storage/zoho-workdrive-com/remote-connector.json" },
+    { "file": "remote-connectors/productivity/cloud-storage/zoho-workdrive-eu/remote-connector.json" },
+    { "file": "remote-connectors/productivity/cloud-storage/zoho-workdrive-in/remote-connector.json" },
+    { "file": "remote-connectors/productivity/cloud-storage/zoho-workdrive-jp/remote-connector.json" },
+    { "file": "remote-connectors/productivity/cloud-storage/zoho-workdrive-sa/remote-connector.json" },
+    { "file": "remote-connectors/productivity/cloud-storage/zoho-workdrive-uk/remote-connector.json" }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.papermark.com/mcp",
+  "group": "productivity",
+  "category": "cloud-storage",
+  "name": "papermark",
+  "title": "Papermark",
+  "description": "Papermark is a data room and tracked document sharing platform. Its hosted MCP server lets AI tools and agents create data rooms and folders, upload documents and new versions, create secure share links with expirations, NDAs and watermarks, and delete documents, folders and data rooms. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/cloud-storage/papermark/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

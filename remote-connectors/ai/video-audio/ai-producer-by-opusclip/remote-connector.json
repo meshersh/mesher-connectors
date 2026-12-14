@@ -1,0 +1,17 @@
+{
+  "url": "https://producer.opus.pro/api/mcp",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "ai-producer-by-opusclip",
+  "title": "AI Producer by OpusClip",
+  "description": "OpusClip's AI Producer hosted MCP server lets AI tools create editable talking-head videos. Agents can build captions, enhance voice, frame the speaker, find b-roll and finish projects, with a preview to refine or export, using 40 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/ai-producer-by-opusclip/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

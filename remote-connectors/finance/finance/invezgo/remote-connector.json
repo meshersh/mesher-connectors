@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.invezgo.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "invezgo",
+  "title": "Invezgo",
+  "description": "Invezgo provides Indonesian stock market data from the Indonesia Stock Exchange (IDX). Its hosted MCP server lets AI tools get prices, charts, intraday data, order books, broker summaries, foreign flow, shareholders, financials and screeners, plus the user's Invezgo portfolio and watchlist. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/invezgo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://api.twinmind.com/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "twinmind",
+  "title": "TwinMind",
+  "description": "TwinMind's hosted MCP server for meeting memory. AI tools and agents can search meeting notes, summaries and to-dos, and fetch transcribed meeting content. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/twinmind/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

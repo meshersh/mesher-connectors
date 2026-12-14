@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.seamless.ai/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "seamless",
+  "title": "Seamless",
+  "description": "Seamless.ai's hosted MCP server lets AI tools and agents run B2B prospecting, outreach and campaign management. Its 54 tools include creating and cloning campaigns and campaign steps, adding contacts to campaigns, creating lists and saved searches, drafting emails and creating tasks. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/seamless/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

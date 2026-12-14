@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.coingecko.com/mcp",
+  "group": "finance",
+  "category": "crypto",
+  "name": "coingecko",
+  "title": "CoinGecko",
+  "description": "CoinGecko's hosted MCP server gives AI tools and agents live crypto market data. They can get prices, market cap, volume and rank for coins, chart price history, look up historical prices, view global market snapshots, sectors, trending coins and gainers and losers, compare coins and read crypto news. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/coingecko/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

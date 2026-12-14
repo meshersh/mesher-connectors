@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.datahub.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "datahub",
+  "title": "DataHub",
+  "description": "DataHub is a data catalog and metadata platform. Its hosted MCP server lets AI tools and agents search datasets, dashboards and pipelines, manage glossary terms, owners, tags and structured properties, review proposals, and draft SQL for tables. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/datahub/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

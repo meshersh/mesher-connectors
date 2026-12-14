@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.virtuoso.ai/mcp",
+  "group": "commerce",
+  "category": "real-estate",
+  "name": "yardi-virtuoso",
+  "title": "Yardi Virtuoso",
+  "description": "Yardi Virtuoso is Yardi's hosted MCP server giving AI tools and agents real-time access to Yardi data and tools for investment, property and asset management. Its five tools include creating and searching work orders, marking a work order complete, and autocomplete lookups. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/real-estate/yardi-virtuoso/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

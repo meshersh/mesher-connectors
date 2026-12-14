@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.glgresearch.com/myglg/mcp",
+  "group": "data",
+  "category": "news",
+  "name": "glg",
+  "title": "GLG",
+  "description": "GLG's hosted MCP server for its expert network. AI tools and agents can search expert transcripts and the GLG library, search experts, view expert profiles, and retrieve call transcripts, projects and library events from your own research calls. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/news/glg/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

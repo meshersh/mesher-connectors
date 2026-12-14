@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.pinegap.ai/",
+  "group": "finance",
+  "category": "finance",
+  "name": "pinegap",
+  "title": "Pinegap",
+  "description": "Pinegap's hosted MCP server supports equity research by buy-side analysts and portfolio managers. AI tools and agents can get company profiles, competitive landscape, earnings price reactions, executive bios, management compensation drivers and market quotes. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/pinegap/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

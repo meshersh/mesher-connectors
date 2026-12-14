@@ -1,0 +1,17 @@
+{
+  "url": "https://paxton-mcp-connector-xmfvvq3waa-uc.a.run.app/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "paxton-legal-research",
+  "title": "Paxton Legal Research",
+  "description": "Paxton's hosted MCP server for U.S. legal research. It lets AI tools and agents search statutes, regulations, rules, case law and indexed EEOC and NLRB decisions, retrieve full source text and inspect case citation relationships and status information. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/paxton-legal-research/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

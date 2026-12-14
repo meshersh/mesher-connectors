@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.legora.com/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "legora",
+  "title": "Legora",
+  "description": "Legora's hosted MCP server for legal research. It lets AI tools and agents ask a legal question and receive a grounded text answer with links back to Legora for citations, source review and auditability, with jurisdiction-scoped research where available. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/legora/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

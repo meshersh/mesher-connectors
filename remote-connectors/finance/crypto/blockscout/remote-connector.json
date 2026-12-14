@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.blockscout.com/mcp",
+  "group": "finance",
+  "category": "crypto",
+  "name": "blockscout",
+  "title": "Blockscout",
+  "description": "Blockscout's hosted MCP server gives AI tools and agents multichain blockchain data such as balances, tokens, NFTs and contract metadata. Its 15 tools list chains, resolve ENS names, return address info, token holdings and transactions by address, contract ABIs and the latest block. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/blockscout/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

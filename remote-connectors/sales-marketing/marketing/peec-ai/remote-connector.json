@@ -1,0 +1,17 @@
+{
+  "url": "https://api.peec.ai/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "peec-ai",
+  "title": "Peec AI",
+  "description": "Peec AI's hosted MCP server lets AI tools and agents monitor a brand's visibility in AI search engines. Its eight tools list projects, brands, prompts, topics and tags and return brand, domain and URL reports covering visibility, sentiment and share of voice against competitors. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/peec-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

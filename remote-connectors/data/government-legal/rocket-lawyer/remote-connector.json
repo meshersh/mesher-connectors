@@ -1,0 +1,17 @@
+{
+  "url": "https://api.rocketlawyer.com/mcp-du/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "rocket-lawyer",
+  "title": "Rocket Lawyer",
+  "description": "Rocket Lawyer's hosted MCP server for legal help. It lets AI tools and agents check membership entitlement, list practice areas, ask an attorney a question, create and submit consults, check attorney availability and question status, and prepare document uploads. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/rocket-lawyer/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

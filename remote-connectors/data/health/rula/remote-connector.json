@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.rula.com/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "rula",
+  "title": "Rula",
+  "description": "Rula is a mental health care network. Its hosted MCP server lets AI tools search licensed providers by specialty and insurance, list accepted insurances, view a provider and their available appointment slots, and start a booking. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/rula/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

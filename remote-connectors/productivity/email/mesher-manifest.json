@@ -4,6 +4,23 @@
   "group": "productivity",
   "category": "email",
   "remotes": [
-    { "file": "remote-connectors/productivity/email/gmail/remote-connector.json" }
+    { "file": "remote-connectors/productivity/email/agentmail/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/fastmail/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/fyxer/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/gmail/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/resend/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/superhuman-mail/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/titan-email-eu/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/titan-email-global/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/zoho-mail-ae/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/zoho-mail-ca/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/zoho-mail-com-au/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/zoho-mail-com/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/zoho-mail-eu/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/zoho-mail-in/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/zoho-mail-jp/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/zoho-mail-sa/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/zoho-mail-sg/remote-connector.json" },
+    { "file": "remote-connectors/productivity/email/zoho-mail-uk/remote-connector.json" }
   ]
 }

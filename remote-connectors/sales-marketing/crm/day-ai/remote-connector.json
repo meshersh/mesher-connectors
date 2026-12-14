@@ -1,0 +1,17 @@
+{
+  "url": "https://day.ai/api/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "day-ai",
+  "title": "Day AI",
+  "description": "Day AI is an AI-native CRM that turns emails, chats and meetings into structured customer data. Its hosted MCP server lets AI tools and agents read the CRM schema and object history, search related objects, create or update people, organizations, opportunities and pipeline stages, and create email drafts or send email. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/day-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

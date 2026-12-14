@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.buffer.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "buffer",
+  "title": "Buffer",
+  "description": "Buffer's hosted MCP server lets AI tools plan, schedule and analyze social media posts across the channels in a Buffer account. Agents can create, edit and delete posts and ideas, and pull channel and aggregated post metrics. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/buffer/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

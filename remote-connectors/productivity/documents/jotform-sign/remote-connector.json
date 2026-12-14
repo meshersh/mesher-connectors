@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.jotform.com/mcp-sign-v1",
+  "group": "productivity",
+  "category": "documents",
+  "name": "jotform-sign",
+  "title": "Jotform Sign",
+  "description": "Jotform Sign's hosted MCP server lets AI tools and agents create, edit and send e-signature documents. Its 11 tools create and edit sign documents, update content, manage signers and send documents for signature, and check signing status. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/jotform-sign/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

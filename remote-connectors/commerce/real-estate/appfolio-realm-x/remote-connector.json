@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.appfolio.com",
+  "group": "commerce",
+  "category": "real-estate",
+  "name": "appfolio-realm-x",
+  "title": "AppFolio Realm-X",
+  "description": "AppFolio Realm-X is AppFolio's hosted MCP server for property management. It gives AI tools and agents one chat tool to analyze data, create reports and presentations, and build and trigger workflows across leasing, maintenance, accounting and communications, governed by the user's AppFolio permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/real-estate/appfolio-realm-x/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

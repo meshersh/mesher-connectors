@@ -1,0 +1,17 @@
+{
+  "url": "https://books.zohomcp.ca/mcp/message",
+  "group": "finance",
+  "category": "finance",
+  "name": "zoho-books-ca",
+  "title": "Zoho Books, Canada Region (.ca)",
+  "description": "Zoho Books' hosted MCP server lets AI tools and agents answer questions about accounting data and handle everyday tasks in Zoho Books, such as sales, expenses and receivables. Agents can also create and update records through four tools, such as ZohoMCP_executeTool and ZohoMCP_getSchema. This server serves the Canada Region (.ca) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/zoho-books-ca/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

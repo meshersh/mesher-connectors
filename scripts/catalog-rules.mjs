@@ -71,7 +71,7 @@ export const MANIFEST_VERSION = 1
  * may change them on their own server, but the public catalog reads these.
  */
 export const INDEX_MAX_CONNECTORS = 1000
-export const INDEX_MAX_REMOTES = 1000
+export const INDEX_MAX_REMOTES = 5000
 export const INDEX_MAX_BUNDLES = 20
 export const INDEX_MAX_BUNDLE_CONNECTORS = 100
 export const INDEX_BUNDLE_DESCRIPTION_MAX_LEN = 4096

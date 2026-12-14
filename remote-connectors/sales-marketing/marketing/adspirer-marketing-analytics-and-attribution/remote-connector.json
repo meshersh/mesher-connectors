@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.adspirer.com/analytics",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "adspirer-marketing-analytics-and-attribution",
+  "title": "Adspirer Marketing Analytics & Attribution",
+  "description": "Adspirer's hosted MCP server provides read-only marketing analytics for AI tools and agents across Google, Meta, TikTok, LinkedIn, Amazon, Microsoft, ChatGPT and Walmart Ads, plus GA4 and Search Console. Its 19 tools cover blended ROAS, campaign performance, funnel diagnosis, conversion-tracking audits and competitor ad research. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/adspirer-marketing-analytics-and-attribution/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

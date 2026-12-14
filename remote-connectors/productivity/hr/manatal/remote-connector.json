@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.manatal.com/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "manatal",
+  "title": "Manatal",
+  "description": "Manatal's hosted MCP server for recruiting. AI tools and agents can search and add candidates, create jobs, employers, organizations and positions, add notes, education and experience, add candidates to jobs, and match candidates to roles. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/manatal/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

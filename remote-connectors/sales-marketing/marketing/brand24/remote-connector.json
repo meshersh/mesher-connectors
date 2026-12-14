@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.brand24.com/v1/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "brand24",
+  "title": "Brand24",
+  "description": "Brand24 is a social listening and media monitoring tool. Its hosted MCP server lets AI tools and agents get project stats, sources, topics overviews and account events to analyze online discussions and mentions of a brand. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/brand24/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

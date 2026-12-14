@@ -1,0 +1,17 @@
+{
+  "url": "https://kfinance.kensho.com/integrations/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "s-and-p-deterministic-retrieval",
+  "title": "S&P - Deterministic Retrieval",
+  "description": "S&P Global's Deterministic Retrieval is a hosted MCP server, built by Kensho, giving AI agents structured, parameter-driven access to S&P Global data. Its 22 tools return cited results for company identifiers, such as company summaries, descriptions, capitalization, business relationships and quarterly figures. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/s-and-p-deterministic-retrieval/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

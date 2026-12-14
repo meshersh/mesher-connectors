@@ -10,5 +10,12 @@
     { "manifest": "connectors/ai/ai/openai-decisions/manifest.json" },
     { "manifest": "connectors/ai/ai/openai/manifest.json" },
     { "manifest": "connectors/ai/ai/typesafe-jev/manifest.json" }
+  ],
+  "remotes": [
+    { "file": "remote-connectors/ai/ai/areta/remote-connector.json" },
+    { "file": "remote-connectors/ai/ai/bolna/remote-connector.json" },
+    { "file": "remote-connectors/ai/ai/thunderphone/remote-connector.json" },
+    { "file": "remote-connectors/ai/ai/vapi-mcp/remote-connector.json" },
+    { "file": "remote-connectors/ai/ai/vertiso-memory/remote-connector.json" }
   ]
 }

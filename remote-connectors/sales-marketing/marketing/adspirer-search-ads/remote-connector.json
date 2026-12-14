@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.adspirer.com/search-ads",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "adspirer-search-ads",
+  "title": "Adspirer Search Ads",
+  "description": "Adspirer Search Ads' hosted MCP server lets AI tools and agents plan, launch and run search ad campaigns on Google Ads and Microsoft Advertising (Bing Ads). It supports competitor ads research, campaign performance reporting and conversion tracking audits. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/adspirer-search-ads/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

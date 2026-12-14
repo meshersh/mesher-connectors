@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.eu.marytechnology.com/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "mary-mcp-eu-marytechnology",
+  "title": "Mary (mcp.eu.marytechnology.com)",
+  "description": "Mary is a legal fact-management product for matters. Its hosted MCP server lets AI tools extract, query and verify the fact record from case documents with cited sources, analyze bank statements, create chronologies, draft documents, export workspaces and read the audit trail. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/mary-mcp-eu-marytechnology/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

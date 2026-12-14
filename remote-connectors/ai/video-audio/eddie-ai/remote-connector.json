@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.heyeddie.ai/api/mcp",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "eddie-ai",
+  "title": "Eddie AI",
+  "description": "Eddie AI's hosted MCP server lets AI tools and agents edit interview footage uploaded to Eddie, for finishing in Premiere Pro, Resolve or FCP. Its 76 tools include adding breaks, B-roll, captions, graphics, music tracks and watermarks, and analyzing an edit. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/eddie-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

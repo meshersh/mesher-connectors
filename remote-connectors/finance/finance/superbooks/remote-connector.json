@@ -1,0 +1,17 @@
+{
+  "url": "https://app.superbooks.io/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "superbooks",
+  "title": "SuperBooks",
+  "description": "SuperBooks is bookkeeping software for freelancers and small teams, with bank transactions, invoices, customers, a receipt inbox, a time tracker and reports. The hosted MCP server lets AI tools and agents list and inspect transactions, fix categories or statuses, find unpaid invoices, draft invoices (never sent until the user says so), and look up or add customers. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/superbooks/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

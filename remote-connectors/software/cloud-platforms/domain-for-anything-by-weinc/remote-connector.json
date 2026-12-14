@@ -1,0 +1,17 @@
+{
+  "url": "https://my.we.inc/api/domain/mcp",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "domain-for-anything-by-weinc",
+  "title": "Domain for Anything by WeInc",
+  "description": "WeInc's Domain for Anything hosted MCP server. It lets AI tools and agents point a domain at any https page, check whether a domain is free or working, list domains and websites, move or disconnect domains and publish a website on one. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/domain-for-anything-by-weinc/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://getperspective.ai/mcp",
+  "group": "productivity",
+  "category": "automation",
+  "name": "perspective-ai",
+  "title": "Perspective AI",
+  "description": "Perspective AI's hosted MCP server for conversational forms. It lets AI tools and agents design conversation agents, invite participants, search and analyze conversation responses, and create and test automations to Slack, HubSpot, Gmail or webhooks. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/automation/perspective-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

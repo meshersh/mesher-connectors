@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.fullenrich.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "fullenrich",
+  "title": "FullEnrich",
+  "description": "FullEnrich's hosted MCP server lets AI tools and agents find B2B contacts and companies and enrich contacts with work emails and phone numbers. It supports bulk enrichment, credit checks and exports of results as CSV or JSON. Phone results can include personal mobile numbers of business professionals. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/fullenrich/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.cloud.cdata.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "cdata-connect-ai",
+  "title": "CData Connect AI",
+  "description": "CData Connect AI is CData's managed, hosted MCP server connecting AI tools and agents to more than 350 data sources, such as Salesforce, Snowflake and NetSuite, to read, write and act on data. Its 12 tools include metadata tools like getTables, getSchemas, getProcedures, getPrimaryKeys and getIndexes. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/cdata-connect-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

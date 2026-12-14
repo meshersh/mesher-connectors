@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.bolna.ai/api/connector/mcp",
+  "group": "ai",
+  "category": "ai",
+  "name": "bolna",
+  "title": "bolna",
+  "description": "Bolna is a voice AI platform for building phone-calling agents. Its hosted MCP server lets AI tools and agents list, get, create, update and delete agents, review call executions and transcripts, view call batches, and check account info and wallet balance. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/ai/bolna/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

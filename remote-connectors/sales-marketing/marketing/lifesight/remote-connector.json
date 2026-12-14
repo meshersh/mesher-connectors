@@ -1,0 +1,17 @@
+{
+  "url": "https://ask.lifesight.io/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "lifesight",
+  "title": "Lifesight",
+  "description": "Lifesight is a marketing measurement platform combining marketing mix modeling and causal attribution. Its hosted MCP server lets AI tools explore channel contributions and saturation curves, attribution reports, budget optimization and scenarios, spend anomalies and geo experiments. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/lifesight/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

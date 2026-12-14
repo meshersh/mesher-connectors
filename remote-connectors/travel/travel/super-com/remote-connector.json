@@ -1,0 +1,17 @@
+{
+  "url": "https://www.super.com/travel/mcp",
+  "group": "travel",
+  "category": "travel",
+  "name": "super-com",
+  "title": "Super.com",
+  "description": "Super.com's hosted MCP server for hotel deals. AI tools and agents can get rates for a hotel or a city, find the lowest price for a hotel and look up experiences for a city, with ratings, amenities, photos and booking links. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/travel/super-com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.squarespace.com/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "squarespace",
+  "title": "Squarespace",
+  "description": "Squarespace's hosted MCP server lets AI tools and agents find and price domain names and generate name ideas. For Squarespace stores it can view orders, add and update physical, service and gift card products, and manage customer contacts. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/squarespace/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

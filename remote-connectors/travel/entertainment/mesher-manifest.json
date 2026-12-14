@@ -1,0 +1,15 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "travel",
+  "category": "entertainment",
+  "remotes": [
+    { "file": "remote-connectors/travel/entertainment/aditus-evo/remote-connector.json" },
+    { "file": "remote-connectors/travel/entertainment/fever-event-discovery/remote-connector.json" },
+    { "file": "remote-connectors/travel/entertainment/pga-play-golf/remote-connector.json" },
+    { "file": "remote-connectors/travel/entertainment/rsvpify/remote-connector.json" },
+    { "file": "remote-connectors/travel/entertainment/sonos/remote-connector.json" },
+    { "file": "remote-connectors/travel/entertainment/ticket-tailor/remote-connector.json" },
+    { "file": "remote-connectors/travel/entertainment/viberate-music-data/remote-connector.json" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mcpjam.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "mcpjam",
+  "title": "MCPJam",
+  "description": "MCPJam is a platform for testing and improving MCP servers. Its hosted MCP server lets AI tools browse saved servers, inspect their tools, call server tools, manage evaluation suites, launch, cancel and backtest evaluation runs, and investigate failures through results and traces. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/mcpjam/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

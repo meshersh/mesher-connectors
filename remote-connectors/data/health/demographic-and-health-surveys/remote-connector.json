@@ -1,0 +1,17 @@
+{
+  "url": "https://api.dhsprogram.com/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "demographic-and-health-surveys",
+  "title": "Demographic and Health Surveys",
+  "description": "The Demographic and Health Surveys (DHS) Program, run by ICF, covers 90+ countries and 450+ household surveys on population, health and nutrition. Its hosted MCP server lets AI tools and agents list countries, surveys and indicators, search indicators, and query the public aggregate-indicator data API. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/demographic-and-health-surveys/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

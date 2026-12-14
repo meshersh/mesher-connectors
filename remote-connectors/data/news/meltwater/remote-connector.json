@@ -1,0 +1,17 @@
+{
+  "url": "https://api.meltwater.com/v2/mcp",
+  "group": "data",
+  "category": "news",
+  "name": "meltwater",
+  "title": "Meltwater",
+  "description": "Meltwater's hosted MCP server for media and social intelligence. AI tools and agents can search news articles and social posts, retrieve metrics, trends and sentiment, generate Boolean queries, and create and manage saved searches. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/news/meltwater/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

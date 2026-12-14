@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.triplewhale.com/v1/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "triple-whale",
+  "title": "Triple Whale",
+  "description": "Triple Whale's hosted MCP server lets AI tools and agents query ecommerce data in Triple Whale. They can pull summary KPIs, compare channels, explain metric changes, look at pixel attribution and run queries against available tables, scoped to the store. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/triple-whale/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

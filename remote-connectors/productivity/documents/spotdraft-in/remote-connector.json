@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.in.spotdraft.com/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "spotdraft-in",
+  "title": "SpotDraft (IN Region)",
+  "description": "SpotDraft is a contract management platform. Its hosted MCP server lets AI tools and agents search and filter contracts, read contract details, content, metadata and version history, look up counterparties and templates, add comments, start approvals, send contracts for signature, and query legal intake requests and tasks. This server serves the IN Region option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/spotdraft-in/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

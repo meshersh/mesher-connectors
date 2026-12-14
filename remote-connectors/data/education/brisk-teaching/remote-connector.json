@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.briskteaching.com/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "brisk-teaching",
+  "title": "Brisk Teaching",
+  "description": "Brisk Teaching is a platform for teachers. Its hosted MCP server lets AI tools and agents create teaching resources, interactive student activities and batch feedback assignments, list standards, get teacher context, and generate ideas, with shareable links. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/brisk-teaching/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

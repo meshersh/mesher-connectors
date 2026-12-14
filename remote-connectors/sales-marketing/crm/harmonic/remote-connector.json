@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.api.harmonic.ai",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "harmonic",
+  "title": "Harmonic",
+  "description": "Harmonic's hosted MCP server lets AI tools and agents discover, research and enrich companies and people using Harmonic's data, including funding, location, founders and network connections. Its 23 tools include company and person enrichment, saved search results, and lists of companies and people. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/harmonic/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

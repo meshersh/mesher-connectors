@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.millentic.com/",
+  "group": "software",
+  "category": "databases",
+  "name": "millentic",
+  "title": "Millentic",
+  "description": "Millentic connects business systems such as webshops, ERPs and CRMs to a data warehouse. Its hosted MCP server lets AI tools query that data in plain language and build dashboards, automations, forms, agents and internal apps, with tools for query construction and analysis. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/millentic/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.creparser.com/deals/mcp",
+  "group": "commerce",
+  "category": "real-estate",
+  "name": "creparser-deal-review",
+  "title": "CREparser Deal Review",
+  "description": "CREparser Deal Review, from Superdocs, reviews commercial real estate deal documents. Its hosted MCP server lets AI tools read rent rolls, T12 statements, offering memoranda, loan agreements and leases, with each figure linked to its source, and tie rent roll units to leases. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/real-estate/creparser-deal-review/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

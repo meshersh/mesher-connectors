@@ -1,0 +1,17 @@
+{
+  "url": "https://my.we.inc/api/instant/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "instant-website-by-weinc",
+  "title": "Instant Website by WeInc",
+  "description": "WeInc's Instant Website hosted MCP server. It lets AI tools and agents generate a website from a description of a business, preview and edit it, publish it to a live link, and check or connect a custom domain. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/instant-website-by-weinc/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

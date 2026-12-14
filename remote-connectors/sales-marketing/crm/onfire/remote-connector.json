@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.onfire.ai/v1/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "onfire",
+  "title": "Onfire",
+  "description": "Onfire is a revenue-intelligence platform for technical-buyer go-to-market teams. Its hosted MCP server lets AI tools and agents run AI prospecting, research accounts, enrich contacts, match people and companies, query intent signals, and get company headcount. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/onfire/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

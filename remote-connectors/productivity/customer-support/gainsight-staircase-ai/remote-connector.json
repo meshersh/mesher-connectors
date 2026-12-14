@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.staircase.ai/mcp",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "gainsight-staircase-ai",
+  "title": "Gainsight (Staircase AI)",
+  "description": "Gainsight's hosted MCP server for Staircase AI customer intelligence. AI tools and agents can query customer sentiment, risk, engagement and insights and fetch the supporting evidence. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/gainsight-staircase-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://api.harvestapp.com/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "harvest",
+  "title": "Harvest",
+  "description": "Harvest's hosted MCP server lets AI tools and agents track time and review projects, budgets and invoices in Harvest. They can start and stop timers, log or correct time, create projects, tasks, clients and expenses, check budgets and reports, and draft invoices from tracked time. Access follows the user's Harvest role. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/harvest/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

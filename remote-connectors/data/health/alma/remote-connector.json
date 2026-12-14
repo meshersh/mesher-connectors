@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.alma.food",
+  "group": "data",
+  "category": "health",
+  "name": "alma",
+  "title": "Alma",
+  "description": "Alma is an AI nutrition coach that tracks meals, micronutrients and diet quality. Its hosted MCP server lets AI tools and agents read a user's profile, meal data, Alma Score data, goals and weight history. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/alma/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

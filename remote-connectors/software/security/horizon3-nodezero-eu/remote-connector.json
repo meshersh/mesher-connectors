@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.horizon3ai.eu/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "horizon3-nodezero-eu",
+  "title": "Horizon3 NodeZero (EU region)",
+  "description": "Horizon3 NodeZero runs autonomous penetration tests. The hosted MCP server lets AI tools and agents launch NodeZero pentests, set the test scope, search and analyze previous results and vulnerability details, access exploitability and proof-of-exploit data, and run verification tests to confirm fixes. This server serves the EU region option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/horizon3-nodezero-eu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

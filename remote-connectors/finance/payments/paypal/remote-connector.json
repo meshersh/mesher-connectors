@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.paypal.com/mcp",
+  "group": "finance",
+  "category": "payments",
+  "name": "paypal",
+  "title": "PayPal",
+  "description": "PayPal's hosted MCP server lets AI tools use the PayPal platform. Agents can manage products, list and handle disputes, create and list invoices, and perform other payment operations, using 28 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/paypal/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}
