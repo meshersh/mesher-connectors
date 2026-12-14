@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.tactiq.io/",
+  "group": "productivity",
+  "category": "communication",
+  "name": "tactiq",
+  "title": "Tactiq",
+  "description": "Tactiq's hosted MCP server gives AI tools access to meeting transcripts and summaries from Google Meet, Zoom and Microsoft Teams. Agents can list recent meetings, get meetings, transcripts and excerpts, and read meeting artifacts. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/tactiq/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

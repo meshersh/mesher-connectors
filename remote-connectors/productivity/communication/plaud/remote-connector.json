@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.plaud.ai/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "plaud",
+  "title": "Plaud",
+  "description": "Plaud's hosted MCP server connects voice recordings from Plaud to AI tools. Agents can list recordings, read transcripts and notes, get AI summaries, extract action items and draft follow-up emails. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/plaud/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

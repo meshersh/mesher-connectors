@@ -1,0 +1,17 @@
+{
+  "url": "https://api.cargoai.co/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "cargoai",
+  "title": "CargoAi",
+  "description": "CargoAi is an air cargo platform for freight forwarders. The hosted MCP server lets AI tools and agents search air cargo rates, track shipments, subscribe to or unsubscribe from shipment updates, and look up airline contacts and ground handling agent information. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/cargoai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

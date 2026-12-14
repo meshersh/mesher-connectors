@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.cbinsights.com",
+  "group": "finance",
+  "category": "finance",
+  "name": "cb-insights",
+  "title": "CB Insights",
+  "description": "CB Insights provides predictive intelligence on private companies. Its hosted MCP server lets AI tools and agents run advanced company searches, get company funding, investors, investments, acquisitions, exits, competitors and markets, and query CB Insights research to source companies and monitor competitors. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/cb-insights/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

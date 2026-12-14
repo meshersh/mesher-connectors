@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.us.jupiterone.io/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "jupiterone-us",
+  "title": "JupiterOne (US)",
+  "description": "JupiterOne is a risk management platform that maps cloud resources, identities, devices and vulnerabilities into a queryable graph. The hosted MCP server lets AI tools and agents run J1QL queries on the asset inventory, explore entity types, triage active alerts, create and evaluate detection rules, review integration ingestion status and build dashboards. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/jupiterone-us/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

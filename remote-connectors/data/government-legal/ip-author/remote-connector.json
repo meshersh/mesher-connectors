@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.ipauthor.com/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "ip-author",
+  "title": "IP Author",
+  "description": "IP Author is a patent search and analysis product covering a 183M-publication global patent corpus and US prosecution data. The hosted MCP server lets AI tools and agents run prior-art, freedom-to-operate and landscape workflows, inspect file wrappers, claims, citations and specifications, and compare examiners. Results are research support, not legal opinions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/ip-author/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

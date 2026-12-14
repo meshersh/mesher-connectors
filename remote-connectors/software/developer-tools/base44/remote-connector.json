@@ -1,0 +1,17 @@
+{
+  "url": "https://app.base44.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "base44",
+  "title": "Base44",
+  "description": "Base44's hosted MCP server lets AI tools create, edit and manage Base44 apps. Agents can generate full-stack projects with data models, backend logic and a UI, list apps, list entity schemas and query an app's data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/base44/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

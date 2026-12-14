@@ -1,0 +1,17 @@
+{
+  "url": "https://www.biggerpockets.com/mcp",
+  "group": "commerce",
+  "category": "real-estate",
+  "name": "biggerpockets",
+  "title": "BiggerPockets",
+  "description": "BiggerPockets is a real estate investing community and library. Its hosted MCP server lets AI tools and agents run deal calculators (rental, BRRRR, fix-and-flip, wholesale, rehab estimate, mortgage payment, 70% rule) and search the BiggerPockets investing library. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/real-estate/biggerpockets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

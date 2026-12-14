@@ -1,0 +1,17 @@
+{
+  "url": "https://api.astravue.com/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "astravue-app",
+  "title": "Astravue App",
+  "description": "Astravue is a project and task management product. Its hosted MCP server lets AI tools search, create, bulk update and delete tasks, projects and spaces, add comments, tags, dependencies and members, log time, manage checklists, and review overdue work and team workload. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/astravue-app/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

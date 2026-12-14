@@ -1,0 +1,17 @@
+{
+  "url": "https://live.remesh.chat/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "remesh",
+  "title": "Remesh",
+  "description": "Remesh is a research platform for structured conversations with many participants at once. Its hosted MCP server lets AI tools create conversations, messages and sections, apply recruit audiences, duplicate conversations, and explore results from polls, rankings and open-ended responses. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/remesh/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.make.com/",
+  "group": "productivity",
+  "category": "automation",
+  "name": "make",
+  "title": "Make",
+  "description": "Make's hosted MCP server lets AI tools build, run and manage Make automations and AI agents. Agents can list, create, update, delete, activate, deactivate and run scenarios, with 67 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/automation/make/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

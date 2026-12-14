@@ -1,0 +1,17 @@
+{
+  "url": "https://show.zoho.jp/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "zoho-show-jp",
+  "title": "Zoho Show (show.zoho.jp)",
+  "description": "Zoho Show's hosted MCP server for presentations. It lets AI tools and agents create presentations and edit slides, text, shapes, themes and layouts, restructure existing decks and refine individual slides, through 68 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/zoho-show-jp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

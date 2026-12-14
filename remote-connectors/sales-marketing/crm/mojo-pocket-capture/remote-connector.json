@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mojosystems.io/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "mojo-pocket-capture",
+  "title": "Mojo — Pocket Capture",
+  "description": "Pocket Capture, from Mojo, handles field lead capture through QR codes, links and forms. Its hosted MCP server lets AI tools list capture points, get lead details, check capture stats, velocity and data quality, and propose drafts of new capture setups. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/mojo-pocket-capture/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

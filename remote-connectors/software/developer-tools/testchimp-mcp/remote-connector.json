@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.testchimp.io/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "testchimp-mcp",
+  "title": "TestChimp MCP",
+  "description": "TestChimp is a QA platform for coding agents. Its hosted MCP server lets AI tools read scenario, API contract and real-user coverage, keep test plans in a repo, write and fix Playwright tests, run Smart-Smoke, compare performance to a baseline, and create issues and user stories. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/testchimp-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

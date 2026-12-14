@@ -1,0 +1,17 @@
+{
+  "url": "https://govtribe.com/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "govtribe",
+  "title": "GovTribe",
+  "description": "GovTribe's hosted MCP server for government procurement data. AI tools and agents can search federal contract opportunities, awards, vehicles, grants and forecasts, and analyze vendors and agency spending. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/govtribe/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

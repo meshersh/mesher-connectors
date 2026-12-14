@@ -1,0 +1,17 @@
+{
+  "url": "https://api.mobbin.com/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "mobbin",
+  "title": "Mobbin",
+  "description": "Mobbin's hosted MCP server lets AI tools search Mobbin's library of UI and UX design references for mobile apps, web apps and websites. Agents can search flows, screens and sections to research design ideas. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/mobbin/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

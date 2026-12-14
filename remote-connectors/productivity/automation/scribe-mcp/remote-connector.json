@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.scribe.com/capture/mcp",
+  "group": "productivity",
+  "category": "automation",
+  "name": "scribe-mcp",
+  "title": "Scribe MCP",
+  "description": "Scribe's hosted MCP server for work optimization. It lets AI tools and agents search and read guides and documents, browse teams and folders, explore mapped workflows and activity steps, review ranked automation opportunities and create a Scribe from activity. Stated availability is Scribe Optimize or Capture customers. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/automation/scribe-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

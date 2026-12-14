@@ -1,0 +1,33 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "ai",
+  "category": "design",
+  "remotes": [
+    { "file": "remote-connectors/ai/design/adobe/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/biorender/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/brandfetch/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/cloudinary/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/eraser/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/excalidraw/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/flourish/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/framer/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/frontify/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/gamma/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/lucid/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/magic-patterns/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/miro/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/mobbin/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/moda-slides-and-designs/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/orshot/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/shutterstock/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/stewdio/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/subframe/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/tldraw/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/trimble-sketchup/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/v0/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/website-generator-by-b12/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/whimsical/remote-connector.json" },
+    { "file": "remote-connectors/ai/design/wonder/remote-connector.json" }
+  ]
+}

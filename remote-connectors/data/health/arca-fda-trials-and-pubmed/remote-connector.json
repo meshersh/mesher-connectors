@@ -1,0 +1,17 @@
+{
+  "url": "https://app.arca.inc/api/public/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "arca-fda-trials-and-pubmed",
+  "title": "Arca FDA, Trials & PubMed",
+  "description": "Arca's hosted MCP server searches public regulatory, clinical and scientific records with citations to original sources, including openFDA, Drugs@FDA, FDA warning letters, complete response letters, Form 483 and PubMed literature. Its four tools are search_medical, search_papers, list_datasets and fetch_source_record. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/arca-fda-trials-and-pubmed/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

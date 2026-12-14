@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.b12.io/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "website-generator-by-b12",
+  "title": "Website Generator by B12",
+  "description": "B12's Website Generator hosted MCP server. AI tools and agents give it a project or business name and a description of what to build, and it generates a website or web app through a single generate_website tool. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/website-generator-by-b12/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

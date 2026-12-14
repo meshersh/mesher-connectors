@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.general.legal/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "general-legal",
+  "title": "General Legal",
+  "description": "General Legal is a law firm combining attorneys with AI-native execution. Its hosted MCP server lets AI tools and agents start deals, upload documents, list contracts and deals, download redlined contracts, and read and reply to thread messages with attorneys. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/general-legal/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

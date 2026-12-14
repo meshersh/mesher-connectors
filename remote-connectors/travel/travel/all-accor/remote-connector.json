@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.dams.aws.accor.com/green/v1/mcp/apps",
+  "group": "travel",
+  "category": "travel",
+  "name": "all-accor",
+  "title": "ALL Accor",
+  "description": "ALL Accor is Accor's hotel booking service covering more than 5,700 hotels and residences in over 110 countries. Its hosted MCP server lets AI tools and agents search hotels by name, search the best hotel rates, and get hotel offers. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/travel/all-accor/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

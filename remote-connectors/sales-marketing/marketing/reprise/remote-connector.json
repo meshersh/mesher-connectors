@@ -1,0 +1,17 @@
+{
+  "url": "https://app.getreprise.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "reprise",
+  "title": "Reprise",
+  "description": "Reprise is a product demo platform for building product tours and live sales demos. The hosted MCP server lets AI tools and agents inject demo data, capture and clone screens to create interactive demos, and debug them. Demos can be used live on a call or shared externally with an AI-powered avatar tour guide. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/reprise/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

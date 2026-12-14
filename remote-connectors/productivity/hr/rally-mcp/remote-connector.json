@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.rallyuxr.com/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "rally-mcp",
+  "title": "Rally MCP",
+  "description": "Rally's hosted MCP server for research recruitment. It lets AI tools and agents search a participant pool, manage studies and interview sessions, build screeners and surveys, add guests, and read transcripts and survey responses, through 67 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/rally-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://api.graphify.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "graphify",
+  "title": "Graphify",
+  "description": "Graphify's hosted MCP server lets AI tools explore indexed code repositories. Agents can find symbols, inspect callers and callees, trace paths, locate related files and tests, and assess the likely impact of a change, and recall repository knowledge. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/graphify/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

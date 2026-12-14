@@ -4,6 +4,20 @@
   "group": "finance",
   "category": "payments",
   "remotes": [
+    { "file": "remote-connectors/finance/payments/airwallex-developer/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/cashfree/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/checkout-com/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/countersignatory/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/givebutter/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/gocardless/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/mollie/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/onchaindiligence/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/paypal/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/paytm-payment-gateway/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/pine-labs-payments-assistant/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/privacy-com/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/razorpay/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/square/remote-connector.json" },
     { "file": "remote-connectors/finance/payments/stripe/remote-connector.json" }
   ]
 }

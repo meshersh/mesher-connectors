@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.plusai.com/",
+  "group": "productivity",
+  "category": "documents",
+  "name": "plus-ai-mcp",
+  "title": "Plus AI MCP",
+  "description": "Plus AI's hosted MCP server for presentations. It lets AI tools and agents create native PowerPoint PPTX presentations, run presentation agent sessions, upload templates and files, and open and edit existing presentations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/plus-ai-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.finny.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "finny",
+  "title": "FINNY",
+  "description": "FINNY is a platform for outreach campaigns, website visitor tracking and prospect lists. Its hosted MCP server lets AI tools list and search campaigns, get campaign performance, preview and upload prospects, check upload status, and search the FINNY help center. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/finny/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://lunarcrush.ai/mcp",
+  "group": "social-media",
+  "category": "social-media",
+  "name": "lunarcrush",
+  "title": "LunarCrush",
+  "description": "LunarCrush's hosted MCP server streams social analytics and market data to AI tools and agents for companies, brands, stocks and cryptocurrencies. Its 11 tools cover cryptocurrencies, stocks, topics, creators, posts, and topic time series and posts, including social metrics and sentiment. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/social-media/social-media/lunarcrush/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

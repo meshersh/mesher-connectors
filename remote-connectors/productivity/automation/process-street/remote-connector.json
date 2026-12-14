@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.process.st",
+  "group": "productivity",
+  "category": "automation",
+  "name": "process-street",
+  "title": "Process Street",
+  "description": "Process Street is a workflow and process management platform. Its hosted MCP server lets AI tools and agents read workflows, runs, tasks, users and data sets, create and delete workflow runs and data set records, assign and complete tasks, update form fields, and list approvals. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/automation/process-street/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

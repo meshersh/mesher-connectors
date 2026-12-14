@@ -1,0 +1,17 @@
+{
+  "url": "https://connector.mychatbot.app/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "mychatbot",
+  "title": "MyChatBot",
+  "description": "MyChatBot's hosted MCP server lets AI tools and agents build and run an AI sales agent that talks to customers on a website, Telegram, WhatsApp and Instagram. Tools create the assistant, FAQ knowledge bases, product feeds and website widget, and enable order taking. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/mychatbot/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

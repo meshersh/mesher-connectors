@@ -1,0 +1,31 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "software",
+  "category": "cloud-platforms",
+  "remotes": [
+    { "file": "remote-connectors/software/cloud-platforms/alpic/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/ample-computer/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/archera/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/caffeine/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/catalyst-by-zoho-catalystbyzoho-zohomcp-ae/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/catalyst-by-zoho-catalystbyzoho-zohomcp-au/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/catalyst-by-zoho-catalystbyzoho-zohomcp-ca/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/catalyst-by-zoho-catalystbyzoho-zohomcp-eu/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/catalyst-by-zoho-catalystbyzoho-zohomcp-in/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/catalyst-by-zoho-catalystbyzoho-zohomcp-jp/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/catalyst-by-zoho-catalystbyzoho-zohomcp-sa/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/catalyst-by-zoho-catalystbyzoho-zohomcp/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/cloudflare-developer-platform/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/control-plane/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/domain-for-anything-by-weinc/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/hostinger-connector/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/internet-computer/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/manufact/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/nimbus-land/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/plotly-cloud/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/quicknode/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/spacefast/remote-connector.json" },
+    { "file": "remote-connectors/software/cloud-platforms/sprites/remote-connector.json" }
+  ]
+}

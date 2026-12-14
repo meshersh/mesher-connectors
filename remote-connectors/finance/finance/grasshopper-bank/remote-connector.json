@@ -1,0 +1,17 @@
+{
+  "url": "https://grasshopper-mcp.prd.narmitech.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "grasshopper-bank",
+  "title": "Grasshopper Bank",
+  "description": "Grasshopper Bank's hosted MCP server for its customers' banking data. It lets AI tools and agents list accounts, external accounts, products, scheduled transfers, transactions and documents to query balances and analyze spending. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/grasshopper-bank/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

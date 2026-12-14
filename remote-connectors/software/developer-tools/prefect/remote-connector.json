@@ -1,0 +1,17 @@
+{
+  "url": "https://prefect.fastmcp.app/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "prefect",
+  "title": "Prefect",
+  "description": "Prefect's hosted MCP server for Prefect Cloud. It lets AI tools and agents inspect flows, deployments, flow runs and logs, diagnose failed, late or stuck runs, review automations, workspace and worker health, and search Prefect docs and release notes. The hosted tools are read-only. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/prefect/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

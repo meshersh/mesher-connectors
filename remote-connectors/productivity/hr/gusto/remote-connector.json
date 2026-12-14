@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.api.gusto.com/anthropic",
+  "group": "productivity",
+  "category": "hr",
+  "name": "gusto",
+  "title": "Gusto",
+  "description": "Gusto's hosted MCP server lets AI tools and agents query and analyze payroll and people data in a Gusto account. They can list employees, contractors, payrolls and time records, build reports and charts, and, for eligible customers, run payroll. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/gusto/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

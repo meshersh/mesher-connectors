@@ -1,0 +1,17 @@
+{
+  "url": "https://forge.blackthorn.io/api/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "blackthorn-forge-mcp-for-native-salesforce-event-management",
+  "title": "Blackthorn Forge MCP for Native Salesforce Event Management",
+  "description": "Blackthorn Events turns Salesforce into an event platform. Its hosted MCP server lets AI tools create, query and report on events, attendees, tickets, sessions, forms and email campaigns, through Salesforce record create, get, update and SOQL query tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/blackthorn-forge-mcp-for-native-salesforce-event-management/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

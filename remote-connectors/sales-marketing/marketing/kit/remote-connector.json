@@ -1,0 +1,17 @@
+{
+  "url": "https://app.kit.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "kit",
+  "title": "Kit",
+  "description": "Kit's hosted MCP server lets AI tools and agents work with a Kit email marketing account for creators. They can analyze audience and broadcast performance, manage subscribers, tags and segments, draft and schedule broadcasts, and enroll contacts in sequences. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/kit/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

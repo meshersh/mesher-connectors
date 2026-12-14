@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.squareup.com/mcp",
+  "group": "finance",
+  "category": "payments",
+  "name": "square",
+  "title": "Square",
+  "description": "Square's hosted MCP server lets AI tools work with Square commerce data. Agents can view transactions, manage customer profiles, track inventory, process payments and analyze sales through service info, type info and API request tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/square/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

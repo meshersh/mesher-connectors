@@ -1,0 +1,17 @@
+{
+  "url": "https://api.digits.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "digits",
+  "title": "Digits",
+  "description": "Digits is an accounting and financial data platform. Its hosted MCP server lets AI tools and agents list and select businesses, list business users, and query transactions to answer questions on transactions, balances and financial statements. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/digits/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

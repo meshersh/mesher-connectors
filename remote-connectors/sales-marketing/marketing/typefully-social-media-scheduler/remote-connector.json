@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.typefully.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "typefully-social-media-scheduler",
+  "title": "Typefully - Social Media Scheduler",
+  "description": "Typefully's hosted MCP server lets AI tools write and schedule social posts across X, LinkedIn, Substack, Threads, Bluesky and Mastodon. Agents can create drafts, comments, tags and media uploads and manage the accounts in a Typefully workspace. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/typefully-social-media-scheduler/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

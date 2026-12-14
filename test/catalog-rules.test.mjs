@@ -314,7 +314,7 @@ test('the categories of a repository are checked together', () => {
   )
   assert.equal(
     checkTogether([category('ai', 0, INDEX_MAX_REMOTES / 2 + 1), category('design', 0, INDEX_MAX_REMOTES / 2)]).reason,
-    'mesher-manifest.json: its categories list 1001 remote servers, at most 1000 are allowed.',
+    'mesher-manifest.json: its categories list 5001 remote servers, at most 5000 are allowed.',
   )
   const twice = [category('ai', 2, 0), { ...category('design', 0, 0), remotes: ['ai/c1.json'] }]
   assert.equal(checkTogether(twice).reason, 'mesher-manifest.json: "ai/c1.json" is listed in two categories.')
@@ -398,10 +398,10 @@ test('an index must list its remotes in alphanumeric order', () => {
   assert.equal(parseIndex(index({ remotes: [remote('a/remote.json')] })).ok, true)
 })
 
-test('a category lists at most a thousand remote servers', () => {
+test('a category lists at most five thousand remote servers', () => {
   const remotes = Array.from({ length: INDEX_MAX_REMOTES + 1 }, (_, i) => remote(`r${String(i).padStart(4, '0')}/remote.json`))
-  assert.equal(parseIndex(index({ remotes })).reason, 'mesher-manifest.json: lists 1001 remote servers, at most 1000 are allowed.')
-  assert.equal(parseIndex(index({ remotes: remotes.slice(0, INDEX_MAX_REMOTES) })).ok, true, 'a thousand is fine')
+  assert.equal(parseIndex(index({ remotes })).reason, 'mesher-manifest.json: lists 5001 remote servers, at most 5000 are allowed.')
+  assert.equal(parseIndex(index({ remotes: remotes.slice(0, INDEX_MAX_REMOTES) })).ok, true, 'five thousand is fine')
 })
 
 test('an index refuses a bad remotes list, a bad entry or a bad path', () => {

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.paytmpayments.com/mcp",
+  "group": "finance",
+  "category": "payments",
+  "name": "paytm-payment-gateway",
+  "title": "Paytm Payment Gateway",
+  "description": "Paytm Payment Gateway is Paytm's merchant payments service. Its hosted MCP server lets AI tools fetch orders, transactions and payment links, check order and refund status, review settlements, look up card BIN details and payment options, and reconcile payments. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/paytm-payment-gateway/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.coindesk.com/mcp",
+  "group": "finance",
+  "category": "crypto",
+  "name": "coindesk",
+  "title": "CoinDesk",
+  "description": "CoinDesk Data & Indices' hosted MCP server for digital asset market data. It lets AI tools and agents fetch spot, futures and index ticks, OHLCV candles, order books, trades, toplists and open interest across exchanges, in real time and historically. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/coindesk/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

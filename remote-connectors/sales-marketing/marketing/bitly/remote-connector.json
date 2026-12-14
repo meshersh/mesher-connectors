@@ -1,0 +1,17 @@
+{
+  "url": "https://api-ssl.bitly.com/v4/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "bitly",
+  "title": "Bitly",
+  "description": "Bitly's hosted MCP server lets AI tools and agents create, update, expand and delete short links and QR Codes. Its 27 tools also cover link analytics such as link metrics and click summaries, custom back-halves and organizational management. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/bitly/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

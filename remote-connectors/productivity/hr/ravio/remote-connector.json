@@ -1,0 +1,17 @@
+{
+  "url": "https://app.ravio.com/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "ravio",
+  "title": "Ravio",
+  "description": "Ravio provides compensation benchmarks built from live employee records synced from companies' HR systems. The hosted MCP server lets AI tools and agents work with that data and a company's own pay bands, for example to price a role, calculate equity upside and vesting schedules, model band scenarios, or draft an offer letter. Requires an Admin, HR, Market Analyst or Recruiter role on a paid Ravio plan. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/ravio/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

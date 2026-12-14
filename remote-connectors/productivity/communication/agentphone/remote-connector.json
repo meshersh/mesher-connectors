@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.agentphone.ai/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "agentphone",
+  "title": "AgentPhone",
+  "description": "AgentPhone's hosted MCP server for phone lines for AI agents. AI tools and agents can buy a dedicated US or Canada number, attach it to an agent, send, receive and reply to messages, place voice calls and review conversations, calls and usage. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/agentphone/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

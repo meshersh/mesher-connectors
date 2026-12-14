@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.crustdata.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "crustdata-b2b-contacts-prospecting-and-recruiting",
+  "title": "Crustdata: B2B Contacts, Prospecting & Recruiting",
+  "description": "Crustdata's hosted MCP server gives AI tools and agents people and company search over 1B+ profiles and 60M+ companies. It supports contact enrichment, job postings and job-change data for lead lists, prospecting and candidate sourcing, with 150+ filters. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/crustdata-b2b-contacts-prospecting-and-recruiting/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

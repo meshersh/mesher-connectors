@@ -1,0 +1,17 @@
+{
+  "url": "https://api-euc1.titan.email/mcp",
+  "group": "productivity",
+  "category": "email",
+  "name": "titan-email-eu",
+  "title": "Titan Email (EU)",
+  "description": "Titan's hosted MCP server for a Titan business email account. AI tools and agents can search and read mail, send and reply, manage folders, labels and rules, check calendar availability and book meetings, and manage tasks and contacts. This server serves the EU option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/email/titan-email-eu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

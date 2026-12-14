@@ -1,0 +1,17 @@
+{
+  "url": "https://qbo-connector.meridian.pilot.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "meridian-connector-for-quickbooks",
+  "title": "Meridian Connector for QuickBooks",
+  "description": "Meridian Connector for QuickBooks' hosted MCP server lets AI tools and agents read from and write to QuickBooks Online. They can create transactions such as bills, journal entries and invoices, bulk-create or import entries and attach receipts. Several companies can be connected, with read-only or read-write access per company. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/meridian-connector-for-quickbooks/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

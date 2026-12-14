@@ -1,0 +1,17 @@
+{
+  "url": "https://ask.cna.com.tw/mcp/connect",
+  "group": "data",
+  "category": "news",
+  "name": "cna-taiwan-news",
+  "title": "中央社新聞 CNA TAIWAN NEWS",
+  "description": "CNA (Central News Agency, Taiwan) is a news agency whose database holds over four million news releases, world yearbook entries, news photos, government bulletins and fact-checking reports. The hosted MCP server lets AI tools and agents search latest news, photos, video news and newscasts and read single articles, with answers traceable to the original news. A subscription plan is required. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/news/cna-taiwan-news/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

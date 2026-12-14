@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.app.definely.com",
+  "group": "data",
+  "category": "government-legal",
+  "name": "definely",
+  "title": "Definely",
+  "description": "Definely provides structured contract review tools for legal teams. Its hosted MCP server lets AI tools get a document's table of contents, list defined and undefined terms, find and validate cross-references, map section dependencies, and run structural diffs of contracts. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/definely/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

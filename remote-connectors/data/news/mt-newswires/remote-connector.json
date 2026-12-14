@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mtnewswires.com/mcp",
+  "group": "data",
+  "category": "news",
+  "name": "mt-newswires",
+  "title": "MT Newswires",
+  "description": "MT Newswires is a provider of real-time global financial news. The hosted MCP server lets AI tools and agents fetch news by security or in batches, search news, search by metacode, list metacodes and format news across equities, fixed income, commodities, FX and macroeconomics. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/news/mt-newswires/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

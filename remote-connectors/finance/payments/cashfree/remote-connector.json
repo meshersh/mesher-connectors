@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.cashfree.com/mcp",
+  "group": "finance",
+  "category": "payments",
+  "name": "cashfree",
+  "title": "Cashfree",
+  "description": "Cashfree is a payments platform. Its hosted MCP server lets AI tools and agents manage orders, payment links, refunds, settlements and payouts, fetch payment link details, view instant settlement rates, and generate reconciliation and summary reports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/cashfree/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

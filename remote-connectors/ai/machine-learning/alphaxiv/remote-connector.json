@@ -1,0 +1,17 @@
+{
+  "url": "https://api.alphaxiv.org/mcp/v1",
+  "group": "ai",
+  "category": "machine-learning",
+  "name": "alphaxiv",
+  "title": "alphaXiv",
+  "description": "alphaXiv's hosted MCP server gives AI tools and agents search and full-text access to arXiv pre-prints. It offers keyword and embedding search, agentic paper retrieval, paper content, PDF question answering and reading files from GitHub. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/machine-learning/alphaxiv/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://hive-mind.hive.com/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "hive",
+  "title": "Hive",
+  "description": "Hive's hosted MCP server for project management. AI tools and agents can find and update projects, actions, comments, approvals, goals, resources, timesheets and CRM records in a Hive workspace through nearly 1,000 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/hive/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

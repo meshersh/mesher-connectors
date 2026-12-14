@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.archera.ai/mcp",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "archera",
+  "title": "Archera",
+  "description": "Archera is a platform for planning, buying and managing cloud commitments (Reserved Instances, Savings Plans and Committed Use Discounts) across AWS, Azure and Google Cloud. The hosted MCP server lets AI tools and agents analyze a commitment portfolio, compare commitments and SKU offers, and apply commitment plans and exchange recommendations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/archera/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

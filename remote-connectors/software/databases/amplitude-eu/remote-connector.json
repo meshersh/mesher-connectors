@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.eu.amplitude.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "amplitude-eu",
+  "title": "Amplitude (EU)",
+  "description": "Amplitude's hosted MCP server lets AI tools search and query product analytics data in Amplitude. Agents can read charts, dashboards, experiments, feature flags and metrics, and fetch taxonomy, user data and session replay information. This server serves the EU option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/amplitude-eu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

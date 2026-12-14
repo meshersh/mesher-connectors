@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.llamaindex.ai/mcp",
+  "group": "ai",
+  "category": "machine-learning",
+  "name": "llamaparse",
+  "title": "LlamaParse",
+  "description": "LlamaIndex's hosted MCP server for LlamaParse document processing. It lets AI tools and agents classify, parse and extract data from files, create indexes and directories, and search or grep indexed documents, including complex layouts, charts and scans. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/machine-learning/llamaparse/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

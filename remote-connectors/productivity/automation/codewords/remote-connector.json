@@ -1,0 +1,17 @@
+{
+  "url": "https://runtime.codewords.ai/run/devx_mcp/mcp",
+  "group": "productivity",
+  "category": "automation",
+  "name": "codewords",
+  "title": "CodeWords",
+  "description": "CodeWords' hosted MCP server lets AI tools and agents build, deploy and run automation workflows and websites from a conversation. Its 20 tools include searching templates, consulting docs, editing, validating and deploying services, running code and reading workflow requests and logs. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/automation/codewords/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

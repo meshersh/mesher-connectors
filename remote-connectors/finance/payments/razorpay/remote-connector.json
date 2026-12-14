@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.razorpay.com/mcp",
+  "group": "finance",
+  "category": "payments",
+  "name": "razorpay",
+  "title": "Razorpay",
+  "description": "Razorpay's hosted MCP server lets AI tools and agents query Razorpay merchant data. Its 25 tools fetch payments, orders, refunds, settlements, payment links, QR code transactions and payout history, supporting settlement reconciliation reports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/razorpay/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://solopreneur.zohomcp.com.au/mcp/message",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "zoho-solo-com-au",
+  "title": "Zoho Solo, Australia Region (.com.au)",
+  "description": "Zoho Solo is Zoho's business management product for individuals. Its hosted MCP server lets AI tools work with contacts, tasks, events, expenses, invoices, payments and other business data, and create or update records, through tools to list, inspect and execute actions. This server serves the Australia Region (.com.au) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/zoho-solo-com-au/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.payhawk.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "payhawk",
+  "title": "Payhawk",
+  "description": "Payhawk's hosted MCP server for spend management. AI tools and agents can query expenses, corporate cards, balances, budgets, suppliers and subscriptions, create expenses and card requests, add comments, and approve or return items through 85 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/payhawk/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

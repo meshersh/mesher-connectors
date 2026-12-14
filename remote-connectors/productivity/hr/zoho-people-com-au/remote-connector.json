@@ -1,0 +1,17 @@
+{
+  "url": "https://people.zohomcp.com.au/mcp/message",
+  "group": "productivity",
+  "category": "hr",
+  "name": "zoho-people-com-au",
+  "title": "Zoho People, Australia Region (.com.au)",
+  "description": "Zoho People is Zoho's HR management software. Its hosted MCP server lets AI tools and agents access and manage employee records, attendance, leave, timesheets and other HR data, through tools to list, inspect and execute Zoho People actions. This server serves the Australia Region (.com.au) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/zoho-people-com-au/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

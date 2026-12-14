@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.supermetrics.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "supermetrics-marketing-analytics",
+  "title": "Supermetrics Marketing Analytics",
+  "description": "Supermetrics' hosted MCP server lets AI tools query marketing data and manage campaigns across 200+ platforms, including Google Ads, Meta Ads, Google Analytics, Instagram, TikTok and LinkedIn. Agents can run data queries, manage campaigns, social media and dashboards, and set up audits and monitors. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/supermetrics-marketing-analytics/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

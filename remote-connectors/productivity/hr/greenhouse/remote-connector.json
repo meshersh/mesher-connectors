@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.greenhouse.io/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "greenhouse",
+  "title": "Greenhouse",
+  "description": "Greenhouse's hosted MCP server connects AI tools and agents to a Greenhouse recruiting workspace through more than 150 tools. Agents can search and update candidates, applications, jobs, interviews, scorecards and offers, manage tags, notes and attachments, merge duplicates and run bulk operations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/greenhouse/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

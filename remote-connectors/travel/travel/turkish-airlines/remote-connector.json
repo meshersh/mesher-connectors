@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp-app.turkishtechlab.com/mcp",
+  "group": "travel",
+  "category": "travel",
+  "name": "turkish-airlines",
+  "title": "Turkish Airlines",
+  "description": "Turkish Airlines' hosted MCP server lets AI tools and agents search and compare flights, including inbound flights, and check flight status by number or route. It also looks up booking details and baggage allowance, and returns city guides and airline promotions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/travel/turkish-airlines/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

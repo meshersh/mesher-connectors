@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.enrichley.io/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "enrichley",
+  "title": "Enrichley",
+  "description": "Enrichley is a B2B lead generation product. Its hosted MCP server lets AI tools find lookalike companies from a customer website, search for decision-makers, find and validate email addresses, check account status, and retrieve job metadata and downloads. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/enrichley/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

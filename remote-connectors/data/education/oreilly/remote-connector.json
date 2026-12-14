@@ -1,0 +1,17 @@
+{
+  "url": "https://api.oreilly.com/api/content-discovery/v1/mcp/",
+  "group": "data",
+  "category": "education",
+  "name": "oreilly",
+  "title": "O’Reilly",
+  "description": "O'Reilly Media offers technical and professional learning content. Its hosted MCP server lets AI tools and agents search O'Reilly books, video courses, upcoming live events and curated learning plans. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/oreilly/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

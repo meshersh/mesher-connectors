@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.factset.com/content/v1",
+  "group": "finance",
+  "category": "finance",
+  "name": "factset-ai-ready-data",
+  "title": "FactSet AI-Ready Data",
+  "description": "FactSet's hosted MCP server gives AI tools and agents access to FactSet financial data and analytics. Its 24 tools include global prices, fundamentals, estimates consensus, calendar events, entity reference, funds and ETFs, a funds screener and geographic revenue. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/factset-ai-ready-data/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

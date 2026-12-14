@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.fax.plus/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "fax-plus",
+  "title": "Fax.Plus",
+  "description": "Fax.Plus is a cloud fax service. Its hosted MCP server lets AI tools and agents send faxes with attachments, check delivery status and fax reports, view and delete received and outbox faxes, and manage contacts and contact groups. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/fax-plus/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

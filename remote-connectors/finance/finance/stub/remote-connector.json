@@ -1,0 +1,17 @@
+{
+  "url": "https://api.stub.africa/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "stub",
+  "title": "stub",
+  "description": "stub's hosted MCP server for its accounting application. It lets AI tools and agents carry out accounting operations through 121 tools, such as creating accounts and assets, adding journal and document lines, applying sales tax and attaching files. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/stub/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.qonto.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "qonto",
+  "title": "Qonto",
+  "description": "Qonto's hosted MCP server lets AI tools and agents work with a Qonto business account. They can browse transactions, statements and bank accounts, manage clients, products and quotes, issue and track client invoices and credit notes, review supplier invoices, manage cards and handle team expense requests. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/qonto/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

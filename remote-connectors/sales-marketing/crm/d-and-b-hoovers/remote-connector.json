@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.hoovers.dnb.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "d-and-b-hoovers",
+  "title": "D&B Hoovers",
+  "description": "Dun & Bradstreet's D&B Hoovers hosted MCP server. It lets AI tools and agents search companies and contacts, view corporate family trees, competitors and industry overviews, read Bombora buyer intent and trigger events, and generate outreach emails. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/d-and-b-hoovers/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

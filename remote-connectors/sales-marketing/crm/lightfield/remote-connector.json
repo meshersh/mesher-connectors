@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.lightfield.app/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "lightfield",
+  "title": "Lightfield",
+  "description": "Lightfield's hosted MCP server for its CRM. AI tools and agents can read from and write to Lightfield to search, create and update accounts, contacts, opportunities, notes, tasks and lists, and search the API docs. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/lightfield/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.richpanel.com/mcp",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "richpanel-ai",
+  "title": "Richpanel AI",
+  "description": "Richpanel is an AI-native helpdesk. Its hosted MCP server lets AI tools and agents list and read conversations, assign them, add private notes and tags, create drafts, look up customers by email or phone, and fetch support metrics. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/richpanel-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

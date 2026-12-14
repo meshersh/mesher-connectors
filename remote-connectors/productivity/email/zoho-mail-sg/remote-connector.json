@@ -1,0 +1,17 @@
+{
+  "url": "https://mail.zohomcp.sg/mcp/message",
+  "group": "productivity",
+  "category": "email",
+  "name": "zoho-mail-sg",
+  "title": "Zoho Mail, Singapore Region (.sg)",
+  "description": "Zoho Mail's hosted MCP server lets AI tools access and manage email using natural language. Agents can search, read and organize emails, folders and contacts, and with the required permissions send and manage emails on a user's behalf. This server serves the Singapore Region (.sg) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/email/zoho-mail-sg/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

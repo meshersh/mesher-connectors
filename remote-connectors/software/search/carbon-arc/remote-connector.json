@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.carbonarc.ai/",
+  "group": "software",
+  "category": "search",
+  "name": "carbon-arc",
+  "title": "Carbon Arc",
+  "description": "Carbon Arc's hosted MCP server for proprietary data. It lets AI tools and agents turn natural language questions into structured data tables, search entities and insights, explore the data library and ontology, and analyze trends across time periods and regions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/search/carbon-arc/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

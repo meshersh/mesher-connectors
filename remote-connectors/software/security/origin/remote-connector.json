@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.prod.originhq.com/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "origin",
+  "title": "Origin",
+  "description": "Origin Analytics shows what AI agents do across an endpoint fleet. Its hosted MCP server lets AI tools describe the analytics schema and query a typed graph of endpoints, identities, sessions, prompts and files to see which agents run and what they touch. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/origin/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

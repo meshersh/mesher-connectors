@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.getmontecarlo.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "monte-carlo",
+  "title": "Monte Carlo",
+  "description": "Monte Carlo is a data and AI observability platform. Its hosted MCP server lets AI tools and agents query and update alerts, set owners and comments, search tables, inspect queries and asset lineage including downstream BI reports, create monitors, and evaluate AI agent performance. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/monte-carlo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

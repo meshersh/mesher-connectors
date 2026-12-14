@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.tigerdata.com/docs",
+  "group": "software",
+  "category": "databases",
+  "name": "pg-aiguide",
+  "title": "pg-aiguide",
+  "description": "Tiger Data's pg-aiguide hosted MCP server. It lets AI coding tools search PostgreSQL and Tiger documentation and view skills, to help generate better PostgreSQL code. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/pg-aiguide/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

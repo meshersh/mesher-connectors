@@ -1,0 +1,17 @@
+{
+  "url": "https://api.tomorrow.io/v4/weather-intelligence/mcp",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "tomorrow-io-weather-mcp-app",
+  "title": "Tomorrow.io Weather MCP App",
+  "description": "Tomorrow.io Weather MCP App provides interactive weather widgets. Its hosted MCP server lets AI tools and agents show live weather, air quality, pollen and wildfire-risk widgets for any location, including current, upcoming and summary views. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/tomorrow-io-weather-mcp-app/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

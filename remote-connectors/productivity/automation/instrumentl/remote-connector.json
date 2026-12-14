@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.instrumentl.com",
+  "group": "productivity",
+  "category": "automation",
+  "name": "instrumentl",
+  "title": "Instrumentl",
+  "description": "Instrumentl is a grant discovery and management platform for nonprofits. Its hosted MCP server lets AI tools and agents list and get grants, projects, project matches and match details, and read the current account. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/automation/instrumentl/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

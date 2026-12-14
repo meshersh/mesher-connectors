@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.granola.ai/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "granola",
+  "title": "Granola",
+  "description": "Granola's hosted MCP server gives AI tools access to Granola meeting notes, AI summaries and full transcripts. Agents can search meetings and transcripts by topic, person, company or date, browse meeting folders, fetch attachments, and create a meeting note from a transcript. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/granola/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

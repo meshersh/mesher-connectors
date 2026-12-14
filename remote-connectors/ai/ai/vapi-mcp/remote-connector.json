@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.vapi.ai/mcp",
+  "group": "ai",
+  "category": "ai",
+  "name": "vapi-mcp",
+  "title": "Vapi MCP",
+  "description": "Vapi's hosted MCP server for building voice AI agents that make and answer phone calls. AI tools and agents can create and update assistants, tools and calls, and set up simulations with scenarios, personalities and suites, through 31 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/ai/vapi-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

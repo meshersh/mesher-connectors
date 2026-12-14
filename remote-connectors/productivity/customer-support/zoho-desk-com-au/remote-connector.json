@@ -1,0 +1,17 @@
+{
+  "url": "https://desk.zohomcp.com.au/mcp/message",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "zoho-desk-com-au",
+  "title": "Zoho Desk, Australia Region (.com.au)",
+  "description": "Zoho Desk is Zoho's customer support software. Its hosted MCP server lets AI tools and agents retrieve and manage tickets, contacts, accounts and support activities, through tools to list, inspect and execute Zoho Desk actions. This server serves the Australia Region (.com.au) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/zoho-desk-com-au/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

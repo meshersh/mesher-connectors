@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.workfront.adobe.com/mcp/v1/workfront",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "adobe-workfront",
+  "title": "Adobe Workfront",
+  "description": "Adobe Workfront's hosted MCP server lets AI tools and agents search, summarize, create and update projects, tasks, workspaces, planning records and approvals in Adobe Workfront. Its 68 tools include approvals tools such as finding document versions, creating approval workflows from templates and managing approval stages. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/adobe-workfront/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

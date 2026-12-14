@@ -1,0 +1,17 @@
+{
+  "url": "https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer-anthropic",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "tiktok-for-business",
+  "title": "TikTok for Business",
+  "description": "TikTok for Business' hosted MCP server lets AI tools use the TikTok Ads platform. Agents can manage advertising campaigns, pull performance reports, configure audiences and handle creatives and catalogs, with 39 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/tiktok-for-business/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

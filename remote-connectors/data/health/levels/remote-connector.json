@@ -1,0 +1,17 @@
+{
+  "url": "https://app.levels.com/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "levels",
+  "title": "Levels",
+  "description": "Levels connects a continuous glucose monitor, food logs and lab results to show how choices affect metabolic health. The hosted MCP server lets AI tools and agents read daily stats, glucose readings, meals, lab results, biological age, habits and coach threads, and log or edit meals, exercise, sleep, weight and water. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/levels/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

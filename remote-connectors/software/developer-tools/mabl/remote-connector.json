@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mabl.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "mabl",
+  "title": "mabl",
+  "description": "mabl's hosted MCP server for its test automation platform. It lets AI tools and coding agents author, run and maintain end-to-end tests, analyze failures and results, compare test versions, check release readiness and manage applications, credentials and data tables. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/mabl/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

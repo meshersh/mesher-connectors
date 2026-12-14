@@ -1,0 +1,17 @@
+{
+  "url": "https://app.synthesize.bio/api/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "synthesize-bio",
+  "title": "Synthesize Bio",
+  "description": "Synthesize Bio generates gene expression data for a virtual human with its Gene Expression Model from a natural language description, such as tumor versus normal lung tissue. The hosted MCP server lets AI tools and agents resolve sample metadata, run and retrieve gene expression analyses and reports, annotate genes and get counts data, for bulk and single-cell data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/synthesize-bio/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

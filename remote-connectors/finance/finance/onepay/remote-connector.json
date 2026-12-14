@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.onepay.com/anthropic",
+  "group": "finance",
+  "category": "finance",
+  "name": "onepay",
+  "title": "OnePay",
+  "description": "OnePay's hosted MCP server for personal finance data. It lets AI tools and agents view balances and transactions across Banking, Credit Card, Pay Later, Invest and Crypto, check credit score details, and review investment and crypto holdings. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/onepay/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

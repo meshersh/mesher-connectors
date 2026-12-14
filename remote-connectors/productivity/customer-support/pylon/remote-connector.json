@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.usepylon.com/",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "pylon",
+  "title": "Pylon",
+  "description": "Pylon's hosted MCP server lets AI tools and agents work with Pylon's customer support platform. They can search and read issues and issue messages, look up accounts, contacts and users, and create issues to manage a support queue. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/pylon/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

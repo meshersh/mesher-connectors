@@ -1,0 +1,17 @@
+{
+  "url": "https://api.read.ai/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "read-ai-ai-meeting-notes-transcripts-and-summaries",
+  "title": "Read AI – AI Meeting Notes, Transcripts & Summaries",
+  "description": "Read AI's hosted MCP server brings meeting notes, transcripts, summaries and action items from Zoom, Microsoft Teams, Google Meet and other platforms to AI tools. Agents can list and fetch meetings, browse folders, share meeting reports and search meetings. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/read-ai-ai-meeting-notes-transcripts-and-summaries/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

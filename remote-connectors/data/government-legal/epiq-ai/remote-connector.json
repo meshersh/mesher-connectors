@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.epiqai.com/",
+  "group": "data",
+  "category": "government-legal",
+  "name": "epiq-ai",
+  "title": "Epiq AI",
+  "description": "Epiq AI is a platform for legal and compliance matters. Its hosted MCP server lets AI tools list accounts, projects and collections, and search documents and entities in natural language, using the same Epiq AI permissions and controls. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/epiq-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

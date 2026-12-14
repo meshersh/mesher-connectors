@@ -1,0 +1,17 @@
+{
+  "url": "https://api.ottotheagent.com/mcp",
+  "group": "travel",
+  "category": "travel",
+  "name": "otto-travel",
+  "title": "Otto Travel",
+  "description": "Otto's hosted MCP server for business travel. AI tools and agents can search flights and hotels, compare options, book, exchange or cancel them, retrieve trip details and bookings, and apply stored traveler preferences and loyalty numbers. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/travel/otto-travel/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

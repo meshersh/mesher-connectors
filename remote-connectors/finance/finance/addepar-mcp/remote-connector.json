@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.addepar.com/",
+  "group": "finance",
+  "category": "finance",
+  "name": "addepar-mcp",
+  "title": "Addepar MCP",
+  "description": "Addepar is a portfolio management platform for investment professionals. Its hosted MCP server lets AI tools analyze household holdings, market value, asset allocation, performance attribution, exposure and transactions, review private fund capital activity, and search Addepar product docs. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/addepar-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "travel",
+  "category": "travel",
+  "remotes": [
+    { "file": "remote-connectors/travel/travel/all-accor/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/alltrails/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/autonomad/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/brek-hotel-wholesale-booking/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/kiwi-com/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/letsfg-book-the-best-flights-or-hotels/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/navan/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/otto-travel/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/railcore/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/saily/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/super-com/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/terminal49/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/travexp/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/trivago/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/turkish-airlines/remote-connector.json" },
+    { "file": "remote-connectors/travel/travel/viator/remote-connector.json" }
+  ]
+}

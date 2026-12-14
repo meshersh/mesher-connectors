@@ -1,0 +1,17 @@
+{
+  "url": "https://api.oneteam.io/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "oneteam",
+  "title": "Oneteam",
+  "description": "Oneteam is an employee experience platform. Its hosted MCP server lets AI tools list organisations and their structure, create communities, teams and function groups, create academy courses, document pages and messages, and read analytics, course feedback and academy progress. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/oneteam/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://api.within.ai/mcp",
+  "group": "productivity",
+  "category": "automation",
+  "name": "within",
+  "title": "Within",
+  "description": "Within's hosted MCP server for organizational process knowledge. It lets AI tools and agents query a workspace's processes, explore the process hierarchy and knowledge graph linking processes to systems and teams, and read process details, observations and artifacts. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/automation/within/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

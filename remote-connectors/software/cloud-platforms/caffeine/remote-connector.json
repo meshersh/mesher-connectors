@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.caffeine.ai/mcp",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "caffeine",
+  "title": "Caffeine",
+  "description": "Caffeine is an AI app builder that deploys and hosts the apps it builds on the Internet Computer, a serverless cloud. The hosted MCP server gives AI tools and agents tools for Caffeine chat sessions (send, reply, list, resume, detach, session feed) and app building, so an agent can describe an app and have it built and deployed. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/caffeine/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

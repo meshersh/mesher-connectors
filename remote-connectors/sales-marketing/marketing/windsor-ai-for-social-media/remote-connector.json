@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.windsor.ai/social_media",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "windsor-ai-for-social-media",
+  "title": "Windsor.ai for Social Media",
+  "description": "Windsor.ai for Social Media is a hosted MCP server for organic social analytics and posting across Instagram, Facebook, TikTok, YouTube, LinkedIn, Threads and Google Business Profile. Agents can compare reach, engagement and follower growth, publish posts, reply to comments and reviews, and update videos and listings. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/windsor-ai-for-social-media/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

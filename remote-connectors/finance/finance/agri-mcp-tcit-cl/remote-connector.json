@@ -1,0 +1,17 @@
+{
+  "url": "https://agri-mcp.tcit.cl/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "agri-mcp-tcit-cl",
+  "title": "agri-mcp.tcit.cl",
+  "description": "AGRI is a cloud farm-management platform used across Latin America to centralize costs, labor tasks, harvest, irrigation, warehouse and payroll. The hosted MCP server lets AI tools and agents review and create labor and machinery tasks, confirm crew work, register harvest and irrigation records, adjust inventory, authorize purchase orders and create budgets and cost centers. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/agri-mcp-tcit-cl/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

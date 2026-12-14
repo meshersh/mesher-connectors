@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.lucid.app/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "lucid",
+  "title": "Lucid",
+  "description": "Lucid's hosted MCP server lets AI tools create and work with Lucid diagrams. Agents can generate Lucidchart diagrams from a conversation, create blank documents, convert SVG to a diagram, and search, retrieve, share and summarize existing Lucid documents and their comments. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/lucid/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

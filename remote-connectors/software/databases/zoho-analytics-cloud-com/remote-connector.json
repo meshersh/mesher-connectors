@@ -1,0 +1,17 @@
+{
+  "url": "https://analytics.zohomcp.com/mcp/message",
+  "group": "software",
+  "category": "databases",
+  "name": "zoho-analytics-cloud-com",
+  "title": "Zoho Analytics Cloud, US Region (.com)",
+  "description": "Zoho Analytics's hosted MCP server. AI tools and agents can query and analyze reports, dashboards, tables and data across connected data sources through tools to list, inspect and execute operations, within the permissions granted. This server serves the US Region (.com) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/zoho-analytics-cloud-com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

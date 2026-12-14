@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.gocardless.com",
+  "group": "finance",
+  "category": "payments",
+  "name": "gocardless",
+  "title": "GoCardless",
+  "description": "GoCardless's hosted MCP server for building payment integrations. AI tools and agents can read GoCardless API resources and get guidance on endpoints, integration patterns, webhooks and code samples to generate integration code. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/gocardless/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

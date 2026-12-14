@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.athletedata.health/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "athletedata",
+  "title": "athletedata",
+  "description": "athletedata's hosted MCP server connects training and health data from Garmin, WHOOP, Oura, Apple Health and 40+ other apps to AI tools. Agents can analyze training, sleep and HRV, and send workouts to a watch, using a large set of 180 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/athletedata/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

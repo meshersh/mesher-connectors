@@ -1,0 +1,17 @@
+{
+  "url": "https://highq-mcp.thomsonreuters.com/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "highq",
+  "title": "HighQ",
+  "description": "HighQ is Thomson Reuters' collaboration platform for legal matters. The hosted MCP server lets AI tools and agents read files, folders and iSheets (matter trackers, due diligence reviews, contract registers), list sites, favourites and users, and, for administrators, review audit history. Access is read-only and follows HighQ permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/highq/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

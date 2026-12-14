@@ -1,0 +1,17 @@
+{
+  "url": "https://api.clay.com/v3/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "clay",
+  "title": "Clay",
+  "description": "Clay's hosted MCP server lets AI tools research prospects and accounts using Clay's contact databases, enrichment providers and AI agents. Agents can find and enrich contacts and companies, add data points, and check available credits. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/clay/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

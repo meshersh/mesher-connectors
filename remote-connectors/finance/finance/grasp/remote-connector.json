@@ -1,0 +1,17 @@
+{
+  "url": "https://app.grasp-ai.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "grasp",
+  "title": "Grasp",
+  "description": "Grasp's hosted MCP server for private-market deal research. It lets AI tools and agents create, import, compose and query tables of companies, buyers and transactions, add research columns, read table rows, and check or cancel background jobs. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/grasp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

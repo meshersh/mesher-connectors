@@ -1,0 +1,17 @@
+{
+  "url": "https://getunblocked.com/api/mcpsse",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "unblocked",
+  "title": "Unblocked",
+  "description": "Unblocked's hosted MCP server provides context for coding agents, reasoning across code, conversations, issues, docs, product and production systems. It has two tools, context_research and context_get_urls, so agents can learn why code was written as it was. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/unblocked/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

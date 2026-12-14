@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.robinpowered.com/mcp",
+  "group": "productivity",
+  "category": "calendar",
+  "name": "robin-workplace",
+  "title": "Robin (Workplace)",
+  "description": "Robin is a workplace platform for managing desks, rooms and hybrid office schedules. Its hosted MCP server lets AI tools and agents check desk availability, book desks, end or cancel reservations, assign people, and create allocations and stack plans for planning office use. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/calendar/robin-workplace/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

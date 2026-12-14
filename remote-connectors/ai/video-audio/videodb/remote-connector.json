@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.videodb.io/mcp",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "videodb",
+  "title": "VideoDB",
+  "description": "VideoDB's hosted MCP server lets AI tools and agents understand and edit videos. They can ask questions of videos and collections, find moments by what is said or shown, add subtitles, compile clips and connect real-time streams. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/videodb/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

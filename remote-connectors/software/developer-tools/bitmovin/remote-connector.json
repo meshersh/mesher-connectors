@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.bitmovin.com/",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "bitmovin",
+  "title": "Bitmovin",
+  "description": "Bitmovin's hosted MCP server for its video platform. It lets AI tools and agents analyze observability data and impressions, manage encoding jobs, search Bitmovin documentation and SDK examples, review ad performance, run Stream Lab tests and manage support tickets. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/bitmovin/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://www.merchkit.com/api/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "merchkit",
+  "title": "Merchkit",
+  "description": "Merchkit is an AI-native product catalog (PIM) for agentic commerce. Its hosted MCP server lets AI tools search and inspect the catalog, find data gaps, create and enrich entities and attributes, check completeness, and manage grid views. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/merchkit/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

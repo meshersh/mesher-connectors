@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mdn.mozilla.net/",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "mdn",
+  "title": "MDN",
+  "description": "MDN's hosted MCP server for web platform documentation. AI tools and agents can search MDN, retrieve docs and get browser compatibility data. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/mdn/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

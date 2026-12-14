@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.transform.unstructured.io/",
+  "group": "productivity",
+  "category": "documents",
+  "name": "unstructured-transform",
+  "title": "Unstructured Transform",
+  "description": "Unstructured Transform converts documents such as PDF, Word, PowerPoint, Excel, HTML, email and scanned images into Markdown, element-level JSON, HTML or plain text. The hosted MCP server lets AI tools and agents upload files, start transform or extraction jobs, suggest an extraction schema, check job status and get results. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/unstructured-transform/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

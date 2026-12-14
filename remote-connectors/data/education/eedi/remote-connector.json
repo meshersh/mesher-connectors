@@ -1,0 +1,17 @@
+{
+  "url": "https://teacher-tools.eedi.ai/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "eedi",
+  "title": "Eedi",
+  "description": "Eedi provides Diagnostic Questions in maths that reveal student thinking and misconceptions. The hosted MCP server gives AI tools and agents two tools, search_questions and get_questions, to find questions aligned to topics and standards and retrieve them to build quizzes. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/eedi/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

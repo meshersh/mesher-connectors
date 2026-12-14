@@ -1,0 +1,17 @@
+{
+  "url": "https://www.texttoquant.com/api/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "text-to-quant",
+  "title": "TEXT TO QUANT",
+  "description": "TextToQuant's hosted MCP server lets AI tools and agents turn a plain-English trading idea into a backtest on market data. It parses strategies into exact rules, runs backtests and returns graded reports with honesty flags such as zero fees, missing stops and thin sample. Its 77 tools also compare backtests and manage scan alerts. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/text-to-quant/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://projects.zohomcp.jp/mcp/message",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "zoho-projects-jp",
+  "title": "Zoho Projects, Japan (.jp)",
+  "description": "Zoho Projects is Zoho's project management software. Its hosted MCP server lets AI tools and agents work with projects, tasks, milestones and timesheets, retrieve project data and track progress, through tools to list, inspect and execute Zoho Projects actions. This server serves the Japan (.jp) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/zoho-projects-jp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

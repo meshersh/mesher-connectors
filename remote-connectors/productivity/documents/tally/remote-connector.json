@@ -1,0 +1,17 @@
+{
+  "url": "https://api.tally.so/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "tally",
+  "title": "Tally",
+  "description": "Tally's hosted MCP server lets AI tools create Tally forms from plain-English descriptions. Agents can create forms and blocks, apply logic, configure blocks, extract brand styling, and fetch submissions and insights. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/tally/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

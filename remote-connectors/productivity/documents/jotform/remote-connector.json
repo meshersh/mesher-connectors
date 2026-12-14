@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.jotform.com/mcp-app",
+  "group": "productivity",
+  "category": "documents",
+  "name": "jotform",
+  "title": "Jotform",
+  "description": "Jotform's hosted MCP server lets AI tools create, edit and analyze forms in Jotform. Agents can generate forms, surveys and quizzes, clone and update forms, upload files, and review submissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/jotform/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.upwork.com/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "upwork",
+  "title": "Upwork",
+  "description": "Upwork's hosted MCP server lets AI tools work with Upwork as a client or a freelancer. Agents can find freelancers and jobs, post jobs, manage and end contracts, submit proposals and track jobs, with hiring, contracts and payments staying on Upwork. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/upwork/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

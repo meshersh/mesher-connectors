@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.lawve.ai/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "lawve-ai",
+  "title": "Lawve AI",
+  "description": "Lawve AI is a library of legal skills written by practicing lawyers, in-house counsel and legal technologists, covering workflows such as contract review, NDA analysis, GDPR compliance and drafting. Its hosted MCP server lets AI tools and agents search the catalog and get a skill's manifest. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/lawve-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

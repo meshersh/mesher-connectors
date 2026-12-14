@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.angellist.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "angellist",
+  "title": "AngelList",
+  "description": "AngelList's hosted MCP server for fund managers. It lets AI tools and agents query capital accounts, capital calls, distributions, closes, companies, rolling funds, financial statements and documents across a fund's vehicles, and download the underlying documents. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/angellist/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

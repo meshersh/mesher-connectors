@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.eulerapp.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "euler",
+  "title": "EULER",
+  "description": "EULER's hosted MCP server for partner program management. AI tools and agents can manage partner directory entries and profiles, submit and resolve referrals, send outbound referrals and work with deals, commissions and partner data through 50 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/euler/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

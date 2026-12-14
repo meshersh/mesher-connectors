@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.getsearchablepdf.com/mcp",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "getsearchablepdf",
+  "title": "GetSearchablePDF",
+  "description": "Superdocs' GetSearchablePDF hosted MCP server. It lets AI tools and agents convert scanned PDFs and images into searchable PDFs with a text layer, check conversion status and remaining pages, and redo a file with OCR. The vendor states files are deleted after 60 minutes. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/getsearchablepdf/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

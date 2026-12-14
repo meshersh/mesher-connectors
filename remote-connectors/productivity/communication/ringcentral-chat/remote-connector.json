@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.labs.ringcentral.com/ringex/v1.1.0/team-chat",
+  "group": "productivity",
+  "category": "communication",
+  "name": "ringcentral-chat",
+  "title": "RingCentral Chat",
+  "description": "RingCentral Chat is a hosted MCP server, in beta, for RingCentral Team Chat. Its nine tools let AI tools and agents find people, read team chat, draft and send posts and replies, and manage teams, chat items, adaptive cards and incoming webhooks. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/ringcentral-chat/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

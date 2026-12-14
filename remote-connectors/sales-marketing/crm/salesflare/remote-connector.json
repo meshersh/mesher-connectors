@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.salesflare.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "salesflare",
+  "title": "Salesflare",
+  "description": "Salesflare's hosted MCP server for its CRM. It lets AI tools and agents look up accounts, contacts, opportunities, tasks, notes, meetings and pipelines, summarize relationship history, and create or update CRM records. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/salesflare/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

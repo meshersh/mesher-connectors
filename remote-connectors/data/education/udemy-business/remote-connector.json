@@ -1,0 +1,17 @@
+{
+  "url": "https://api.udemy.com/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "udemy-business",
+  "title": "Udemy Business",
+  "description": "Udemy Business's hosted MCP server for workplace learning. It lets AI tools and agents search courses, learning paths, lectures and labs, and fetch a course curriculum, for personalized skill-building recommendations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/udemy-business/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

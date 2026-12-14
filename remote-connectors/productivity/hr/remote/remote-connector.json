@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.remote.com/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "remote",
+  "title": "Remote",
+  "description": "Remote's hosted MCP server for global employment infrastructure. AI tools and agents can query workforce data including contracts, payroll calendars, payslips, time off, bank accounts and personal information through 51 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/remote/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

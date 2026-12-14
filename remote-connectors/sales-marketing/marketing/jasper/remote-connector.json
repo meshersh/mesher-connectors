@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.jasper.ai/",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "jasper",
+  "title": "Jasper",
+  "description": "Jasper's hosted MCP server for on-brand content. It lets AI tools and agents generate content using brand voices, audiences, style guides and a knowledge base, run Jasper agents, upload attachments, and read GEO analyses, runs, recommendations and trends. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/jasper/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://www.shutterstock.com/cciq/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "shutterstock",
+  "title": "Shutterstock",
+  "description": "Shutterstock's hosted MCP server lets AI tools and agents search Shutterstock for images, videos, music and sound effects, and download them for a project. It exposes a single search tool. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/shutterstock/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

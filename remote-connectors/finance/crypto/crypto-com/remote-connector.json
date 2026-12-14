@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.crypto.com/market-data/mcp",
+  "group": "finance",
+  "category": "crypto",
+  "name": "crypto-com",
+  "title": "Crypto.com",
+  "description": "Crypto.com's hosted MCP server gives AI tools and agents real-time market data for cryptocurrency tokens. It offers price quotes, tickers, trades, order books, index and mark prices, instruments, conversions and candlestick charts. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/crypto-com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

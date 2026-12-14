@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.krisp.ai/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "krisp",
+  "title": "Krisp",
+  "description": "Krisp's hosted MCP server lets AI tools and agents use meeting history from Krisp. They can search meetings, list upcoming meetings, action items and activities, and retrieve documents with transcripts and notes. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/krisp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

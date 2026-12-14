@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.vylo.one/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "vylo",
+  "title": "Vylo",
+  "description": "Vylo records meetings and writes notes in English across 18+ Indian languages. The hosted MCP server is read-only: it lets AI tools and agents list calls and folders, read meeting summaries and transcripts, and list commitments and team members, to answer what was said and agreed. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/vylo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

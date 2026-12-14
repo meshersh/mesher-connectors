@@ -1,0 +1,17 @@
+{
+  "url": "https://my.jumpapp.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "jump",
+  "title": "Jump",
+  "description": "Jump's hosted MCP server for financial advisors, with read-only access. AI tools and agents can list and search meetings, get meeting content and summaries, search contacts and participants, and run semantic search over documents and meetings. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/jump/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

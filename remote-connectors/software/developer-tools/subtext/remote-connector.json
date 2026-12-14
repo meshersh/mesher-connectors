@@ -1,0 +1,17 @@
+{
+  "url": "https://api.fullstory.com/mcp/subtext",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "subtext",
+  "title": "Subtext",
+  "description": "Subtext, from Fullstory, is session replay built for agents. Its hosted MCP server lets AI tools open production sessions from a link and investigate them through DOM, screenshots, console and network data, list sessions for review, and manage privacy rules. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/subtext/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.clearstreet.io/v1/studio/toolsets/public-api-read",
+  "group": "finance",
+  "category": "finance",
+  "name": "clear-street-studio",
+  "title": "Clear Street Studio",
+  "description": "Clear Street Studio is a brokerage and portfolio platform. Its hosted MCP server lets AI tools view holdings and P&L, positions, orders, trades and account activity, look up digital asset orders, and run Reg T margin simulations across Clear Street accounts. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/clear-street-studio/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

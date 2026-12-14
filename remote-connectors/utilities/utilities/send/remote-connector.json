@@ -1,0 +1,17 @@
+{
+  "url": "https://www.send.co/mcp",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "send",
+  "title": "Send",
+  "description": "Send's hosted MCP server for publishing HTML. AI tools and agents can create and edit documents, with Send publishing the HTML as a shareable link, for docs, slides, proposals, visuals and diagrams. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/send/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

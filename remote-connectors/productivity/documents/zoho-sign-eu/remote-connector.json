@@ -1,0 +1,17 @@
+{
+  "url": "https://sign.zohomcp.eu/mcp/message",
+  "group": "productivity",
+  "category": "documents",
+  "name": "zoho-sign-eu",
+  "title": "Zoho Sign, Europe Region (.eu)",
+  "description": "Zoho Sign is Zoho's electronic signature service. Its hosted MCP server lets AI tools and agents create, send, track and manage signature requests, documents and templates, and monitor document status, through tools to list, inspect and execute Zoho Sign actions. This server serves the Europe Region (.eu) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/zoho-sign-eu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

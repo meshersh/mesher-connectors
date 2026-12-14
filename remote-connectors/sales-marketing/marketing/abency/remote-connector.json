@@ -1,0 +1,17 @@
+{
+  "url": "https://app.abency.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "abency",
+  "title": "Abency",
+  "description": "Abency is a platform for marketing agencies to manage multiple client brands. Its hosted MCP server lets AI tools and agents create, schedule and delete social media posts (Facebook, Instagram, LinkedIn, TikTok, YouTube), run keyword research and SEO tracking, query Google Search Console, and analyze Google Ads and Meta Ads. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/abency/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

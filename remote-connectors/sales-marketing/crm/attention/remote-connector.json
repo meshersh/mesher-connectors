@@ -1,0 +1,17 @@
+{
+  "url": "https://api.attention.tech/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "attention",
+  "title": "Attention",
+  "description": "Attention's hosted MCP server lets AI tools and agents work with sales conversations captured by Attention. They can search calls, get call details, review scorecards and teams, ask questions of conversation data and create shareable snippets. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/attention/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

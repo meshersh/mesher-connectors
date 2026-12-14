@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.pga.com/mcp",
+  "group": "travel",
+  "category": "entertainment",
+  "name": "pga-play-golf",
+  "title": "PGA – Play Golf",
+  "description": "PGA of America offers golf coaching from PGA Golf Professionals. Its hosted MCP server lets AI tools search golf coaches and programs matched to goals, skill level, location and schedule, check coach availability, and book a golf lesson. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/entertainment/pga-play-golf/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

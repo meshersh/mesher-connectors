@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.anrok.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "anrok",
+  "title": "Anrok",
+  "description": "Anrok's hosted MCP server for sales tax data. It lets AI tools and agents read transactions, filings, nexus status, customers, exemption certificates and product mappings, and create transactions, customers, certificates and products, and estimate transaction tax. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/anrok/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

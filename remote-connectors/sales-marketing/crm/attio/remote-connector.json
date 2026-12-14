@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.attio.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "attio",
+  "title": "Attio",
+  "description": "Attio's hosted MCP server lets AI tools search, manage and update an Attio CRM. Agents can look up contacts and companies, create records, notes and tasks, read email content and call recordings, and filter the pipeline. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/attio/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

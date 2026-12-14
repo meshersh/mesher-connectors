@@ -1,0 +1,17 @@
+{
+  "url": "https://legistry.de/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "legistry",
+  "title": "Legistry",
+  "description": "Legistry handles company formation, bookkeeping and taxes for GmbH and UG companies in Germany. Its hosted MCP server lets AI tools view accounts, postings and bank data, create contracts and resolutions, check domain availability, and prepare filings, for the companies the user can access. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/legistry/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://genai-prod-ext.dominos.co.in/order-mcp/mcp",
+  "group": "commerce",
+  "category": "local-business",
+  "name": "domino-s-india",
+  "title": "Domino's India",
+  "description": "Domino's India ordering lets customers browse the menu, customise a meal, find offers and order. The hosted MCP server (India only) gives AI tools and agents tools for the menu, promotions, loyalty menu, recommendations, recent orders for reorder, saved addresses and wallet balance. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/local-business/domino-s-india/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

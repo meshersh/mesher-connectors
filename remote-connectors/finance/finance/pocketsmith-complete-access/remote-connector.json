@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.pocketsmith.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "pocketsmith-complete-access",
+  "title": "PocketSmith Complete Access",
+  "description": "PocketSmith's hosted MCP server gives AI tools and agents access to live PocketSmith personal finance data through about 66 tools. They can search and categorise transactions, manage accounts, categories and rules, track budgets, analyse spending and forecast cash flow and net worth. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/pocketsmith-complete-access/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.valuecase.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "valuecase-app",
+  "title": "Valuecase App",
+  "description": "Valuecase's hosted MCP server for digital sales rooms and customer onboarding portals. It lets AI tools and agents create spaces from templates, add pages, blocks and content, add stakeholders, post comments, archive spaces and review progress, through 35 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/valuecase-app/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

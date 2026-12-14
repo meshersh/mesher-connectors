@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.agent.eu.dagster.cloud/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "dagster-mcp-eu",
+  "title": "Dagster+ MCP (EU region)",
+  "description": "Dagster+ is a data orchestration platform. Its hosted MCP server lets AI tools and agents read run logs and Insights, trace failures, get assets, materialize assets, launch or rerun work, create issues, and create, update and delete alert policies. This server serves the EU region option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/dagster-mcp-eu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

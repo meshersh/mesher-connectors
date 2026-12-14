@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.terminal49.com/",
+  "group": "travel",
+  "category": "travel",
+  "name": "terminal49",
+  "title": "Terminal49",
+  "description": "Terminal49's hosted MCP server for ocean freight tracking. It lets AI tools and agents search and list containers and shipments, inspect routes and transport events, check supported shipping lines and create new tracking requests. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/travel/terminal49/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

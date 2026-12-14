@@ -1,0 +1,17 @@
+{
+  "url": "https://app.flourish.studio/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "flourish",
+  "title": "Flourish",
+  "description": "Flourish's hosted MCP server for data visualization. AI tools and agents can list templates and visualisations, create and duplicate visualisations in a Flourish account, and update their data, data bindings and settings. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/flourish/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

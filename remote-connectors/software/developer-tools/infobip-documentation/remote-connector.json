@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.infobip.com/search",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "infobip-documentation",
+  "title": "Infobip Documentation",
+  "description": "Infobip's hosted MCP server for its documentation. It lets AI tools and agents search and browse Infobip product documentation, API guides, setup instructions and release notes to answer product and implementation questions. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/infobip-documentation/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

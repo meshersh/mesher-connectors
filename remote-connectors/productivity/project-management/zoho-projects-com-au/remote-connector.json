@@ -1,0 +1,17 @@
+{
+  "url": "https://projects.zohomcp.com.au/mcp/message",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "zoho-projects-com-au",
+  "title": "Zoho Projects, Australia Region (.com.au)",
+  "description": "Zoho Projects is Zoho's project management software. Its hosted MCP server lets AI tools and agents work with projects, tasks, milestones and timesheets, retrieve project data and track progress, through tools to list, inspect and execute Zoho Projects actions. This server serves the Australia Region (.com.au) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/zoho-projects-com-au/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

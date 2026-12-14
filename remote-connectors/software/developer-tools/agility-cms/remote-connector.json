@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.agilitycms.com/api/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "agility-cms",
+  "title": "Agility CMS",
+  "description": "Agility CMS is a headless content management system. The hosted MCP server exposes 27 tools that let AI tools and agents discover instances, locales, containers and component models, create, update and delete content items and pages, publish updates, and manage media across multiple Agility CMS instances. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/agility-cms/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

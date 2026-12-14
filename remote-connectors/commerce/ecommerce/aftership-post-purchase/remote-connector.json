@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.aftership.com/post-purchase",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "aftership-post-purchase",
+  "title": "AfterShip Post-Purchase",
+  "description": "AfterShip Post-Purchase handles shipment tracking and returns. Its hosted MCP server lets AI tools and agents search shipments and tracking timelines, spot exceptions, look up orders, and review, approve and comment on returns, including return allowlists and blocklists. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/aftership-post-purchase/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

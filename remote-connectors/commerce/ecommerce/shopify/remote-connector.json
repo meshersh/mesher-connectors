@@ -1,0 +1,17 @@
+{
+  "url": "https://setup.shopify.com/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "shopify",
+  "title": "Shopify",
+  "description": "Shopify's hosted MCP server lets AI tools and agents build and manage a Shopify store. Tools cover searching and creating products, managing inventory levels, creating discount codes, adding to collections, and reviewing orders, customers and shop information. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/shopify/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.sumble.com",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "sumble",
+  "title": "Sumble",
+  "description": "Sumble's hosted MCP server for account research. AI tools and agents can look up the technologies an organization uses, find and enrich organizations and contacts, search hiring signals, and create and manage organization and contact lists. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/sumble/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://www.jetpost.com/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "jetpost",
+  "title": "Jetpost",
+  "description": "Jetpost's hosted MCP server lets AI tools and agents use Jetpost, a shared inbox for people and their AI, to send messages, notes and docs to teammates, email anyone, and share memory and context across AI tools. Its 42 tools include creating notes and workspaces, adding comments, and managing applets and invitations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/jetpost/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

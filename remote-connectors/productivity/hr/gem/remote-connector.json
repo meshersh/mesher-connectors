@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.gem.com/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "gem",
+  "title": "Gem",
+  "description": "Gem's hosted MCP server for recruiting. AI tools and agents can query hiring analytics, get applications, jobs and openings, manage projects, sequences and enrollments, add notes to people and take bulk actions through 32 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/gem/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

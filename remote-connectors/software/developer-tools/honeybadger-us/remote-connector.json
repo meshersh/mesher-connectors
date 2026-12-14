@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.honeybadger.io/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "honeybadger-us",
+  "title": "Honeybadger (US)",
+  "description": "Honeybadger is an error and application monitoring service. Its hosted MCP server lets AI tools and agents search errors, inspect stack traces, identify affected users, query logs and events with BadgerQL, and create and manage dashboards, alarms, check-ins, projects and sites, with read-only or read/write access. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/honeybadger-us/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

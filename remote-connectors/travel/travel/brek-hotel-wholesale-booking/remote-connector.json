@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.brek.com/mcp",
+  "group": "travel",
+  "category": "travel",
+  "name": "brek-hotel-wholesale-booking",
+  "title": "Brek - Hotel Wholesale Booking",
+  "description": "Brek's hosted MCP server for hotel wholesale booking. It lets AI tools and agents search accommodations, compare public and private wholesale rates, inspect property details and room offers, and review breakfast, refundability and cancellation terms. Payment and booking are completed on brek.com. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/travel/brek-hotel-wholesale-booking/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

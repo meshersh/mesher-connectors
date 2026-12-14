@@ -1,0 +1,17 @@
+{
+  "url": "https://api.ample.computer/mcp",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "ample-computer",
+  "title": "Ample Computer",
+  "description": "Ample Computer's hosted MCP server lets AI tools and agents deploy websites, web apps and APIs and publish them online with a live URL. Its 51 tools manage apps and add buckets for file storage, databases and servers, for apps written in languages such as Node.js, Python, Go, Ruby, PHP, Java and .NET. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/ample-computer/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

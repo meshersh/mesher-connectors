@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.spinach.ai/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "spinach-ai",
+  "title": "Spinach AI",
+  "description": "Spinach AI's hosted MCP server gives AI tools and agents access to a user's Spinach AI meeting history. Its three tools (TestConnection, Search and Fetch) retrieve summaries, key decisions and action items from team meetings, for use in follow-up emails, project updates and documents. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/spinach-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

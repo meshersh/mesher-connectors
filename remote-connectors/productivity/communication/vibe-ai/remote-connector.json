@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.vibe.us/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "vibe-ai",
+  "title": "Vibe AI",
+  "description": "Vibe AI's hosted MCP server for meeting records captured with Vibe Bot, Vibe Dot or the Vibe AI app. It lets AI tools and agents list and search meetings and transcripts, get summaries, outlines and action items, and look up memos. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/vibe-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

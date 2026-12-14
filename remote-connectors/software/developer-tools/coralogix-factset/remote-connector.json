@@ -1,0 +1,17 @@
+{
+  "url": "https://api.factset.coralogix.com/mgmt/api/v1/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "coralogix-factset",
+  "title": "Coralogix (FactSet)",
+  "description": "Coralogix's hosted MCP server lets AI tools and agents explore and debug Coralogix observability data. They can query logs, metrics and traces, read DataPrime docs and schemas, and inspect incidents and alert event details. This server serves the FactSet option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/coralogix-factset/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

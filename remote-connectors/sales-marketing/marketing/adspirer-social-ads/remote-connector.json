@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.adspirer.com/social-ads",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "adspirer-social-ads",
+  "title": "Adspirer Social Ads",
+  "description": "Adspirer Social Ads is a hosted MCP server for paid social on Meta Ads (Facebook and Instagram) and TikTok Ads. Agents can research competitor ads, read campaign performance, and plan and launch campaigns as paused, with campaign read and write access. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/adspirer-social-ads/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

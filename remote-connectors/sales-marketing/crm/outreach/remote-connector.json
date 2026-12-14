@@ -1,0 +1,17 @@
+{
+  "url": "https://api.outreach.io/mcp/",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "outreach",
+  "title": "Outreach",
+  "description": "Outreach's hosted MCP server brings the Outreach AI revenue platform into AI tools and agents. It offers 15 tools for searching and fetching prospects, accounts, sequences, emails and Kaia meetings, so sales teams can combine revenue data with other systems. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/outreach/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

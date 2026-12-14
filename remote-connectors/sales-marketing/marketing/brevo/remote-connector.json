@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.brevo.com/v1/anthropic/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "brevo",
+  "title": "Brevo",
+  "description": "Brevo's hosted MCP server lets AI tools analyze email campaign performance and A/B test results and look up contacts, lists, attributes and segments. Agents can also generate HTML email templates and draft email and SMS campaigns saved to the Brevo account. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/brevo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

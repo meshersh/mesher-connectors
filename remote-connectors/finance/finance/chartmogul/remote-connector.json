@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.chartmogul.com/",
+  "group": "finance",
+  "category": "finance",
+  "name": "chartmogul",
+  "title": "ChartMogul",
+  "description": "ChartMogul's hosted MCP server for subscription analytics and customer data. AI tools and agents can analyze MRR, ARR, ARPA, LTV, churn, retention, cohorts, benchmarks, cash flow and customer activity through 76 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/chartmogul/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

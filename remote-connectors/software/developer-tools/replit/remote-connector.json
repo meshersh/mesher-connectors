@@ -1,0 +1,17 @@
+{
+  "url": "https://replit-mcp.com/anthropic/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "replit",
+  "title": "Replit",
+  "description": "Replit's hosted MCP server lets AI tools create, update and manage full-stack web and mobile apps using Replit Agent. Agents can create an app from a prompt, find an app by name, update it with a prompt and ask questions about it. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/replit/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

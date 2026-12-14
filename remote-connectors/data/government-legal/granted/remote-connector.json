@@ -1,0 +1,17 @@
+{
+  "url": "https://grantedai.com/api/mcp/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "granted",
+  "title": "Granted",
+  "description": "Granted's hosted MCP server for grant research. AI tools and agents can search federal, state and private foundation grant opportunities, get grant details, search funders and funder profiles, and look up past winners. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/granted/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

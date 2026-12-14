@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.coupler.io/mcp/",
+  "group": "software",
+  "category": "databases",
+  "name": "coupler-io",
+  "title": "Coupler.io",
+  "description": "Coupler.io's hosted MCP server lets AI tools and agents query business data from Coupler.io data flows, which pull marketing, sales and finance data from hundreds of sources such as Google Ads, Facebook, HubSpot and Salesforce. Its four tools are get-data, get-schema, list-dataflows and get-dataflow. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/coupler-io/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

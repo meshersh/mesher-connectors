@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.quartr.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "quartr",
+  "title": "Quartr",
+  "description": "Quartr's hosted MCP server gives AI tools and agents data on public companies across 65+ markets. They can search companies and events and retrieve live and historical earnings calls, transcripts with speaker identification, slide presentations, filings and reports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/quartr/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

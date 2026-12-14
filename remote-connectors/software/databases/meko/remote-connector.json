@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mekodata.ai/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "meko",
+  "title": "Meko",
+  "description": "YugabyteDB's Meko hosted MCP server, a data-persistence platform for shared agent context. It lets AI tools and agents store and retrieve conversations, artifacts, datapacks and searchable memory, so context is shared across agents and sessions without writing SQL. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/meko/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

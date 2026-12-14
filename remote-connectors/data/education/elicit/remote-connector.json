@@ -1,0 +1,17 @@
+{
+  "url": "https://elicit.com/api/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "elicit",
+  "title": "Elicit",
+  "description": "Elicit's hosted MCP server lets AI agents search a corpus of over 125 million academic papers. Agents can search papers and clinical trials, and create and retrieve structured reports that extract and synthesize data across papers. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/elicit/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

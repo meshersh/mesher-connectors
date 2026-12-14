@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.onchaindiligence.com/public/mcp",
+  "group": "finance",
+  "category": "payments",
+  "name": "onchaindiligence",
+  "title": "OnChainDiligence",
+  "description": "OnChainDiligence is evidence and reconciliation infrastructure for autonomous-agent payments. It does not custody funds or execute payments. Its hosted MCP server lets AI tools inspect a proposed payment against supplied policy, get signed receipts, and verify receipt evidence. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/onchaindiligence/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

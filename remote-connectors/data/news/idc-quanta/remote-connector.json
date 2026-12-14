@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.idc.com/mcp",
+  "group": "data",
+  "category": "news",
+  "name": "idc-quanta",
+  "title": "IDC Quanta",
+  "description": "IDC Quanta provides IDC's technology research library and data. Its hosted MCP server lets AI tools and agents search and download IDC documents, look up entities, and list and query datasets, with figures cited to the source. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/news/idc-quanta/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

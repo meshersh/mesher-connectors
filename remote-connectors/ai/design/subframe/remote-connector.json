@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.subframe.com/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "subframe",
+  "title": "Subframe",
+  "description": "Subframe's hosted MCP server for its HTML and CSS UI design tool. AI tools and agents can create projects, pages and components, add fonts, icons and images, and edit and delete canvases and design documents to design web and mobile screens. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/subframe/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

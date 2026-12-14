@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.workos.com/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "workos",
+  "title": "WorkOS",
+  "description": "WorkOS's hosted MCP server lets AI tools and agents manage a WorkOS workspace using the same API as the WorkOS Dashboard. Four tools (whoami, query, mutate and list_operations) cover 300+ operations, such as looking up organizations, auditing memberships, checking SSO connections, inspecting Directory Sync (SCIM) and reviewing roles and permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/workos/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

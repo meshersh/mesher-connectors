@@ -1,0 +1,17 @@
+{
+  "url": "https://api.advisorworld.com/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "advisorworld-reference-data",
+  "title": "AdvisorWorld Reference Data",
+  "description": "AdvisorWorld Reference Data provides sourced U.S. state income, estate and inheritance tax reference data with field-level citations. Its hosted MCP server lets AI tools get state tax profiles, compare states, estimate state income tax, and inspect dataset versions and coverage. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/advisorworld-reference-data/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

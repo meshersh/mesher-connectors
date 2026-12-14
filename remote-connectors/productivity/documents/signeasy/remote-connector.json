@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.signeasy.com/mcp/sse",
+  "group": "productivity",
+  "category": "documents",
+  "name": "signeasy",
+  "title": "Signeasy",
+  "description": "Signeasy is an electronic signature and contract workflow product. The hosted MCP server lets AI tools and agents check contract status, recent activity and signer progress, count and aggregate contracts, see which need action or are pending, and create or cancel signature requests. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/signeasy/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

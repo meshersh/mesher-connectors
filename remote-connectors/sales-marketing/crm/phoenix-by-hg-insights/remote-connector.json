@@ -1,0 +1,17 @@
+{
+  "url": "https://phoenix.hginsights.com/api/ai/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "phoenix-by-hg-insights",
+  "title": "Phoenix by HG Insights",
+  "description": "HG Insights' Phoenix hosted MCP server for B2B data. It lets AI tools and agents search companies and query technographic and firmographic profiles, intent, spend, cloud spend, contracts and operating signals for account research and market sizing. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/phoenix-by-hg-insights/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

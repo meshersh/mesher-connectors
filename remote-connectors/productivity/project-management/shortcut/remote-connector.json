@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.shortcut.com/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "shortcut",
+  "title": "Shortcut",
+  "description": "Shortcut's hosted MCP server lets AI tools and agents manage stories, epics, iterations, objectives and docs in Shortcut. They can create and update stories, epics, comments, labels and docs, plan iterations and search the workspace. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/shortcut/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

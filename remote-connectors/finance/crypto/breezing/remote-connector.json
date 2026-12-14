@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.breezing.io/mcp",
+  "group": "finance",
+  "category": "crypto",
+  "name": "breezing",
+  "title": "Breezing",
+  "description": "Breezing is crypto accounting software that imports transactions from more than 70 blockchains and exchanges, computes cost basis and gain or loss, and books journals to Xero, QuickBooks Online and Bexio. The hosted MCP server exposes its Public API so AI tools and agents can list companies, wallets, transactions, assets and balances and work on active issues. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/breezing/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

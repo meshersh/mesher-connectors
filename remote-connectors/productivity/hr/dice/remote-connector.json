@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.dice.com/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "dice",
+  "title": "Dice",
+  "description": "Dice's hosted MCP server lets AI tools and agents search active tech jobs on Dice with natural-language queries, refining criteria conversationally across tech disciplines. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/dice/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

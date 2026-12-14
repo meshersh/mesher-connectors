@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.omnisend.com/v2/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "omnisend-mcp",
+  "title": "Omnisend MCP",
+  "description": "Omnisend's hosted MCP server lets AI tools and agents build and analyze marketing in Omnisend. They can create, update, search and query campaigns, automations and segments, and explore data. Drafts can be reviewed and edited, and sending or activating is left to the user. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/omnisend-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

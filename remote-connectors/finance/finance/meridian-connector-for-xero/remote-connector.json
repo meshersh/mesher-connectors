@@ -1,0 +1,17 @@
+{
+  "url": "https://xero-connector.meridian.pilot.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "meridian-connector-for-xero",
+  "title": "Meridian Connector for Xero",
+  "description": "Meridian for Xero (by Pilot) is a hosted MCP server that lets AI tools and agents delegate client accounting work in Xero to Meridian Starter, using reusable checklists and client-specific context across authorized Xero clients. Its 75 tools include creating contacts, accounts and bank transactions, approving invoices and credit notes, and allocating credit notes. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/meridian-connector-for-xero/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp-server.wetransfer.com/mcp",
+  "group": "productivity",
+  "category": "cloud-storage",
+  "name": "wetransfer",
+  "title": "WeTransfer",
+  "description": "WeTransfer's hosted MCP server for sending files. It lets AI tools and agents upload one or many files to WeTransfer and return a shareable download link, or email the transfer to recipients with an optional title and message. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/cloud-storage/wetransfer/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

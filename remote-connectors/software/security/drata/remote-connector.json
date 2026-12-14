@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.drata.com/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "drata",
+  "title": "Drata",
+  "description": "Drata's hosted MCP server lets AI tools and agents automate governance, risk and compliance work inside Drata. Its 36 tools create, update and delete controls, evidence, risks and vendors, covering the lifecycle of controls, policies, risks, evidence, frameworks, vendors, personnel and devices. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/drata/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

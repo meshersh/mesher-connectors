@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.splice.com/mcp",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "splice",
+  "title": "Splice",
+  "description": "Splice's hosted MCP server gives AI tools and agents discovery tools over Splice's catalog of royalty-free samples. Its five tools find sounds from a natural-language description (beta), create and share stacks of complementary sounds, build a stack from a prompt and download assets. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/splice/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

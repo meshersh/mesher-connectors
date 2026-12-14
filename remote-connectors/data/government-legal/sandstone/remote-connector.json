@@ -1,0 +1,17 @@
+{
+  "url": "https://api.sandstone.com/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "sandstone",
+  "title": "Sandstone",
+  "description": "Sandstone is a system for legal departments that connects requests, documents, companies and people tied to legal work. Its hosted MCP server lets AI tools search, introspect and execute operations to find and manage legal requests. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/sandstone/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

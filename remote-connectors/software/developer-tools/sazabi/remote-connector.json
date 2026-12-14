@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.sazabi.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "sazabi",
+  "title": "Sazabi",
+  "description": "Sazabi is an AI-native observability and security platform that ingests logs and traces. Its hosted MCP server lets AI tools search and query production logs, investigate reliability and security issues, and find root causes. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/sazabi/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.restream.io/mcp",
+  "group": "social-media",
+  "category": "social-media",
+  "name": "restream",
+  "title": "Restream",
+  "description": "Restream's hosted MCP server for live streaming. AI tools and agents can create and edit events, manage event destinations across 30+ platforms, make clips from recordings or video URLs and download them, and read viewer chat messages and analytics. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/social-media/social-media/restream/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

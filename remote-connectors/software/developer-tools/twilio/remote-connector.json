@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.twilio.com/docs",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "twilio",
+  "title": "Twilio",
+  "description": "Twilio's hosted MCP server lets AI tools and agents search Twilio's API specifications across more than 1,800 endpoints. Its search and retrieve tools return endpoint details and code patterns for voice, email, SMS and RCS, identity, customer data, contact center and conversational AI. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/twilio/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

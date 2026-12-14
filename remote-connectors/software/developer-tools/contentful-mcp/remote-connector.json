@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.contentful.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "contentful-mcp",
+  "title": "Contentful MCP",
+  "description": "Contentful's hosted MCP server makes Contentful spaces available to AI agents for content management. Its 70 tools create, archive and edit entries, assets and content types, and manage concepts and AI actions. Space admins control which tools are enabled, for example read-only access. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/contentful-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

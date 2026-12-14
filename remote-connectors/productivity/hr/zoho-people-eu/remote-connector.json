@@ -1,0 +1,17 @@
+{
+  "url": "https://people.zohomcp.eu/mcp/message",
+  "group": "productivity",
+  "category": "hr",
+  "name": "zoho-people-eu",
+  "title": "Zoho People, Europe Region (.eu)",
+  "description": "Zoho People is Zoho's HR management software. Its hosted MCP server lets AI tools and agents access and manage employee records, attendance, leave, timesheets and other HR data, through tools to list, inspect and execute Zoho People actions. This server serves the Europe Region (.eu) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/zoho-people-eu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

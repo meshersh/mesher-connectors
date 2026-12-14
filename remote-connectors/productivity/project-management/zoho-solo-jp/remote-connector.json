@@ -1,0 +1,17 @@
+{
+  "url": "https://solopreneur.zohomcp.jp/mcp/message",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "zoho-solo-jp",
+  "title": "Zoho Solo, Japan (.jp)",
+  "description": "Zoho Solo is Zoho's business management product for individuals. Its hosted MCP server lets AI tools work with contacts, tasks, events, expenses, invoices, payments and other business data, and create or update records, through tools to list, inspect and execute actions. This server serves the Japan (.jp) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/zoho-solo-jp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

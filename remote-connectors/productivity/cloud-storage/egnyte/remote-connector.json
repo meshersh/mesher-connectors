@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp-server.egnyte.com/mcp",
+  "group": "productivity",
+  "category": "cloud-storage",
+  "name": "egnyte",
+  "title": "Egnyte",
+  "description": "Egnyte's hosted MCP server lets AI agents search, retrieve and analyze content in an Egnyte domain. It wraps Egnyte's public APIs and enforces native permissions, compliance rules and audit logging, with tools for advanced search, asking documents, folders, links and comments. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/cloud-storage/egnyte/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

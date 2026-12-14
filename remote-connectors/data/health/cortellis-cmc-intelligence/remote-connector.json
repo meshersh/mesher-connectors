@@ -1,0 +1,17 @@
+{
+  "url": "https://api.clarivate.com/lifesciences/mcp-cmc/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "cortellis-cmc-intelligence",
+  "title": "Cortellis CMC Intelligence",
+  "description": "Cortellis CMC Intelligence from Clarivate provides curated global regulatory CMC content for small molecule and biologic drug products, before and after approval. Its hosted MCP server lets AI tools ask natural language questions and get referenced answers. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/cortellis-cmc-intelligence/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

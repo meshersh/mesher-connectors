@@ -1,0 +1,17 @@
+{
+  "url": "https://platform.bluefishai.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "bluefish",
+  "title": "Bluefish",
+  "description": "Bluefish is a marketing platform that measures brand visibility, favorability and accuracy in AI answers. The hosted MCP server lets AI tools and agents read AI citations and sources, brand positioning and safety scores and account configuration, to explain changes and build content briefs, campaign recommendations and reports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/bluefish/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

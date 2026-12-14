@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.zocks.io/v1/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "zocks",
+  "title": "Zocks",
+  "description": "Zocks's hosted MCP server for client conversation data used by financial advisors. AI tools and agents can search contacts, list past and upcoming meetings, get transcripts and read AI results from conversation intelligence. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/zocks/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

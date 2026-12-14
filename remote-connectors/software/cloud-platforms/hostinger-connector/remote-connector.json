@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.hostinger.com/",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "hostinger-connector",
+  "title": "Hostinger Connector",
+  "description": "Hostinger's hosted MCP server lets AI tools manage a Hostinger account through 363 tools. Agents can deploy websites and WordPress, configure domains and DNS, control VPS servers, run email marketing campaigns and manage subscriptions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/hostinger-connector/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

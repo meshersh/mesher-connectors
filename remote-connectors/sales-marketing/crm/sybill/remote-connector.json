@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.sybill.ai/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "sybill",
+  "title": "Sybill",
+  "description": "Sybill's hosted MCP server lets AI tools and agents ask about sales conversations, deals and pipeline, grounded in call transcripts, AI-generated summaries, MEDDIC scores and CRM data. Its five tools are ask_sybill, list_conversations, get_conversation, list_deals and get_deal. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/sybill/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

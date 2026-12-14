@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.eu.bronto.io/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "bronto-mcp-eu",
+  "title": "Bronto (mcp.eu.bronto.io)",
+  "description": "Bronto is an observability data platform for log and telemetry search. The hosted MCP server lets AI tools and agents find datasets, inspect schemas and field values, search raw events or aggregate them into trends and percentiles, and create monitors, saved searches and Investigation Reports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/bronto-mcp-eu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

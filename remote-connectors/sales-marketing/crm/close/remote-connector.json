@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.close.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "close",
+  "title": "Close",
+  "description": "Close's hosted MCP server lets AI tools and agents work with Close CRM data. They can read leads, contacts, opportunities, activities, email templates and smart views within the user's Close permissions, and optionally write data such as creating a lead. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/close/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.drugbank.com/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "drugbank",
+  "title": "DrugBank",
+  "description": "DrugBank's Biopharma OS is a knowledge graph linking scientific and commercial data on drugs, targets and pipelines. The hosted MCP server lets AI tools and agents explore the schema, run queries, load DrugBank skills and manage projects for drug, target and pipeline evaluation. An active Biopharma OS account is required. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/drugbank/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

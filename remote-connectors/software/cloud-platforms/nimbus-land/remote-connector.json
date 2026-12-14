@@ -1,0 +1,17 @@
+{
+  "url": "https://nimbusland.ca/mcp",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "nimbus-land",
+  "title": "Nimbus Land",
+  "description": "Nimbus Land's hosted MCP server for app hosting on servers in Canada. It lets AI tools and agents deploy apps and projects, connect repositories, add SQLite databases and volumes, check app health and analytics, read logs and build logs, set environment variables and rebuild. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/nimbus-land/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

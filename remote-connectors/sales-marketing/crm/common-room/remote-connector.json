@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.commonroom.io/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "common-room",
+  "title": "Common Room",
+  "description": "Common Room's hosted MCP server for buyer intelligence. AI tools and agents can research accounts and contacts, surface buying signals, build prospect lists and segments, create and update objects, get message drafts, enroll contacts in sequences and push contacts to destinations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/common-room/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

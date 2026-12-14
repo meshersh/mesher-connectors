@@ -1,0 +1,17 @@
+{
+  "url": "https://agenttools.wolfram.com/mcp",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "wolfram",
+  "title": "Wolfram",
+  "description": "Wolfram's hosted MCP server gives AI tools and agents access to Wolfram Language and Wolfram|Alpha for precise computation and curated knowledge. Its three tools are WolframContext, WolframLanguageEvaluator and WolframAlpha. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/wolfram/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

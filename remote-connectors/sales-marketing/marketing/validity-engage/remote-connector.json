@@ -1,0 +1,17 @@
+{
+  "url": "https://engage-api.vfe-prod.validityhq.net/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "validity-engage",
+  "title": "Validity Engage",
+  "description": "Validity Engage is an email marketing intelligence product. The hosted MCP server lets AI tools and agents retrieve inbox placement, deliverability and competitor intelligence data, weekly trends, suggestions and email previews. It is read-only and does not currently support Pre-send QA. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/validity-engage/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

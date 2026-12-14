@@ -1,0 +1,17 @@
+{
+  "url": "https://lacuna.tiptreesystems.com/api/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "lacuna-research",
+  "title": "Lacuna Research",
+  "description": "Lacuna Research is a hosted MCP server over a knowledge graph of machine learning and AI research, covering more than 2.3 million papers and preprints from arXiv, OpenReview and major ML venues. Its 13 tools return papers, authors, institutions, venues and research directions for literature review and prior-work checks. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/lacuna-research/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://govcon.dev/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "tango",
+  "title": "Tango",
+  "description": "Tango, from MakeGov, provides US federal procurement and contracting data. Its hosted MCP server lets AI tools and agents search government contracting data and opportunities, resolve entities, and get details for procurement competitive intelligence. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/tango/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

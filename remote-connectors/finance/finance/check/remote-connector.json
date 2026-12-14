@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.checkhq.com/anthropic/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "check",
+  "title": "Check",
+  "description": "Check's hosted MCP server connects AI tools and agents to the Check Payroll API, a US payroll infrastructure platform. It offers over 270 tools across 18+ toolsets to manage companies, employees, contractors, payrolls, tax parameters, filings and payments, including running and approving payrolls and bulk operations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/check/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

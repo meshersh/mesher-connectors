@@ -4,6 +4,28 @@
   "group": "software",
   "category": "security",
   "remotes": [
-    { "file": "remote-connectors/software/security/snyk-evo/remote-connector.json" }
+    { "file": "remote-connectors/software/security/atlasfindings/remote-connector.json" },
+    { "file": "remote-connectors/software/security/bitsight/remote-connector.json" },
+    { "file": "remote-connectors/software/security/drata/remote-connector.json" },
+    { "file": "remote-connectors/software/security/fingerprint/remote-connector.json" },
+    { "file": "remote-connectors/software/security/horizon3-nodezero-au/remote-connector.json" },
+    { "file": "remote-connectors/software/security/horizon3-nodezero-eu/remote-connector.json" },
+    { "file": "remote-connectors/software/security/horizon3-nodezero-fedramp-high-govcloud/remote-connector.json" },
+    { "file": "remote-connectors/software/security/horizon3-nodezero-us/remote-connector.json" },
+    { "file": "remote-connectors/software/security/iubenda-privacy-policy-and-cookie-banner/remote-connector.json" },
+    { "file": "remote-connectors/software/security/jupiterone-eu/remote-connector.json" },
+    { "file": "remote-connectors/software/security/jupiterone-us/remote-connector.json" },
+    { "file": "remote-connectors/software/security/mend-appsec-mcp/remote-connector.json" },
+    { "file": "remote-connectors/software/security/origin/remote-connector.json" },
+    { "file": "remote-connectors/software/security/phished/remote-connector.json" },
+    { "file": "remote-connectors/software/security/pi-security/remote-connector.json" },
+    { "file": "remote-connectors/software/security/snyk-evo/remote-connector.json" },
+    { "file": "remote-connectors/software/security/sprinto-mcp-au/remote-connector.json" },
+    { "file": "remote-connectors/software/security/sprinto-mcp-eu/remote-connector.json" },
+    { "file": "remote-connectors/software/security/sprinto-mcp-in/remote-connector.json" },
+    { "file": "remote-connectors/software/security/sprinto-mcp-server/remote-connector.json" },
+    { "file": "remote-connectors/software/security/stytch/remote-connector.json" },
+    { "file": "remote-connectors/software/security/vanta/remote-connector.json" },
+    { "file": "remote-connectors/software/security/workos/remote-connector.json" }
   ]
 }

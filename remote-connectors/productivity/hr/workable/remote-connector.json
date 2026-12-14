@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.workable.com/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "workable",
+  "title": "Workable",
+  "description": "Workable's hosted MCP server lets AI tools and agents manage hiring and HR data in Workable. Its 45 tools cover jobs, candidates and pipeline stages, moving or disqualifying candidates, reviews and comments, requisitions, offers, and employee data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/workable/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.openalex.org/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "openalex",
+  "title": "OpenAlex",
+  "description": "OpenAlex's hosted MCP server, run by OurResearch, lets AI tools search an open index of 250M+ scholarly works, citations and 100M+ author profiles. Agents can analyze and group works, get entities and works, list citations and find candidate works. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/openalex/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

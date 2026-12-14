@@ -1,0 +1,25 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "data",
+  "category": "education",
+  "remotes": [
+    { "file": "remote-connectors/data/education/brisk-teaching/remote-connector.json" },
+    { "file": "remote-connectors/data/education/consensus/remote-connector.json" },
+    { "file": "remote-connectors/data/education/coteach/remote-connector.json" },
+    { "file": "remote-connectors/data/education/eedi/remote-connector.json" },
+    { "file": "remote-connectors/data/education/elicit/remote-connector.json" },
+    { "file": "remote-connectors/data/education/kuliko-ai/remote-connector.json" },
+    { "file": "remote-connectors/data/education/lacuna-research/remote-connector.json" },
+    { "file": "remote-connectors/data/education/listen-labs/remote-connector.json" },
+    { "file": "remote-connectors/data/education/oak-national-academy/remote-connector.json" },
+    { "file": "remote-connectors/data/education/openalex/remote-connector.json" },
+    { "file": "remote-connectors/data/education/oreilly/remote-connector.json" },
+    { "file": "remote-connectors/data/education/padlet/remote-connector.json" },
+    { "file": "remote-connectors/data/education/remesh/remote-connector.json" },
+    { "file": "remote-connectors/data/education/scispace/remote-connector.json" },
+    { "file": "remote-connectors/data/education/scite/remote-connector.json" },
+    { "file": "remote-connectors/data/education/udemy-business/remote-connector.json" },
+    { "file": "remote-connectors/data/education/wiley-scholar-gateway/remote-connector.json" }
+  ]
+}

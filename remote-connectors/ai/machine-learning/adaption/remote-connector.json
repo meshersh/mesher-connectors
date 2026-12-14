@@ -1,0 +1,17 @@
+{
+  "url": "https://api.prod.adaptionlabs.ai/api/v1/mcp",
+  "group": "ai",
+  "category": "machine-learning",
+  "name": "adaption",
+  "title": "Adaption",
+  "description": "Adaption is a platform for preparing training data and fine-tuning models. The hosted MCP server lets AI tools and agents import datasets from Hugging Face, Kaggle or Google Sheets, adapt, augment, translate and combine them, review quality evaluations, generate datasets, and launch and monitor training runs. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/machine-learning/adaption/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

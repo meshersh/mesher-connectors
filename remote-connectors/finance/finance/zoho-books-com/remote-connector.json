@@ -1,0 +1,17 @@
+{
+  "url": "https://books.zohomcp.com/mcp/message",
+  "group": "finance",
+  "category": "finance",
+  "name": "zoho-books-com",
+  "title": "Zoho Books, US Region (.com)",
+  "description": "Zoho Books' hosted MCP server lets AI tools and agents answer questions about accounting data and handle everyday tasks in Zoho Books, such as sales, expenses and receivables. Agents can also create and update records through four tools, such as ZohoMCP_executeTool and ZohoMCP_getSchema. This server serves the US Region (.com) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/zoho-books-com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://www.alltrails.com/mcp",
+  "group": "travel",
+  "category": "travel",
+  "name": "alltrails",
+  "title": "AllTrails",
+  "description": "AllTrails' hosted MCP server lets AI tools and agents find hiking trails. Its five tools find trails near a location or within map bounds, search trails by name, and return trail details and a trail weather overview, drawn from AllTrails' catalog of curated trails. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/travel/alltrails/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

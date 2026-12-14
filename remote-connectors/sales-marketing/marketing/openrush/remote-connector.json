@@ -1,0 +1,17 @@
+{
+  "url": "https://api.openrush.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "openrush",
+  "title": "OpenRush",
+  "description": "OpenRush's hosted MCP server lets AI tools and agents do SEO and competitor analysis. They can research keywords, check live Google results, audit sites, compare keyword and backlink gaps, discover competitors, and read Google Search Console, Analytics and Ads data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/openrush/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

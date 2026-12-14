@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.superme.ai/",
+  "group": "social-media",
+  "category": "social-media",
+  "name": "superme",
+  "title": "SuperMe",
+  "description": "SuperMe's hosted MCP server for asking people with relevant experience. AI tools and agents can ask questions, search people, read profiles, upload and read files, and manage work groups. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/social-media/social-media/superme/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

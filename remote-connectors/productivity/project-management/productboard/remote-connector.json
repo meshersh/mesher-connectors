@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.productboard.com/",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "productboard",
+  "title": "Productboard",
+  "description": "Productboard's hosted MCP server lets AI tools and agents work with Productboard, a product management platform for customer feedback, roadmaps and specs. Its 26 tools create, edit and comment on documents and folders and log customer input as feedback, so product data stays current. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/productboard/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

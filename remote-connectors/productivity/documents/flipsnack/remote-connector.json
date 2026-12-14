@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.flipsnack.com/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "flipsnack",
+  "title": "Flipsnack",
+  "description": "Flipsnack's hosted MCP server for digital flipbooks. It lets AI tools and agents list and search collections, create one by importing a PDF from a public URL, update titles and settings, get embed codes and permissions, view stats, and share by email. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/flipsnack/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

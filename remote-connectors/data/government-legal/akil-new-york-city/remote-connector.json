@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.askakil.ai/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "akil-new-york-city",
+  "title": "Akil — New York City",
+  "description": "Akil provides New York City public records. Its hosted MCP server lets AI tools explore properties and permits, public schools, city contracts and spending, organizations and neighborhood context, with tools such as 311 complaints and ACRIS transactions, each with source references. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/akil-new-york-city/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

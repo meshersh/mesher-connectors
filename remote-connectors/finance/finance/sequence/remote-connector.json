@@ -1,0 +1,17 @@
+{
+  "url": "https://eu.sequencehq.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "sequence",
+  "title": "Sequence",
+  "description": "Sequence's hosted MCP server for billing and revenue data. It lets AI tools and agents look up customers, invoices, outstanding invoices, credit notes, billing schedules, products and price lists, and review invoiced revenue, revenue journals and the revenue waterfall. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/sequence/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://api.billingmart.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "billingmart",
+  "title": "BillingMart",
+  "description": "BillingMart is a billing and invoicing platform. Its hosted MCP server lets AI tools create draft invoices and estimates, find clients, review invoice statuses and payments, manage recurring billing, track time, expenses and mileage, and run accounts receivable and payable ageing reports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/billingmart/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

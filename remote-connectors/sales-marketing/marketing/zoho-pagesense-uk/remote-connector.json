@@ -1,0 +1,17 @@
+{
+  "url": "https://pagesense.zohomcp.uk/mcp/message",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "zoho-pagesense-uk",
+  "title": "Zoho PageSense, UK Region (.uk)",
+  "description": "Zoho PageSense is a website optimization product. The hosted MCP server lets AI tools and agents analyze visitor behavior through experiments, heatmaps, funnels, polls and visitor analytics, and, with the required permissions, manage experiments and personalization workflows. This server serves the UK Region (.uk) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/zoho-pagesense-uk/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

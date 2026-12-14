@@ -1,0 +1,17 @@
+{
+  "url": "https://tellme.embat.io/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "embat",
+  "title": "Embat",
+  "description": "Embat's hosted MCP server for treasury management. Its TellMe tool lets AI tools and agents ask about cash, debt, treasury forecasts, accounting, PSP reconciliations, payments and intercompany positions. It is read-only and scoped to the user's existing permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/embat/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mend.io/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "mend-appsec-mcp",
+  "title": "Mend AppSec MCP",
+  "description": "Mend AppSec MCP brings Mend.io application security data into AI development workflows. Its hosted MCP server lets AI tools check libraries and AI-generated code, investigate findings and their details, browse the projects tree, search Mend docs, and fetch security rules. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/mend-appsec-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

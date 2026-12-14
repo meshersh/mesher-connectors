@@ -1,0 +1,17 @@
+{
+  "url": "https://savri.io/api/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "savri",
+  "title": "Savri",
+  "description": "Savri is a privacy-first web analytics platform, with no cookies, IP storage or PII. The hosted MCP server exposes 15 tools that let AI tools and agents read traffic data (visitors, pageviews, top pages, referrers, countries, goals, funnels) and create or delete conversion goals and funnels for the sites the user can access. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/savri/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

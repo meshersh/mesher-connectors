@@ -1,0 +1,28 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "productivity",
+  "category": "customer-support",
+  "remotes": [
+    { "file": "remote-connectors/productivity/customer-support/chatbase/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/devrev/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/enterpret/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/epiq-access/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/gainsight-customer-communities/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/gainsight-staircase-ai/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/lorikeet/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/pylon/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/richpanel-ai/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/unthread/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/zoho-desk-ae/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/zoho-desk-ca/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/zoho-desk-com-au/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/zoho-desk-com/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/zoho-desk-eu/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/zoho-desk-in/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/zoho-desk-jp/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/zoho-desk-sa/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/zoho-desk-sg/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/zoho-desk-uk/remote-connector.json" }
+  ]
+}

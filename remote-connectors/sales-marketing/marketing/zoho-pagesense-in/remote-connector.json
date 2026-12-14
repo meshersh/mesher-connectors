@@ -1,0 +1,17 @@
+{
+  "url": "https://pagesense.zohomcp.in/mcp/message",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "zoho-pagesense-in",
+  "title": "Zoho PageSense, India Region (.in)",
+  "description": "Zoho PageSense is a website optimization product. The hosted MCP server lets AI tools and agents analyze visitor behavior through experiments, heatmaps, funnels, polls and visitor analytics, and, with the required permissions, manage experiments and personalization workflows. This server serves the India Region (.in) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/zoho-pagesense-in/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

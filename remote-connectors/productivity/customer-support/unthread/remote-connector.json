@@ -1,0 +1,17 @@
+{
+  "url": "https://app.unthread.io/api/mcp",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "unthread",
+  "title": "Unthread",
+  "description": "Unthread's hosted MCP server for its helpdesk. It lets AI tools and agents list and fetch support conversations, read custom fields, look up the current user and pull time-series analytics on support performance. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/unthread/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://app.openseo.so/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "openseo",
+  "title": "OpenSEO",
+  "description": "OpenSEO's hosted MCP server lets AI tools do SEO work. Agents can run keyword and competitor research, analyze backlinks, run site audits, find SERP competitors and set up rank tracking, with integrations such as Google Search Console and Analytics. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/openseo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

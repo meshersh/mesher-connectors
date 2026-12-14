@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.meeting.ai/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "meeting-ai",
+  "title": "Meeting.ai",
+  "description": "Meeting.ai records and summarizes meetings. Its hosted MCP server lets AI tools and agents search, create, export and share meetings and meeting notes, and search and update contacts and files. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/meeting-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

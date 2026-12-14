@@ -1,0 +1,17 @@
+{
+  "url": "https://mail.zohomcp.eu/mcp/message",
+  "group": "productivity",
+  "category": "email",
+  "name": "zoho-mail-eu",
+  "title": "Zoho Mail, Europe Region (.eu)",
+  "description": "Zoho Mail's hosted MCP server lets AI tools access and manage email using natural language. Agents can search, read and organize emails, folders and contacts, and with the required permissions send and manage emails on a user's behalf. This server serves the Europe Region (.eu) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/email/zoho-mail-eu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

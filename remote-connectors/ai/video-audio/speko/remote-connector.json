@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.speko.ai/mcp",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "speko",
+  "title": "Speko",
+  "description": "Speko's hosted MCP server is a voice AI platform that lets AI tools make phone calls, transcribe audio and narrate text. It spans 73 text-to-speech, 54 speech-to-text and 20 speech-to-speech models, and agents can create and manage voice agents and list their calls. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/speko/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

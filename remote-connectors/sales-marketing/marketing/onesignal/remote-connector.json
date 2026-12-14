@@ -1,0 +1,17 @@
+{
+  "url": "https://api.onesignal.com/mcp/oauth",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "onesignal",
+  "title": "OneSignal",
+  "description": "OneSignal's hosted MCP server gives AI agents access to OneSignal's customer engagement platform. Its 41 tools explore users, segments, messages, templates and analytics, create segments, subscriptions, templates and custom events, and help troubleshoot delivery and engagement for push, email and SMS messaging. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/onesignal/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

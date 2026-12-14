@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.faraday.ai/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "faraday",
+  "title": "Faraday",
+  "description": "Faraday is a customer context platform. The hosted MCP server lets AI tools and agents configure and operate a Faraday account: ingest customer, order and event data through connections and datasets, define cohorts and attributes, and manage use cases through deployment. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/faraday/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.eu.samsara.com/v2/mcp",
+  "group": "software",
+  "category": "iot",
+  "name": "samsara-eu",
+  "title": "Samsara (EU Region)",
+  "description": "Samsara's hosted MCP server lets AI tools and agents query live Samsara fleet data, including reports on safety, compliance, dispatch, maintenance and fuel. It exposes five tools: describe_query, run_query, read_reference_card, samsara_assistant and report_agent_experience. This server serves the EU Region option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/iot/samsara-eu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

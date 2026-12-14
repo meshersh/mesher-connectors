@@ -1,0 +1,17 @@
+{
+  "url": "https://nsdap-mcp.prod.ki.spiegel.de/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "nsdap-archiv-der-spiegel",
+  "title": "NSDAP Archiv - DER SPIEGEL",
+  "description": "DER SPIEGEL's NSDAP archive makes Nazi Party membership records searchable. Its hosted MCP server lets AI tools and agents search membership records, get a membership record, and answer background questions on the records. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/nsdap-archiv-der-spiegel/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

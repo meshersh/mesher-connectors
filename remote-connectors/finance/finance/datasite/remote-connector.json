@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.global.datasite.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "datasite",
+  "title": "Datasite",
+  "description": "Datasite's hosted MCP server lets AI tools and agents manage an M&A virtual data room in Datasite. Its 19 tools set up folder structures, invite users, search documents, track buyer Q&A, check access control and members, and audit data room readiness. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/datasite/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

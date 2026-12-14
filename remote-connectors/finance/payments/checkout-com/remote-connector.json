@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.checkout.com/",
+  "group": "finance",
+  "category": "payments",
+  "name": "checkout-com",
+  "title": "Checkout.com",
+  "description": "Checkout.com's hosted MCP server for payment operations. It lets AI tools and agents search documentation, API schemas and integration guides, get onboarding guidance, and look up payment details, history, entities and processing channels in a Production account (read-only). Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/checkout-com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

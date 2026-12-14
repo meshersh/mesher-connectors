@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.trello.com/v1",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "trello",
+  "title": "Trello",
+  "description": "Trello's hosted MCP server lets AI tools interact with Trello boards, cards and tasks. Agents can read boards, cards, lists, checklists, the inbox, the planner, members and workspaces, and manage to-dos using natural language. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/trello/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

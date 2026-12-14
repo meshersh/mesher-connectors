@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.agentmail.to/mcp",
+  "group": "productivity",
+  "category": "email",
+  "name": "agentmail",
+  "title": "AgentMail",
+  "description": "AgentMail's hosted MCP server gives AI agents their own email inboxes. Agents can create and delete inboxes, send, receive, reply to and forward email with full thread context, manage drafts and fetch attachments. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/email/agentmail/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

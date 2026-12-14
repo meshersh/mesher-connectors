@@ -1,0 +1,17 @@
+{
+  "url": "https://bindings.mcp.cloudflare.com/mcp",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "cloudflare-developer-platform",
+  "title": "Cloudflare Developer Platform",
+  "description": "Cloudflare's hosted MCP server for its developer platform lets AI tools build on Cloudflare Workers. Agents can list and switch accounts, manage Workers and KV namespaces, and create and query databases. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/cloudflare-developer-platform/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://ubersuggest-mcp.neilpatelapi.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "ubersuggest",
+  "title": "Ubersuggest",
+  "description": "Ubersuggest's hosted MCP server brings SEO research to AI tools. Agents can research keywords, analyze backlinks and anchor texts, run site audits, track competitors and keywords in projects, and check AI search visibility, with 61 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/ubersuggest/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

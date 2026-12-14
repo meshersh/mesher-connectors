@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.leadfeeder.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "leadfeeder",
+  "title": "Leadfeeder",
+  "description": "Leadfeeder's hosted MCP server for website visitor intelligence. AI tools and agents can find companies visiting a site, enrich companies and contacts, manage lists, tags and custom fields, and create web visit feeds through 58 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/leadfeeder/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

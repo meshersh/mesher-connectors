@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.riverside.com/mcp",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "riverside",
+  "title": "Riverside",
+  "description": "Riverside's hosted MCP server lets AI tools and agents work with video and podcast recordings on Riverside. They can read transcripts, find moments, cut clips, edit with overlays, layouts and brand settings, clean up audio, add captions and publish. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/riverside/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

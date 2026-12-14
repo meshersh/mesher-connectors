@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.freshbooks.com/v1",
+  "group": "finance",
+  "category": "finance",
+  "name": "freshbooks",
+  "title": "FreshBooks",
+  "description": "FreshBooks' hosted MCP server lets AI tools and agents answer questions about business finances from a FreshBooks account. Its 20 tools include accounting reports such as balance sheet, general ledger, profit and loss, revenue by client and trial balance, plus records such as clients, estimates and expenses. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/freshbooks/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

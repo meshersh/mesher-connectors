@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.twelvedata.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "twelve-data",
+  "title": "Twelve Data",
+  "description": "Twelve Data's hosted MCP server gives AI tools financial market data for stocks, forex, crypto and ETFs. Agents can get real-time and historical prices, technical indicators, fundamentals, dividends, analyst data, company news and currency conversion. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/twelve-data/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://app.motley.ai/api/v1/mcp-directory",
+  "group": "software",
+  "category": "databases",
+  "name": "motley-ai",
+  "title": "Motley AI",
+  "description": "Motley AI provides a semantic layer of shared metric definitions, dimensions and table relationships over a connected business database. Its hosted MCP server lets AI tools query KPIs and trends using those definitions, inspect how numbers are calculated, and create and edit models. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/motley-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

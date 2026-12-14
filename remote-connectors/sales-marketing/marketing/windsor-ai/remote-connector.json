@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.windsor.ai/",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "windsor-ai",
+  "title": "Windsor.ai",
+  "description": "Windsor.ai's hosted MCP server lets AI tools query marketing data from 350+ sources, including Meta Ads, Google Ads, Google Analytics, Search Console, Instagram, YouTube, TikTok and LinkedIn. Agents can run cross-channel reports, create custom fields and make changes to campaigns, posts and listings. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/windsor-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

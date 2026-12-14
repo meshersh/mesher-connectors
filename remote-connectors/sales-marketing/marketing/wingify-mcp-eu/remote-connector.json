@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp-eu.wingify.ai/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "wingify-mcp-eu",
+  "title": "Wingify (mcp-eu.wingify.ai)",
+  "description": "Wingify provides experimentation and conversion rate optimization tools. Its hosted MCP server lets AI tools and agents create and clone A/B and split URL campaigns, calculate sample size, and create and manage feature flags and their rules. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/wingify-mcp-eu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://api.supersei.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "supersei-crm",
+  "title": "Supersei CRM",
+  "description": "Supersei is a sales CRM for teams that work on WhatsApp and the phone. The hosted MCP server lets AI tools and agents find and update leads, open lead timelines, move pipeline stages, assign owners, add notes and follow-up tasks, book meetings, and run campaigns, reports and workspace setup, with the user's own permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/supersei-crm/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

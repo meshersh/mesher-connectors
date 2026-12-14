@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.chamelio.ai/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "chamelio",
+  "title": "Chamelio",
+  "description": "Chamelio is an AI platform for in-house legal teams. The hosted MCP server lets AI tools and agents search a contract repository, get documents and signed documents, track and start legal requests such as NDA requests, and hand complex questions to Chamelio's AI legal agent. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/chamelio/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

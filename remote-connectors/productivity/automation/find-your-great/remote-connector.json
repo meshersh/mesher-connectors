@@ -1,0 +1,17 @@
+{
+  "url": "https://findyourgreat.com/mcp/v1",
+  "group": "productivity",
+  "category": "automation",
+  "name": "find-your-great",
+  "title": "Find Your Great",
+  "description": "Find Your Great builds a record of a person's work from Slack, GitHub, Linear and meetings. Its hosted MCP server gives AI tools read-only access to ask what the user worked on, decided and changed, with activity, decision, feature and impact detail tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/automation/find-your-great/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.runway.team/",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "runway-runway-team",
+  "title": "Runway (runway.team)",
+  "description": "Runway (runway.team) is a product for automating, coordinating and monitoring mobile app releases. The hosted MCP server lets AI tools and agents read information about an org, apps and releases, take actions to move releases forward such as approvals, fix requests and checklists, work with Build Distro builds and buckets, and manage the team. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/runway-runway-team/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

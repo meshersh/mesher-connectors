@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.privacy.com",
+  "group": "finance",
+  "category": "payments",
+  "name": "privacy-com",
+  "title": "Privacy.com",
+  "description": "Privacy.com issues virtual payment cards. Its hosted MCP server lets AI tools and agents create merchant-locked and single-use virtual cards, list and get cards and transactions, pause, unpause or close cards, and update card memos and spend limits. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/privacy-com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

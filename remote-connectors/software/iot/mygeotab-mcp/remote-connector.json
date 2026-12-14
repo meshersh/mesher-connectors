@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.geotab.com/mygeotab",
+  "group": "software",
+  "category": "iot",
+  "name": "mygeotab-mcp",
+  "title": "MyGeotab MCP",
+  "description": "MyGeotab's hosted MCP server for fleet management. AI tools and agents can read and act on vehicle, trip, driver behavior, safety exception, diagnostics, maintenance, EV charging and compliance data, set up zones and rules, dismiss faults and generate reports. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/iot/mygeotab-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

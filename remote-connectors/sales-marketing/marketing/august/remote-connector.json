@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.getaugust.ai/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "august",
+  "title": "august",
+  "description": "august builds digital twins of a company's users trained on its own data. Its hosted MCP server lets AI tools interview twins, run focus groups, send surveys to segments, and manage segments and organizations to test messaging and positioning. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/august/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

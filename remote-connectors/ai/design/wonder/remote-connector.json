@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.wonder.so/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "wonder",
+  "title": "Wonder",
+  "description": "Wonder's hosted MCP server for its design canvas built on real code. AI tools and agents can inspect designs, components, variables and documentation, create artboards and screens, find, duplicate and delete elements, and edit designs in place. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/wonder/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

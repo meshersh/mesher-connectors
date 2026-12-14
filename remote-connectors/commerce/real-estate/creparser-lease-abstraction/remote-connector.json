@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.creparser.com/leases/mcp",
+  "group": "commerce",
+  "category": "real-estate",
+  "name": "creparser-lease-abstraction",
+  "title": "CREparser Lease Abstraction",
+  "description": "CREparser Lease Abstraction, from Superdocs, abstracts commercial leases. Its hosted MCP server lets AI tools read lease PDFs and extract terms such as parties, premises, rent, deposit and renewal, each linked to its quoted clause, and compare a letter of intent or term sheet against the lease. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/real-estate/creparser-lease-abstraction/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

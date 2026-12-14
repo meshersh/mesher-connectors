@@ -1,0 +1,17 @@
+{
+  "url": "https://api.statsig.com/v3/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "statsig",
+  "title": "Statsig",
+  "description": "Statsig's hosted MCP server lets AI tools and agents inspect feature flags, experiments, dynamic configs and metrics in a Statsig project, including targeting, configuration history and experiment results. With write access it can create resources and make configuration changes through its 18 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/statsig/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

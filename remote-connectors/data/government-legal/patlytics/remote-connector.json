@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.patlytics.ai/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "patlytics",
+  "title": "Patlytics",
+  "description": "Patlytics is an AI-native patent search product. The hosted MCP server offers five read-only tools that let AI tools and agents find similar patents from a plain-prose description of an invention, get a patent's claims, search scientific literature, and list portfolios and saved patents in the user's organization. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/patlytics/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

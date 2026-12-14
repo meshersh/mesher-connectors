@@ -1,0 +1,17 @@
+{
+  "url": "https://app.dext.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "dext",
+  "title": "Dext",
+  "description": "Dext is a bookkeeping automation platform for accounting and bookkeeping firms. Its hosted MCP server is read-only and lets AI tools and agents query client data health, VAT returns, CT estimates, aged debt, client activity and stats, and team time and capacity across one client or a whole portfolio. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/dext/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://api.tella.com/mcp",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "tella",
+  "title": "Tella",
+  "description": "Tella's hosted MCP server lets AI tools and agents edit and manage videos in a Tella library. They can trim clips, add overlays, text, highlights, layouts and sound effects, work from the transcript, manage collaborators and publish videos, through nearly 100 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/tella/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

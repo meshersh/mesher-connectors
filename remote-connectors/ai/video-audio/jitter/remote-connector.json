@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.jitter.video/",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "jitter",
+  "title": "Jitter",
+  "description": "Jitter's hosted MCP server for its motion design platform. AI tools and agents can create files and folders in Jitter workspaces, apply animation configuration, upload media, list team library tokens and get export URLs, so a prompt becomes an editable motion design. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/jitter/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

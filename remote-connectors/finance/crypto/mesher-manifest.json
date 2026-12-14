@@ -1,0 +1,22 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "finance",
+  "category": "crypto",
+  "remotes": [
+    { "file": "remote-connectors/finance/crypto/allium/remote-connector.json" },
+    { "file": "remote-connectors/finance/crypto/bitpanda/remote-connector.json" },
+    { "file": "remote-connectors/finance/crypto/blockscout/remote-connector.json" },
+    { "file": "remote-connectors/finance/crypto/breezing/remote-connector.json" },
+    { "file": "remote-connectors/finance/crypto/coindesk/remote-connector.json" },
+    { "file": "remote-connectors/finance/crypto/coingecko/remote-connector.json" },
+    { "file": "remote-connectors/finance/crypto/coinmarketcap/remote-connector.json" },
+    { "file": "remote-connectors/finance/crypto/coinversa-pulse/remote-connector.json" },
+    { "file": "remote-connectors/finance/crypto/crypto-com/remote-connector.json" },
+    { "file": "remote-connectors/finance/crypto/etherscan/remote-connector.json" },
+    { "file": "remote-connectors/finance/crypto/lukka-prediction-markets-data-mcp/remote-connector.json" },
+    { "file": "remote-connectors/finance/crypto/okx-global-atk-simple/remote-connector.json" },
+    { "file": "remote-connectors/finance/crypto/polywhaler/remote-connector.json" },
+    { "file": "remote-connectors/finance/crypto/summ/remote-connector.json" }
+  ]
+}

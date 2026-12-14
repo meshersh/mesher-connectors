@@ -1,0 +1,17 @@
+{
+  "url": "https://fids-mcp.ice.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "ice-data-services",
+  "title": "ICE Data Services",
+  "description": "ICE Data Services provides U.S. fixed income data. The hosted MCP server lets AI tools and agents query real-time and historical bond trades reported to FINRA TRACE and municipal trades reported to MSRB RTRS, look up bond reference data such as coupon and maturity, and classify trade size. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/ice-data-services/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

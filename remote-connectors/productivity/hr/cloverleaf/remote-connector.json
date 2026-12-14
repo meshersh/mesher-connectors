@@ -1,0 +1,17 @@
+{
+  "url": "https://app.cloverleaf.me/api/mcp",
+  "group": "productivity",
+  "category": "hr",
+  "name": "cloverleaf",
+  "title": "Cloverleaf",
+  "description": "Cloverleaf turns the DISC, 16 Types, Enneagram and Motivating Values assessments a team has taken into coaching. The hosted MCP server lets AI tools and agents look up colleagues, render relationship dynamics and coaching focus, and start coaching plans grounded in real assessment data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/cloverleaf/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

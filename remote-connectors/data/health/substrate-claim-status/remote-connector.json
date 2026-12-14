@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.substrateai.com/claim-status",
+  "group": "data",
+  "category": "health",
+  "name": "substrate-claim-status",
+  "title": "Substrate Claim Status",
+  "description": "Substrate Claim Status checks healthcare claim status. Its hosted MCP server lets AI tools submit a claim status inquiry, which Substrate routes to the appropriate payer, and get the normalized result, for revenue-cycle follow-up on aging claims. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/substrate-claim-status/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

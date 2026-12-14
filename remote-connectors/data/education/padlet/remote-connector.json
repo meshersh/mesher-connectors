@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.padlet.com/",
+  "group": "data",
+  "category": "education",
+  "name": "padlet",
+  "title": "Padlet",
+  "description": "Padlet's hosted MCP server lets AI tools and agents work with Padlet boards. They can create padlets with sections, layouts and appearance settings, add, edit and arrange posts, comment, set up automations and manage library settings through 76 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/padlet/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

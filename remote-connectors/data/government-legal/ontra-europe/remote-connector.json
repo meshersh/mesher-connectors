@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp-eu.ontra.ai/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "ontra-europe",
+  "title": "Ontra (Europe)",
+  "description": "Ontra's hosted MCP server for querying Ontra data. It lets AI tools and agents search and retrieve information on legal entities, ownership structures, funds, people, agreements, tax classifications and jurisdictions, respecting existing Ontra permissions. This server serves the Europe option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/ontra-europe/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.kuliko.ai/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "kuliko-ai",
+  "title": "Kuliko AI",
+  "description": "Kuliko's hosted MCP server for its study library. AI tools and agents can create subjects and documents, generate flashcards, quizzes, summaries and mind maps, get quiz results and due flashcard counts, and manage share groups. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/kuliko-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

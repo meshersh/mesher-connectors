@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.zite.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "zite",
+  "title": "Zite",
+  "description": "Zite's hosted MCP server lets AI tools and agents inspect, query, analyze and update private workspace data in Zite. Its 19 tools cover databases, tables, fields and records, including schema lookup, record queries, counts and aggregations, and creating databases. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/zite/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

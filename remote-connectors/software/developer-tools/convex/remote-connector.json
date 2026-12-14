@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.convex.dev/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "convex",
+  "title": "Convex",
+  "description": "Convex is a backend platform for full-stack JavaScript and TypeScript apps. The hosted MCP server returns official guidance, not actions, through four tools: start a Convex app, add Convex to an existing project, get scaling guidance, and read the Convex runbook. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/convex/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

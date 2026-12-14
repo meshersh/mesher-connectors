@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.synapse.org/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "synapse-org",
+  "title": "Synapse.org",
+  "description": "Sage Bionetworks' Synapse.org hosted MCP server for scientific datasets. It lets AI tools and agents search Synapse for genomics, imaging and clinical data and get entity details, annotations, provenance and children to inspect datasets before downloading. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/synapse-org/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

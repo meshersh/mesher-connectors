@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.helium10.com/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "helium-10",
+  "title": "Helium 10",
+  "description": "Helium 10's hosted MCP server lets AI tools and agents query Helium 10 data for Amazon sellers. They can analyze keywords and ASINs, compare listings, run ads queries and review profit and loss. It requires an active Helium 10 Diamond plan. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/helium-10/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

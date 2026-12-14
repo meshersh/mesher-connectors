@@ -1,0 +1,17 @@
+{
+  "url": "https://developer.api.autodesk.com/knowledge/public/v1/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "autodesk-product-help",
+  "title": "Autodesk Product Help",
+  "description": "Autodesk Product Help's hosted MCP server gives AI tools and agents read-only access to Autodesk's official product documentation. They can list available products and search help content across 110+ products. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/autodesk-product-help/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

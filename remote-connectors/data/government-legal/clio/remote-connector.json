@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.api.clio.com/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "clio",
+  "title": "Clio",
+  "description": "Clio's hosted MCP server brings Vincent's legal intelligence to AI tools and agents, with access to Clio Library and Clio Docket. Its 26 tools search case law, legislation and commentary, read full decisions and statutes, analyze dockets, and manage legal research conversations and documents, with citations back to sources. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/clio/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

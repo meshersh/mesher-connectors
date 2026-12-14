@@ -1,0 +1,17 @@
+{
+  "url": "https://access.epiqglobal.com/mcp",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "epiq-access",
+  "title": "Epiq Access",
+  "description": "Epiq Access is Epiq's platform for projects and support requests. Its hosted MCP server lets AI tools get the user's applications, projects, workspaces and support tickets and ticket details, using natural language, within existing Epiq Access permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/epiq-access/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

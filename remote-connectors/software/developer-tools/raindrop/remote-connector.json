@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.raindrop.ai/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "raindrop",
+  "title": "Raindrop",
+  "description": "Raindrop's hosted MCP server for monitoring AI agents. It lets AI tools and coding assistants query events, signals, issues, conversations and memory, manage dashboards and eval datasets, compare eval runs, and hand investigations to Raindrop Triage, through 100 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/raindrop/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

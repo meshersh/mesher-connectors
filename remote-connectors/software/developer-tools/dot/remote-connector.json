@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.leaveadot.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "dot",
+  "title": "dot.",
+  "description": "dot. is a feedback tool for things built in AI chat tools. The hosted MCP server lets AI tools and agents create a shareable review link for an artifact, Vercel preview or any URL, where reviewers pin comments on the page, and list projects and retrieve the feedback. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/dot/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

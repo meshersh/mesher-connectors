@@ -1,0 +1,17 @@
+{
+  "url": "https://api.inductive.bio/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "inductive-bio",
+  "title": "Inductive Bio",
+  "description": "Inductive Bio provides ADMET (absorption, distribution, metabolism, excretion, toxicity) prediction models for drug discovery. The hosted MCP server lets AI tools and agents list available models and predict molecular properties, to evaluate compounds and prioritize which molecules to synthesize. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/inductive-bio/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

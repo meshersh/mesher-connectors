@@ -4,6 +4,10 @@
   "group": "productivity",
   "category": "calendar",
   "remotes": [
-    { "file": "remote-connectors/productivity/calendar/google-calendar/remote-connector.json" }
+    { "file": "remote-connectors/productivity/calendar/calendly/remote-connector.json" },
+    { "file": "remote-connectors/productivity/calendar/google-calendar/remote-connector.json" },
+    { "file": "remote-connectors/productivity/calendar/goony/remote-connector.json" },
+    { "file": "remote-connectors/productivity/calendar/reclaim-ai/remote-connector.json" },
+    { "file": "remote-connectors/productivity/calendar/robin-workplace/remote-connector.json" }
   ]
 }

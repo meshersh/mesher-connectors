@@ -1,0 +1,17 @@
+{
+  "url": "https://agent.thoughtspot.app/mcp?api-version=latest",
+  "group": "software",
+  "category": "databases",
+  "name": "thoughtspot-spotter",
+  "title": "ThoughtSpot Spotter",
+  "description": "ThoughtSpot's hosted MCP server for its Spotter AI analyst. AI tools and agents can create analysis sessions, send questions in a session, get session updates and create dashboards to get answers from business data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/thoughtspot-spotter/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

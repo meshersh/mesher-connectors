@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.imedidata.com/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "medidata",
+  "title": "Medidata",
+  "description": "Medidata provides clinical trial software. Its hosted MCP server lets AI tools search Medidata platform documentation for products such as Rave EDC, Data Connect and Clinical Data Studio, and get ranked clinical trial sites and supported disease areas through Predictive Site Ranking. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/medidata/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

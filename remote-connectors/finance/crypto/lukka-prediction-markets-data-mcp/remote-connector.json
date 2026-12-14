@@ -1,0 +1,17 @@
+{
+  "url": "https://predmar.mcp.lukka.tech/",
+  "group": "finance",
+  "category": "crypto",
+  "name": "lukka-prediction-markets-data-mcp",
+  "title": "Lukka Prediction Markets Data MCP",
+  "description": "Lukka Prediction Markets Data provides prediction market data normalized across venues including Kalshi and Polymarket. Its hosted MCP server lets AI tools find markets and events, get pricing with bid and ask, open interest, volume, price history, market news and recaps. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/lukka-prediction-markets-data-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

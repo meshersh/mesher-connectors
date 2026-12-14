@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.fibery.io/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "fibery",
+  "title": "Fibery",
+  "description": "Fibery's hosted MCP server connects AI tools and agents to a Fibery workspace, a modular work platform used for roadmaps, CRM, hiring, OKRs and client projects. It exposes about 100 tools, such as add_comment, add_table_tab, add_chart_tab and attach_files, so an agent can build and edit structures and content in Fibery. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/fibery/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

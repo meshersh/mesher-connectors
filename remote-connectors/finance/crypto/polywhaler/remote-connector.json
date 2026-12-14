@@ -1,0 +1,17 @@
+{
+  "url": "https://polywhaler.com/api/mcp",
+  "group": "finance",
+  "category": "crypto",
+  "name": "polywhaler",
+  "title": "Polywhaler",
+  "description": "Polywhaler tracks large trades on the Polymarket and Kalshi prediction markets. The hosted MCP server lets AI tools and agents look up whale trades with trade scores, see the wallets behind them, read Smart Money flow and rankings, use a watchlist, and view methodology, forecasts and usage. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/polywhaler/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

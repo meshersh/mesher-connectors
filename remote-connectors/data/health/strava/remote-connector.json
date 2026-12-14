@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.strava.com/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "strava",
+  "title": "Strava",
+  "description": "Strava's hosted MCP server lets AI tools read a Strava account's fitness data. Agents can fetch the athlete profile and zones, list activities, get activity streams and performance, and look up clubs and gear to analyze training patterns. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/strava/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

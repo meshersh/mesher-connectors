@@ -1,0 +1,17 @@
+{
+  "url": "https://workdrive.zohomcp.in/mcp/message",
+  "group": "productivity",
+  "category": "cloud-storage",
+  "name": "zoho-workdrive-in",
+  "title": "Zoho WorkDrive, India Region (.in)",
+  "description": "Zoho WorkDrive's hosted MCP server lets AI tools and agents manage files and folders in Zoho WorkDrive using natural language. With the required permissions it can search, access, organize, upload, create, update, move and share files and folders through four tools, such as ZohoMCP_executeTool and ZohoMCP_getSchema. This server serves the India Region (.in) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/cloud-storage/zoho-workdrive-in/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

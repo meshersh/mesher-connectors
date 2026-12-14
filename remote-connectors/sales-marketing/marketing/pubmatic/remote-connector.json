@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.pubmatic.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "pubmatic",
+  "title": "PubMatic",
+  "description": "PubMatic is an advertising technology platform. Its hosted MCP server lets AI tools run publisher reporting, manage and troubleshoot deals, and configure sites and ad tags. The tools shown depend on the PubMatic account type. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/pubmatic/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

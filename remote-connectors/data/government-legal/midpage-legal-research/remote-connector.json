@@ -1,0 +1,17 @@
+{
+  "url": "https://app.midpage.ai/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "midpage-legal-research",
+  "title": "Midpage Legal Research",
+  "description": "Midpage's hosted MCP server lets AI tools and agents research US case law, statutes, regulations and agency guidance, plus live dockets from federal and state courts. Its six tools search opinions by issue, citation or keywords, analyze case documents and dockets, and search and analyze laws. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/midpage-legal-research/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://api.contentsquare.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "contentsquare",
+  "title": "Contentsquare",
+  "description": "Contentsquare's hosted MCP server for its digital experience analytics platform. AI tools and agents can compute site metrics, funnels, journeys, impact and page comparisons, and find top errors and pages by lost conversions, using natural language questions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/contentsquare/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp-readonly.public-api.etoro.com/",
+  "group": "finance",
+  "category": "finance",
+  "name": "etoro",
+  "title": "etoro",
+  "description": "eToro's hosted MCP server gives AI tools and agents read-only access to an eToro account. They can look up portfolio, open positions, balances, live and historical prices for stocks, ETFs, crypto and commodities, and how Popular Investors are positioned. It cannot place, close, copy or transfer trades. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/etoro/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

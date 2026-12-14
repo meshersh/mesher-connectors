@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.financialdatasets.ai/",
+  "group": "finance",
+  "category": "finance",
+  "name": "financial-datasets",
+  "title": "Financial Datasets",
+  "description": "Financial Datasets' hosted MCP server gives AI tools and agents structured stock market data for 27,000+ active and delisted U.S. tickers. It covers prices, SEC filings, financial statements, earnings, news, insider and institutional ownership, index fund holdings, interest rates and stock screening. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/financial-datasets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

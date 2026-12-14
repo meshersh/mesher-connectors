@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.qlane.ai/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "qlane",
+  "title": "Qlane",
+  "description": "Qlane runs and tests apps in a real browser. Its hosted MCP server lets AI tools set up testing for a repository, check that the app starts, turn a diff into a test plan, start test runs and QA baselines, manage test cases and environments, and read failed cases with steps and evidence. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/qlane/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

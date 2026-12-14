@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.rockhopper.co/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "rockhopper",
+  "title": "Rockhopper",
+  "description": "Rockhopper is an audit trail and governance layer for spreadsheets, presentations and documents. Its hosted MCP server lets AI tools pull the latest version, change history and approval status of files, view cell history and comments, and create versions and review requests. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/rockhopper/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

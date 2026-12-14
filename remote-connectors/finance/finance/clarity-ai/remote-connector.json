@@ -1,0 +1,17 @@
+{
+  "url": "https://clarity-sfdr20-mcp.pro.clarity.ai/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "clarity-ai",
+  "title": "Clarity AI",
+  "description": "Clarity AI offers sustainability and regulatory disclosure data. Its hosted MCP server lets AI tools search funds by name, ISIN or CUSIP and simulate their classification under the European Commission's proposed SFDR 2.0 framework, and interpret the result. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/clarity-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

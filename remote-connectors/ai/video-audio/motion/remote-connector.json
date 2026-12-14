@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.motion.so/mcp/anthropic",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "motion",
+  "title": "Motion",
+  "description": "Motion's hosted MCP server lets AI tools and agents browse existing Motion chats and messages, check job and session status and retrieve saved video exports with fresh download links. Videos are created and edited only in the Motion app. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/motion/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

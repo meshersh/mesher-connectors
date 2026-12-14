@@ -1,0 +1,25 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "utilities",
+  "category": "utilities",
+  "remotes": [
+    { "file": "remote-connectors/utilities/utilities/airfield-directory/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/deepl/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/felt-maps/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/getsearchablepdf/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/godaddy/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/lilt/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/mapbox/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/muumuu-domain-bygmo-pepabo/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/mybiils-ai/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/playmcp/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/popcorn/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/send/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/smartling/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/sparxx-io-zero-knowledge-blockchain-timestamping/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/tomorrow-io-weather-mcp-app/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/vaisala-xweather/remote-connector.json" },
+    { "file": "remote-connectors/utilities/utilities/wolfram/remote-connector.json" }
+  ]
+}

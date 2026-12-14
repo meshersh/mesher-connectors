@@ -1,0 +1,17 @@
+{
+  "url": "https://learn.microsoft.com/api/mcp",
+  "group": "software",
+  "category": "search",
+  "name": "microsoft-learn",
+  "title": "Microsoft Learn",
+  "description": "Microsoft Learn's hosted MCP server brings Microsoft's official documentation to AI agents. Tools let an agent search documentation, fetch a complete article, and search code samples. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/search/microsoft-learn/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

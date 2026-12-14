@@ -1,0 +1,17 @@
+{
+  "url": "https://agents.myclickfunnels.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "clickfunnels",
+  "title": "ClickFunnels",
+  "description": "ClickFunnels's hosted MCP server for its funnel platform. AI tools and agents can list, read, create, update and delete records such as contacts, orders, funnels, courses and form submissions, and switch workspaces. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/clickfunnels/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

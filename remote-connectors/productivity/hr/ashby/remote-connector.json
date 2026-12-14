@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.ashbyhq.com/mcp/v1",
+  "group": "productivity",
+  "category": "hr",
+  "name": "ashby",
+  "title": "Ashby",
+  "description": "Ashby's hosted MCP server lets AI tools and agents work with recruiting data in Ashby's applicant tracking system. They can search and filter records, read candidates, jobs, pipelines and interview plans, add notes, move stages and send emails. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/ashby/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

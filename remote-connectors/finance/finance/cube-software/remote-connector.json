@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.cubesoftware.com/",
+  "group": "finance",
+  "category": "finance",
+  "name": "cube-software",
+  "title": "Cube Software",
+  "description": "Cube is an FP&A platform for finance teams. Its hosted MCP server lets AI tools and agents work on governed Cube data to create dashboards, dimensions, formulas, planning tables, workflows and tasks, duplicate scenarios, and read the chart of accounts and change history. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/cube-software/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

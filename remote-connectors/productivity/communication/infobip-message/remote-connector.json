@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.infobip.com/message",
+  "group": "productivity",
+  "category": "communication",
+  "name": "infobip-message",
+  "title": "Infobip Message",
+  "description": "Infobip Message sends messages over SMS, RCS, MMS and Viber. The hosted MCP server gives AI tools and agents a send tool and a check_status tool for delivery reports, suited to notifications and alerts such as order confirmations, delivery updates and appointment reminders. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/infobip-message/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

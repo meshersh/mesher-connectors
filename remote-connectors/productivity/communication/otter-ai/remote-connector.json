@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.otter.ai/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "otter-ai",
+  "title": "Otter.ai",
+  "description": "Otter.ai's hosted MCP server lets AI tools search and retrieve Otter meeting transcripts. Agents can find meetings by date, participants or topics and access full transcripts, summaries and action items. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/otter-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

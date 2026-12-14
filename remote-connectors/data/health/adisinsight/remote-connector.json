@@ -1,0 +1,17 @@
+{
+  "url": "https://adisinsight-mcp.springer.com/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "adisinsight",
+  "title": "AdisInsight",
+  "description": "Springer Nature's AdisInsight hosted MCP server for pharmaceutical intelligence. It lets AI tools and agents search drugs, clinical trials and drug and trial companies, get drug and trial details, and generate charts of pipeline and trial landscapes. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/adisinsight/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

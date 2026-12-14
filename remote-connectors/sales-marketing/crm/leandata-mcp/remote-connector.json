@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.leandata.com/",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "leandata-mcp",
+  "title": "LeanData MCP",
+  "description": "LeanData is a revenue orchestration product covering lead routing and scheduling. The hosted MCP server lets admins use AI tools and agents to manage pool members and rotation, create, copy and edit pools and their settings, manage meetings, and audit routing, with LeanData enforcing the organization's rules and permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/leandata-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://app.monk.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "monk",
+  "title": "Monk",
+  "description": "Monk is a finance platform. The hosted MCP server lets AI tools and agents query and interact with Monk data, such as customers, customer balances, invoices and accounts receivable conversations, with configurability and permissions enforced by security roles. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/monk/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

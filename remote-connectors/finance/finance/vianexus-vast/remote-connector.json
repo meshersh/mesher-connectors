@@ -1,0 +1,17 @@
+{
+  "url": "https://vast.blueskyapi.com/vianexus/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "vianexus-vast",
+  "title": "viaNexus vAST",
+  "description": "viaNexus is a financial data marketplace offering stock prices, dividends, splits, IPOs, corporate actions, news, fundamentals and global macroeconomic data from provider partners. Its hosted MCP server lets AI tools and agents search and fetch data, manage rules, and get the current date. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/vianexus-vast/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

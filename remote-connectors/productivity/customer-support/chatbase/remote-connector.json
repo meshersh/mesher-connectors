@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.chatbase.co/api/mcp",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "chatbase",
+  "title": "Chatbase",
+  "description": "Chatbase is an AI customer support platform and agent builder. Its hosted MCP server lets AI tools and agents list and create agents and knowledge sources, search conversations, list and update tickets, add ticket messages, and get agent analytics. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/chatbase/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

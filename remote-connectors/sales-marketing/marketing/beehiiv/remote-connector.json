@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.beehiiv.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "beehiiv",
+  "title": "beehiiv",
+  "description": "beehiiv's hosted MCP server lets AI tools and agents work with a beehiiv workspace through close to 200 tools. They can manage newsletters, segments, automations, podcasts, community members and invites, and analyze products and monetization data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/beehiiv/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

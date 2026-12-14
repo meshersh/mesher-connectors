@@ -1,0 +1,17 @@
+{
+  "url": "https://listenlabs.ai/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "listen-labs",
+  "title": "Listen Labs",
+  "description": "Listen Labs' hosted MCP server for AI-powered research studies. It lets AI tools and agents list studies, pull study responses and individual responses, review study analysis insights and search across studies. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/listen-labs/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

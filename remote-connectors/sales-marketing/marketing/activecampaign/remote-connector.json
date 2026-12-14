@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.app-us1.com/http",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "activecampaign",
+  "title": "ActiveCampaign",
+  "description": "ActiveCampaign's hosted MCP server lets AI tools and agents work with an ActiveCampaign account through 390+ tools. They can create, edit and send email campaigns, build automations, manage contacts, tags and deals, and review reporting. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/activecampaign/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

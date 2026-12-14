@@ -1,0 +1,17 @@
+{
+  "url": "https://consumer-api.subtotal.com/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "subtotal-for-shoppers",
+  "title": "Subtotal: For Shoppers",
+  "description": "Subtotal's hosted MCP server for shoppers' own purchase history. AI tools and agents can link retail accounts such as Walmart, Target and Amazon, list accounts and retailers, get purchases, and disconnect accounts or brand access. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/subtotal-for-shoppers/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

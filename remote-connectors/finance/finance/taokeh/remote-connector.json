@@ -1,0 +1,17 @@
+{
+  "url": "https://taokeh.my/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "taokeh",
+  "title": "Taokeh",
+  "description": "Taokeh is accounting software for Malaysian small businesses covering double-entry books, invoicing, stock, payroll and SST. Its hosted MCP server lets AI tools read sales, cash, AR and AP aging, balance sheets and bank reconciliation, and file drafts for approval in Taokeh. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/taokeh/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

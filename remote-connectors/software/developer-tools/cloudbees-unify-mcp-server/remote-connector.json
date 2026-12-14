@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.cloudbees.io/v1/mcp?toolset=all",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "cloudbees-unify-mcp-server",
+  "title": "CloudBees Unify MCP Server",
+  "description": "CloudBees Unify is a DevSecOps platform for building, releasing and securing software. The hosted MCP server lets AI agents inspect components and environments, run, rerun and troubleshoot workflows, approve or reject manual gates, manage feature flags and targeting, orchestrate releases, and review security findings and policy results. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/cloudbees-unify-mcp-server/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

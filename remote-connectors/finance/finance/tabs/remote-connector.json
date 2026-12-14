@@ -1,0 +1,17 @@
+{
+  "url": "https://integrators.prod.api.tabsplatform.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Tabs is a billing and revenue platform. Its hosted MCP server lets AI tools and agents query contracts, commitments, performance obligations, usage, billing terms and credit memos, to answer questions on billing, revenue and contract data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/tabs/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

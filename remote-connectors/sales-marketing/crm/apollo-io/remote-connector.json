@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.apollo.io/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "apollo-io",
+  "title": "Apollo.io",
+  "description": "Apollo.io's hosted MCP server exposes its B2B sales intelligence and engagement platform to AI tools. Agents can search people and companies by title, industry, technology, funding and hiring signals, enrich people and organizations, search and create contacts, and view job postings. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/apollo-io/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

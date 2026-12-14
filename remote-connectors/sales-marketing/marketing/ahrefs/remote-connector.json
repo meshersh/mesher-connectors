@@ -1,0 +1,17 @@
+{
+  "url": "https://api.ahrefs.com/mcp/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "ahrefs",
+  "title": "Ahrefs",
+  "description": "Ahrefs' hosted MCP server lets AI tools research keywords, analyze backlinks, track rankings and monitor brand visibility across traditional search and AI platforms. Agents can compare competitors, audit link profiles and measure share of voice in LLM responses. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/ahrefs/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

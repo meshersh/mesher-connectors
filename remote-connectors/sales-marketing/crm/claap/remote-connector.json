@@ -1,0 +1,17 @@
+{
+  "url": "https://api.claap.io/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "claap",
+  "title": "Claap",
+  "description": "Claap's hosted MCP server lets AI tools and agents work with sales context in Claap, which records calls, syncs emails and labels customer signals into structured AI fields. Its 57 tools create and manage contacts, companies, deals, views, fields and automations, and answer questions about deals, calls and objections. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/claap/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

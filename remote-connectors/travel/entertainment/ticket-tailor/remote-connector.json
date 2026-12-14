@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.tickettailor.ai/mcp",
+  "group": "travel",
+  "category": "entertainment",
+  "name": "ticket-tailor",
+  "title": "Ticket Tailor",
+  "description": "Ticket Tailor's hosted MCP server for event ticketing. AI tools and agents can manage events, bundles, discounts, orders, check-ins, products and checkout forms in a Ticket Tailor box office account through 65 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/entertainment/ticket-tailor/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

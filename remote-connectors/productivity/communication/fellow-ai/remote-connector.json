@@ -1,0 +1,17 @@
+{
+  "url": "https://fellow.app/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "fellow-ai",
+  "title": "Fellow.ai",
+  "description": "Fellow.ai's hosted MCP server lets AI tools and agents work with meeting knowledge in Fellow. They can search meetings, read transcripts and summaries, list meeting participants and track action items using natural-language queries. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/fellow-ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

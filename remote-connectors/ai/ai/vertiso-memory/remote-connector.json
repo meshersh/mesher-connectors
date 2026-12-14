@@ -1,0 +1,17 @@
+{
+  "url": "https://memory.vertiso.ai/mcp",
+  "group": "ai",
+  "category": "ai",
+  "name": "vertiso-memory",
+  "title": "Vertiso Memory",
+  "description": "Vertiso Memory's hosted MCP server, a portable memory layer for AI agents. It lets AI tools and agents remember, recall, search, list, archive and forget durable facts, decisions and preferences, and hand off work across sessions and devices. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/ai/vertiso-memory/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

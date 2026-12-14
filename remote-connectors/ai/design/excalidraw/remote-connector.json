@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.excalidraw.com/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "excalidraw",
+  "title": "Excalidraw",
+  "description": "Excalidraw's official hosted MCP server lets AI tools create hand-drawn style diagrams. Agents can create views, export to Excalidraw and save and read checkpoints, with viewport camera control and interactive fullscreen editing. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/excalidraw/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

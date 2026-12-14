@@ -1,0 +1,17 @@
+{
+  "url": "https://huggingface.co/mcp?login&gradio=none",
+  "group": "ai",
+  "category": "machine-learning",
+  "name": "hugging-face",
+  "title": "Hugging Face",
+  "description": "Hugging Face's hosted MCP server gives AI tools access to the Hugging Face Hub and Gradio AI applications. Agents can search and inspect models, datasets, Spaces and papers, and search Hugging Face documentation. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/machine-learning/hugging-face/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

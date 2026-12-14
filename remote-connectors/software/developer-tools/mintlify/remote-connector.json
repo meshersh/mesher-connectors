@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mintlify.com",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "mintlify",
+  "title": "Mintlify",
+  "description": "Mintlify's hosted MCP server lets AI tools and agents search, read and edit documentation hosted on Mintlify, and ship the changes. Its 15 tools include search, read, list_nodes, diff, save, checkout and session handling for editing. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/mintlify/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

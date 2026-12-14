@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.adspirer.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "adspirer-ads-and-performance-marketing-agent",
+  "title": "Adspirer Ads & Performance Marketing Agent",
+  "description": "Adspirer's hosted MCP server is a paid media agent for AI tools across Google Ads, Meta, TikTok Ads, LinkedIn, Amazon, Bing, Walmart and ChatGPT Ads, plus GA4 and Search Console. Agents can create and optimize campaigns, audit conversion tracking and report on performance. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/adspirer-ads-and-performance-marketing-agent/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

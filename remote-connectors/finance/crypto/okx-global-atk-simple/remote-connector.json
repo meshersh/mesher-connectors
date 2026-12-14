@@ -1,0 +1,17 @@
+{
+  "url": "https://www.okx.com/api/v1/mcp/trading-oauth-simple",
+  "group": "finance",
+  "category": "crypto",
+  "name": "okx-global-atk-simple",
+  "title": "OKX-Global-ATK-Simple",
+  "description": "OKX's hosted MCP server for read-only crypto market data. AI tools and agents can query prices, order books, candlesticks, funding rates, open interest and technical indicators across spot, swaps, futures and options, plus account balances, positions and bills. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/crypto/okx-global-atk-simple/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

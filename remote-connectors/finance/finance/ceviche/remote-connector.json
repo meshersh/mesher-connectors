@@ -1,0 +1,17 @@
+{
+  "url": "https://app.ceviche.ai/api/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "ceviche",
+  "title": "Ceviche",
+  "description": "Ceviche is a finance operations platform for venture funds and fund administrators. Its hosted MCP server gives AI tools read-only access to bills, approvals and allocations across funds and entities, to search, fetch, describe and aggregate records. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/ceviche/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

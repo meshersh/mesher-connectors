@@ -1,0 +1,17 @@
+{
+  "url": "https://swagger.mcp.smartbear.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "swagger",
+  "title": "Swagger",
+  "description": "SmartBear's Swagger hosted MCP server for API design and documentation. It lets AI tools and agents generate APIs from natural language, search the API library, validate and fix specifications against governance policies, and create, manage and publish documentation portals and products. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/swagger/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://g.runorion.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "orion-by-gravity",
+  "title": "Orion by Gravity",
+  "description": "Orion by Gravity is an autonomous AI analyst that connects business metrics with external data sources. Its hosted MCP server lets AI tools list projects and conversations, read conversation history, search the wiki, and get metrics, metric results and insights, artifacts and workflows. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/orion-by-gravity/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

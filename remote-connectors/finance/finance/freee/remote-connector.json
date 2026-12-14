@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.freee.co.jp/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "freee",
+  "title": "freee",
+  "description": "freee's hosted MCP server lets AI tools work with freee products including accounting, HR, invoicing, sales and project management. Agents can list API paths and make GET, POST, PUT, PATCH and DELETE calls to draft journal entries, register data and analyze it. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/freee/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

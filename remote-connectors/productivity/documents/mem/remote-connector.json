@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mem.ai/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "mem",
+  "title": "Mem",
+  "description": "Mem's hosted MCP server lets AI tools and agents use a Mem notebook as a knowledge base. Its 15 tools list, search, get, create, update, trash, restore and delete notes, so an agent can recall ideas, save chats as notes and edit living docs. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/mem/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

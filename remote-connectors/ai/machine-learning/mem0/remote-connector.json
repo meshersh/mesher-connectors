@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mem0.ai/mcp",
+  "group": "ai",
+  "category": "machine-learning",
+  "name": "mem0",
+  "title": "Mem0",
+  "description": "Mem0's hosted MCP server gives AI agents persistent memory across sessions. Its 11 tools add, search, get, update and delete memories, delete all memories and list entities, so an agent can store preferences, project context and conversation history and recall them later. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/machine-learning/mem0/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

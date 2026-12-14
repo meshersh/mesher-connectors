@@ -1,0 +1,17 @@
+{
+  "url": "https://inkbox.ai/mcp/anthropic",
+  "group": "productivity",
+  "category": "communication",
+  "name": "inkbox",
+  "title": "Inkbox",
+  "description": "Inkbox's hosted MCP server gives an AI assistant its own email address, phone number, SMS and iMessage. The assistant can read and send messages, review call history and transcripts, and keep a contact book and notes across conversations. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/inkbox/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

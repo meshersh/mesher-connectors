@@ -1,0 +1,17 @@
+{
+  "url": "https://app.airops.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "airops",
+  "title": "AirOps",
+  "description": "AirOps's hosted MCP server for AI search content. AI tools and agents can list workspaces, Brand Kits, personas, topics, AEO prompts and pages, get prompt answers and page details, and query AEO analytics. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/airops/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

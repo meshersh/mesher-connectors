@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.gamma.app/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "gamma",
+  "title": "Gamma",
+  "description": "Gamma's hosted MCP server lets AI tools generate presentations, documents, social posts and websites from prompts or notes. Agents can choose themes and folders and control tone and detail level, with output exportable to PDF or PPTX. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/gamma/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

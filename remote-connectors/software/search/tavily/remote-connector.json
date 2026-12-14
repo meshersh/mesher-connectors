@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.tavily.com/mcp",
+  "group": "software",
+  "category": "search",
+  "name": "tavily",
+  "title": "Tavily",
+  "description": "Tavily's hosted MCP server gives AI tools and agents live web access through search, extract, crawl, map and research tools. It is meant for grounding answers in current data and extracting relevant content, with PII redaction and prompt injection protection built in. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/search/tavily/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

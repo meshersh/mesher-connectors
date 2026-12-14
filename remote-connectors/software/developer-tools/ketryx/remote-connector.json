@@ -1,0 +1,17 @@
+{
+  "url": "https://app.ketryx.com/api/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "ketryx",
+  "title": "Ketryx",
+  "description": "Ketryx's hosted MCP server for regulated software lifecycle data. It lets AI tools and agents find projects and versions, search configuration items, read item records and change history, and resolve references across toolchains such as Jira, JAMA, GitHub, TestRail, Polarion and Azure DevOps. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/ketryx/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

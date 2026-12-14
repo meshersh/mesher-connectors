@@ -1,0 +1,17 @@
+{
+  "url": "https://api.gopromptless.ai/mcp/with-direct-edits",
+  "group": "productivity",
+  "category": "documents",
+  "name": "promptless",
+  "title": "Promptless",
+  "description": "Promptless is a documentation maintenance product. Its hosted MCP server lets AI tools search and read documentation pages, edit documentation files, review suggestions and their diffs, list doc collections, and check account and task status. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/promptless/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

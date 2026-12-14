@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.craft.do/my/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "craft",
+  "title": "Craft",
+  "description": "Craft's hosted MCP server lets AI tools and agents create and manage structured documents, tasks and notes in Craft. They can add, update, move and delete blocks, add markdown and list collections to build a personal knowledge base. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/craft/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

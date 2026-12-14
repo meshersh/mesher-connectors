@@ -1,0 +1,17 @@
+{
+  "url": "https://superagent.app.coefficient.io/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "coefficient-superagent",
+  "title": "Coefficient SuperAgent",
+  "description": "Coefficient SuperAgent is a data agent that answers questions about company data such as pipeline, revenue and customers from the systems a company already uses. The hosted MCP server lets AI tools and agents connect and describe data sources, ask questions and fetch results shown as charts, dashboards and data tables, with lineage. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/coefficient-superagent/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.capitalgroup.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "capital-group",
+  "title": "Capital Group",
+  "description": "Capital Group provides investment research on equities, fixed income, markets, economies and portfolio construction. The hosted MCP server lets AI tools and agents search and retrieve Capital Group's articles, documents and charts for research, due diligence and client conversations. Requires a Capital Group Capital Ideas Pro account. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/capital-group/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

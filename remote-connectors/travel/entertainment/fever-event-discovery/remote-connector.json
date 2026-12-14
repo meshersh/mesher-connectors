@@ -1,0 +1,17 @@
+{
+  "url": "https://data-search.apigw.feverup.com/mcp",
+  "group": "travel",
+  "category": "entertainment",
+  "name": "fever-event-discovery",
+  "title": "Fever Event Discovery",
+  "description": "Fever is a live entertainment events platform. Its hosted MCP server lets AI tools and agents search cities and search events by city, date, location or keyword, across concerts, shows, festivals and immersive experiences, with event details. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/travel/entertainment/fever-event-discovery/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

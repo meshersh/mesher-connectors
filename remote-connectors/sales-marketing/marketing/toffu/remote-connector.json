@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.toffu.ai/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "toffu",
+  "title": "Toffu",
+  "description": "Toffu is a marketing teammate that connects to ad accounts such as Google Ads, Meta Ads and LinkedIn Ads, plus analytics and content channels. The hosted MCP server lets AI tools and agents query campaign performance, list campaigns, ad sets and ads, run creative and account health reports, and propose and apply changes with confirmation. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/toffu/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

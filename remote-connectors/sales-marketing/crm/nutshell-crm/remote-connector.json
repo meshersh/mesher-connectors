@@ -1,0 +1,17 @@
+{
+  "url": "https://app.nutshell.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "nutshell-crm",
+  "title": "Nutshell CRM",
+  "description": "Nutshell's hosted MCP server for its CRM. AI tools and agents can search and list leads, contacts and companies, read custom fields and saved filters, get events, and pull sales reports and deal timelines. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/nutshell-crm/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.sanity.io",
+  "group": "productivity",
+  "category": "documents",
+  "name": "sanity",
+  "title": "Sanity",
+  "description": "Sanity's hosted MCP server lets AI tools and agents create, query and manage structured content in Sanity. They can create and update documents, run content audits, coordinate releases, manage datasets, CORS origins and schemas, and set up new projects. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/sanity/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

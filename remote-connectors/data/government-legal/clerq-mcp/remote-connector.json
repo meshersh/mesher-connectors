@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.us.clerq-ip.com/mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "clerq-mcp",
+  "title": "Clerq MCP",
+  "description": "Clerq provides a semantic patent search engine. Its hosted MCP server lets AI tools search for patents in natural language, find similar patents, retrieve patent details, and run a patentability triage. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/clerq-mcp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

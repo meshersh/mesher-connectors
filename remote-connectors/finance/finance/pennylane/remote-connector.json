@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.pennylane.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "pennylane",
+  "title": "Pennylane",
+  "description": "Pennylane's hosted MCP server gives AI tools and agents read-only access to data in a Pennylane accounting account. It covers company context and fiscal years, customers, suppliers, invoices, payments, bank transactions, chart of accounts, journals, ledger entries and financial statements. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/pennylane/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

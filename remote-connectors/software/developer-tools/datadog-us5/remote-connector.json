@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.us5.datadoghq.com/v1/mcp?toolsets=all,visualizations",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "datadog-us5",
+  "title": "Datadog (US5)",
+  "description": "Datadog's hosted MCP server lets AI tools analyze and act on Datadog telemetry. Agents can search and analyze logs and events, query metrics and search monitors to investigate production issues, with a large tool set of 182 tools. This server serves the US5 option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/datadog-us5/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

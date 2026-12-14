@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.pophive.org/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "pophive",
+  "title": "PopHIVE",
+  "description": "PopHIVE provides harmonized US public health surveillance data from the Yale School of Public Health. The hosted MCP server lets AI tools and agents get current status, trends, maps and comparisons for respiratory disease, chronic disease, injury trends and childhood vaccination coverage across US states and counties. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/pophive/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

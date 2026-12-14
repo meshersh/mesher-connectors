@@ -1,0 +1,17 @@
+{
+  "url": "https://premium.mcp.pitchbook.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "pitchbook-premium",
+  "title": "PitchBook Premium",
+  "description": "PitchBook Premium's hosted MCP server gives AI tools and agents access to PitchBook private capital market data. They can search and analyze firms, deals, funds, investors and key players, and fetch company profiles, financials, deal participants and cap tables. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/pitchbook-premium/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

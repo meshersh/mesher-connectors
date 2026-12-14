@@ -1,0 +1,17 @@
+{
+  "url": "https://desk.zohomcp.ca/mcp/message",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "zoho-desk-ca",
+  "title": "Zoho Desk, Canada Region (.ca)",
+  "description": "Zoho Desk is Zoho's customer support software. Its hosted MCP server lets AI tools and agents retrieve and manage tickets, contacts, accounts and support activities, through tools to list, inspect and execute Zoho Desk actions. This server serves the Canada Region (.ca) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/zoho-desk-ca/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

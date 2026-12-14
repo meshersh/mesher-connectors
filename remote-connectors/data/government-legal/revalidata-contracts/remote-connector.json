@@ -1,0 +1,17 @@
+{
+  "url": "https://revalidata.com/api/prism-mcp",
+  "group": "data",
+  "category": "government-legal",
+  "name": "revalidata-contracts",
+  "title": "Revalidata Contracts",
+  "description": "Revalidata Contracts reads contracts such as leases, mortgages, insurance policies and HOA documents. Its hosted MCP server lets AI tools review a contract, list its deadlines and critical dates with the source passage, and view upcoming deadlines. The vendor notes it can miss dates. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/government-legal/revalidata-contracts/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

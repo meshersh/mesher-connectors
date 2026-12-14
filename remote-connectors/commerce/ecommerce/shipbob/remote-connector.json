@@ -1,0 +1,17 @@
+{
+  "url": "https://api.shipbob.com/developer-api/mcp",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "shipbob",
+  "title": "ShipBob",
+  "description": "ShipBob's hosted MCP server for fulfillment operations. AI tools and agents can read orders, inventory, inventory levels, lots, locations, products, channels and shipments across fulfillment centers on a ShipBob account. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/shipbob/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

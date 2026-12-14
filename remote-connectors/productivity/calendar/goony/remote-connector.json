@@ -1,0 +1,17 @@
+{
+  "url": "https://goonyai.com/mcp",
+  "group": "productivity",
+  "category": "calendar",
+  "name": "goony",
+  "title": "Goony",
+  "description": "Goony is a weekly planner. Its hosted MCP server lets AI tools add tasks and fixed events, split large assignments into study sessions, fit them around classes, shifts and other plans, view the plan, move or pin blocks, and explain why a block was scheduled. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/calendar/goony/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

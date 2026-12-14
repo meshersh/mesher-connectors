@@ -1,0 +1,17 @@
+{
+  "url": "https://connect.squareup.com/v2/mcp/cash-app",
+  "group": "commerce",
+  "category": "local-business",
+  "name": "order-by-cash-app",
+  "title": "Order by Cash App",
+  "description": "Order by Cash App, from Block, Inc., is a local food ordering service. The hosted MCP server lets AI tools and agents discover nearby restaurants, compare and read menus, customize an order, create a cart and check out. On clients that support it, an interactive ordering view opens in the chat. Needs no sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/local-business/order-by-cash-app/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://api.clarivate.com/lifesciences/mcp-regulatory/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "cortellis-regulatory-intelligence",
+  "title": "Cortellis Regulatory Intelligence",
+  "description": "Clarivate's Cortellis Regulatory Intelligence hosted MCP server. Its single agent tool lets AI tools and agents ask natural language questions and get referenced answers from Insira's curated global regulatory content, within the user's subscribed and licensed content. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/cortellis-regulatory-intelligence/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

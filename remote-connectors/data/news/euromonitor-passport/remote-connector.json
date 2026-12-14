@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.passport.euromonitor.com/mcp",
+  "group": "data",
+  "category": "news",
+  "name": "euromonitor-passport",
+  "title": "Euromonitor Passport",
+  "description": "Euromonitor Passport is Euromonitor International's global market intelligence platform. The hosted MCP server lets AI tools and agents ask quantitative and qualitative market questions in natural language and get answers grounded in Passport data and analysis, with citations, across the industries and geographies in the user's subscription. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/news/euromonitor-passport/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

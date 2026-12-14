@@ -1,0 +1,17 @@
+{
+  "url": "https://sprites.dev/mcp",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "sprites",
+  "title": "Sprites",
+  "description": "Fly.io's hosted MCP server for Sprites, hardware-isolated persistent Linux environments for running code. It lets AI tools and agents create, list and destroy sprites, run and manage commands, take and restore checkpoints, and read and update network policy. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/sprites/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

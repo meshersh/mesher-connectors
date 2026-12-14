@@ -1,0 +1,17 @@
+{
+  "url": "https://api.clarify.ai/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "clarify",
+  "title": "Clarify",
+  "description": "Clarify's hosted MCP server for its CRM. AI tools and agents can get, create, update and merge records, query data and analyze the pipeline, find and import leads, add comments, and manage lists, tasks and outbound activity across deals, companies, people and meetings. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/clarify/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

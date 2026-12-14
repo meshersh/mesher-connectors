@@ -1,0 +1,17 @@
+{
+  "url": "https://invoice.zohomcp.sa/mcp/message",
+  "group": "finance",
+  "category": "finance",
+  "name": "zoho-invoice-sa",
+  "title": "Zoho Invoice, Saudi Arabia Region (.sa)",
+  "description": "Zoho Invoice's hosted MCP server. AI tools and agents can create, retrieve, update and manage invoices, customers, estimates, expenses and payments through tools to list, inspect and execute Zoho Invoice operations, within the permissions granted. This server serves the Saudi Arabia Region (.sa) option. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/zoho-invoice-sa/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

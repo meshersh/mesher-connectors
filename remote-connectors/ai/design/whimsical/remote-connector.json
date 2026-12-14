@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.whimsical.com/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "whimsical",
+  "title": "Whimsical",
+  "description": "Whimsical's hosted MCP server lets AI tools and agents create flowcharts, mindmaps, wireframes and sequence diagrams. They can generate, edit, search and fetch Whimsical files and list workspaces and the file tree. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/whimsical/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

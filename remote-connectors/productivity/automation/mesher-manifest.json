@@ -1,0 +1,23 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "productivity",
+  "category": "automation",
+  "remotes": [
+    { "file": "remote-connectors/productivity/automation/celigo-au/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/celigo-ca/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/celigo-eu/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/celigo-us/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/codewords/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/find-your-great/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/ifttt/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/instrumentl/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/jotform-app-builder/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/make/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/perspective-ai/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/process-street/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/scribe-mcp/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/within/remote-connector.json" },
+    { "file": "remote-connectors/productivity/automation/zapier/remote-connector.json" }
+  ]
+}

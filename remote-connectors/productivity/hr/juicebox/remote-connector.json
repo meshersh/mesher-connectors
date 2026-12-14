@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.juicebox.ai/v1",
+  "group": "productivity",
+  "category": "hr",
+  "name": "juicebox",
+  "title": "Juicebox",
+  "description": "Juicebox's hosted MCP server for recruiting. AI tools and agents can create and manage sourcing agents, start sourcing from a job description, search shortlists, and get candidate, project, usage and outreach data. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/hr/juicebox/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

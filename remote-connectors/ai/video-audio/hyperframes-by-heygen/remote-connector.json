@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.heygen.com/mcp/hyperframes",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "hyperframes-by-heygen",
+  "title": "HyperFrames by HeyGen",
+  "description": "HeyGen's HyperFrames hosted MCP server lets AI tools edit video. Agents can cut and trim footage, add motion effects, animated titles, hooks, captions and transitions, apply and list edits, check project status and read video comments, with a studio for manual fine-tuning. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/hyperframes-by-heygen/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

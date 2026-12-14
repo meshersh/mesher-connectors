@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.clickup.com/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "clickup",
+  "title": "ClickUp",
+  "description": "ClickUp's hosted MCP server lets AI tools and agents work in a ClickUp workspace. Agents can search, read the workspace hierarchy, create, get and update tasks, read and add task comments, attach files, and work with docs and Chat. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/clickup/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

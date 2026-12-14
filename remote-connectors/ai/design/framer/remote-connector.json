@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.framer.com/mcp",
+  "group": "ai",
+  "category": "design",
+  "name": "framer",
+  "title": "Framer",
+  "description": "Framer's hosted MCP server lets AI tools design, update and publish Framer websites. Agents can list workspaces and projects, open a project, read docs, create pages using existing styles and components, adjust layouts and copy, and manage CMS collections. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/design/framer/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

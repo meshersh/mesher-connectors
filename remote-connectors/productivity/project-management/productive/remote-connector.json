@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.productive.io/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "productive",
+  "title": "Productive",
+  "description": "Productive's hosted MCP server connects AI tools and agents to Productive, an agency management platform covering sales, projects, resourcing, time tracking, budgeting and invoicing. Its 17 tools create, load and delete resources, run reports and perform actions, so an agent can check tasks, log time and review budgets. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/productive/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

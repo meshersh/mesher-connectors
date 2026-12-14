@@ -1,0 +1,17 @@
+{
+  "url": "https://gateway.sparxx.io/mcp",
+  "group": "utilities",
+  "category": "utilities",
+  "name": "sparxx-io-zero-knowledge-blockchain-timestamping",
+  "title": "spArxx.io | Zero-Knowledge Blockchain Timestamping",
+  "description": "spArxx.io timestamps files on the blockchain without uploading them, using only the file's cryptographic fingerprint. Its hosted MCP server lets AI tools create timestamps, list and get evidence, verify certificates, and check pricing and balance. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/utilities/utilities/sparxx-io-zero-knowledge-blockchain-timestamping/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

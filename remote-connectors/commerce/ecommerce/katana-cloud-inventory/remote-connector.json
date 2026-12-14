@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.katanamrp.com/",
+  "group": "commerce",
+  "category": "ecommerce",
+  "name": "katana-cloud-inventory",
+  "title": "Katana Cloud Inventory",
+  "description": "Katana Cloud Inventory is inventory management software for product businesses. Its hosted MCP server lets AI tools and agents query analytics, read and write Katana data through its API, browse endpoints and guides, and search the help center to manage stock, orders and production. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/commerce/ecommerce/katana-cloud-inventory/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

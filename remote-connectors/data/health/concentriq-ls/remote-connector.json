@@ -1,0 +1,17 @@
+{
+  "url": "https://ls-mcp.us.services.proscia.com/mcp",
+  "group": "data",
+  "category": "health",
+  "name": "concentriq-ls",
+  "title": "Concentriq LS",
+  "description": "Concentriq LS, from Proscia, is a pathology image platform. Its hosted MCP server lets AI tools search repositories, folders and cases, view images, create, get and delete annotations, and read AI analysis and embeddings job results within existing permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/health/concentriq-ls/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

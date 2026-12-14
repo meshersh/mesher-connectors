@@ -1,0 +1,17 @@
+{
+  "url": "https://ai.todoist.net/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "todoist",
+  "title": "Todoist",
+  "description": "Todoist's hosted MCP server lets AI tools search and manage tasks in Todoist. Agents can add, complete and delete tasks, create projects, sections and comments, and fetch objects to manage productivity and time blocking. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/todoist/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

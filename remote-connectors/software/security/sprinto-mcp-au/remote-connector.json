@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.au.sprinto.com/tools",
+  "group": "software",
+  "category": "security",
+  "name": "sprinto-mcp-au",
+  "title": "Sprinto MCP (mcp.au.sprinto.com)",
+  "description": "Sprinto's hosted MCP server for compliance management. AI tools and agents can inspect compliance status, search policies and evidence, answer security questionnaires, and manage audits, controls, risks, vendors, people, tasks and evidence through 395 tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/sprinto-mcp-au/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

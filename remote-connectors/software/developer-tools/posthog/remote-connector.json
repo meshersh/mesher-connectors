@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.posthog.com/mcp",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "posthog",
+  "title": "PostHog",
+  "description": "PostHog's hosted MCP server lets AI tools work with product analytics data. Agents can run HogQL or natural-language queries, create and manage insights, dashboards, feature flags, experiments and surveys, and explore errors, logs and LLM costs. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/posthog/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

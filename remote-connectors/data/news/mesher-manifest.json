@@ -1,0 +1,20 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "group": "data",
+  "category": "news",
+  "remotes": [
+    { "file": "remote-connectors/data/news/cna-taiwan-news/remote-connector.json" },
+    { "file": "remote-connectors/data/news/energy-aspects/remote-connector.json" },
+    { "file": "remote-connectors/data/news/euromonitor-passport/remote-connector.json" },
+    { "file": "remote-connectors/data/news/glg/remote-connector.json" },
+    { "file": "remote-connectors/data/news/ibisworld/remote-connector.json" },
+    { "file": "remote-connectors/data/news/idc-quanta/remote-connector.json" },
+    { "file": "remote-connectors/data/news/mantic/remote-connector.json" },
+    { "file": "remote-connectors/data/news/meltwater/remote-connector.json" },
+    { "file": "remote-connectors/data/news/mt-newswires/remote-connector.json" },
+    { "file": "remote-connectors/data/news/nos/remote-connector.json" },
+    { "file": "remote-connectors/data/news/oxford-economics/remote-connector.json" },
+    { "file": "remote-connectors/data/news/third-bridge/remote-connector.json" }
+  ]
+}

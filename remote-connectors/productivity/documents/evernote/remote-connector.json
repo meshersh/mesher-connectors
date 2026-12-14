@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.evernote.com/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "evernote",
+  "title": "Evernote",
+  "description": "Evernote's hosted MCP server lets AI tools and agents work with an Evernote account. They can search notes by keyword or meaning, create and edit notes, notebooks, spaces, tags and tasks, and delete notes and tasks. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/evernote/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}
