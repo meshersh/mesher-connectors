@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.monday.com/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "monday",
+  "title": "monday.com",
+  "description": "monday.com's own hosted MCP server. Read and query boards, items, columns, updates and other account data, and create and change items, with each call counted toward the account's daily API limit. An account admin approves a new AI client and its callback URL (Administration > Connections > AI connectors > Dynamic connectors), and may turn the hosted MCP off or limit it to some workspaces. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/monday/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

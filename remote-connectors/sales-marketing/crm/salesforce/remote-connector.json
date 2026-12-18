@@ -1,0 +1,17 @@
+{
+  "url": "https://api.salesforce.com/platform/mcp/v1/platform/sobject-all",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "salesforce",
+  "title": "Salesforce",
+  "description": "Salesforce's hosted MCP server sobject-all: query, search, read, create, update and delete records of any standard or custom object in a production or Developer Edition org, within the signed-in user's permissions. An admin first activates the server in Setup > API Catalog > MCP Servers. Salesforce registers no OAuth clients for mesher on the fly: in Setup, register an agent in the Headless Toolkit app (or, until 2027-12-08, create an External Client App with the mcp_api and refresh_token scopes and JWT-based access tokens for named users) with mesher's callback (<your mesher address>/oauth/callback) as its redirect URL, then give mesher its consumer key as the OAuth client ID (and its consumer secret if the app requires one): mesher cannot register a client itself, as Salesforce's registration endpoint refuses it. Other servers, by URL in Advanced mode: .../v1/platform/sobject-reads (read only), .../v1/platform/sobject-mutations (no deletes); sandboxes add /sandbox/, as in https://api.salesforce.com/platform/mcp/v1/sandbox/platform/sobject-all.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/salesforce/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

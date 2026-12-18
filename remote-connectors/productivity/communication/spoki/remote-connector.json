@@ -1,0 +1,23 @@
+{
+  "url": "https://mcp.spoki.com/v2/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "spoki",
+  "title": "Spoki",
+  "description": "Spoki's own hosted MCP server for WhatsApp business messaging. Manage contacts, lists, tags, custom fields, campaigns, templates, automations and tickets, read operators and analytics, and configure Spoki AI agents (instructions, voices, knowledge, tools and channels); which tools appear depends on the Spoki plan, and it acts with the role of the key's user. Connects with a Spoki MCP API key.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/spoki/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "apiKey": {
+    "header": "X-Spoki-Api-Key",
+    "label": "Spoki MCP API key",
+    "help": "In Spoki: Integrations > Spoki MCP > Request Api Key.",
+    "docsUrl": "https://support.spoki.com/en/docs/integrations/spoki-mcp-auth-and-url/"
+  }
+}

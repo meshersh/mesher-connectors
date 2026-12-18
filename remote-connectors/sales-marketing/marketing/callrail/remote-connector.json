@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.callrail.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "callrail",
+  "title": "CallRail",
+  "description": "CallRail's own hosted MCP server. Read calls, transcripts, recordings, text threads, form submissions, trackers, tags, companies and people's timelines; search transcripts; and change calls, companies, tags, trackers and users, place calls and send texts (US and Canada numbers), within the signed-in user's permissions. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/callrail/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

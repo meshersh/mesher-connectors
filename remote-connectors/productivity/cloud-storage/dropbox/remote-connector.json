@@ -1,0 +1,22 @@
+{
+  "url": "https://mcp.dropbox.com/mcp",
+  "group": "productivity",
+  "category": "cloud-storage",
+  "name": "dropbox",
+  "title": "Dropbox",
+  "description": "Dropbox's own hosted MCP server (beta). Browse, search and read files; create, copy, move and delete them; manage shared links, file requests and revisions. A local mesher signs in with OAuth as is: Dropbox registers clients on the fly for loopback callbacks. A hosted mesher cannot be registered that way: create an app in the Dropbox App Console (Scoped access, Full Dropbox) with the scopes files.metadata.read, files.content.read, files.content.write, sharing.read, sharing.write, account_info.read, file_requests.read and file_requests.write, add mesher's callback (<your mesher address>/oauth/callback) as an OAuth 2 redirect URI, then give mesher its app key as the OAuth client ID and its app secret.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/cloud-storage/dropbox/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "oauth": {
+    "extraAuthParams": {
+      "token_access_type": "offline"
+    }
+  }
+}

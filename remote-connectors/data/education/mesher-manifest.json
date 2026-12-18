@@ -19,6 +19,7 @@
     { "file": "remote-connectors/data/education/remesh/remote-connector.json" },
     { "file": "remote-connectors/data/education/scispace/remote-connector.json" },
     { "file": "remote-connectors/data/education/scite/remote-connector.json" },
+    { "file": "remote-connectors/data/education/thinkific/remote-connector.json" },
     { "file": "remote-connectors/data/education/udemy-business/remote-connector.json" },
     { "file": "remote-connectors/data/education/wiley-scholar-gateway/remote-connector.json" }
   ]

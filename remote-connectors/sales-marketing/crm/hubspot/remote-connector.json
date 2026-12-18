@@ -1,0 +1,20 @@
+{
+  "url": "https://mcp.hubspot.com",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "hubspot",
+  "title": "HubSpot",
+  "description": "HubSpot's own hosted MCP server. Search, query, create and update CRM records, activities, properties, pipelines and associations; work with marketing campaigns and email drafts, social posts, landing pages, website and blog content, inbox conversations and saved reports, within the signed-in user's HubSpot permissions. HubSpot registers no OAuth clients on the fly: create an MCP connector in HubSpot (Development > MCP Connectors > Create MCP connector) with mesher's callback (<your mesher address>/oauth/callback) as its redirect URL, then give mesher its client ID and client secret. Its scopes follow the tools the user grants at sign-in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/hubspot/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "oauth": {
+    "clientSecretRequired": true
+  }
+}

@@ -103,6 +103,7 @@
     { "file": "remote-connectors/finance/finance/twelve-data/remote-connector.json" },
     { "file": "remote-connectors/finance/finance/vianexus-vast/remote-connector.json" },
     { "file": "remote-connectors/finance/finance/webull/remote-connector.json" },
+    { "file": "remote-connectors/finance/finance/xero/remote-connector.json" },
     { "file": "remote-connectors/finance/finance/zacks-data/remote-connector.json" },
     { "file": "remote-connectors/finance/finance/zip/remote-connector.json" },
     { "file": "remote-connectors/finance/finance/zoho-billing-ae/remote-connector.json" },

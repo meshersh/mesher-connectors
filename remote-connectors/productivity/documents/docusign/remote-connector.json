@@ -1,0 +1,28 @@
+{
+  "url": "https://mcp.docusign.com/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "docusign",
+  "title": "Docusign",
+  "description": "Docusign's own hosted MCP server. Prepare and send envelopes from templates or uploads, track envelope and recipient status, retrieve agreements and CLM documents, and run Workflow Builder and CLM workflows; which tools appear depends on the plan. Docusign registers no OAuth clients on the fly: create an integration key (My Apps and Keys) with a secret key and mesher's callback (<your mesher address>/oauth/callback) as a redirect URI, promote it to production and submit it on Docusign's MCP allowlist form, then give mesher the integration key as the client ID and its secret. Developer accounts use https://mcp-d.docusign.com/mcp, which needs no allowlist, by URL in Advanced mode.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/docusign/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "oauth": {
+    "scopes": [
+      "signature",
+      "cors",
+      "adm_store_unified_repo_read",
+      "aow_manage",
+      "spring_read",
+      "spring_write"
+    ],
+    "clientSecretRequired": true
+  }
+}

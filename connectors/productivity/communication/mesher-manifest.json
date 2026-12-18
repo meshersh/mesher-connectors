@@ -33,12 +33,15 @@
     { "file": "remote-connectors/productivity/communication/ringcentral-chat/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/ringcentral-phone/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/sent/remote-connector.json" },
+    { "file": "remote-connectors/productivity/communication/slack/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/spinach-ai/remote-connector.json" },
+    { "file": "remote-connectors/productivity/communication/spoki/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/tactiq/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/tl-dv-ai-note-taker-and-meeting-recorder-transcripts-summaries/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/type/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/vibe-ai/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/vylo/remote-connector.json" },
-    { "file": "remote-connectors/productivity/communication/wispr-flow/remote-connector.json" }
+    { "file": "remote-connectors/productivity/communication/wispr-flow/remote-connector.json" },
+    { "file": "remote-connectors/productivity/communication/zoom/remote-connector.json" }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.leadpages.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "leadpages",
+  "title": "Leadpages",
+  "description": "Leadpages' own hosted MCP server. Create, edit, publish and delete landing pages and sites; write blogs and posts; upload assets and build brand kits; read and export leads and forms; and, on Grow plans and above, Ad Studio tools. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/leadpages/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}
