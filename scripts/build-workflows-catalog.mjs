@@ -14,9 +14,10 @@
  * - its newest `<name>-v<version>` tag that is not a pre-release has a
  *   release carrying `<name>.wasm` and `<name>.wasm.sha256`, the component an
  *   import installs and the checksum it checks it against;
- * - at that tag, its `workflow.json` passes the package rules, and the
- *   manifest it links is a connector manifest the catalog lists, named as
- *   the package, at the tag's version, with a `workflow` block that passes
+ * - at that tag, its `workflow.json` holds to mesher's package schema and
+ *   the rules beyond it, and the manifest it links is a connector manifest
+ *   the catalog lists, named as the package, at the tag's version, with a
+ *   `workflow` block that holds to mesher's manifest schema and passes
  *   `mesher-manifest`'s checks (`scripts/workflow-rules.mjs`);
  * - its readme is there and at most 64 KiB, its icon is a safe SVG or PNG,
  *   and each example input is there and holds to the workflow's input schema;
@@ -28,8 +29,11 @@
  *   them to the same, a repository the catalog does not list being one that
  *   publishes nothing.
  *
- * What fails goes under `excluded`, with the reason: a whole repository, or
- * one workflow of it while the others are listed. A read that fails (a
+ * What fails goes under `excluded`: a whole repository, or one workflow of
+ * it while the others are listed. Each exclusion carries `rules`, the codes
+ * of the rules it breaks (mesher-manifest's `package-*` and `index-*`, or
+ * the catalog's own `catalog-*`), and `reason`, each violation as
+ * mesher-manifest prints one. A read that fails (a
  * timeout, a 5xx, a rate limit) is not a reason: the workflow, or the whole
  * repository, stays as the last catalog had it, with a warning.
  */
@@ -58,16 +62,22 @@ import { HOOKS_CATALOG_FILE } from './build-hooks-catalog.mjs'
 import { ACCEPTED_LICENSES, isAcceptedLicense, licenseReason, parseManifest } from './catalog-rules.mjs'
 import { checkIcon } from './icon-rules.mjs'
 import {
+  CATALOG_RULE,
   EXAMPLE_MAX_BYTES,
   README_MAX_BYTES,
+  RULE,
   WORKFLOW_INDEX_FILE,
-  jsonObject,
+  describeSchemaError,
+  describeViolation,
+  describeViolations,
   packageAgainstSpec,
   parseWorkflowFile,
   parseWorkflowIndex,
+  rulesOf,
   schemaErrors,
   urlPath,
-  workflowSpecProblem,
+  violation,
+  workflowManifestViolations,
 } from './workflow-rules.mjs'
 
 /** The topic a workflows repository carries. */
@@ -125,135 +135,174 @@ export function hookIndex(catalog) {
 
 /**
  * The package's connectors and triggers, found in the catalogs:
- * `{ connectors, triggers }` with each connector's `kind`, or `{ reason }`
- * for the first that is not there (`validate_package`'s `UnknownConnector`,
- * `UnknownHook` and `HookEvent`).
+ * `{ connectors, triggers, violations }`, each connector with its `kind`,
+ * and a violation for each that is not there (`validate_package`'s
+ * `UnknownConnector`, `UnknownHook` and `HookEvent`).
  */
 export function resolve(workflow, { connectors, hooks }) {
-  const missing = []
-  const found = ({ repo, name }) => {
+  const violations = []
+  const found = (at, { repo, name }) => {
     const kind = connectors.get(lower(repo))?.get(name)
-    if (!kind) missing.push(`${repo} publishes no connector "${name}" the connector catalog lists`)
+    if (!kind) violations.push(violation(at, RULE.unknownConnector, `${repo} publishes no connector ${name} that ${CATALOG_FILE} lists`))
     return { name, repo, kind }
   }
-  const resolved = workflow.entries.map((entry) =>
-    'choice' in entry
-      ? { choice: entry.choice, setting: entry.setting, why: entry.why, options: entry.options.map(found) }
-      : { ...found(entry), why: entry.why, ...(entry.optional ? { optional: true } : {}) },
-  )
-  if (missing.length > 0) return { reason: `${workflow.file}: ${missing[0]}.` }
-  for (const trigger of workflow.triggers) {
+  const resolved = workflow.entries.map((entry) => {
+    const at = `/connectors/${entry.index}`
+    return 'choice' in entry
+      ? { choice: entry.choice, setting: entry.setting, why: entry.why, options: entry.options.map((option, n) => found(`${at}/options/${n}`, option)) }
+      : { ...found(at, entry), why: entry.why, ...(entry.optional ? { optional: true } : {}) }
+  })
+  workflow.triggers.forEach((trigger, i) => {
     const events = hooks.get(lower(trigger.repo))?.get(trigger.hook)
-    if (!events) return { reason: `${workflow.file}: ${trigger.repo} publishes no hook "${trigger.hook}" the hooks catalog lists.` }
-    const unknown = trigger.events.filter((event) => !events.has(event))
-    if (unknown.length > 0) {
-      return { reason: `${workflow.file}: the hook "${trigger.hook}" of ${trigger.repo} declares no ${unknown.map((event) => `"${event}"`).join(', ')}.` }
+    if (!events) {
+      violations.push(violation(`/triggers/${i}`, RULE.unknownHook, `${trigger.repo} publishes no hook ${trigger.hook} that ${HOOKS_CATALOG_FILE} lists`))
+      return
     }
-  }
-  return { connectors: resolved, triggers: workflow.triggers }
+    trigger.events.forEach((event, n) => {
+      if (!events.has(event)) violations.push(violation(`/triggers/${i}/events/${n}`, RULE.hookEvent, `the hook ${trigger.hook} declares no event ${event}`))
+    })
+  })
+  return { connectors: resolved, triggers: workflow.triggers, violations }
 }
+
+/** A violation of the catalog's release rule, about no place in the package. */
+const releaseViolation = (message) => violation(null, CATALOG_RULE.release, message)
 
 /**
  * The newest release of the workflow named in the package at `path`, as
  * mesher finds a hook's or connector's: `{ tag, release, asset, checksum }`,
- * or `{ reason }`.
+ * or `{ violations }`.
  */
 async function releaseOf(repo, name, fetchJson) {
+  const no = (message) => ({ violations: [releaseViolation(message)] })
   const tag = newestOwnTag(await fetchJson(matchingTagsUrl(repo.fullName, `${name}-v`)), name)
-  if (!tag) return { reason: `"${name}" has no ${name}-v<version> tag that is not a pre-release, so there is no component to install.` }
+  if (!tag) return no(`"${name}" has no ${name}-v<version> tag that is not a pre-release, so there is no component to install`)
   const release = await fetchJson(releaseByTagUrl(repo.fullName, tag))
-  if (release === null) return { reason: `The tag ${tag} has no release, so there is no component to install.` }
+  if (release === null) return no(`the tag ${tag} has no release, so there is no component to install`)
   const wanted = `${name}.wasm`
   const assets = Array.isArray(release.assets) ? release.assets : []
   const asset = assets.find((candidate) => candidate?.name === wanted)
-  if (!asset) return { reason: `Release "${tag}" has no "${wanted}" asset.` }
+  if (!asset) return no(`release "${tag}" has no "${wanted}" asset`)
   const checksum = `${wanted}.sha256`
   if (!assets.some((candidate) => candidate?.name === checksum)) {
-    return { reason: `Release "${tag}" has no "${checksum}" asset, which an import checks "${wanted}" against.` }
+    return no(`release "${tag}" has no "${checksum}" asset, which an import checks "${wanted}" against`)
   }
   return { tag, release, asset, checksum }
 }
 
 /**
- * Each example's input, read at the tag: `{ warnings }`, or `{ reason }` for
- * one that is missing, is not JSON, is too big, or does not hold to the
- * workflow's input schema.
+ * Each example's input, read at the tag: `{ violations, warnings }`, a
+ * violation for one that is missing, is not JSON, is too big, or does not
+ * hold to the workflow's input schema.
  */
 async function checkExamples(tagged, workflow, spec, fetchText) {
+  const violations = []
   const warnings = []
-  for (const example of workflow.examples) {
+  for (const [i, example] of workflow.examples.entries()) {
+    const at = `/examples/${i}/input`
     const source = await fetchText(fileUrl(tagged, example.input))
-    if (source === null) return { reason: `${workflow.file}: the example input ${example.input} is not in ${tagged.defaultBranch.slice('refs/tags/'.length)}.` }
-    if (bytes(source) > EXAMPLE_MAX_BYTES) return { reason: `${example.input} has ${bytes(source)} bytes, over the limit of ${EXAMPLE_MAX_BYTES}.` }
+    if (source === null) {
+      violations.push(violation(at, RULE.file, `there is no file ${example.input}`))
+      continue
+    }
+    if (bytes(source) > EXAMPLE_MAX_BYTES) {
+      violations.push(violation(at, RULE.exampleInput, `${example.input} has ${bytes(source)} bytes, over the limit of ${EXAMPLE_MAX_BYTES}`))
+      continue
+    }
     let input
     try {
       input = JSON.parse(source)
     } catch (error) {
-      return { reason: `${example.input} is not valid JSON: ${error.message}` }
+      violations.push(violation(at, RULE.exampleInput, `${example.input} is not JSON: ${error.message}`))
+      continue
     }
     if (spec.input === undefined) continue
     const { errors, unchecked } = schemaErrors(spec.input, input)
-    if (errors.length > 0) return { reason: `${example.input} is not an input the workflow takes: ${errors.join('; ')}.` }
+    for (const error of errors) violations.push(violation(at, RULE.exampleInput, `${example.input}: ${describeSchemaError(error)}`))
     if (unchecked.length > 0) warnings.push(`${example.input} was checked without ${unchecked.join(', ')}, which the catalog does not check.`)
   }
-  return { warnings }
+  return { violations, warnings }
+}
+
+/** The readme's and the icon's violations, read at the tag. */
+async function checkFiles(tagged, workflow, fetchBytes) {
+  const violations = []
+  const readme = await fetchBytes(fileUrl(tagged, workflow.readme))
+  if (readme === null) violations.push(violation('/readme', RULE.file, `there is no file ${workflow.readme}`))
+  else if (readme.length > README_MAX_BYTES) violations.push(violation('/readme', RULE.readme, `${workflow.readme} has ${readme.length} bytes, over the limit of ${README_MAX_BYTES}`))
+  else {
+    try {
+      utf8.decode(readme)
+    } catch {
+      violations.push(violation('/readme', RULE.readme, `${workflow.readme} is not UTF-8 text`))
+    }
+  }
+  const icon = await fetchBytes(fileUrl(tagged, workflow.icon))
+  if (icon === null) violations.push(violation('/icon', RULE.file, `there is no file ${workflow.icon}`))
+  else {
+    const checked = checkIcon(workflow.iconType, icon)
+    if (!checked.ok) violations.push(violation('/icon', RULE.icon, `${workflow.icon}: not a safe icon: ${checked.reason}`))
+  }
+  return violations
+}
+
+/**
+ * The manifest the package links, read at the tag: `{ manifest, spec,
+ * warnings }`, or `{ violations }`: there is none, it breaks a connector
+ * rule (`scripts/catalog-rules.mjs`) or a workflow rule of its own, it is
+ * not a workflow's, or it is not the package's name or the tag's version.
+ */
+async function readManifest(tagged, tag, workflow, fetchText) {
+  const no = (...violations) => ({ violations })
+  const path = workflow.manifest
+  const source = await fetchText(fileUrl(tagged, path))
+  if (source === null) return no(violation('/manifest', RULE.file, `there is no file ${path}`))
+  const manifest = parseManifest(source, { path })
+  if (!manifest.ok) return no(violation('/manifest', RULE.manifest, manifest.reason))
+  const doc = JSON.parse(source)
+  if (doc.workflow === undefined) return no(violation('/manifest', RULE.manifest, `${path} is not a workflow's: it has no workflow block`))
+  const broken = workflowManifestViolations(doc)
+  if (broken.length > 0) return no(...broken.map((found) => violation('/manifest', RULE.manifest, `${path}: ${describeViolation(found)}`)))
+  const { name, version } = manifest.manifest
+  if (name !== workflow.name) return no(violation('/name', RULE.name, `"${workflow.name}" is not the manifest's name, "${name}"`))
+  if (`${name}-v${version}` !== tag) return no(releaseViolation(`${path} at ${tag} is version ${version}: a release is tagged ${name}-v<manifest version>`))
+  return { manifest: manifest.manifest, spec: doc.workflow, warnings: manifest.warnings }
 }
 
 /**
  * One workflow of `repo`, its package at `path`: `{ ok, workflow, warnings }`,
- * the row as read at its release tag, or `{ ok: false, reason }`. `catalogs`
- * are the connector and hooks indexes it is resolved against.
+ * the row as read at its release tag, or `{ ok: false, violations, tag? }`,
+ * every rule it breaks at the stage it stopped (the tag, when it got that
+ * far). `catalogs` are the connector and hooks indexes it is resolved
+ * against.
  */
 export async function readWorkflow(repo, path, { fetchJson, fetchText, fetchBytes }, catalogs) {
-  const no = (reason) => ({ ok: false, reason })
   const head = parseWorkflowFile(await fetchText(fileUrl(repo, path)), { path })
   if (!head.ok) return head
   const { name } = head.workflow
 
   const found = await releaseOf(repo, name, fetchJson)
-  if (found.reason) return no(found.reason)
+  if (found.violations) return { ok: false, violations: found.violations }
   const { tag, release, asset, checksum } = found
   const tagged = atTag(repo, tag)
+  const no = (violations) => ({ ok: false, tag, violations })
 
   const parsed = parseWorkflowFile(await fetchText(fileUrl(tagged, path)), { path })
-  if (!parsed.ok) return no(`At ${tag}: ${parsed.reason}`)
+  if (!parsed.ok) return no(parsed.violations)
   const { workflow } = parsed
-  if (workflow.name !== name) return no(`${path} at ${tag} is "${workflow.name}", not "${name}".`)
+  if (workflow.name !== name) return no([releaseViolation(`the package is "${workflow.name}" at ${tag}, a tag of "${name}"`)])
 
-  const source = await fetchText(fileUrl(tagged, workflow.manifest))
-  const manifest = parseManifest(source, { path: workflow.manifest })
-  if (!manifest.ok) return no(`At ${tag}: ${manifest.reason}`)
-  if (manifest.manifest.name !== name) return no(`${workflow.manifest} names "${manifest.manifest.name}", and its package "${name}".`)
-  if (`${name}-v${manifest.manifest.version}` !== tag) {
-    return no(`${workflow.manifest} at ${tag} is version ${manifest.manifest.version}: a release is tagged ${name}-v<manifest version>.`)
-  }
-  const spec = jsonObject(source, workflow.manifest).doc.workflow
-  const specProblem = workflowSpecProblem(spec)
-  if (specProblem) return no(`${workflow.manifest}: ${specProblem}.`)
+  const linked = await readManifest(tagged, tag, workflow, fetchText)
+  if (linked.violations) return no(linked.violations)
+  const { manifest, spec } = linked
+
   const together = packageAgainstSpec(workflow, spec)
-  if (together.problem) return no(`${path}: ${together.problem}.`)
-
-  const readme = await fetchBytes(fileUrl(tagged, workflow.readme))
-  if (readme === null) return no(`${path}: its readme ${workflow.readme} is not in ${tag}.`)
-  if (readme.length > README_MAX_BYTES) return no(`${workflow.readme} has ${readme.length} bytes, over the limit of ${README_MAX_BYTES}.`)
-  try {
-    utf8.decode(readme)
-  } catch {
-    return no(`${workflow.readme} is not UTF-8 text.`)
-  }
-
-  const icon = await fetchBytes(fileUrl(tagged, workflow.icon))
-  if (icon === null) return no(`${path}: its icon ${workflow.icon} is not in ${tag}.`)
-  const checked = checkIcon(workflow.iconType, icon)
-  if (!checked.ok) return no(`${workflow.icon}: not a safe icon: ${checked.reason}.`)
-
   const examples = await checkExamples(tagged, workflow, spec, fetchText)
-  if (examples.reason) return no(examples.reason)
-
   const resolved = resolve(workflow, catalogs)
-  if (resolved.reason) return no(resolved.reason)
+  const violations = [...together.violations, ...(await checkFiles(tagged, workflow, fetchBytes)), ...examples.violations, ...resolved.violations]
+  if (violations.length > 0) return no(violations)
 
-  const warnings = [...manifest.warnings, ...together.warnings, ...examples.warnings]
+  const warnings = [...linked.warnings, ...together.warnings, ...examples.warnings]
   if (!asset.digest) warnings.push(`GitHub publishes no digest for "${asset.name}" of release "${tag}"; an import checks it against "${checksum}" alone.`)
   if (release.prerelease) warnings.push(`Release "${tag}", which "${name}" installs from, is marked as a pre-release.`)
   return {
@@ -261,7 +310,7 @@ export async function readWorkflow(repo, path, { fetchJson, fetchText, fetchByte
     warnings,
     workflow: {
       name,
-      version: manifest.manifest.version,
+      version: manifest.version,
       tag,
       title: workflow.title,
       summary: workflow.summary,
@@ -290,13 +339,26 @@ export async function readWorkflow(repo, path, { fetchJson, fetchText, fetchByte
 const repoFields = (repo) => ({ repo: repo.fullName, html_url: repo.url, license: repo.license || null })
 
 /**
+ * Why `file` is left out: `{ rules, reason }`, the codes of the rules it
+ * breaks and each violation as mesher-manifest prints it, after the file
+ * (and the tag it was read at).
+ */
+export function exclusion(file, { violations, tag }) {
+  return { rules: rulesOf(violations), reason: `${file}${tag ? ` at ${tag}` : ''}: ${describeViolations(violations)}` }
+}
+
+/**
  * What one repository gives: `{ listed, excluded }`, its workflows that
  * check out and the ones that do not, each with why. `previous` is the last
  * catalog's rows of this repository, kept for a read that fails.
  */
 export async function toWorkflowEntries(repo, fetchers, catalogs, { previous = [], concurrency = WORKFLOW_READS_AT_ONCE } = {}) {
-  const excludedRepo = (reason) => ({ listed: [], excluded: [{ ...repoFields(repo), reason }] })
-  if (!isAcceptedLicense(repo.license)) return excludedRepo(licenseReason(repo.license))
+  const excludedRepo = (file, violations) => ({ listed: [], excluded: [{ ...repoFields(repo), ...exclusion(file, { violations }) }] })
+  const unreadable = (error) => violation(null, CATALOG_RULE.read, `could not be read: ${describeFailure(error)}`)
+  if (!isAcceptedLicense(repo.license)) {
+    const why = violation(null, CATALOG_RULE.license, licenseReason(repo.license))
+    return { listed: [], excluded: [{ ...repoFields(repo), rules: [why.rule], reason: describeViolation(why) }] }
+  }
   // Ranked again with the rest: the last catalog's rank, score and name
   // conflicts are not this one's.
   const keep = ({ rank: _rank, score: _score, nameConflicts: _conflicts, ...row }, why) => ({
@@ -309,18 +371,17 @@ export async function toWorkflowEntries(repo, fetchers, catalogs, { previous = [
     source = await fetchers.fetchText(rawUrl(repo, WORKFLOW_INDEX_FILE))
   } catch (error) {
     const why = `${WORKFLOW_INDEX_FILE} could not be read: ${describeFailure(error)}`
-    return previous.length > 0 ? { listed: previous.map((row) => keep(row, why)), excluded: [] } : excludedRepo(why)
+    return previous.length > 0 ? { listed: previous.map((row) => keep(row, why)), excluded: [] } : excludedRepo(WORKFLOW_INDEX_FILE, [unreadable(error)])
   }
   const index = parseWorkflowIndex(source)
-  if (!index.ok) return excludedRepo(index.reason)
+  if (!index.ok) return excludedRepo(WORKFLOW_INDEX_FILE, index.violations)
 
   const results = await pooled(index.workflows, concurrency, async (path) => {
     try {
       return await readWorkflow(repo, path, fetchers, catalogs)
     } catch (error) {
-      const why = `${path} could not be read: ${describeFailure(error)}`
       const row = previous.find((candidate) => candidate.file === path)
-      return row ? { ok: true, kept: keep(row, why) } : { ok: false, reason: why }
+      return row ? { ok: true, kept: keep(row, `${path} could not be read: ${describeFailure(error)}`) } : { ok: false, violations: [unreadable(error)] }
     }
   })
 
@@ -330,7 +391,7 @@ export async function toWorkflowEntries(repo, fetchers, catalogs, { previous = [
   results.forEach((result, i) => {
     const file = index.workflows[i]
     if (!result.ok) {
-      excluded.push({ ...repoFields(repo), file, reason: result.reason })
+      excluded.push({ ...repoFields(repo), file, ...exclusion(file, result) })
       return
     }
     const row = result.kept ?? {
@@ -340,7 +401,8 @@ export async function toWorkflowEntries(repo, fetchers, catalogs, { previous = [
       warnings: [...result.warnings, ...repoWarnings(repo)],
     }
     if (names.has(row.name)) {
-      excluded.push({ ...repoFields(repo), file, reason: `${file}: another workflow of this repository is already named "${row.name}".` })
+      const taken = violation('/name', CATALOG_RULE.duplicateName, `another workflow of this repository is already named "${row.name}"`)
+      excluded.push({ ...repoFields(repo), file, ...exclusion(file, { violations: [taken] }) })
       return
     }
     names.add(row.name)

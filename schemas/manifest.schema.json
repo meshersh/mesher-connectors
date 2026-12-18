@@ -1,0 +1,460 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mesher.sh/schemas/manifest/v1.json",
+  "title": "Connector manifest",
+  "description": "manifest.json embedded in a connector's `mesher:manifest` wasm custom section (docs/PLAN.md §6.4). Every object is closed. The host also checks each tool, resource, resource template and prompt against the vendored MCP schemas, and applies rules this schema cannot express: connector name, semver, tool names, icon schemes, JSON Schema compilation, remote $ref and the http allowlist.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifestVersion", "mcpVersion", "name", "group", "category", "version"],
+  "properties": {
+    "$schema": { "const": "https://mesher.sh/schemas/manifest/v1.json" },
+    "manifestVersion": { "const": 1 },
+    "mcpVersion": { "enum": ["2026-07-28", "2025-11-25"] },
+    "name": { "type": "string", "description": "Connector id: ^[a-z][a-z0-9-]{0,62}$." },
+    "group": {
+      "description": "The group the connector is filed under: one slug of mesher_manifest::taxonomy::GROUPS. Its category must be one of this group's.",
+      "enum": ["productivity", "sales-marketing", "finance", "commerce", "ai", "software", "data", "travel", "utilities", "social-media"]
+    },
+    "category": { "type": "string", "description": "The category of its group the connector is filed under: one slug." },
+    "title": { "$ref": "#/$defs/title" },
+    "version": { "type": "string", "description": "Semantic version (semver.org)." },
+    "description": { "$ref": "#/$defs/description" },
+    "instructions": { "$ref": "#/$defs/description" },
+    "websiteUrl": { "$ref": "#/$defs/webUrl" },
+    "icons": { "$ref": "#/$defs/icons", "description": "A component needs at least one data: icon, a safe PNG or SVG (rule icon-missing): the host never fetches a component's https: icons. docs/manifest.md#icons." },
+    "tools": { "type": "array", "items": { "$ref": "#/$defs/tool" } },
+    "resources": { "type": "array", "items": { "$ref": "#/$defs/resource" } },
+    "resourceTemplates": { "type": "array", "items": { "$ref": "#/$defs/resourceTemplate" } },
+    "prompts": { "type": "array", "items": { "$ref": "#/$defs/prompt" } },
+    "skills": { "type": "boolean", "description": "Whether the connector serves Agent Skills over MCP (SEP-2640): a component through its mesher:connector/skills export (mesher_sdk::skills!), a remote server through skills/list (docs/PLAN.md §5.13)." },
+    "auth": { "$ref": "#/$defs/auth" },
+    "inputs": { "type": "array", "items": { "$ref": "#/$defs/input" } },
+    "permissions": { "$ref": "#/$defs/permissions" },
+    "limits": { "$ref": "#/$defs/limits" },
+    "workflow": { "$ref": "#/$defs/workflow" },
+    "remote": {
+      "description": "A remote MCP server that serves the connector in place of a component (docs/PLAN.md §6.5). Its origin must be in permissions.http.allow.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://", "description": "The Streamable HTTP endpoint." },
+        "keyCheck": {
+          "description": "A read-only tool the host calls when a key is saved, for a server that lists its tools for any key and refuses a wrong one only when a tool is called. A header, bearer or query scheme must take the key.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tool"],
+          "properties": {
+            "tool": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9_.-]+$", "description": "The tool's name on the server." },
+            "arguments": { "type": "object", "description": "Its arguments, at most 4096 bytes as JSON; empty when left out." }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    { "if": { "properties": { "group": { "const": "productivity" } }, "required": ["group"] }, "then": { "properties": { "category": { "enum": ["documents", "cloud-storage", "email", "communication", "calendar", "project-management", "customer-support", "hr", "automation"] } } } },
+    { "if": { "properties": { "group": { "const": "sales-marketing" } }, "required": ["group"] }, "then": { "properties": { "category": { "enum": ["crm", "marketing"] } } } },
+    { "if": { "properties": { "group": { "const": "finance" } }, "required": ["group"] }, "then": { "properties": { "category": { "enum": ["payments", "finance", "crypto"] } } } },
+    { "if": { "properties": { "group": { "const": "commerce" } }, "required": ["group"] }, "then": { "properties": { "category": { "enum": ["ecommerce", "local-business", "real-estate"] } } } },
+    { "if": { "properties": { "group": { "const": "ai" } }, "required": ["group"] }, "then": { "properties": { "category": { "enum": ["ai", "agent-orchestration", "video-audio", "design", "machine-learning"] } } } },
+    { "if": { "properties": { "group": { "const": "software" } }, "required": ["group"] }, "then": { "properties": { "category": { "enum": ["developer-tools", "cloud-platforms", "databases", "security", "search", "iot"] } } } },
+    { "if": { "properties": { "group": { "const": "data" } }, "required": ["group"] }, "then": { "properties": { "category": { "enum": ["government-legal", "health", "education", "news"] } } } },
+    { "if": { "properties": { "group": { "const": "travel" } }, "required": ["group"] }, "then": { "properties": { "category": { "enum": ["travel", "entertainment"] } } } },
+    { "if": { "properties": { "group": { "const": "utilities" } }, "required": ["group"] }, "then": { "properties": { "category": { "enum": ["utilities"] } } } },
+    { "if": { "properties": { "group": { "const": "social-media" } }, "required": ["group"] }, "then": { "properties": { "category": { "enum": ["social-media"] } } } }
+  ],
+  "$defs": {
+    "workflow": {
+      "description": "The steps of a workflow (docs/PLAN.md §6.15): a component with this block holds only logic, which the host runs step by step. It declares no tools, auth, inputs, remote server, network, files or machine tools. The host checks that the start step and every ok/err target exist, that names are unique, and that every step can be reached from the start.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "steps"],
+      "properties": {
+        "start": { "type": "string", "description": "The step that is given the input of a run." },
+        "input": { "$ref": "#/$defs/jsonSchema" },
+        "settings": {
+          "$ref": "#/$defs/jsonSchema",
+          "description": "JSON Schema 2020-12 of the workflow's settings: an object kept per profile (at most 64 KiB, checked when saved), which every run gets as run.settings, with its defaults applied, whatever started it. At most 32 KiB as JSON; defaults are allowed. It holds no secrets: writeOnly true, format password and a property named like a token, secret, password or API key, anywhere in it, break rule workflow-settings. Credentials belong to connectors."
+        },
+        "uses": {
+          "type": "array",
+          "maxItems": 32,
+          "items": { "type": "string", "description": "Connector id: ^[a-z][a-z0-9-]{0,62}$." },
+          "description": "The connectors its steps call, as far as it knows them, each once. The host refuses to start a run while one of them is served by a machine that is offline. Optional: steps may call connectors not listed."
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "description": "The step function: lowercase letters, digits and underscores, starting with a letter." },
+              "title": { "$ref": "#/$defs/title" },
+              "description": { "$ref": "#/$defs/description" },
+              "ok": { "type": "array", "items": { "type": "string" }, "description": "The steps the ok path may lead to." },
+              "err": { "type": "array", "items": { "type": "string" }, "description": "The steps the error path may lead to." },
+              "retries": { "type": "integer", "minimum": 0, "maximum": 3, "description": "How many times a call this step asked for is made again when it fails, after one second, two, four. None by default." }
+            }
+          }
+        }
+      }
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "description": { "type": "string", "maxLength": 4096 },
+    "webUrl": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "httpsUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "jsonSchema": {
+      "description": "A JSON Schema 2020-12 document with an object root. Its contents are open; the host compiles it.",
+      "type": "object"
+    },
+    "icons": { "type": "array", "items": { "$ref": "#/$defs/icon" } },
+    "icon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src"],
+      "properties": {
+        "src": { "type": "string", "format": "uri", "description": "An https: URL or a data: URI of a safe PNG or SVG of at most 64 KiB (rule icon-content, docs/manifest.md#icons)." },
+        "mimeType": { "type": "string" },
+        "sizes": { "type": "array", "items": { "type": "string" } },
+        "theme": { "enum": ["light", "dark"] }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "inputSchema"],
+      "properties": {
+        "name": { "type": "string", "description": "camelCase, at most 64 characters, not a reserved word." },
+        "title": { "$ref": "#/$defs/title" },
+        "description": { "$ref": "#/$defs/description" },
+        "inputSchema": { "$ref": "#/$defs/jsonSchema" },
+        "outputSchema": { "$ref": "#/$defs/jsonSchema" },
+        "annotations": { "$ref": "#/$defs/toolAnnotations" },
+        "icons": { "$ref": "#/$defs/icons" },
+        "_meta": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mesher.sh/io": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "querySchema": { "$ref": "#/$defs/jsonSchema" },
+                "headersSchema": { "$ref": "#/$defs/jsonSchema" }
+              }
+            },
+            "mesher.sh/remote": {
+              "description": "For a remote connector: the tool's name on the MCP server, when it was renamed to fit the command grammar.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name"],
+              "properties": { "name": { "type": "string", "minLength": 1 } }
+            }
+          }
+        }
+      }
+    },
+    "toolAnnotations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/$defs/title" },
+        "readOnlyHint": { "type": "boolean" },
+        "destructiveHint": { "type": "boolean" },
+        "idempotentHint": { "type": "boolean" },
+        "openWorldHint": { "type": "boolean" }
+      }
+    },
+    "annotations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "audience": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["user", "assistant"] }
+        },
+        "priority": { "type": "number", "minimum": 0, "maximum": 1 },
+        "lastModified": { "type": "string", "format": "date-time" }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "name"],
+      "properties": {
+        "uri": { "type": "string", "format": "uri" },
+        "name": { "type": "string", "minLength": 1 },
+        "title": { "$ref": "#/$defs/title" },
+        "description": { "$ref": "#/$defs/description" },
+        "mimeType": { "type": "string" },
+        "size": { "type": "integer", "minimum": 0 },
+        "annotations": { "$ref": "#/$defs/annotations" },
+        "icons": { "$ref": "#/$defs/icons" }
+      }
+    },
+    "resourceTemplate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uriTemplate", "name"],
+      "properties": {
+        "uriTemplate": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "title": { "$ref": "#/$defs/title" },
+        "description": { "$ref": "#/$defs/description" },
+        "mimeType": { "type": "string" },
+        "annotations": { "$ref": "#/$defs/annotations" },
+        "icons": { "$ref": "#/$defs/icons" }
+      }
+    },
+    "prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "title": { "$ref": "#/$defs/title" },
+        "description": { "$ref": "#/$defs/description" },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "title": { "$ref": "#/$defs/title" },
+              "description": { "$ref": "#/$defs/description" },
+              "required": { "type": "boolean" }
+            }
+          }
+        },
+        "icons": { "$ref": "#/$defs/icons" }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemes"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "keyUrl": {
+          "$ref": "#/$defs/httpsUrl",
+          "description": "Where the user makes the key a header, bearer or query scheme takes; screens and errors link to it."
+        },
+        "schemes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/oauth2Scheme" },
+              { "$ref": "#/$defs/headerScheme" },
+              { "$ref": "#/$defs/bearerScheme" },
+              { "$ref": "#/$defs/queryScheme" }
+            ]
+          }
+        }
+      }
+    },
+    "headerName": { "type": "string", "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]{1,128}$" },
+    "oauthScope": {
+      "description": "A scope to request: its name, or the name with what it grants and why the connector needs it.",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "description": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "oauth2Scheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "grants", "tokenUrl"],
+      "properties": {
+        "type": { "const": "oauth2" },
+        "grants": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["authorization_code", "client_credentials"] }
+        },
+        "authorizationUrl": { "$ref": "#/$defs/httpsUrl" },
+        "tokenUrl": { "$ref": "#/$defs/httpsUrl" },
+        "scopes": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/oauthScope" } },
+        "pkce": { "type": "boolean" },
+        "clientSecretRequired": { "type": "boolean" },
+        "extraAuthParams": { "type": "object", "additionalProperties": { "type": "string" } },
+        "inject": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["in", "name"],
+          "properties": {
+            "in": { "enum": ["header", "query"] },
+            "name": { "type": "string", "minLength": 1 },
+            "prefix": { "type": "string" }
+          }
+        },
+        "resource": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "RFC 8707 resource indicator sent with the authorization, token and refresh requests."
+        },
+        "registrationUrl": {
+          "$ref": "#/$defs/httpsUrl",
+          "description": "RFC 7591 dynamic client registration endpoint; a login without an OAuth client registers one."
+        },
+        "issuer": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "RFC 8414 issuer identifier of the authorization server; a login checks the iss of the redirect (RFC 9207) against it."
+        }
+      },
+      "if": { "properties": { "grants": { "contains": { "const": "authorization_code" } } } },
+      "then": { "required": ["authorizationUrl"] }
+    },
+    "headerScheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "name"],
+      "properties": {
+        "type": { "const": "header" },
+        "name": { "$ref": "#/$defs/headerName" },
+        "prefix": { "type": "string" },
+        "second": {
+          "description": "A second key the service needs with the first, in a header of its own (not the first one's name).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name"],
+          "properties": {
+            "name": { "$ref": "#/$defs/headerName" },
+            "prefix": { "type": "string" }
+          }
+        }
+      }
+    },
+    "bearerScheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": { "type": { "const": "bearer" } }
+    },
+    "queryScheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "param"],
+      "properties": {
+        "type": { "const": "query" },
+        "param": { "type": "string", "pattern": "^[A-Za-z0-9_.~-]{1,128}$" }
+      }
+    },
+    "input": {
+      "description": "A flat, primitive value the user supplies (docs/PLAN.md §6.4).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+        "title": { "$ref": "#/$defs/title" },
+        "description": { "$ref": "#/$defs/description" },
+        "type": { "enum": ["string", "number", "integer", "boolean"] },
+        "secret": { "type": "boolean" },
+        "required": { "type": "boolean" },
+        "default": { "type": ["string", "number", "boolean"] }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "http": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allow"],
+          "properties": {
+            "allow": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  { "type": "string", "description": "An https origin, e.g. https://api.example.com." },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["origin"],
+                    "properties": {
+                      "origin": { "type": "string" },
+                      "allowInsecure": {
+                        "type": "boolean",
+                        "description": "Set to true to allow a plain http origin."
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "fs": {
+          "description": "A private directory on the host, seen by the connector as /data. The host offers it only when its operator turned filesystem access on, and installs the connector only once the user acknowledged it. A remote connector cannot ask for it.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["access"],
+          "properties": {
+            "access": {
+              "enum": ["read", "readwrite"],
+              "description": "read lists and reads files; readwrite also creates, changes and deletes them."
+            }
+          }
+        },
+        "commands": {
+          "description": "Tools of the host's machine the connector runs, by the name the host's setup offers them under. The host runs only those its operator offers, in the connector's own directory (so permissions.fs must be readwrite), and installs the connector only once the user acknowledged them. A remote connector cannot ask for them.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "kind"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$",
+                "description": "The tool's name in the host's setup, such as playwright."
+              },
+              "kind": {
+                "enum": ["cli", "mcp"],
+                "description": "cli runs it as a command line (arguments and stdin in; exit status, stdout and stderr out); mcp sends JSON-RPC requests to it as an MCP server on stdio."
+              }
+            }
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "timeoutMs": { "type": "integer", "minimum": 1, "maximum": 600000 },
+        "memoryMb": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "cli": {
+          "description": "Limits for calls from the CLI, capped by the host's CLI ceiling instead of its server one. Without them, the CLI uses the limits above.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "timeoutMs": { "type": "integer", "minimum": 1, "maximum": 600000 },
+            "memoryMb": { "type": "integer", "minimum": 1, "maximum": 4096 }
+          }
+        }
+      }
+    }
+  }
+}

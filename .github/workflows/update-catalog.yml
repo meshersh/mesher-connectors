@@ -36,6 +36,7 @@ on:
       - "scripts/build-hooks-catalog.mjs"
       - "scripts/build-workflows-catalog.mjs"
       - "scripts/workflow-rules.mjs"
+      - "schemas/**"
       - ".github/workflows/update-catalog.yml"
 
 # A scheduled run and a manual one can collide. The newer one has strictly
@@ -60,7 +61,7 @@ jobs:
           node-version: "22"
 
       - name: Test the builder before trusting its output
-        run: node --test test/build-catalog.test.mjs test/catalog-rules.test.mjs test/icon-rules.test.mjs test/hook-rules.test.mjs test/build-hooks-catalog.test.mjs test/workflow-rules.test.mjs test/build-workflows-catalog.test.mjs
+        run: node --test test/build-catalog.test.mjs test/catalog-rules.test.mjs test/icon-rules.test.mjs test/hook-rules.test.mjs test/build-hooks-catalog.test.mjs test/workflow-rules.test.mjs test/build-workflows-catalog.test.mjs test/sync-schemas.test.mjs
 
       - name: Build the catalog
         id: build
@@ -79,12 +80,31 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/build-hooks-catalog.mjs
 
+      # The workflows catalog checks packages against copies of meshersh/mesher's
+      # schemas (schemas/). That repository is private, so the check needs a
+      # token that can read it, MESHER_SCHEMAS_TOKEN; without one it is
+      # skipped with a warning. Copies that differ hold the workflows catalog
+      # back (it stays as it was) until `node scripts/sync-schemas.mjs
+      # --write` brings them in step.
+      - name: Check schemas/ against meshersh/mesher
+        id: schemas
+        continue-on-error: true
+        env:
+          MESHER_SCHEMAS_TOKEN: ${{ secrets.MESHER_SCHEMAS_TOKEN }}
+        run: |
+          if [ -z "$MESHER_SCHEMAS_TOKEN" ]; then
+            echo "::warning::No MESHER_SCHEMAS_TOKEN secret: schemas/ was not compared with meshersh/mesher."
+            exit 0
+          fi
+          node scripts/sync-schemas.mjs --check
+
       # After both: a workflow is listed only when its connectors and hooks
       # are in the catalogs on disk now. Like the hooks catalog, one that
       # cannot be built today holds back neither of the others, and
       # workflows-catalog.json stays as it was.
       - name: Build the workflows catalog
         id: workflows
+        if: steps.schemas.outcome == 'success'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -126,6 +146,7 @@ jobs:
           CHANGED: ${{ steps.build.outputs.changed }}
           HOOKS_OUTCOME: ${{ steps.hooks.outcome }}
           HOOKS_CHANGED: ${{ steps.hooks.outputs.changed }}
+          SCHEMAS_OUTCOME: ${{ steps.schemas.outcome }}
           WORKFLOWS_OUTCOME: ${{ steps.workflows.outcome }}
           WORKFLOWS_CHANGED: ${{ steps.workflows.outputs.changed }}
         run: |
@@ -144,6 +165,9 @@ jobs:
               echo "### No change to the hooks catalog" >> "$GITHUB_STEP_SUMMARY"
             fi
             jq -r '"\(.counts.hooks) hooks in \(.counts.listed) repositories, \(.counts.warned) with warnings, \(.counts.excluded) excluded"' hooks-catalog.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$SCHEMAS_OUTCOME" != success ]; then
+            echo "### schemas/ differs from meshersh/mesher: run node scripts/sync-schemas.mjs --write (see the step's log)" >> "$GITHUB_STEP_SUMMARY"
           fi
           if [ "$WORKFLOWS_OUTCOME" != success ]; then
             echo "### The workflows catalog could not be built: it is unchanged (see the step's log)" >> "$GITHUB_STEP_SUMMARY"

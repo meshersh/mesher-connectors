@@ -13,17 +13,28 @@
  * and inputs to try it with. A repository with the `mesher-workflow` topic
  * lists its packages in a `mesher-workflows.json` at its root.
  *
- * These are the rules of the design (§2, "The package"), which mesher, this
- * catalog and the CI of meshersh/mesher-workflows share: `mesher-manifest`'s
- * `package` module (`validate_index`, `validate_package`) and its
- * `workflow::settings_violations`, written out here word for word until a
- * release of mesher-manifest ships them. The manifest's `workflow` block is
- * checked as `WorkflowSpec::violations` checks it. Two of mesher's own rules
- * go further: a schedule that never fires, and a schedule input over 64 KiB,
- * are refused, since mesher refuses to create such a cron job.
+ * The shape of both files, and of the manifest's `workflow` block, is
+ * meshersh/mesher's JSON Schemas (`schemas/` here holds copies, which
+ * `scripts/sync-schemas.mjs` keeps in step). What a schema cannot say is
+ * written out below, as mesher-manifest's `package` module
+ * (`validate_index`, `validate_package`) and its `WorkflowSpec::violations`
+ * and `settings_violations` check it: blank text, paths in bytes, names
+ * listed twice, cron, time zones, the graph of steps, secrets in settings,
+ * and the cross-checks between a package and its manifest. Two of mesher's
+ * own rules go further: a schedule that never fires, and a schedule input
+ * over 64 KiB, are refused, since mesher refuses to create such a cron job.
+ *
+ * Every broken rule is a violation, `{ path, rule, message }`, with the
+ * code mesher-manifest's `PackageRule` gives it (`package-uses`,
+ * `index-path`, …), so a workflow author reads the same words here, in
+ * mesher and in their own CI. A broken rule of the linked manifest is a
+ * `package-manifest` violation that quotes the manifest's own code
+ * (`workflow-graph`, …).
  */
 
-import { CONNECTOR_ID_RE, parseClassification } from './catalog-rules.mjs'
+import { readFileSync } from 'node:fs'
+
+import { CONNECTOR_ID_RE } from './catalog-rules.mjs'
 
 /** The file at a repository's root that lists its workflows. */
 export const WORKFLOW_INDEX_FILE = 'mesher-workflows.json'
@@ -31,144 +42,139 @@ export const WORKFLOW_INDEX_FILE = 'mesher-workflows.json'
 /** The file each workflow's package is. */
 export const WORKFLOW_FILE = 'workflow.json'
 
-/** The only index and package version there is. */
-export const WORKFLOW_MANIFEST_VERSION = 1
+/** The schemas this checks against: copies of meshersh/mesher's `schemas/`, by role. */
+export const SCHEMA_FILES = Object.freeze({
+  package: 'mesher-workflow.schema.json',
+  index: 'mesher-workflows.schema.json',
+  manifest: 'manifest.schema.json',
+})
 
-/** The most workflows one repository lists. */
-export const WORKFLOW_INDEX_MAX = 256
+/** Where the copies are: `schemas/` at the repository's root. */
+export const SCHEMAS_DIR = new URL('../schemas/', import.meta.url)
 
-/** The keys an index holds, and the keys of one of its entries. */
-export const WORKFLOW_INDEX_KEYS = new Set(['$schema', 'manifestVersion', 'workflows'])
+/** The copies, parsed. */
+export const SCHEMAS = Object.freeze(
+  Object.fromEntries(Object.entries(SCHEMA_FILES).map(([role, file]) => [role, JSON.parse(readFileSync(new URL(file, SCHEMAS_DIR), 'utf8'))])),
+)
 
-/** The keys a `workflow.json` holds. */
-export const WORKFLOW_KEYS = new Set([
-  '$schema',
-  'manifestVersion',
-  'name',
-  'manifest',
-  'title',
-  'summary',
-  'readme',
-  'icon',
-  'group',
-  'category',
-  'connectors',
-  'triggers',
-  'schedules',
-  'settingsExample',
-  'examples',
-])
+/** mesher-manifest's `PackageRule` codes. */
+export const RULE = Object.freeze({
+  shape: 'package-shape',
+  path: 'package-path',
+  file: 'package-file',
+  manifest: 'package-manifest',
+  name: 'package-name',
+  text: 'package-text',
+  classification: 'package-classification',
+  readme: 'package-readme',
+  icon: 'package-icon',
+  connectors: 'package-connectors',
+  connector: 'package-connector',
+  repo: 'package-repo',
+  choice: 'package-choice',
+  choiceOptions: 'package-choice-options',
+  choiceSetting: 'package-choice-setting',
+  uses: 'package-uses',
+  triggers: 'package-triggers',
+  trigger: 'package-trigger',
+  triggerEvents: 'package-trigger-events',
+  schedules: 'package-schedules',
+  cron: 'package-cron',
+  timeZone: 'package-time-zone',
+  scheduleInput: 'package-schedule-input',
+  settingsExample: 'package-settings-example',
+  examples: 'package-examples',
+  exampleInput: 'package-example-input',
+  unknownConnector: 'package-unknown-connector',
+  unknownHook: 'package-unknown-hook',
+  hookEvent: 'package-hook-event',
+  indexShape: 'index-shape',
+  indexPath: 'index-path',
+  indexDuplicate: 'index-duplicate',
+  indexWorkflows: 'index-workflows',
+})
 
-/** The keys of a connector, of a choice and of one of its options. */
-export const CONNECTOR_KEYS = new Set(['name', 'repo', 'why', 'optional'])
-export const CHOICE_KEYS = new Set(['choice', 'setting', 'why', 'options'])
-export const OPTION_KEYS = new Set(['name', 'repo'])
+/** mesher-manifest's codes for the manifest rules a workflow's manifest breaks. */
+export const MANIFEST_RULE = Object.freeze({
+  schema: 'manifest-schema',
+  workflowShape: 'workflow-shape',
+  workflowGraph: 'workflow-graph',
+  workflowSettings: 'workflow-settings',
+})
 
-/** The keys of a trigger, a schedule and an example. */
-export const TRIGGER_KEYS = new Set(['hook', 'repo', 'events', 'optional'])
-export const SCHEDULE_KEYS = new Set(['title', 'schedule', 'timeZone', 'input', 'optional'])
-export const EXAMPLE_KEYS = new Set(['title', 'input'])
+/** The catalog's own rules, which mesher-manifest has no code for: the licence, the release, a read, a name. */
+export const CATALOG_RULE = Object.freeze({
+  license: 'catalog-license',
+  release: 'catalog-release',
+  read: 'catalog-read',
+  duplicateName: 'catalog-duplicate-name',
+})
 
-/** The package's limits (§2). */
-export const MAX_CONNECTORS = 32
-export const MIN_OPTIONS = 2
-export const MAX_OPTIONS = 8
-export const MAX_TRIGGERS = 8
-export const MAX_TRIGGER_EVENTS = 8
-export const MAX_SCHEDULES = 8
-export const MAX_EXAMPLES = 8
+/** The most bytes of a `workflow.json`, its readme and one example's input. */
+export const WORKFLOW_FILE_MAX_BYTES = 256 * 1024
 export const README_MAX_BYTES = 64 * 1024
 export const EXAMPLE_MAX_BYTES = 256 * 1024
 
-/** The most characters of a title, a summary and a `why`. */
-export const MAX_TITLE_CHARS = 128
-export const MAX_SUMMARY_CHARS = 512
-export const MAX_WHY_CHARS = 256
+/** The most bytes of a path in a package or an index (`check_path`). */
+export const PATH_MAX_LEN = 255
 
 /** mesher's cron limits (`crates/domain/src/cron/job.rs`). */
 export const MAX_SCHEDULE_CHARS = 100
 export const MAX_INPUT_BYTES = 64 * 1024
 
-/** The most bytes of a `workflow.json`, of an example's input, and of `workflow.settings` (§1). */
-export const WORKFLOW_FILE_MAX_BYTES = 256 * 1024
+/** The most bytes of `workflow.settings`, and of the settings themselves (§1). */
 export const SETTINGS_SCHEMA_MAX_BYTES = 32 * 1024
 export const SETTINGS_MAX_BYTES = 64 * 1024
 
-/** `mesher-manifest`'s workflow limits (`crates/mesher-manifest/src/workflow.rs`). */
-export const MAX_STEPS = 64
+/** The most characters of a step's name (`STEP_NAME_MAX_LEN`). */
 export const STEP_NAME_MAX_LEN = 64
-export const MAX_USES = 32
-export const MAX_RETRIES = 3
-
-/** The keys of a manifest's `workflow` block, and of one of its steps. */
-export const WORKFLOW_SPEC_KEYS = new Set(['start', 'input', 'steps', 'uses', 'settings'])
-export const STEP_KEYS = new Set(['name', 'title', 'description', 'ok', 'err', 'retries'])
 
 /** The connectors every host has, which a workflow uses without listing them. */
 export const BUILT_IN_CONNECTORS = new Set(['cron', 'workflows', 'time', 'math', 'hash', 'strings', 'slices', 'manage'])
 
 const REPO_RE = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/(?!\.\.?$)[A-Za-z0-9._-]{1,100}$/
-const HOOK_NAME_RE = /^[a-z][a-z0-9_-]{0,63}$/
-const EVENT_NAME_RE = /^[a-z][a-z0-9._-]{0,63}$/
-const CHOICE_RE = /^[a-z][a-z0-9_-]{0,63}$/
 const STEP_NAME_RE = /^[a-z][a-z0-9_]*$/
 /** Property names that look like a credential, which settings never hold (§1): `is_secret_name`. */
 const SECRET_NAME_RE = /token|secret|password|apikey|api_key|api-key/i
 /** The values a schema holds as data, not as schemas: `DATA_KEYWORDS`. */
 const DATA_KEYWORDS = new Set(['const', 'enum', 'examples', 'default'])
-export const PATH_MAX_LEN = 255
 
-const fail = (reason) => ({ ok: false, reason })
 const isPlainObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value)
 const bytes = (text) => Buffer.byteLength(text, 'utf8')
-const unknownKeys = (object, keys) => Object.keys(object).filter((key) => !keys.has(key))
-const quoted = (keys) => keys.map((key) => `"${key}"`).join(', ')
-/** `Found::text`: not blank, and at most `max` characters. */
-const isText = (value, max) => typeof value === 'string' && value.trim() !== '' && [...value].length <= max
+const escape = (key) => String(key).replaceAll('~', '~0').replaceAll('/', '~1')
 
-/** Parses JSON that must be an object, or says why it is not one. */
-export function jsonObject(source, path) {
-  if (source === null || source === undefined) return fail(`No ${path} in this repository.`)
-  let doc
-  try {
-    doc = JSON.parse(source)
-  } catch (error) {
-    return fail(`${path} is not valid JSON: ${error.message}`)
-  }
-  return isPlainObject(doc) ? { ok: true, doc } : fail(`${path} must be a JSON object.`)
-}
+// ---------------------------------------------------------------------------
+// Violations.
 
 /**
- * Reads a repository's `mesher-workflows.json`: `{ ok, workflows: [path, …] }`,
- * the `workflow.json` paths it lists, or why it lists none.
+ * One broken rule: `path`, a JSON pointer into the file checked (`''` its
+ * root, null when the rule is about no place in it), `rule`, its code, and
+ * `message`, what is wrong.
  */
-export function parseWorkflowIndex(source) {
-  const read = jsonObject(source, WORKFLOW_INDEX_FILE)
-  if (!read.ok) return read
-  const { doc } = read
-  const bad = (why) => fail(`${WORKFLOW_INDEX_FILE}: ${why}`)
-  const unknown = unknownKeys(doc, WORKFLOW_INDEX_KEYS)
-  if (unknown.length > 0) return bad(`holds only "$schema", "manifestVersion" and "workflows", not ${quoted(unknown)}.`)
-  if (doc.$schema !== undefined && typeof doc.$schema !== 'string') return bad('"$schema" must be a string.')
-  if (doc.manifestVersion !== WORKFLOW_MANIFEST_VERSION) return bad(`"manifestVersion" must be ${WORKFLOW_MANIFEST_VERSION}.`)
-  if (!Array.isArray(doc.workflows) || doc.workflows.length === 0) {
-    return bad('"workflows" lists each workflow as { "package": "workflows/<name>/workflow.json" }, at least one.')
-  }
-  if (doc.workflows.length > WORKFLOW_INDEX_MAX) return bad(`lists ${doc.workflows.length} workflows, at most ${WORKFLOW_INDEX_MAX} are allowed.`)
-  const paths = []
-  for (const entry of doc.workflows) {
-    if (!isPlainObject(entry) || Object.keys(entry).length !== 1 || typeof entry.package !== 'string') {
-      return bad('each workflow is { "package": "<path>/workflow.json" } and nothing else.')
-    }
-    const path = entry.package
-    const problem = pathProblem(path)
-    if (problem) return bad(`${problem}.`)
-    if (path !== WORKFLOW_FILE && !path.endsWith(`/${WORKFLOW_FILE}`)) return bad(`"${path}" is not a ${WORKFLOW_FILE}.`)
-    if (paths.includes(path)) return bad(`"${path}" is listed twice.`)
-    paths.push(path)
-  }
-  return { ok: true, workflows: paths }
+export const violation = (path, rule, message) => ({ path, rule, message })
+
+/** A violation as mesher-manifest prints one: `<pointer>: <message> [<rule>]`. */
+export const describeViolation = ({ path, rule, message }) => `${path === null ? '' : `${path || '/'}: `}${message} [${rule}]`
+
+/** Violations, one after the other. */
+export const describeViolations = (violations) => violations.map(describeViolation).join('; ')
+
+/** The codes of `violations`, each once, in the order they first come. */
+export const rulesOf = (violations) => [...new Set(violations.map((found) => found.rule))]
+
+const refused = (violations) => ({ ok: false, violations })
+
+/** `violations` with each one only once: two keywords can fail the same way at the same place. */
+const once = (violations) => {
+  const seen = new Set()
+  return violations.filter((found) => {
+    const key = describeViolation(found)
+    return !seen.has(key) && seen.add(key)
+  })
 }
+
+// ---------------------------------------------------------------------------
+// Paths and pointers.
 
 /** `check_path`: null, or why `path` is not a relative path a package may name. */
 export function pathProblem(path) {
@@ -184,15 +190,10 @@ export function pathProblem(path) {
     : `${JSON.stringify(path ?? null)} is not a relative path of at most ${PATH_MAX_LEN} bytes with no empty, "." or ".." segment and no backslash`
 }
 
-/**
- * A path a package names, relative to the package file: `{ ok, path }`, the
- * path from the repository's root, or why it is not one (`check_path`).
- */
-export function packagePath(value, packageFile) {
-  const problem = pathProblem(value)
-  if (problem) return fail(`${problem}.`)
+/** `path`, relative to the package file `packageFile`, from the repository's root. */
+export function packagePath(path, packageFile) {
   const dir = packageFile.includes('/') ? packageFile.slice(0, packageFile.lastIndexOf('/') + 1) : ''
-  return { ok: true, path: `${dir}${value}` }
+  return `${dir}${path}`
 }
 
 /** `path` with each segment percent-encoded, for a raw URL. */
@@ -210,11 +211,12 @@ export function pointerSegments(pointer) {
     .map((segment) => segment.replaceAll('~1', '/').replaceAll('~0', '~'))
 }
 
-/** The value at `segments` in `value`, or undefined. */
+/** The value at `segments` in `value`, through objects and arrays, or undefined. */
 export function valueAt(value, segments) {
   let at = value
   for (const segment of segments) {
-    if (!isPlainObject(at) || !Object.hasOwn(at, segment)) return undefined
+    const found = Array.isArray(at) ? /^(0|[1-9]\d*)$/.test(segment) && Number(segment) < at.length : isPlainObject(at) && Object.hasOwn(at, segment)
+    if (!found) return undefined
     at = at[segment]
   }
   return at
@@ -259,7 +261,7 @@ function fieldValues(field, text) {
   for (const item of text.split(',')) {
     const [range, stepText, extra] = item.split('/')
     const step = stepText === undefined ? 1 : /^\d+$/.test(stepText) ? Number(stepText) : 0
-    if (step < 1 || extra !== undefined) throw new Error(`${field.label}: ${JSON.stringify(stepText ?? item)} is not a step`)
+    if (step < 1 || extra !== undefined) throw new Error(`${field.label}: ${JSON.stringify(stepText)} is not a step`)
     let from
     let to
     if (range === '*') {
@@ -316,7 +318,8 @@ export function isTimeZone(zone) {
 }
 
 // ---------------------------------------------------------------------------
-// JSON Schema: the part a workflow's `input` and `settings` use.
+// JSON Schema: the part mesher's schemas, and a workflow's `input` and
+// `settings`, use.
 
 /** The keywords `schemaErrors` checks. */
 const CHECKED = new Set([
@@ -330,6 +333,10 @@ const ANNOTATIONS = new Set([
   '$schema', '$id', '$comment', '$defs', 'definitions', 'title', 'description', 'default', 'examples', 'format',
   'readOnly', 'writeOnly', 'deprecated', 'contentMediaType', 'contentEncoding', 'x-order',
 ])
+/** Where a schema holds schemas: in a map, in a list, or as the value itself. */
+const SCHEMA_MAPS = new Set(['properties', 'patternProperties', '$defs', 'definitions'])
+const SCHEMA_LISTS = new Set(['allOf', 'anyOf', 'oneOf', 'prefixItems'])
+const SCHEMA_VALUES = new Set(['items', 'additionalProperties', 'propertyNames', 'contains', 'not', 'if', 'then', 'else'])
 
 const typeOf = (value) => (value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value)
 const hasType = (value, type) => (type === 'integer' ? Number.isInteger(value) : typeOf(value) === type)
@@ -349,27 +356,45 @@ function resolveRef(root, ref) {
 }
 
 /**
+ * Every keyword anywhere in `schema` that `schemaErrors` does not check: a
+ * schema it is to enforce, such as mesher's, must use none.
+ */
+export function uncheckedKeywords(schema) {
+  const found = new Set()
+  const walk = (node) => {
+    if (!isPlainObject(node)) return
+    for (const [key, value] of Object.entries(node)) {
+      if (!CHECKED.has(key) && !ANNOTATIONS.has(key)) found.add(key)
+      if (SCHEMA_MAPS.has(key) && isPlainObject(value)) Object.values(value).forEach(walk)
+      if (SCHEMA_LISTS.has(key) && Array.isArray(value)) value.forEach(walk)
+      if (SCHEMA_VALUES.has(key)) walk(value)
+    }
+  }
+  walk(schema)
+  return [...found]
+}
+
+/**
  * Checks `value` against `schema` (draft 2020-12, the keywords above):
- * `{ errors, unchecked }`, the first few ways it fails, as `<pointer>: why`,
- * and the keywords it uses that this does not check. A remote `$ref`, or a
- * keyword not checked, is listed in `unchecked`, not taken as a failure.
+ * `{ errors, unchecked }`. `errors` are the first few ways it fails, each
+ * `{ path, keyword, message }` with `path` a JSON pointer into `value`;
+ * `unchecked` the keywords it uses that this does not check. A remote
+ * `$ref`, or a keyword not checked, is listed in `unchecked`, not taken as a
+ * failure. Where no branch of an `anyOf` or a `oneOf` holds, the errors are
+ * those of the branch that came closest.
  */
 export function schemaErrors(schema, value) {
   const errors = []
   const unchecked = new Set()
-  const at = (path) => path || '/'
   const walk = (node, data, path, depth) => {
     if (errors.length >= 8) return
     if (node === true || node === undefined) return
-    if (node === false) {
-      errors.push(`${at(path)}: no value is allowed here`)
-      return
-    }
+    const failed = (keyword, message) => errors.push({ path, keyword, message })
+    if (node === false) return failed('false', 'no value is allowed here')
     if (!isPlainObject(node) || depth > 32) {
       unchecked.add(depth > 32 ? '(depth)' : '(not a schema)')
       return
     }
-    const failed = (why) => errors.push(`${at(path)}: ${why}`)
     for (const key of Object.keys(node)) if (!CHECKED.has(key) && !ANNOTATIONS.has(key)) unchecked.add(key)
     if (typeof node.$ref === 'string') {
       const target = resolveRef(schema, node.$ref)
@@ -378,55 +403,57 @@ export function schemaErrors(schema, value) {
     }
     if (node.type !== undefined) {
       const types = Array.isArray(node.type) ? node.type : [node.type]
-      if (!types.some((type) => hasType(data, type))) return failed(`must be ${types.join(' or ')}, not ${typeOf(data)}`)
+      if (!types.some((type) => hasType(data, type))) return failed('type', `must be ${types.join(' or ')}, not ${typeOf(data)}`)
     }
-    if (Array.isArray(node.enum) && !node.enum.some((option) => equal(option, data))) failed(`must be one of ${JSON.stringify(node.enum)}`)
-    if ('const' in node && !equal(node.const, data)) failed(`must be ${JSON.stringify(node.const)}`)
-    for (const key of ['allOf', 'anyOf', 'oneOf']) {
+    if (Array.isArray(node.enum) && !node.enum.some((option) => equal(option, data))) failed('enum', `must be one of ${JSON.stringify(node.enum)}`)
+    if ('const' in node && !equal(node.const, data)) failed('const', `must be ${JSON.stringify(node.const)}`)
+    for (const part of Array.isArray(node.allOf) ? node.allOf : []) walk(part, data, path, depth + 1)
+    for (const key of ['anyOf', 'oneOf']) {
       if (!Array.isArray(node[key])) continue
-      if (key === 'allOf') {
-        for (const part of node[key]) walk(part, data, path, depth + 1)
-        continue
+      const results = node[key].map((part) => branch(schema, part, data))
+      for (const result of results) result.unchecked.forEach((keyword) => unchecked.add(keyword))
+      const passing = results.filter((result) => result.errors.length === 0).length
+      if (passing === 0) {
+        const closest = results.reduce((best, result) => (result.errors.length < best.errors.length ? result : best))
+        for (const error of closest.errors) errors.push({ ...error, path: `${path}${error.path}` })
       }
-      const passing = node[key].filter((part) => matches(schema, part, data)).length
-      if (key === 'anyOf' && passing === 0) failed('matches none of "anyOf"')
-      if (key === 'oneOf' && passing !== 1) failed(`matches ${passing} of "oneOf", not exactly one`)
+      if (key === 'oneOf' && passing > 1) failed('oneOf', `matches ${passing} of "oneOf", not exactly one`)
     }
-    if (node.not !== undefined && matches(schema, node.not, data)) failed('matches "not"')
+    if (node.not !== undefined && matches(schema, node.not, data)) failed('not', 'matches "not"')
     if (node.if !== undefined) {
-      const branch = matches(schema, node.if, data) ? node.then : node.else
-      walk(branch, data, path, depth + 1)
+      const next = matches(schema, node.if, data) ? node.then : node.else
+      walk(next, data, path, depth + 1)
     }
     if (typeof data === 'string') {
       const length = [...data].length
-      if (typeof node.minLength === 'number' && length < node.minLength) failed(`must have at least ${node.minLength} characters`)
-      if (typeof node.maxLength === 'number' && length > node.maxLength) failed(`must have at most ${node.maxLength} characters`)
-      if (typeof node.pattern === 'string' && !safeRegExp(node.pattern)?.test(data)) failed(`must match ${JSON.stringify(node.pattern)}`)
+      if (typeof node.minLength === 'number' && length < node.minLength) failed('minLength', `must have at least ${node.minLength} characters`)
+      if (typeof node.maxLength === 'number' && length > node.maxLength) failed('maxLength', `must have at most ${node.maxLength} characters`)
+      if (typeof node.pattern === 'string' && !safeRegExp(node.pattern)?.test(data)) failed('pattern', `${JSON.stringify(data)} does not match ${JSON.stringify(node.pattern)}`)
     }
     if (typeof data === 'number') {
-      if (typeof node.minimum === 'number' && data < node.minimum) failed(`must be at least ${node.minimum}`)
-      if (typeof node.maximum === 'number' && data > node.maximum) failed(`must be at most ${node.maximum}`)
-      if (typeof node.exclusiveMinimum === 'number' && data <= node.exclusiveMinimum) failed(`must be over ${node.exclusiveMinimum}`)
-      if (typeof node.exclusiveMaximum === 'number' && data >= node.exclusiveMaximum) failed(`must be under ${node.exclusiveMaximum}`)
-      if (typeof node.multipleOf === 'number' && node.multipleOf > 0 && !Number.isInteger(data / node.multipleOf)) failed(`must be a multiple of ${node.multipleOf}`)
+      if (typeof node.minimum === 'number' && data < node.minimum) failed('minimum', `must be at least ${node.minimum}`)
+      if (typeof node.maximum === 'number' && data > node.maximum) failed('maximum', `must be at most ${node.maximum}`)
+      if (typeof node.exclusiveMinimum === 'number' && data <= node.exclusiveMinimum) failed('exclusiveMinimum', `must be over ${node.exclusiveMinimum}`)
+      if (typeof node.exclusiveMaximum === 'number' && data >= node.exclusiveMaximum) failed('exclusiveMaximum', `must be under ${node.exclusiveMaximum}`)
+      if (typeof node.multipleOf === 'number' && node.multipleOf > 0 && !Number.isInteger(data / node.multipleOf)) failed('multipleOf', `must be a multiple of ${node.multipleOf}`)
     }
     if (Array.isArray(data)) {
-      if (typeof node.minItems === 'number' && data.length < node.minItems) failed(`must have at least ${node.minItems} items`)
-      if (typeof node.maxItems === 'number' && data.length > node.maxItems) failed(`must have at most ${node.maxItems} items`)
-      if (node.uniqueItems === true && new Set(data.map((item) => JSON.stringify(canonical(item)))).size !== data.length) failed('must not repeat an item')
+      if (typeof node.minItems === 'number' && data.length < node.minItems) failed('minItems', `must have at least ${node.minItems} items`)
+      if (typeof node.maxItems === 'number' && data.length > node.maxItems) failed('maxItems', `must have at most ${node.maxItems} items, not ${data.length}`)
+      if (node.uniqueItems === true && new Set(data.map((item) => JSON.stringify(canonical(item)))).size !== data.length) failed('uniqueItems', 'must not repeat an item')
       const prefix = Array.isArray(node.prefixItems) ? node.prefixItems : []
       prefix.forEach((part, i) => i < data.length && walk(part, data[i], `${path}/${i}`, depth + 1))
       if (node.items !== undefined) data.slice(prefix.length).forEach((item, i) => walk(node.items, item, `${path}/${i + prefix.length}`, depth + 1))
       if (node.contains !== undefined && !data.some((item) => matches(schema, node.contains, item))) {
-        failed('has no item that matches "contains"')
+        failed('contains', 'has no item that matches "contains"')
       }
     }
     if (isPlainObject(data)) {
       const keys = Object.keys(data)
-      if (typeof node.minProperties === 'number' && keys.length < node.minProperties) failed(`must have at least ${node.minProperties} properties`)
-      if (typeof node.maxProperties === 'number' && keys.length > node.maxProperties) failed(`must have at most ${node.maxProperties} properties`)
+      if (typeof node.minProperties === 'number' && keys.length < node.minProperties) failed('minProperties', `must have at least ${node.minProperties} properties`)
+      if (typeof node.maxProperties === 'number' && keys.length > node.maxProperties) failed('maxProperties', `must have at most ${node.maxProperties} properties`)
       for (const key of Array.isArray(node.required) ? node.required : []) {
-        if (!Object.hasOwn(data, key)) errors.push(`${path}/${escape(key)} is required`)
+        if (!Object.hasOwn(data, key)) failed('required', `${JSON.stringify(key)} is required`)
       }
       const properties = isPlainObject(node.properties) ? node.properties : {}
       const patterns = isPlainObject(node.patternProperties) ? Object.entries(node.patternProperties) : []
@@ -437,7 +464,7 @@ export function schemaErrors(schema, value) {
         for (const [, part] of matched) walk(part, data[key], where, depth + 1)
         if (Object.hasOwn(properties, key)) walk(properties[key], data[key], where, depth + 1)
         else if (matched.length === 0 && node.additionalProperties !== undefined) {
-          if (node.additionalProperties === false) errors.push(`${where} is not allowed`)
+          if (node.additionalProperties === false) errors.push({ path: where, keyword: 'additionalProperties', message: 'is not allowed here' })
           else walk(node.additionalProperties, data[key], where, depth + 1)
         }
       }
@@ -448,14 +475,16 @@ export function schemaErrors(schema, value) {
 }
 
 /**
- * Whether `data` holds to `part`, a sub-schema of `root`: checked on its own,
- * with the root's `$defs` and `definitions` for its `$ref`s.
+ * `data` checked against `part`, a sub-schema of `root`, on its own: with
+ * the root's `$defs` and `definitions` for its `$ref`s.
  */
-function matches(root, part, data) {
+function branch(root, part, data) {
   const defs = Object.fromEntries(['$defs', 'definitions'].filter((key) => isPlainObject(root[key])).map((key) => [key, root[key]]))
-  return schemaErrors(isPlainObject(part) ? { ...defs, ...part } : { ...defs, allOf: [part] }, data).errors.length === 0
+  return schemaErrors(isPlainObject(part) ? { ...defs, ...part } : { ...defs, allOf: [part] }, data)
 }
-const escape = (key) => key.replaceAll('~', '~0').replaceAll('/', '~1')
+
+/** Whether `data` holds to `part`, a sub-schema of `root`. */
+const matches = (root, part, data) => branch(root, part, data).errors.length === 0
 
 /** `pattern` as a Unicode RegExp, or null when JavaScript cannot read it. */
 function safeRegExp(pattern) {
@@ -466,47 +495,353 @@ function safeRegExp(pattern) {
   }
 }
 
+/** An error of `schemaErrors` as a line: `<pointer>: <message>`. */
+export const describeSchemaError = ({ path, message }) => `${path || '/'}: ${message}`
+
+// ---------------------------------------------------------------------------
+// The manifest's `workflow` block.
+
 /**
- * null, or why `workflow.settings` is refused (§1, `settings_violations`): a
- * JSON Schema of at most 32 KiB that holds no secret, anywhere in it but in
- * the values it holds as data (`const`, `enum`, `examples`, `default`): no
- * `writeOnly: true`, no `format: "password"`, and no property named like a
- * token, a secret, a password or an API key. Credentials belong to
- * connectors.
+ * `settings_violations`: what in the `workflow.settings` schema `schema`
+ * could hold a secret, as `[pointer, message]` pairs. It is at most 32 KiB
+ * as JSON, and holds no secret anywhere but in the values it holds as data
+ * (`const`, `enum`, `examples`, `default`): no `writeOnly: true`, no
+ * `format: "password"`, and no property named like a token, a secret, a
+ * password or an API key. Credentials belong to connectors.
  */
-export function settingsSchemaProblem(schema) {
-  if (!isPlainObject(schema) && typeof schema !== 'boolean') return 'settings must be a JSON Schema'
+export function settingsViolations(schema) {
+  const found = []
   const size = bytes(JSON.stringify(schema))
-  if (size > SETTINGS_SCHEMA_MAX_BYTES) return `the settings schema takes ${size} bytes as JSON, over the limit of ${SETTINGS_SCHEMA_MAX_BYTES}`
-  return secretProblem(schema, '')
+  if (size > SETTINGS_SCHEMA_MAX_BYTES) found.push(['', `the settings schema takes ${size} bytes as JSON, over the limit of ${SETTINGS_SCHEMA_MAX_BYTES}`])
+  const secrets = (value, at) => {
+    if (Array.isArray(value)) return value.forEach((item, i) => secrets(item, `${at}/${i}`))
+    if (!isPlainObject(value)) return
+    if (value.writeOnly === true) found.push([`${at}/writeOnly`, "settings are not secret: a write-only value belongs to a connector's credentials"])
+    if (value.format === 'password') found.push([`${at}/format`, "settings are not secret: a password belongs to a connector's credentials"])
+    for (const [key, child] of Object.entries(value)) {
+      if (DATA_KEYWORDS.has(key)) continue
+      const path = `${at}/${escape(key)}`
+      if ((key === 'properties' || key === 'patternProperties') && isPlainObject(child)) {
+        for (const name of Object.keys(child).filter((candidate) => SECRET_NAME_RE.test(candidate))) {
+          found.push([`${path}/${escape(name)}`, `${JSON.stringify(name)} looks like a credential (token, secret, password or API key): settings are not secret, so it belongs to a connector`])
+        }
+      }
+      secrets(child, path)
+    }
+  }
+  secrets(schema, '')
+  return found
 }
 
-/** The first place in `value`, part of a settings schema at `at`, that could hold a secret, or null. */
-function secretProblem(value, at) {
-  const where = `settings${at}`
-  if (Array.isArray(value)) {
-    for (const [i, item] of value.entries()) {
-      const problem = secretProblem(item, `${at}/${i}`)
-      if (problem) return problem
+/**
+ * `WorkflowSpec::violations`, the part the schema cannot say, as
+ * `[pointer, message]` pairs: step names, each once; `uses`, each once; the
+ * start and every `ok`/`err` target declared; and every step reachable from
+ * the start.
+ */
+export function graphViolations(spec) {
+  const found = []
+  const names = new Set()
+  spec.steps.forEach((step, i) => {
+    if (step.name.length > STEP_NAME_MAX_LEN || !STEP_NAME_RE.test(step.name)) {
+      found.push([`/steps/${i}/name`, `${JSON.stringify(step.name)} is not a step name: lowercase letters, digits and underscores, starting with a letter, at most ${STEP_NAME_MAX_LEN}`])
     }
-    return null
+    if (names.has(step.name)) found.push([`/steps/${i}/name`, `two steps are called ${step.name}`])
+    names.add(step.name)
+  })
+  const used = new Set()
+  for (const [i, name] of (spec.uses ?? []).entries()) {
+    if (!CONNECTOR_ID_RE.test(name)) found.push([`/uses/${i}`, `${JSON.stringify(name)} is not a connector id`])
+    if (used.has(name)) found.push([`/uses/${i}`, `${name} is named twice`])
+    used.add(name)
   }
-  if (!isPlainObject(value)) return null
-  if (value.writeOnly === true) return `${where}/writeOnly: settings are not secret: a write-only value belongs to a connector's credentials`
-  if (value.format === 'password') return `${where}/format: settings are not secret: a password belongs to a connector's credentials`
-  for (const [key, child] of Object.entries(value)) {
-    if (DATA_KEYWORDS.has(key)) continue
-    const path = `${at}/${escape(key)}`
-    if ((key === 'properties' || key === 'patternProperties') && isPlainObject(child)) {
-      const name = Object.keys(child).find((candidate) => SECRET_NAME_RE.test(candidate))
-      if (name !== undefined) {
-        return `settings${path}/${escape(name)}: "${name}" looks like a credential (token, secret, password or API key): settings are not secret, so it belongs to a connector`
+  if (!names.has(spec.start)) found.push(['/start', `the start step ${JSON.stringify(spec.start)} is not declared`])
+  spec.steps.forEach((step, i) => {
+    for (const key of ['ok', 'err']) {
+      for (const [n, target] of (step[key] ?? []).entries()) {
+        if (!names.has(target)) found.push([`/steps/${i}/${key}/${n}`, `${step.name} leads to ${target}, which is not declared`])
       }
     }
-    const problem = secretProblem(child, path)
-    if (problem) return problem
+  })
+  if (names.has(spec.start)) {
+    const byName = new Map(spec.steps.map((step) => [step.name, step]))
+    const reached = new Set([spec.start])
+    const open = [spec.start]
+    while (open.length > 0) {
+      const step = byName.get(open.pop())
+      for (const next of [...(step?.ok ?? []), ...(step?.err ?? [])]) {
+        if (!reached.has(next)) {
+          reached.add(next)
+          open.push(next)
+        }
+      }
+    }
+    spec.steps.forEach((step, i) => {
+      if (!reached.has(step.name)) found.push([`/steps/${i}`, `${step.name} can never run: no path leads to it from the start`])
+    })
   }
-  return null
+  return found
+}
+
+/** Whether a manifest uses `value`, a key a workflow does without: present, and not an empty list. */
+const uses = (value) => value !== undefined && !(Array.isArray(value) && value.length === 0)
+
+/**
+ * The manifest rules a workflow's manifest `manifest` (parsed, with a
+ * `workflow` block) breaks, as violations with the manifest's own codes:
+ * nothing only a connector has (`workflow-shape`), a `workflow` block of
+ * the schema's shape (`manifest-schema`), settings with no secret
+ * (`workflow-settings`) and a sound graph (`workflow-graph`).
+ */
+export function workflowManifestViolations(manifest, { schema = SCHEMAS.manifest } = {}) {
+  const found = []
+  const keys = [
+    ['tools', 'tools of its own (the host adds startRun, getRun, listRuns, cancelRun and sendEvent)'],
+    ['auth', 'auth'],
+    ['inputs', 'inputs'],
+    ['remote', 'a remote server'],
+  ]
+  for (const [key, what] of keys) {
+    if (uses(manifest[key])) found.push(violation(`/${key}`, MANIFEST_RULE.workflowShape, `a workflow has no ${what}`))
+  }
+  for (const key of ['http', 'fs', 'commands']) {
+    if (uses(manifest.permissions?.[key])) {
+      found.push(violation(`/permissions/${key}`, MANIFEST_RULE.workflowShape, 'a workflow only handles results: it has no network, files or machine tools'))
+    }
+  }
+  const spec = manifest.workflow
+  const shape = schemaErrors({ $defs: schema.$defs, $ref: '#/$defs/workflow' }, spec).errors
+  found.push(...shape.map((error) => violation(`/workflow${error.path}`, MANIFEST_RULE.schema, error.message)))
+  if (isPlainObject(spec?.settings)) {
+    for (const [at, message] of settingsViolations(spec.settings)) found.push(violation(`/workflow/settings${at}`, MANIFEST_RULE.workflowSettings, message))
+  }
+  if (shape.length === 0) {
+    for (const [at, message] of graphViolations(spec)) found.push(violation(`/workflow${at}`, MANIFEST_RULE.workflowGraph, message))
+  }
+  return found
+}
+
+// ---------------------------------------------------------------------------
+// The index and the package: their schemas, and the codes of what breaks them.
+
+/** The keywords whose failure means the file is not of its shape at all. */
+const SHAPE_KEYWORDS = new Set(['type', 'required', 'additionalProperties', 'oneOf', 'false'])
+
+/** By JSON pointer, the code of a package's schema error that is not about its shape. */
+const PACKAGE_RULE_AT = [
+  [/^\/name$/, RULE.name],
+  [/^\/(manifest|readme)$/, RULE.path],
+  [/^\/icon$/, RULE.icon],
+  [/^\/(title|summary)$/, RULE.text],
+  [/^\/(group|category)$/, RULE.classification],
+  [/^\/connectors$/, RULE.connectors],
+  [/^\/connectors\/\d+\/why$/, RULE.text],
+  [/^\/connectors\/\d+\/(options\/\d+\/)?name$/, RULE.connector],
+  [/^\/connectors\/\d+\/(options\/\d+\/)?repo$/, RULE.repo],
+  [/^\/connectors\/\d+\/choice$/, RULE.choice],
+  [/^\/connectors\/\d+\/setting$/, RULE.choiceSetting],
+  [/^\/connectors\/\d+\/options$/, RULE.choiceOptions],
+  [/^\/triggers$/, RULE.triggers],
+  [/^\/triggers\/\d+\/hook$/, RULE.trigger],
+  [/^\/triggers\/\d+\/repo$/, RULE.repo],
+  [/^\/triggers\/\d+\/events(\/\d+)?$/, RULE.triggerEvents],
+  [/^\/schedules$/, RULE.schedules],
+  [/^\/schedules\/\d+\/title$/, RULE.text],
+  [/^\/schedules\/\d+\/schedule$/, RULE.cron],
+  [/^\/schedules\/\d+\/timeZone$/, RULE.timeZone],
+  [/^\/examples$/, RULE.examples],
+  [/^\/examples\/\d+\/title$/, RULE.text],
+  [/^\/examples\/\d+\/input$/, RULE.path],
+]
+
+/**
+ * A schema error of a package as a violation, with the code
+ * `validate_package` gives it: a path (the icon's included) that is not
+ * relative says so in `check_path`'s words, and an icon path that is says
+ * it is neither an SVG nor a PNG.
+ */
+function packageViolation(error, doc) {
+  const { path, keyword, message } = error
+  if (path.startsWith('/settingsExample')) return violation(path, RULE.settingsExample, message)
+  const rule = SHAPE_KEYWORDS.has(keyword) ? RULE.shape : (PACKAGE_RULE_AT.find(([at]) => at.test(path))?.[1] ?? RULE.shape)
+  if (rule === RULE.path || rule === RULE.icon) {
+    // The schema's path pattern refuses what `check_path` refuses, so only
+    // an icon's path can pass it and fail the pattern: by its extension.
+    const value = valueAt(doc, pointerSegments(path))
+    const notRelative = pathProblem(value)
+    return violation(path, notRelative ? RULE.path : RULE.icon, notRelative ?? `${JSON.stringify(value)} is neither an .svg nor a .png`)
+  }
+  return violation(path, rule, message)
+}
+
+/** A schema error of an index as a violation, with the code `validate_index` gives it. */
+function indexViolation(error, doc) {
+  const { path, keyword, message } = error
+  if (path === '/workflows' && keyword === 'uniqueItems') return violation(path, RULE.indexDuplicate, 'lists a package twice')
+  if (path === '/workflows' && !SHAPE_KEYWORDS.has(keyword)) return violation(path, RULE.indexWorkflows, `an index lists 1 to 256 workflows, not ${doc.workflows.length}`)
+  if (/^\/workflows\/\d+\/package$/.test(path) && !SHAPE_KEYWORDS.has(keyword)) {
+    const value = valueAt(doc, pointerSegments(path))
+    return violation(path, RULE.indexPath, pathProblem(value) ?? `${JSON.stringify(value)} is not a ${WORKFLOW_FILE}`)
+  }
+  return violation(path, RULE.indexShape, message)
+}
+
+/**
+ * `source` parsed as JSON: `{ ok, doc }`, or a violation of `rule` that
+ * says there is no such file or it is not JSON.
+ */
+function parseJson(source, file, { missing, invalid }) {
+  if (source === null || source === undefined) return refused([violation(null, missing, `there is no ${file}`)])
+  try {
+    return { ok: true, doc: JSON.parse(source) }
+  } catch (error) {
+    return refused([violation(null, invalid, `${file} is not JSON: ${error.message}`)])
+  }
+}
+
+/**
+ * Reads a repository's `mesher-workflows.json`: `{ ok, workflows: [path, …] }`,
+ * the `workflow.json` paths it lists, or `{ ok: false, violations }`.
+ */
+export function parseWorkflowIndex(source, { schema = SCHEMAS.index } = {}) {
+  const read = parseJson(source, WORKFLOW_INDEX_FILE, { missing: RULE.indexShape, invalid: RULE.indexShape })
+  if (!read.ok) return read
+  const { doc } = read
+  const shape = once(schemaErrors(schema, doc).errors.map((error) => indexViolation(error, doc)))
+  if (shape.length > 0) return refused(shape)
+  const paths = doc.workflows.map((entry) => entry.package)
+  const beyond = paths.flatMap((path, i) => {
+    const problem = pathProblem(path)
+    return problem ? [violation(`/workflows/${i}/package`, RULE.indexPath, problem)] : []
+  })
+  return beyond.length > 0 ? refused(beyond) : { ok: true, workflows: paths }
+}
+
+/**
+ * What `validate_package` checks of a package that the schema cannot: text
+ * that is not blank, paths in bytes and with no control character,
+ * repository names, connectors, choices, settings and triggers each listed
+ * once, cron and time zones, and the size of a schedule's input and of the
+ * settings example.
+ */
+function beyondSchema(doc) {
+  const found = []
+  const push = (path, rule, message) => found.push(violation(path, rule, message))
+  const text = (path, value) => value.trim() === '' && push(path, RULE.text, 'is blank')
+  const path = (at, value) => {
+    const problem = pathProblem(value)
+    if (problem) push(at, RULE.path, problem)
+  }
+  const repo = (at, value) => REPO_RE.test(value) || push(at, RULE.repo, `${JSON.stringify(value)} is not a repository, owner/name`)
+  text('/title', doc.title)
+  text('/summary', doc.summary)
+  for (const key of ['manifest', 'readme', 'icon']) path(`/${key}`, doc[key])
+
+  const names = new Set()
+  const choices = new Set()
+  const settings = new Set()
+  for (const [i, entry] of (doc.connectors ?? []).entries()) {
+    const at = `/connectors/${i}`
+    text(`${at}/why`, entry.why)
+    const members = 'choice' in entry ? entry.options.map((option, n) => [`${at}/options/${n}`, option]) : [[at, entry]]
+    if ('choice' in entry) {
+      if (choices.has(entry.choice)) push(`${at}/choice`, RULE.choice, `two choices are called ${entry.choice}`)
+      if (settings.has(entry.setting)) push(`${at}/setting`, RULE.choiceSetting, `two choices set ${entry.setting}`)
+      choices.add(entry.choice)
+      settings.add(entry.setting)
+    }
+    for (const [where, member] of members) {
+      if (names.has(member.name)) push(`${where}/name`, RULE.connector, `${member.name} is listed twice`)
+      names.add(member.name)
+      repo(`${where}/repo`, member.repo)
+    }
+  }
+
+  const hooks = new Set()
+  for (const [i, trigger] of (doc.triggers ?? []).entries()) {
+    const key = `${trigger.repo.toLowerCase()} ${trigger.hook}`
+    if (hooks.has(key)) push(`/triggers/${i}/hook`, RULE.trigger, `${trigger.hook} of ${trigger.repo} is a trigger twice: list its events once`)
+    hooks.add(key)
+    repo(`/triggers/${i}/repo`, trigger.repo)
+  }
+
+  for (const [i, schedule] of (doc.schedules ?? []).entries()) {
+    const at = `/schedules/${i}`
+    text(`${at}/title`, schedule.title)
+    const cron = cronProblem(schedule.schedule)
+    if (cron) push(`${at}/schedule`, RULE.cron, cron)
+    if (schedule.timeZone !== undefined && !isTimeZone(schedule.timeZone)) push(`${at}/timeZone`, RULE.timeZone, `${JSON.stringify(schedule.timeZone)} is not an IANA time zone, such as UTC`)
+    if (schedule.input !== undefined && bytes(JSON.stringify(schedule.input)) > MAX_INPUT_BYTES) push(`${at}/input`, RULE.scheduleInput, `is over ${MAX_INPUT_BYTES} bytes, which mesher's cron refuses`)
+  }
+  if (doc.settingsExample !== undefined && bytes(JSON.stringify(doc.settingsExample)) > SETTINGS_MAX_BYTES) {
+    push('/settingsExample', RULE.settingsExample, `is over ${SETTINGS_MAX_BYTES} bytes, more than settings may hold`)
+  }
+  for (const [i, example] of (doc.examples ?? []).entries()) {
+    text(`/examples/${i}/title`, example.title)
+    path(`/examples/${i}/input`, example.input)
+  }
+  return found
+}
+
+/**
+ * Reads one `workflow.json` at `path`: `{ ok, workflow }`, its fields with
+ * every path it names resolved from the repository's root, or
+ * `{ ok: false, violations }`. What it names (the manifest, the readme, the
+ * icon, the example inputs) is read and checked by the caller, at the
+ * release tag.
+ */
+export function parseWorkflowFile(source, { path = WORKFLOW_FILE, schema = SCHEMAS.package } = {}) {
+  if (typeof source === 'string' && bytes(source) > WORKFLOW_FILE_MAX_BYTES) {
+    return refused([violation(null, RULE.shape, `${path} has ${bytes(source)} bytes, at most ${WORKFLOW_FILE_MAX_BYTES}`)])
+  }
+  const read = parseJson(source, path, { missing: RULE.file, invalid: RULE.shape })
+  if (!read.ok) return read
+  const { doc } = read
+  const shape = once(schemaErrors(schema, doc).errors.map((error) => packageViolation(error, doc)))
+  if (shape.length > 0) return refused(shape)
+  const beyond = beyondSchema(doc)
+  if (beyond.length > 0) return refused(beyond)
+
+  const entries = (doc.connectors ?? []).map((entry, index) =>
+    'choice' in entry
+      ? {
+          index,
+          choice: entry.choice,
+          setting: entry.setting,
+          segments: pointerSegments(entry.setting),
+          why: entry.why,
+          options: entry.options.map((option) => ({ name: option.name, repo: option.repo })),
+        }
+      : { index, name: entry.name, repo: entry.repo, why: entry.why, ...(entry.optional ? { optional: true } : {}) },
+  )
+  return {
+    ok: true,
+    workflow: {
+      name: doc.name,
+      file: path,
+      manifest: packagePath(doc.manifest, path),
+      title: doc.title,
+      summary: doc.summary,
+      readme: packagePath(doc.readme, path),
+      icon: packagePath(doc.icon, path),
+      iconType: /\.png$/i.test(doc.icon) ? 'image/png' : 'image/svg+xml',
+      group: doc.group,
+      category: doc.category,
+      entries,
+      connectors: entries.filter((entry) => !('choice' in entry)),
+      choices: entries.filter((entry) => 'choice' in entry),
+      triggers: (doc.triggers ?? []).map((trigger) => ({ hook: trigger.hook, repo: trigger.repo, events: [...trigger.events], ...(trigger.optional ? { optional: true } : {}) })),
+      schedules: (doc.schedules ?? []).map((schedule) => ({
+        title: schedule.title,
+        schedule: schedule.schedule.trim(),
+        ...(schedule.timeZone === undefined ? {} : { timeZone: schedule.timeZone }),
+        ...(schedule.input === undefined ? {} : { input: schedule.input }),
+        ...(schedule.optional ? { optional: true } : {}),
+      })),
+      ...(doc.settingsExample === undefined ? {} : { settingsExample: doc.settingsExample }),
+      examples: (doc.examples ?? []).map((example) => ({ title: example.title, input: packagePath(example.input, path) })),
+    },
+  }
 }
 
 /** Whether `schema` declares a property at `segments`, through `properties`. */
@@ -519,315 +854,65 @@ export function declaresSetting(schema, segments) {
   return true
 }
 
-// ---------------------------------------------------------------------------
-// The manifest's `workflow` block.
-
-/**
- * null, or why the `workflow` block of a manifest is refused:
- * `WorkflowSpec`'s fields (it denies unknown ones), `violations()`, and the
- * `settings` rules of §1.
- */
-export function workflowSpecProblem(spec) {
-  if (!isPlainObject(spec)) return 'the manifest has no "workflow" block, so it is not a workflow'
-  const unknown = unknownKeys(spec, WORKFLOW_SPEC_KEYS)
-  if (unknown.length > 0) return `"workflow" holds no ${quoted(unknown)}`
-  if (typeof spec.start !== 'string') return '"workflow.start" names the first step'
-  if (spec.input !== undefined && !isPlainObject(spec.input) && typeof spec.input !== 'boolean') return '"workflow.input" is a JSON Schema'
-  const steps = Array.isArray(spec.steps) ? spec.steps : []
-  if (steps.length === 0 || steps.length > MAX_STEPS) return `a workflow has 1 to ${MAX_STEPS} steps`
-  const names = new Set()
-  for (const [i, step] of steps.entries()) {
-    if (!isPlainObject(step)) return `workflow.steps/${i} must be an object`
-    const extra = unknownKeys(step, STEP_KEYS)
-    if (extra.length > 0) return `workflow.steps/${i} holds no ${quoted(extra)}`
-    const { name } = step
-    if (typeof name !== 'string' || name.length > STEP_NAME_MAX_LEN || !STEP_NAME_RE.test(name)) {
-      return `workflow.steps/${i}: ${JSON.stringify(name ?? null)} is not a step name: lowercase letters, digits and underscores, starting with a letter, at most ${STEP_NAME_MAX_LEN}`
-    }
-    if (names.has(name)) return `two steps are called ${name}`
-    names.add(name)
-    const retries = step.retries ?? 0
-    if (!Number.isInteger(retries) || retries < 0 || retries > MAX_RETRIES) return `${name} makes a failed call again ${JSON.stringify(retries)} times; at most ${MAX_RETRIES}`
-    for (const key of ['ok', 'err']) {
-      if (step[key] !== undefined && !(Array.isArray(step[key]) && step[key].every((target) => typeof target === 'string'))) return `${name}: "${key}" lists step names`
-    }
-  }
-  for (const step of steps) {
-    for (const target of [...(step.ok ?? []), ...(step.err ?? [])]) {
-      if (!names.has(target)) return `${step.name} leads to ${target}, which is not declared`
-    }
-  }
-  if (!names.has(spec.start)) return `the start step ${JSON.stringify(spec.start)} is not declared`
-  const uses = spec.uses ?? []
-  if (!Array.isArray(uses)) return '"workflow.uses" lists connector names'
-  if (uses.length > MAX_USES) return `a workflow names at most ${MAX_USES} connectors it uses, not ${uses.length}`
-  const used = new Set()
-  for (const name of uses) {
-    if (typeof name !== 'string' || !CONNECTOR_ID_RE.test(name)) return `"workflow.uses": ${JSON.stringify(name)} is not a connector name`
-    if (used.has(name)) return `"workflow.uses": ${name} is named twice`
-    used.add(name)
-  }
-  return spec.settings === undefined ? null : settingsSchemaProblem(spec.settings)
-}
-
-// ---------------------------------------------------------------------------
-// The package.
-
-/** One entry of `connectors`, parsed, or `{ problem }`. */
-function connectorEntry(entry, i) {
-  const at = `connectors/${i}`
-  if (!isPlainObject(entry)) return { problem: `${at} must be an object` }
-  const choice = 'choice' in entry
-  const extra = unknownKeys(entry, choice ? CHOICE_KEYS : CONNECTOR_KEYS)
-  if (extra.length > 0) return { problem: `${at}: a ${choice ? 'choice' : 'connector'} holds no ${quoted(extra)}` }
-  if (!isText(entry.why, MAX_WHY_CHARS)) return { problem: `${at}: "why" says, in 1 to ${MAX_WHY_CHARS} characters, what the workflow uses it for` }
-  if (!choice) {
-    const problem = memberProblem(entry, at)
-    if (problem) return { problem }
-    if (entry.optional !== undefined && typeof entry.optional !== 'boolean') return { problem: `${at}: "optional" is true or false` }
-    return { connector: { name: entry.name, repo: entry.repo, why: entry.why, ...(entry.optional ? { optional: true } : {}) } }
-  }
-  if (typeof entry.choice !== 'string' || !CHOICE_RE.test(entry.choice)) {
-    return { problem: `${at}: "choice" ${JSON.stringify(entry.choice ?? null)} is a name: lowercase letters, digits, '_' and '-', starting with a letter` }
-  }
-  const segments = pointerSegments(entry.setting)
-  if (!segments) return { problem: `${at}: "setting" is the JSON pointer in settings the choice is kept at, such as "/llm/provider"` }
-  const options = Array.isArray(entry.options) ? entry.options : []
-  if (options.length < MIN_OPTIONS || options.length > MAX_OPTIONS) return { problem: `${at}: "options" lists ${MIN_OPTIONS} to ${MAX_OPTIONS} connectors to pick from` }
-  const picked = []
-  for (const [n, option] of options.entries()) {
-    const where = `${at}/options/${n}`
-    if (!isPlainObject(option)) return { problem: `${where} must be an object` }
-    const unknown = unknownKeys(option, OPTION_KEYS)
-    if (unknown.length > 0) return { problem: `${where}: an option holds only "name" and "repo", not ${quoted(unknown)}` }
-    const problem = memberProblem(option, where)
-    if (problem) return { problem }
-    picked.push({ name: option.name, repo: option.repo })
-  }
-  return { choice: { choice: entry.choice, setting: entry.setting, segments, why: entry.why, options: picked } }
-}
-
-/** null, or why a connector's `name` and `repo` are not one. */
-function memberProblem(entry, at) {
-  if (typeof entry.name !== 'string' || !CONNECTOR_ID_RE.test(entry.name)) return `${at}: ${JSON.stringify(entry.name ?? null)} is not a connector name`
-  if (typeof entry.repo !== 'string' || !REPO_RE.test(entry.repo)) return `${at}: "repo" is the GitHub repository that publishes ${entry.name}, as "owner/name"`
-  return null
-}
-
-/**
- * The package's `connectors`: `{ entries, connectors, choices }`, every
- * entry in the order written and the two kinds apart, or `{ problem }`.
- */
-function parseConnectors(raw) {
-  const list = raw ?? []
-  if (!Array.isArray(list)) return { problem: '"connectors" must be an array' }
-  if (list.length > MAX_CONNECTORS) return { problem: `lists ${list.length} connectors, at most ${MAX_CONNECTORS}` }
-  const entries = []
-  const connectors = []
-  const choices = []
-  const names = new Set()
-  for (const [i, entry] of list.entries()) {
-    const parsed = connectorEntry(entry, i)
-    if (parsed.problem) return parsed
-    if (parsed.choice) {
-      if (choices.some((other) => other.choice === parsed.choice.choice)) return { problem: `connectors/${i}: the choice "${parsed.choice.choice}" is declared twice` }
-      if (choices.some((other) => other.setting === parsed.choice.setting)) return { problem: `connectors/${i}: another choice is kept at ${parsed.choice.setting}` }
-      choices.push(parsed.choice)
-    } else {
-      connectors.push(parsed.connector)
-    }
-    entries.push(parsed.choice ?? parsed.connector)
-    for (const member of parsed.choice ? parsed.choice.options : [parsed.connector]) {
-      if (names.has(member.name)) return { problem: `connectors/${i}: ${member.name} is listed twice` }
-      names.add(member.name)
-    }
-  }
-  return { entries, connectors, choices }
-}
-
-/** The package's `triggers`, or `{ problem }`. */
-function parseTriggers(raw) {
-  const list = raw ?? []
-  if (!Array.isArray(list)) return { problem: '"triggers" must be an array' }
-  if (list.length > MAX_TRIGGERS) return { problem: `lists ${list.length} triggers, at most ${MAX_TRIGGERS}` }
-  const triggers = []
-  for (const [i, entry] of list.entries()) {
-    const at = `triggers/${i}`
-    if (!isPlainObject(entry)) return { problem: `${at} must be an object` }
-    const extra = unknownKeys(entry, TRIGGER_KEYS)
-    if (extra.length > 0) return { problem: `${at}: a trigger holds no ${quoted(extra)}` }
-    if (typeof entry.hook !== 'string' || !HOOK_NAME_RE.test(entry.hook)) return { problem: `${at}: ${JSON.stringify(entry.hook ?? null)} is not a hook name` }
-    if (typeof entry.repo !== 'string' || !REPO_RE.test(entry.repo)) return { problem: `${at}: "repo" is the GitHub repository that publishes the hook ${entry.hook}, as "owner/name"` }
-    const events = Array.isArray(entry.events) ? entry.events : []
-    if (events.length === 0 || events.length > MAX_TRIGGER_EVENTS) return { problem: `${at}: "events" lists 1 to ${MAX_TRIGGER_EVENTS} of the hook's events` }
-    for (const event of events) {
-      if (typeof event !== 'string' || !EVENT_NAME_RE.test(event)) return { problem: `${at}: ${JSON.stringify(event)} is not an event name` }
-    }
-    if (new Set(events).size !== events.length) return { problem: `${at}: "events" names an event twice` }
-    if (entry.optional !== undefined && typeof entry.optional !== 'boolean') return { problem: `${at}: "optional" is true or false` }
-    if (triggers.some((other) => other.hook === entry.hook && other.repo.toLowerCase() === entry.repo.toLowerCase())) {
-      return { problem: `${at}: the hook ${entry.hook} of ${entry.repo} is listed twice` }
-    }
-    triggers.push({ hook: entry.hook, repo: entry.repo, events: [...events], ...(entry.optional ? { optional: true } : {}) })
-  }
-  return { triggers }
-}
-
-/** The package's `schedules`, or `{ problem }`. */
-function parseSchedules(raw) {
-  const list = raw ?? []
-  if (!Array.isArray(list)) return { problem: '"schedules" must be an array' }
-  if (list.length > MAX_SCHEDULES) return { problem: `lists ${list.length} schedules, at most ${MAX_SCHEDULES}` }
-  const schedules = []
-  for (const [i, entry] of list.entries()) {
-    const at = `schedules/${i}`
-    if (!isPlainObject(entry)) return { problem: `${at} must be an object` }
-    const extra = unknownKeys(entry, SCHEDULE_KEYS)
-    if (extra.length > 0) return { problem: `${at}: a schedule holds no ${quoted(extra)}` }
-    if (!isText(entry.title, MAX_TITLE_CHARS)) return { problem: `${at}: "title" is 1 to ${MAX_TITLE_CHARS} characters` }
-    const cron = cronProblem(entry.schedule)
-    if (cron) return { problem: `${at}: "schedule": ${cron}` }
-    if (entry.timeZone !== undefined && !isTimeZone(entry.timeZone)) return { problem: `${at}: ${JSON.stringify(entry.timeZone)} is not a time zone, such as UTC` }
-    if (entry.input !== undefined && bytes(JSON.stringify(entry.input)) > MAX_INPUT_BYTES) return { problem: `${at}: "input" is over ${MAX_INPUT_BYTES} bytes` }
-    if (entry.optional !== undefined && typeof entry.optional !== 'boolean') return { problem: `${at}: "optional" is true or false` }
-    schedules.push({
-      title: entry.title,
-      schedule: entry.schedule.trim(),
-      ...(entry.timeZone === undefined ? {} : { timeZone: entry.timeZone }),
-      ...(entry.input === undefined ? {} : { input: entry.input }),
-      ...(entry.optional ? { optional: true } : {}),
-    })
-  }
-  return { schedules }
-}
-
-/** The package's `examples`, each input's path from the root, or `{ problem }`. */
-function parseExamples(raw, path) {
-  const list = raw ?? []
-  if (!Array.isArray(list)) return { problem: '"examples" must be an array' }
-  if (list.length > MAX_EXAMPLES) return { problem: `lists ${list.length} examples, at most ${MAX_EXAMPLES}` }
-  const examples = []
-  for (const [i, entry] of list.entries()) {
-    const at = `examples/${i}`
-    if (!isPlainObject(entry)) return { problem: `${at} must be an object` }
-    const extra = unknownKeys(entry, EXAMPLE_KEYS)
-    if (extra.length > 0) return { problem: `${at}: an example holds only "title" and "input", not ${quoted(extra)}` }
-    if (!isText(entry.title, MAX_TITLE_CHARS)) return { problem: `${at}: "title" is 1 to ${MAX_TITLE_CHARS} characters` }
-    const input = packagePath(entry.input, path)
-    if (!input.ok) return { problem: `${at}: "input": ${input.reason}` }
-    examples.push({ title: entry.title, input: input.path })
-  }
-  return { examples }
-}
-
-/**
- * Reads one `workflow.json` at `path`: `{ ok, workflow }`, its fields with
- * every path it names resolved from the repository's root, or why it is
- * refused. What it names (the manifest, the readme, the icon, the example
- * inputs) is read and checked by the caller, at the release tag.
- */
-export function parseWorkflowFile(source, { path = WORKFLOW_FILE } = {}) {
-  if (typeof source === 'string' && bytes(source) > WORKFLOW_FILE_MAX_BYTES) {
-    return fail(`${path} has ${bytes(source)} bytes, at most ${WORKFLOW_FILE_MAX_BYTES}.`)
-  }
-  const read = jsonObject(source, path)
-  if (!read.ok) return read
-  const { doc } = read
-  const bad = (why) => fail(`${path}: ${why}.`)
-  const unknown = unknownKeys(doc, WORKFLOW_KEYS)
-  if (unknown.length > 0) return bad(`a workflow.json holds no ${quoted(unknown)}`)
-  if (doc.$schema !== undefined && typeof doc.$schema !== 'string') return bad('"$schema" must be a string')
-  if (doc.manifestVersion !== WORKFLOW_MANIFEST_VERSION) return bad(`"manifestVersion" must be ${WORKFLOW_MANIFEST_VERSION}`)
-  if (typeof doc.name !== 'string' || !CONNECTOR_ID_RE.test(doc.name)) {
-    return bad(`${JSON.stringify(doc.name ?? null)} is not a workflow name: a lowercase letter, then up to 62 lowercase letters, digits or '-'`)
-  }
-  const manifest = packagePath(doc.manifest, path)
-  if (!manifest.ok) return bad(`"manifest": ${manifest.reason.replace(/\.$/, '')}`)
-  if (!isText(doc.title, MAX_TITLE_CHARS)) return bad(`"title" is 1 to ${MAX_TITLE_CHARS} characters`)
-  if (!isText(doc.summary, MAX_SUMMARY_CHARS)) return bad(`"summary" says what the workflow does, in 1 to ${MAX_SUMMARY_CHARS} characters`)
-  const readme = packagePath(doc.readme, path)
-  if (!readme.ok) return bad(`"readme": ${readme.reason.replace(/\.$/, '')}`)
-  const icon = packagePath(doc.icon, path)
-  if (!icon.ok) return bad(`"icon": ${icon.reason.replace(/\.$/, '')}`)
-  if (!/\.(svg|png)$/i.test(doc.icon)) return bad(`"icon": ${JSON.stringify(doc.icon)} is neither an .svg nor a .png`)
-  const filed = parseClassification(doc.group, doc.category)
-  if (!filed.ok) return bad(filed.reason.replace(/\.$/, ''))
-  const connectors = parseConnectors(doc.connectors)
-  if (connectors.problem) return bad(connectors.problem)
-  const triggers = parseTriggers(doc.triggers)
-  if (triggers.problem) return bad(triggers.problem)
-  const schedules = parseSchedules(doc.schedules)
-  if (schedules.problem) return bad(schedules.problem)
-  if (doc.settingsExample !== undefined) {
-    if (!isPlainObject(doc.settingsExample)) return bad('"settingsExample" is an object, the settings of an example install')
-    if (bytes(JSON.stringify(doc.settingsExample)) > SETTINGS_MAX_BYTES) return bad(`"settingsExample" is over ${SETTINGS_MAX_BYTES} bytes`)
-  }
-  const examples = parseExamples(doc.examples, path)
-  if (examples.problem) return bad(examples.problem)
-  return {
-    ok: true,
-    workflow: {
-      name: doc.name,
-      file: path,
-      manifest: manifest.path,
-      title: doc.title,
-      summary: doc.summary,
-      readme: readme.path,
-      icon: icon.path,
-      iconType: /\.png$/i.test(doc.icon) ? 'image/png' : 'image/svg+xml',
-      group: filed.group,
-      category: filed.category,
-      entries: connectors.entries,
-      connectors: connectors.connectors,
-      choices: connectors.choices,
-      triggers: triggers.triggers,
-      schedules: schedules.schedules,
-      ...(doc.settingsExample === undefined ? {} : { settingsExample: doc.settingsExample }),
-      examples: examples.examples,
-    },
-  }
-}
-
 /**
  * The checks that need the package and its manifest's `workflow` block
  * together: every connector the workflow says it uses is listed (directly
  * or as an option) or built in; `settingsExample` holds to the settings
- * schema and picks an option of each choice; each schedule's input holds to
- * the input schema. `{ problem }` or `{ warnings }`: a schema keyword this
- * cannot check, or a choice kept at a setting the settings schema does not
- * declare, is a warning, not a reason.
+ * schema and picks an option of each choice it sets; each schedule's input
+ * holds to the input schema. `{ violations, warnings }`: a schema keyword
+ * this cannot check, or a choice kept at a setting the settings schema does
+ * not declare, is a warning, not a violation.
  */
 export function packageAgainstSpec(workflow, spec) {
+  const violations = []
   const warnings = []
   const listed = new Set([...workflow.connectors.map((c) => c.name), ...workflow.choices.flatMap((c) => c.options.map((o) => o.name))])
-  const missing = (spec.uses ?? []).filter((name) => !listed.has(name) && !BUILT_IN_CONNECTORS.has(name))
-  if (missing.length > 0) return { problem: `the workflow uses ${missing.join(', ')}, which "connectors" does not list` }
+  for (const [i, name] of (spec.uses ?? []).entries()) {
+    if (!listed.has(name) && !BUILT_IN_CONNECTORS.has(name)) {
+      violations.push(
+        violation(
+          '/connectors',
+          RULE.uses,
+          `the manifest's workflow.uses/${i} is ${name}, which is neither listed here (directly or as an option) nor built in (${[...BUILT_IN_CONNECTORS].join(', ')})`,
+        ),
+      )
+    }
+  }
   const settings = spec.settings
   for (const choice of workflow.choices) {
     if (settings === undefined || !declaresSetting(settings, choice.segments)) {
       warnings.push(`${workflow.file}: the choice "${choice.choice}" is kept at ${choice.setting}, which "workflow.settings" does not declare.`)
     }
   }
-  const check = (what, schema, value) => {
-    if (schema === undefined) return null
+  const fits = (at, rule, what, schema, value) => {
     const { errors, unchecked } = schemaErrors(schema, value)
     if (unchecked.length > 0) warnings.push(`${workflow.file}: ${what} was checked without ${unchecked.join(', ')}, which the catalog does not check.`)
-    return errors.length > 0 ? `${what} does not hold to its schema: ${errors.join('; ')}` : null
+    for (const error of errors) violations.push(violation(`${at}${error.path}`, rule, error.message))
   }
   if (workflow.settingsExample !== undefined) {
-    if (settings === undefined) return { problem: '"settingsExample" is given, but the manifest declares no "workflow.settings"' }
-    const problem = check('"settingsExample"', settings, workflow.settingsExample)
-    if (problem) return { problem }
+    if (settings === undefined) {
+      violations.push(violation('/settingsExample', RULE.settingsExample, 'the manifest declares no workflow.settings for it to fit'))
+    } else {
+      fits('/settingsExample', RULE.settingsExample, '"settingsExample"', settings, workflow.settingsExample)
+    }
     for (const choice of workflow.choices) {
       const picked = valueAt(workflow.settingsExample, choice.segments)
-      if (picked !== undefined && !choice.options.some((option) => option.name === picked)) {
-        return { problem: `"settingsExample" has ${JSON.stringify(picked)} at ${choice.setting}, not one of the options (${choice.options.map((option) => option.name).join(', ')})` }
+      const names = choice.options.map((option) => option.name)
+      if (picked !== undefined && !names.includes(picked)) {
+        violations.push(
+          violation(
+            `/connectors/${choice.index}/setting`,
+            RULE.choiceSetting,
+            `the settings example has ${JSON.stringify(picked)} at ${choice.setting}, not one of the options (${names.join(', ')})`,
+          ),
+        )
       }
     }
   }
   for (const [i, schedule] of workflow.schedules.entries()) {
-    const problem = schedule.input === undefined ? null : check(`schedules/${i} "input"`, spec.input, schedule.input)
-    if (problem) return { problem }
+    if (schedule.input !== undefined && spec.input !== undefined) {
+      fits(`/schedules/${i}/input`, RULE.scheduleInput, `schedules/${i} "input"`, spec.input, schedule.input)
+    }
   }
-  return { warnings }
+  return { violations, warnings }
 }

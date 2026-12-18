@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mesher.sh/schemas/mesher-workflows/v1.json",
+  "title": "Workflows index",
+  "description": "mesher-workflows.json at the root of a GitHub repository that publishes importable workflows; the repository has the GitHub topic mesher-workflow. It lists the path of each package (mesher-workflow.schema.json), each once. mesher_manifest::package::validate_index runs the same rules (codes index-*).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifestVersion",
+    "workflows"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "manifestVersion": {
+      "const": 1
+    },
+    "workflows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "package"
+        ],
+        "properties": {
+          "package": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^(?!/)(?!.*\\\\)(?!.*(^|/)\\.{1,2}(/|$))(?!.*//)([^\\u0000-\\u001f]+/)?workflow\\.json$",
+            "description": "The path of its workflow.json, from the repository's root."
+          }
+        }
+      }
+    }
+  }
+}

@@ -25,6 +25,7 @@ import {
   WORKFLOW_TOPIC,
   buildWorkflowsCatalog,
   connectorIndex,
+  exclusion,
   hookIndex,
   main,
   rankWorkflows,
@@ -33,7 +34,7 @@ import {
   toWorkflowEntries,
   workflowCompleteness,
 } from '../scripts/build-workflows-catalog.mjs'
-import { parseWorkflowFile } from '../scripts/workflow-rules.mjs'
+import { describeViolation, parseWorkflowFile } from '../scripts/workflow-rules.mjs'
 import { SVG, connectorCatalog, hooksCatalog, manifestDoc, packageDoc, specDoc } from './fixtures/workflows.mjs'
 
 const NOW = Date.parse('2026-12-18T00:00:00Z')
@@ -158,59 +159,102 @@ test('a workflow with no input schema takes any example input', async () => {
   assert.equal(result.ok, true)
 })
 
-test('every way a workflow cannot be installed or imported keeps it out, with why', async () => {
-  const reason = async (extra) => (await read(extra)).reason
+test('every way a workflow cannot be installed or imported keeps it out, with the rules it breaks', async () => {
+  const why = async (extra) => {
+    const result = await read(extra)
+    assert.equal(result.ok, false)
+    return exclusion(PATH, result)
+  }
   const manifest = (overrides, spec) => ({ [at(`${DIR}/manifest.json`)]: JSON.stringify(manifestDoc(overrides, spec)) })
+  const example = `${DIR}/examples/ci-failed.json`
   const cases = [
-    [{ [raw(REPO, PATH)]: '{' }, /^workflows\/pr-ci-loop\/workflow\.json is not valid JSON/],
-    [{ [matchingTagsUrl(REPO, 'pr-ci-loop-v')]: [] }, '"pr-ci-loop" has no pr-ci-loop-v<version> tag that is not a pre-release, so there is no component to install.'],
-    [{ [releaseByTagUrl(REPO, TAG)]: null }, `The tag ${TAG} has no release, so there is no component to install.`],
-    [{ [releaseByTagUrl(REPO, TAG)]: {} }, `Release "${TAG}" has no "pr-ci-loop.wasm" asset.`],
-    [{ [releaseByTagUrl(REPO, TAG)]: { assets: [{ name: 'pr-ci-loop.wasm' }] } }, `Release "${TAG}" has no "pr-ci-loop.wasm.sha256" asset, which an import checks "pr-ci-loop.wasm" against.`],
-    [{ [at(PATH)]: null }, `At ${TAG}: No ${PATH} in this repository.`],
-    [{ [at(PATH)]: JSON.stringify(packageDoc({ name: 'other' })) }, `${PATH} at ${TAG} is "other", not "pr-ci-loop".`],
-    [{ [at(`${DIR}/manifest.json`)]: null }, `At ${TAG}: No ${DIR}/manifest.json in this repository.`],
-    [manifest({ name: 'other' }), `${DIR}/manifest.json names "other", and its package "pr-ci-loop".`],
-    [manifest({ version: '0.2.0' }), `${DIR}/manifest.json at ${TAG} is version 0.2.0: a release is tagged pr-ci-loop-v<manifest version>.`],
-    [manifest({ workflow: undefined }), `${DIR}/manifest.json: the manifest has no "workflow" block, so it is not a workflow.`],
-    [manifest({}, specDoc({ uses: ['gmail'] })), `${PATH}: the workflow uses gmail, which "connectors" does not list.`],
-    [{ [at(`${DIR}/README.md`)]: null }, `${PATH}: its readme ${DIR}/README.md is not in ${TAG}.`],
-    [{ [at(`${DIR}/README.md`)]: Buffer.alloc(64 * 1024 + 1, 'x') }, `${DIR}/README.md has 65537 bytes, over the limit of 65536.`],
-    [{ [at(`${DIR}/README.md`)]: Buffer.from([0xff, 0xfe]) }, `${DIR}/README.md is not UTF-8 text.`],
-    [{ [at(`${DIR}/icon.svg`)]: null }, `${PATH}: its icon ${DIR}/icon.svg is not in ${TAG}.`],
-    [{ [at(`${DIR}/icon.svg`)]: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script/></svg>') }, `${DIR}/icon.svg: not a safe icon: an SVG icon may not use <script>.`],
-    [{ [at(`${DIR}/examples/ci-failed.json`)]: null }, `${PATH}: the example input ${DIR}/examples/ci-failed.json is not in ${TAG}.`],
-    [{ [at(`${DIR}/examples/ci-failed.json`)]: ' '.repeat(256 * 1024 + 1) }, `${DIR}/examples/ci-failed.json has 262145 bytes, over the limit of 262144.`],
-    [{ [at(`${DIR}/examples/ci-failed.json`)]: '{' }, /^workflows\/pr-ci-loop\/examples\/ci-failed\.json is not valid JSON/],
-    [{ [at(`${DIR}/examples/ci-failed.json`)]: '{}' }, `${DIR}/examples/ci-failed.json is not an input the workflow takes: /repo is required.`],
+    [{ [raw(REPO, PATH)]: '{' }, ['package-shape'], new RegExp(`^${PATH}: ${PATH} is not JSON: .* \\[package-shape\\]$`)],
+    [{ [raw(REPO, PATH)]: JSON.stringify(packageDoc({ title: '' })) }, ['package-text'], `${PATH}: /title: must have at least 1 characters [package-text]`],
+    [{ [matchingTagsUrl(REPO, 'pr-ci-loop-v')]: [] }, ['catalog-release'], `${PATH}: "pr-ci-loop" has no pr-ci-loop-v<version> tag that is not a pre-release, so there is no component to install [catalog-release]`],
+    [{ [releaseByTagUrl(REPO, TAG)]: null }, ['catalog-release'], `${PATH}: the tag ${TAG} has no release, so there is no component to install [catalog-release]`],
+    [{ [releaseByTagUrl(REPO, TAG)]: {} }, ['catalog-release'], `${PATH}: release "${TAG}" has no "pr-ci-loop.wasm" asset [catalog-release]`],
+    [{ [releaseByTagUrl(REPO, TAG)]: { assets: [{ name: 'pr-ci-loop.wasm' }] } }, ['catalog-release'], `${PATH}: release "${TAG}" has no "pr-ci-loop.wasm.sha256" asset, which an import checks "pr-ci-loop.wasm" against [catalog-release]`],
+    [{ [at(PATH)]: null }, ['package-file'], `${PATH} at ${TAG}: there is no ${PATH} [package-file]`],
+    [{ [at(PATH)]: JSON.stringify(packageDoc({ name: 'other' })) }, ['catalog-release'], `${PATH} at ${TAG}: the package is "other" at ${TAG}, a tag of "pr-ci-loop" [catalog-release]`],
+    [{ [at(`${DIR}/manifest.json`)]: null }, ['package-file'], `${PATH} at ${TAG}: /manifest: there is no file ${DIR}/manifest.json [package-file]`],
+    [{ [at(`${DIR}/manifest.json`)]: '{' }, ['package-manifest'], new RegExp(`^${PATH} at ${TAG}: /manifest: ${DIR}/manifest\\.json is not valid JSON: .* \\[package-manifest\\]$`)],
+    [manifest({ workflow: undefined }), ['package-manifest'], `${PATH} at ${TAG}: /manifest: ${DIR}/manifest.json is not a workflow's: it has no workflow block [package-manifest]`],
+    [
+      manifest({ tools: [{}] }, specDoc({ steps: [{ name: 'read_logs' }, { name: 'explain' }] })),
+      ['package-manifest'],
+      `${PATH} at ${TAG}: /manifest: ${DIR}/manifest.json: /tools: a workflow has no tools of its own (the host adds startRun, getRun, listRuns, cancelRun and sendEvent) [workflow-shape] [package-manifest]; ` +
+        `/manifest: ${DIR}/manifest.json: /workflow/steps/1: explain can never run: no path leads to it from the start [workflow-graph] [package-manifest]`,
+    ],
+    [manifest({ name: 'other' }), ['package-name'], `${PATH} at ${TAG}: /name: "pr-ci-loop" is not the manifest's name, "other" [package-name]`],
+    [manifest({ version: '0.2.0' }), ['catalog-release'], `${PATH} at ${TAG}: ${DIR}/manifest.json at ${TAG} is version 0.2.0: a release is tagged pr-ci-loop-v<manifest version> [catalog-release]`],
+    [manifest({}, specDoc({ uses: ['gmail'] })), ['package-uses'], `${PATH} at ${TAG}: /connectors: the manifest's workflow.uses/0 is gmail, which is neither listed here (directly or as an option) nor built in (cron, workflows, time, math, hash, strings, slices, manage) [package-uses]`],
+    [{ [at(`${DIR}/README.md`)]: null }, ['package-file'], `${PATH} at ${TAG}: /readme: there is no file ${DIR}/README.md [package-file]`],
+    [{ [at(`${DIR}/README.md`)]: Buffer.alloc(64 * 1024 + 1, 'x') }, ['package-readme'], `${PATH} at ${TAG}: /readme: ${DIR}/README.md has 65537 bytes, over the limit of 65536 [package-readme]`],
+    [{ [at(`${DIR}/README.md`)]: Buffer.from([0xff, 0xfe]) }, ['package-readme'], `${PATH} at ${TAG}: /readme: ${DIR}/README.md is not UTF-8 text [package-readme]`],
+    [{ [at(`${DIR}/icon.svg`)]: null }, ['package-file'], `${PATH} at ${TAG}: /icon: there is no file ${DIR}/icon.svg [package-file]`],
+    [{ [at(`${DIR}/icon.svg`)]: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script/></svg>') }, ['package-icon'], `${PATH} at ${TAG}: /icon: ${DIR}/icon.svg: not a safe icon: an SVG icon may not use <script> [package-icon]`],
+    [{ [at(example)]: null }, ['package-file'], `${PATH} at ${TAG}: /examples/0/input: there is no file ${example} [package-file]`],
+    [{ [at(example)]: ' '.repeat(256 * 1024 + 1) }, ['package-example-input'], `${PATH} at ${TAG}: /examples/0/input: ${example} has 262145 bytes, over the limit of 262144 [package-example-input]`],
+    [{ [at(example)]: '{' }, ['package-example-input'], new RegExp(`^${PATH} at ${TAG}: /examples/0/input: ${example} is not JSON: .* \\[package-example-input\\]$`)],
+    [{ [at(example)]: '{}' }, ['package-example-input'], `${PATH} at ${TAG}: /examples/0/input: ${example}: /: "repo" is required [package-example-input]`],
   ]
-  for (const [extra, expected] of cases) {
-    const got = await reason(extra)
-    if (expected instanceof RegExp) assert.match(got, expected)
-    else assert.equal(got, expected)
+  for (const [extra, rules, reason] of cases) {
+    const got = await why(extra)
+    assert.deepEqual(got.rules, rules, got.reason)
+    if (reason instanceof RegExp) assert.match(got.reason, reason)
+    else assert.equal(got.reason, reason)
   }
   const png = JSON.stringify(packageDoc({ icon: 'icon.png' }))
   assert.equal(
-    await reason({ [raw(REPO, PATH)]: png, [at(PATH)]: png, [at(`${DIR}/icon.png`)]: Buffer.from('GIF') }),
-    `${DIR}/icon.png: not a safe icon: not a PNG: its signature is wrong.`,
+    (await why({ [raw(REPO, PATH)]: png, [at(PATH)]: png, [at(`${DIR}/icon.png`)]: Buffer.from('GIF') })).reason,
+    `${PATH} at ${TAG}: /icon: ${DIR}/icon.png: not a safe icon: not a PNG: its signature is wrong [package-icon]`,
   )
+})
+
+test('once its manifest is read, every rule a workflow breaks is said at once', async () => {
+  const result = await read({
+    [at(`${DIR}/manifest.json`)]: JSON.stringify(manifestDoc({}, specDoc({ uses: ['gmail'] }))),
+    [at(`${DIR}/README.md`)]: null,
+    [at(`${DIR}/icon.svg`)]: null,
+    [at(`${DIR}/examples/ci-failed.json`)]: '{}',
+    [at(PATH)]: JSON.stringify(packageDoc({ connectors: [...packageDoc().connectors, { name: 'gmail', repo: 'meshersh/mesher-connectors', why: 'x' }], settingsExample: { llm: {} } })),
+  })
+  assert.deepEqual(exclusion(PATH, result).rules, ['package-settings-example', 'package-file', 'package-example-input', 'package-unknown-connector'])
 })
 
 test('connectors and triggers resolve against the catalogs, from any repository', () => {
   const workflow = (overrides) => parseWorkflowFile(JSON.stringify(packageDoc(overrides)), { path: PATH }).workflow
   const ok = resolve(workflow({ connectors: [{ name: 'agentrq', repo: 'AgentRQ/AgentRQ', why: 'x', optional: true }] }), catalogs())
   assert.deepEqual(ok.connectors, [{ name: 'agentrq', repo: 'AgentRQ/AgentRQ', kind: 'remote', why: 'x', optional: true }])
-  const reason = (overrides) => resolve(workflow(overrides), catalogs()).reason
-  assert.equal(reason({ connectors: [{ name: 'gmail', repo: 'meshersh/mesher-connectors', why: 'x' }] }), `${PATH}: meshersh/mesher-connectors publishes no connector "gmail" the connector catalog lists.`)
-  assert.equal(reason({ connectors: [{ name: 'agentrq', repo: 'someone/else', why: 'x' }] }), `${PATH}: someone/else publishes no connector "agentrq" the connector catalog lists.`)
+  assert.deepEqual(ok.violations, [])
+  const broken = (overrides) => resolve(workflow(overrides), catalogs()).violations.map(describeViolation)
+  assert.deepEqual(broken({ connectors: [{ name: 'gmail', repo: 'meshersh/mesher-connectors', why: 'x' }, { name: 'agentrq', repo: 'someone/else', why: 'x' }] }), [
+    '/connectors/0: meshersh/mesher-connectors publishes no connector gmail that catalog.json lists [package-unknown-connector]',
+    '/connectors/1: someone/else publishes no connector agentrq that catalog.json lists [package-unknown-connector]',
+  ])
   // Optional or not, and every option of a choice: an import could not set it up.
-  assert.equal(reason({ connectors: [{ name: 'gmail', repo: 'meshersh/mesher-connectors', why: 'x', optional: true }] }), `${PATH}: meshersh/mesher-connectors publishes no connector "gmail" the connector catalog lists.`)
+  assert.deepEqual(broken({ connectors: [{ name: 'gmail', repo: 'meshersh/mesher-connectors', why: 'x', optional: true }] }), [
+    '/connectors/0: meshersh/mesher-connectors publishes no connector gmail that catalog.json lists [package-unknown-connector]',
+  ])
   const options = [{ name: 'anthropic', repo: 'meshersh/mesher-connectors' }, { name: 'mistral', repo: 'meshersh/mesher-connectors' }]
-  assert.equal(reason({ connectors: [{ choice: 'llm', setting: '/llm/provider', why: 'x', options }] }), `${PATH}: meshersh/mesher-connectors publishes no connector "mistral" the connector catalog lists.`)
-  const trigger = (triggers) => reason({ triggers })
-  assert.equal(trigger([{ hook: 'agentrq', repo: 'meshersh/mesher-hooks', events: ['task.completed'] }]), `${PATH}: meshersh/mesher-hooks publishes no hook "agentrq" the hooks catalog lists.`)
-  assert.equal(trigger([{ hook: 'circleci', repo: 'meshersh/mesher-hooks', events: ['workflow.failed'], optional: true }]), `${PATH}: meshersh/mesher-hooks publishes no hook "circleci" the hooks catalog lists.`)
-  assert.equal(trigger([{ hook: 'github', repo: 'meshersh/mesher-hooks', events: ['ci.failed', 'ci.broke', 'x.y'] }]), `${PATH}: the hook "github" of meshersh/mesher-hooks declares no "ci.broke", "x.y".`)
+  assert.deepEqual(broken({ connectors: [{ choice: 'llm', setting: '/llm/provider', why: 'x', options }] }), [
+    '/connectors/0/options/1: meshersh/mesher-connectors publishes no connector mistral that catalog.json lists [package-unknown-connector]',
+  ])
+  assert.deepEqual(
+    broken({
+      triggers: [
+        { hook: 'agentrq', repo: 'meshersh/mesher-hooks', events: ['task.completed'] },
+        { hook: 'circleci', repo: 'meshersh/mesher-hooks', events: ['workflow.failed'], optional: true },
+        { hook: 'github', repo: 'meshersh/mesher-hooks', events: ['ci.failed', 'ci.broke', 'x.y'] },
+      ],
+    }),
+    [
+      '/triggers/0: meshersh/mesher-hooks publishes no hook agentrq that hooks-catalog.json lists [package-unknown-hook]',
+      '/triggers/1: meshersh/mesher-hooks publishes no hook circleci that hooks-catalog.json lists [package-unknown-hook]',
+      '/triggers/2/events/1: the hook github declares no event ci.broke [package-hook-event]',
+      '/triggers/2/events/2: the hook github declares no event x.y [package-hook-event]',
+    ],
+  )
   const optional = [{ hook: 'buildkite', repo: 'Meshersh/Mesher-Hooks', events: ['build.failed'], optional: true }]
   assert.deepEqual(resolve(workflow({ triggers: optional }), catalogs()).triggers, optional)
 })
@@ -227,7 +271,16 @@ test('a repository lists the workflows that check out and excludes the others, e
   const fetchers = fetchersFor(REPO, { [raw(REPO, 'mesher-workflows.json')]: index })
   const { listed, excluded } = await toWorkflowEntries(repoOf(), fetchers, catalogs())
   assert.deepEqual(listed.map((row) => [row.repo, row.name, row.file, row.stars, row.html_url, row.license]), [[REPO, 'pr-ci-loop', PATH, 5, `https://github.com/${REPO}`, 'Apache-2.0']])
-  assert.deepEqual(excluded, [{ repo: REPO, html_url: `https://github.com/${REPO}`, license: 'Apache-2.0', file: 'broken/workflow.json', reason: 'No broken/workflow.json in this repository.' }])
+  assert.deepEqual(excluded, [
+    {
+      repo: REPO,
+      html_url: `https://github.com/${REPO}`,
+      license: 'Apache-2.0',
+      file: 'broken/workflow.json',
+      rules: ['package-file'],
+      reason: 'broken/workflow.json: there is no broken/workflow.json [package-file]',
+    },
+  ])
 })
 
 test('two packages of one repository cannot share a name', async () => {
@@ -244,17 +297,23 @@ test('two packages of one repository cannot share a name', async () => {
   })
   const { listed, excluded } = await toWorkflowEntries(repoOf(), fetchers, catalogs())
   assert.deepEqual(listed.map((row) => row.file), ['again/workflow.json'])
-  assert.deepEqual(excluded.map((row) => row.reason), [`${PATH}: another workflow of this repository is already named "pr-ci-loop".`])
+  assert.deepEqual(excluded.map((row) => [row.rules, row.reason]), [[['catalog-duplicate-name'], `${PATH}: /name: another workflow of this repository is already named "pr-ci-loop" [catalog-duplicate-name]`]])
 })
 
 test('a repository is excluded for its licence or a broken index', async () => {
   const unlicensed = await toWorkflowEntries(repoOf(REPO, { license: 'GPL-3.0' }), fetchersFor(), catalogs())
-  assert.match(unlicensed.excluded[0].reason, /^Licensed as "GPL-3\.0"/)
+  assert.match(unlicensed.excluded[0].reason, /^Licensed as "GPL-3\.0".* \[catalog-license\]$/)
+  assert.deepEqual(unlicensed.excluded[0].rules, ['catalog-license'])
   assert.equal(unlicensed.excluded[0].license, 'GPL-3.0')
   const none = await toWorkflowEntries(repoOf(REPO, { license: '' }), fetchersFor(), catalogs())
   assert.equal(none.excluded[0].license, null)
   const broken = await toWorkflowEntries(repoOf(), fetchersFor(REPO, { [raw(REPO, 'mesher-workflows.json')]: null }), catalogs())
-  assert.deepEqual(broken, { listed: [], excluded: [{ repo: REPO, html_url: `https://github.com/${REPO}`, license: 'Apache-2.0', reason: 'No mesher-workflows.json in this repository.' }] })
+  assert.deepEqual(broken, {
+    listed: [],
+    excluded: [{ repo: REPO, html_url: `https://github.com/${REPO}`, license: 'Apache-2.0', rules: ['index-shape'], reason: 'mesher-workflows.json: there is no mesher-workflows.json [index-shape]' }],
+  })
+  const empty = await toWorkflowEntries(repoOf(), fetchersFor(REPO, { [raw(REPO, 'mesher-workflows.json')]: '{"manifestVersion":1,"workflows":[]}' }), catalogs())
+  assert.deepEqual(empty.excluded.map((row) => [row.rules, row.reason]), [[['index-workflows'], 'mesher-workflows.json: /workflows: an index lists 1 to 256 workflows, not 0 [index-workflows]']])
 })
 
 test('a read that fails keeps what the last catalog listed, with a warning, or says it could not be read', async () => {
@@ -264,13 +323,13 @@ test('a read that fails keeps what the last catalog listed, with a warning, or s
   const kept = await toWorkflowEntries(repoOf(), indexDown, catalogs(), { previous: [last] })
   assert.deepEqual(kept.listed, [{ repo: REPO, name: 'pr-ci-loop', file: PATH, examples: [], stars: 1, warnings: ['mesher-workflows.json could not be read: 503 Service Unavailable; listed as the last catalog had it.'] }])
   const lost = await toWorkflowEntries(repoOf(), indexDown, catalogs())
-  assert.equal(lost.excluded[0].reason, 'mesher-workflows.json could not be read: 503 Service Unavailable')
+  assert.deepEqual([lost.excluded[0].rules, lost.excluded[0].reason], [['catalog-read'], 'mesher-workflows.json: could not be read: 503 Service Unavailable [catalog-read]'])
   const packageDown = fetchersFor(REPO, { [at(`${DIR}/README.md`)]: down })
   const keptOne = await toWorkflowEntries(repoOf(), packageDown, catalogs(), { previous: [last] })
   assert.deepEqual(keptOne.listed[0].warnings, [`${PATH} could not be read: 503 Service Unavailable; listed as the last catalog had it.`])
   assert.equal(keptOne.listed[0].pushedAt, '2026-12-10T00:00:00Z')
   const lostOne = await toWorkflowEntries(repoOf(), packageDown, catalogs())
-  assert.equal(lostOne.excluded[0].reason, `${PATH} could not be read: 503 Service Unavailable`)
+  assert.deepEqual([lostOne.excluded[0].rules, lostOne.excluded[0].reason], [['catalog-read'], `${PATH}: could not be read: 503 Service Unavailable [catalog-read]`])
 })
 
 test('rows are ranked by stars, freshness and completeness, and name conflicts are flagged', () => {

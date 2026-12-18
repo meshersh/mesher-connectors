@@ -1,0 +1,545 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mesher.sh/schemas/mesher-workflow/v1.json",
+  "title": "Workflow package",
+  "description": "workflow.json, next to a workflow component's manifest.json: what an import sets up around the workflow (the connectors it calls, the hooks and schedules that start it, an example of its settings, inputs to try it with). Releases are tagged <name>-v<manifest version> and carry <name>.wasm and <name>.wasm.sha256. mesher_manifest::package::validate_package runs every rule, also those a schema cannot say: name is the manifest's name; every connector in the manifest's workflow.uses is listed (directly or as a choice's option) or built in (cron, workflows, time, math, hash, strings, slices, manage); settingsExample fits workflow.settings and each example and schedule input fits workflow.input; schedules are cron expressions in IANA time zones; readme is UTF-8 of at most 64 KiB; icon is a safe SVG or PNG; and the catalogs list each connector, hook and event. Each rule has its own code (package-*).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifestVersion",
+    "name",
+    "manifest",
+    "title",
+    "summary",
+    "readme",
+    "icon",
+    "group",
+    "category"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "manifestVersion": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$",
+      "description": "The workflow's name: its manifest's name."
+    },
+    "manifest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*(^|/)\\.{1,2}(/|$))(?!.*//)[^\\u0000-\\u001f]+$",
+      "description": "The path of the component's manifest.json."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "What a catalog card shows."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "description": "What the workflow does for the developer."
+    },
+    "readme": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*(^|/)\\.{1,2}(/|$))(?!.*//)[^\\u0000-\\u001f]+$",
+      "description": "The path of its README: UTF-8 markdown of at most 64 KiB."
+    },
+    "icon": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*(^|/)\\.{1,2}(/|$))(?!.*//)[^\\u0000-\\u001f]+\\.(svg|png|SVG|PNG)$",
+      "description": "The path of its icon: a safe SVG (.svg) or PNG (.png), as a manifest's icons (rule icon-content)."
+    },
+    "group": {
+      "description": "The group it is filed under: one slug.",
+      "enum": [
+        "productivity",
+        "sales-marketing",
+        "finance",
+        "commerce",
+        "ai",
+        "software",
+        "data",
+        "travel",
+        "utilities",
+        "social-media"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "description": "One of the group's categories: one slug."
+    },
+    "connectors": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/connector"
+      },
+      "description": "The connectors its steps call, or choices between some."
+    },
+    "triggers": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/trigger"
+      },
+      "description": "The hooks whose events start it."
+    },
+    "schedules": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/schedule"
+      },
+      "description": "The schedules that start it. The import lets the user change each one's time zone and turn it off."
+    },
+    "settingsExample": {
+      "type": "object",
+      "description": "Settings that fit the manifest's workflow.settings, which the import offers to start from."
+    },
+    "examples": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/example"
+      },
+      "description": "Inputs to try it with, used by Try it and by the CI tests."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "productivity"
+          }
+        },
+        "required": [
+          "group"
+        ]
+      },
+      "then": {
+        "properties": {
+          "category": {
+            "enum": [
+              "documents",
+              "cloud-storage",
+              "email",
+              "communication",
+              "calendar",
+              "project-management",
+              "customer-support",
+              "hr",
+              "automation"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "sales-marketing"
+          }
+        },
+        "required": [
+          "group"
+        ]
+      },
+      "then": {
+        "properties": {
+          "category": {
+            "enum": [
+              "crm",
+              "marketing"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "finance"
+          }
+        },
+        "required": [
+          "group"
+        ]
+      },
+      "then": {
+        "properties": {
+          "category": {
+            "enum": [
+              "payments",
+              "finance",
+              "crypto"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "commerce"
+          }
+        },
+        "required": [
+          "group"
+        ]
+      },
+      "then": {
+        "properties": {
+          "category": {
+            "enum": [
+              "ecommerce",
+              "local-business",
+              "real-estate"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "ai"
+          }
+        },
+        "required": [
+          "group"
+        ]
+      },
+      "then": {
+        "properties": {
+          "category": {
+            "enum": [
+              "ai",
+              "agent-orchestration",
+              "video-audio",
+              "design",
+              "machine-learning"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "software"
+          }
+        },
+        "required": [
+          "group"
+        ]
+      },
+      "then": {
+        "properties": {
+          "category": {
+            "enum": [
+              "developer-tools",
+              "cloud-platforms",
+              "databases",
+              "security",
+              "search",
+              "iot"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "data"
+          }
+        },
+        "required": [
+          "group"
+        ]
+      },
+      "then": {
+        "properties": {
+          "category": {
+            "enum": [
+              "government-legal",
+              "health",
+              "education",
+              "news"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "travel"
+          }
+        },
+        "required": [
+          "group"
+        ]
+      },
+      "then": {
+        "properties": {
+          "category": {
+            "enum": [
+              "travel",
+              "entertainment"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "utilities"
+          }
+        },
+        "required": [
+          "group"
+        ]
+      },
+      "then": {
+        "properties": {
+          "category": {
+            "enum": [
+              "utilities"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "group": {
+            "const": "social-media"
+          }
+        },
+        "required": [
+          "group"
+        ]
+      },
+      "then": {
+        "properties": {
+          "category": {
+            "enum": [
+              "social-media"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "why": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "What the workflow uses it for."
+    },
+    "connector": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/connectorRef"
+        },
+        {
+          "$ref": "#/$defs/choice"
+        }
+      ]
+    },
+    "connectorRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "repo",
+        "why"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$",
+          "description": "Its name, as the workflow calls it."
+        },
+        "repo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}$",
+          "description": "The GitHub repository that publishes it, owner/name."
+        },
+        "why": {
+          "$ref": "#/$defs/why"
+        },
+        "optional": {
+          "type": "boolean",
+          "description": "The workflow works without it."
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "choice",
+        "setting",
+        "why",
+        "options"
+      ],
+      "properties": {
+        "choice": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "description": "The choice's name, which an import's choices keys on, such as llm."
+        },
+        "setting": {
+          "type": "string",
+          "pattern": "^(/([^~]|~[01])*)+$",
+          "description": "The JSON pointer in the settings that the picked option's name goes to, such as /llm/provider."
+        },
+        "why": {
+          "$ref": "#/$defs/why"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "repo"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,62}$",
+                "description": "Connector id."
+              },
+              "repo": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}$",
+                "description": "The GitHub repository that publishes it, owner/name."
+              }
+            }
+          },
+          "description": "The connectors to pick from; the import installs only the one picked."
+        }
+      }
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hook",
+        "repo",
+        "events"
+      ],
+      "properties": {
+        "hook": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "description": "The hook's name."
+        },
+        "repo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}$",
+          "description": "The GitHub repository that publishes it, owner/name."
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,63}$"
+          },
+          "description": "The events that start a run, each one the hook's hook.json declares."
+        },
+        "optional": {
+          "type": "boolean",
+          "description": "The import may leave it out."
+        }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "schedule"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "schedule": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A cron expression: five fields (minute hour day-of-month month day-of-week) or @hourly, @daily, @midnight, @weekly, @monthly, @yearly, @annually."
+        },
+        "timeZone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "An IANA time zone, such as Europe/Istanbul; UTC when left out."
+        },
+        "input": {
+          "description": "The run's input, which fits the manifest's workflow.input."
+        },
+        "optional": {
+          "type": "boolean",
+          "description": "The import may leave it off."
+        }
+      }
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "input"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "input": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^(?!/)(?!.*\\\\)(?!.*(^|/)\\.{1,2}(/|$))(?!.*//)[^\\u0000-\\u001f]+$",
+          "description": "The path of a JSON file of at most 256 KiB holding a startRun input that fits the manifest's workflow.input."
+        }
+      }
+    }
+  }
+}
