@@ -358,3 +358,14 @@ test('a setup breaking a rule is left off the row with a warning, and the hook i
   assert.equal('setup' in read.hook, false)
   assert.deepEqual(read.warnings, ['hooks/demo/hook.json: setup: step 1: holds no "link"; listed without it.'])
 })
+
+test('a handshake goes on the row as the tagged hook.json has it, and a broken one leaves the hook out', async () => {
+  const path = 'hooks/demo/hook.json'
+  const handshake = { when: { pointer: '/type', equals: 'webhook.verification' }, respond: { status: 200, json: { challenge: '/data/challenge' } } }
+  const at = (doc) => fetchersFor('acme/hooks', ['demo'], { [raw('acme/hooks', path)]: JSON.stringify(hookDoc()), [atTag('acme/hooks', 'demo-v1.0.0', path)]: JSON.stringify(doc) })
+  const read = await readHook(repoOf(), path, at(hookDoc({ handshake })))
+  assert.equal(read.ok, true)
+  assert.deepEqual(read.hook.handshake, handshake)
+  const broken = await readHook(repoOf(), path, at(hookDoc({ handshake: { ...handshake, respond: { status: 302, text: '/challenge' } } })))
+  assert.deepEqual(broken, { ok: false, reason: 'At demo-v1.0.0: hooks/demo/hook.json: handshake: status 302 is not a success status, 200 to 299.' })
+})

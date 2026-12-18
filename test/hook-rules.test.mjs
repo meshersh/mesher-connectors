@@ -15,9 +15,11 @@ import {
   HOOK_FILE_MAX_BYTES,
   HOOK_INDEX_MAX,
   MAX_EVENTS,
+  MAX_HANDSHAKE_KEYS,
   MAX_INPUTS,
   MAX_STEPS,
   MAX_TEMPLATE,
+  handshakeProblem,
   hookIconProblem,
   hookProblem,
   parseHookFile,
@@ -322,4 +324,71 @@ test('a setup fills in only inputs it may show, and leaves a vendor\'s own templ
   const parsed = parseHookFile(JSON.stringify({ ...doc, setup: value }))
   assert.deepEqual(parsed.warnings, [])
   assert.deepEqual(parsed.hook.setup, value)
+})
+
+// AgentRQ's, as meshersh/mesher-hooks' agentrq hook declares it.
+const handshake = (respond = { status: 200, json: { challenge: '/data/challenge' } }, when = { pointer: '/type', equals: 'webhook.verification' }) => ({ when, respond })
+
+test('a handshake is carried on the row as is, and left off without one', () => {
+  const read = (value) => parseHookFile(JSON.stringify(hookDoc({ handshake: value })), { path: 'hooks/demo/hook.json' })
+  assert.deepEqual(read(handshake()).hook.handshake, handshake())
+  // Slack's url_verification, answered as text; an empty pointer is the whole body.
+  const slack = handshake({ status: 299, text: '/challenge' }, { pointer: '', equals: '' })
+  assert.deepEqual(read(slack).hook.handshake, slack)
+  // serde reads null as none: a null handshake is no handshake, and a null json or text is left out.
+  assert.equal('handshake' in read(null).hook, false)
+  assert.equal('handshake' in parseHookFile(JSON.stringify(hookDoc())).hook, false)
+  assert.deepEqual(read(handshake({ status: 200, json: null, text: '/c' })).hook.handshake, handshake({ status: 200, text: '/c' }))
+  assert.deepEqual(read(handshake({ status: 200, json: { a: '/a' }, text: null })).hook.handshake, handshake({ status: 200, json: { a: '/a' } }))
+  // At most MAX_HANDSHAKE_KEYS fields, in the order the hook.json has them; ~0 and ~1 are escapes.
+  const json = Object.fromEntries(Array.from({ length: MAX_HANDSHAKE_KEYS }, (_, i) => [`k${MAX_HANDSHAKE_KEYS - i}`, `/a~0b/c~1d/${i}`]))
+  assert.deepEqual(read(handshake({ status: 200, json })).hook.handshake.respond.json, json)
+  assert.deepEqual(Object.keys(read(handshake({ status: 200, json })).hook.handshake.respond.json), Object.keys(json))
+})
+
+test('a handshake is held to mesher\'s Handshake, word for word, and a broken one leaves the hook out', () => {
+  const cases = [
+    ['x', 'handshake: "handshake" is {"when": {"pointer", "equals"}, "respond": {"status", "json" | "text"}}'],
+    [[], 'handshake: "handshake" is {"when": {"pointer", "equals"}, "respond": {"status", "json" | "text"}}'],
+    [{ ...handshake(), also: 1 }, 'handshake: holds no "also"'],
+    [{ respond: handshake().respond }, 'handshake: "when" is {"pointer", "equals"}, both strings'],
+    [handshake(undefined, { pointer: '/type' }), 'handshake: "when" is {"pointer", "equals"}, both strings'],
+    [handshake(undefined, { pointer: 1, equals: 'x' }), 'handshake: "when" is {"pointer", "equals"}, both strings'],
+    [handshake(undefined, { pointer: '/type', equals: 1 }), 'handshake: "when" is {"pointer", "equals"}, both strings'],
+    [handshake(undefined, { pointer: '/type', equals: 'x', not: 'y' }), 'handshake: "when" holds no "not"'],
+    [{ when: handshake().when }, 'handshake: "respond" is {"status", "json"} or {"status", "text"}'],
+    [handshake([]), 'handshake: "respond" is {"status", "json"} or {"status", "text"}'],
+    [handshake({ status: 200, text: '/c', headers: {} }), 'handshake: "respond" holds no "headers"'],
+    [handshake({ status: 200 }), 'handshake: a handshake responds with either json or text'],
+    [handshake({ status: 200, json: null, text: null }), 'handshake: a handshake responds with either json or text'],
+    [handshake({ status: 200, json: { a: '/a' }, text: '/c' }), 'handshake: a handshake responds with either json or text'],
+    [handshake({ status: 200, json: ['/a'] }), 'handshake: "json" maps each field of the answer to a JSON pointer, a string'],
+    [handshake({ status: 200, json: { a: 1 } }), 'handshake: "json" maps each field of the answer to a JSON pointer, a string'],
+    [handshake({ status: 200, text: 1 }), 'handshake: "text" is a JSON pointer, a string'],
+    [handshake(undefined, { pointer: 'type', equals: 'x' }), 'handshake: when.pointer "type" is not a JSON pointer'],
+    [handshake(undefined, { pointer: '/a~2', equals: 'x' }), 'handshake: when.pointer "/a~2" is not a JSON pointer'],
+    [handshake(undefined, { pointer: '/a~', equals: 'x' }), 'handshake: when.pointer "/a~" is not a JSON pointer'],
+    [handshake({ text: '/c' }), 'handshake: status null is not a success status, 200 to 299'],
+    [handshake({ status: '200', text: '/c' }), 'handshake: status "200" is not a success status, 200 to 299'],
+    [handshake({ status: 200.5, text: '/c' }), 'handshake: status 200.5 is not a success status, 200 to 299'],
+    [handshake({ status: 199, text: '/c' }), 'handshake: status 199 is not a success status, 200 to 299'],
+    [handshake({ status: 300, text: '/c' }), 'handshake: status 300 is not a success status, 200 to 299'],
+    [handshake({ status: 200, text: 'c' }), 'handshake: text "c" is not a JSON pointer'],
+    [handshake({ status: 200, json: {} }), 'handshake: a JSON answer has 1 to 8 fields, not 0'],
+    [
+      handshake({ status: 200, json: Object.fromEntries(Array.from({ length: MAX_HANDSHAKE_KEYS + 1 }, (_, i) => [`k${i}`, '/a'])) }),
+      'handshake: a JSON answer has 1 to 8 fields, not 9',
+    ],
+    [handshake({ status: 200, json: { '': '/a' } }), 'handshake: a field of the JSON answer has no name'],
+    // The first field in a BTreeMap's order, by UTF-8 bytes: "Z" (0x5A) before "a", "a" before "é".
+    [handshake({ status: 200, json: { é: 'x', a: 'y', Z: '/ok' } }), 'handshake: json.a "y" is not a JSON pointer'],
+  ]
+  for (const [value, expected] of cases) {
+    assert.equal(handshakeProblem(value), expected, JSON.stringify(value))
+    assert.equal(hookProblem(hookDoc({ handshake: value })), expected)
+    assert.equal(parseHookFile(JSON.stringify(hookDoc({ handshake: value })), { path: 'hooks/demo/hook.json' }).reason, `hooks/demo/hook.json: ${expected}.`)
+  }
+  // mesher's Handshake::check runs after every other rule of the manifest.
+  assert.equal(hookProblem(hookDoc({ events: [], handshake: 'x' })), 'must declare 1 to 64 events')
+  assert.equal(handshakeProblem(handshake()), null)
 })

@@ -11,7 +11,9 @@
  * hook prints for `<name> manifest`, with `icon` naming the icon file next to
  * it instead of a `data:` URI, plus the `group` and `category` the catalog
  * files it under and, optionally, the `setup` steps that show how to point the
- * vendor at the hook. The hook rules below are mesher's
+ * vendor at the hook. A hook may also declare a verification `handshake`,
+ * which a host answers itself (`crates/domain/src/hook/handshake.rs`, the
+ * same shape and rules as `mesher_hook_sdk::Handshake`). The hook rules below are mesher's
  * (`crates/domain/src/hook/manifest.rs`, `HookManifest::check`), word for
  * word, so a hook listed here is one a host accepts; the index rules are
  * `crates/hook-file` of meshersh/mesher-hooks. When those change, this changes
@@ -36,7 +38,7 @@ export const HOOK_INDEX_MAX = 1000
 export const HOOK_INDEX_KEYS = new Set(['manifestVersion', 'hooks'])
 
 /** The keys a `hook.json` holds. */
-export const HOOK_KEYS = new Set(['abiVersion', 'name', 'version', 'description', 'group', 'category', 'icon', 'inputs', 'events', 'setup'])
+export const HOOK_KEYS = new Set(['abiVersion', 'name', 'version', 'description', 'group', 'category', 'icon', 'inputs', 'events', 'setup', 'handshake'])
 
 /** The keys of one input, and of one event. */
 export const HOOK_INPUT_KEYS = new Set(['name', 'label', 'placeholder', 'type', 'items', 'secret', 'fromProvider', 'required'])
@@ -56,6 +58,14 @@ export const HOOK_ICON_URI_MAX = 16 * 1024
 
 /** The `data:` URI prefix a hook's icon has, by MIME type. */
 const ICON_URI_PREFIX = { 'image/svg+xml': 'data:image/svg+xml;base64,', 'image/png': 'data:image/png;base64,' }
+
+/** The keys of a `handshake`, of its `when` and of its `respond`. */
+export const HOOK_HANDSHAKE_KEYS = new Set(['when', 'respond'])
+export const HOOK_WHEN_KEYS = new Set(['pointer', 'equals'])
+export const HOOK_RESPOND_KEYS = new Set(['status', 'json', 'text'])
+
+/** mesher's `MAX_HANDSHAKE_KEYS`: the most fields of a handshake's JSON answer. */
+export const MAX_HANDSHAKE_KEYS = 8
 
 /** The keys of `setup`, and of one of its steps. */
 export const HOOK_SETUP_KEYS = new Set(['vendor', 'docs', 'steps', 'sendsUnticked'])
@@ -181,7 +191,67 @@ export function hookProblem(doc) {
     if (event.description !== undefined && typeof event.description !== 'string') return `event ${JSON.stringify(event.name)}: description must be a string`
     if (bytes(event.description ?? '') > MAX_TEXT) return `event ${JSON.stringify(event.name)}: description is over ${MAX_TEXT} bytes`
   }
+  // serde reads a null `handshake` as none, as if the key were not there.
+  return doc.handshake === undefined || doc.handshake === null ? null : handshakeProblem(doc.handshake)
+}
+
+/** mesher's `is_json_pointer`: RFC 6901, empty or `/` tokens in which `~` is only `~0` or `~1`. */
+const isJsonPointer = (value) =>
+  (value === '' || value.startsWith('/')) && value.split('~').slice(1).every((rest) => rest.startsWith('0') || rest.startsWith('1'))
+
+/** Keys in the order of a Rust `BTreeMap<String, _>`: by their UTF-8 bytes. */
+const byteOrder = (keys) => keys.sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)))
+
+/** The present one of `respond`'s optional `json` and `text`: serde reads null as none. */
+const given = (value) => value !== undefined && value !== null
+
+/**
+ * mesher's `Handshake` (`crates/domain/src/hook/handshake.rs`): what serde
+ * reads, then `Handshake::check`, word for word. null, or why it is refused.
+ */
+export function handshakeProblem(handshake) {
+  const shape = '"handshake" is {"when": {"pointer", "equals"}, "respond": {"status", "json" | "text"}}'
+  if (!isPlainObject(handshake)) return `handshake: ${shape}`
+  const unknown = unknownKeys(handshake, HOOK_HANDSHAKE_KEYS)
+  if (unknown.length > 0) return `handshake: holds no ${unknown.map((key) => `"${key}"`).join(', ')}`
+  const { when, respond } = handshake
+  if (!isPlainObject(when) || typeof when.pointer !== 'string' || typeof when.equals !== 'string') {
+    return 'handshake: "when" is {"pointer", "equals"}, both strings'
+  }
+  const unknownWhen = unknownKeys(when, HOOK_WHEN_KEYS)
+  if (unknownWhen.length > 0) return `handshake: "when" holds no ${unknownWhen.map((key) => `"${key}"`).join(', ')}`
+  if (!isPlainObject(respond)) return 'handshake: "respond" is {"status", "json"} or {"status", "text"}'
+  const unknownRespond = unknownKeys(respond, HOOK_RESPOND_KEYS)
+  if (unknownRespond.length > 0) return `handshake: "respond" holds no ${unknownRespond.map((key) => `"${key}"`).join(', ')}`
+  if (given(respond.json) === given(respond.text)) return 'handshake: a handshake responds with either json or text'
+  if (given(respond.json) && (!isPlainObject(respond.json) || Object.values(respond.json).some((pointer) => typeof pointer !== 'string'))) {
+    return 'handshake: "json" maps each field of the answer to a JSON pointer, a string'
+  }
+  if (given(respond.text) && typeof respond.text !== 'string') return 'handshake: "text" is a JSON pointer, a string'
+  // Handshake::check
+  if (!isJsonPointer(when.pointer)) return `handshake: when.pointer ${JSON.stringify(when.pointer)} is not a JSON pointer`
+  const { status } = respond
+  if (!Number.isInteger(status) || status < 200 || status > 299) {
+    return `handshake: status ${JSON.stringify(status ?? null)} is not a success status, 200 to 299`
+  }
+  if (given(respond.text)) return isJsonPointer(respond.text) ? null : `handshake: text ${JSON.stringify(respond.text)} is not a JSON pointer`
+  const keys = byteOrder(Object.keys(respond.json))
+  if (keys.length === 0 || keys.length > MAX_HANDSHAKE_KEYS) {
+    return `handshake: a JSON answer has 1 to ${MAX_HANDSHAKE_KEYS} fields, not ${keys.length}`
+  }
+  for (const key of keys) {
+    if (key === '') return 'handshake: a field of the JSON answer has no name'
+    if (!isJsonPointer(respond.json[key])) return `handshake: json.${key} ${JSON.stringify(respond.json[key])} is not a JSON pointer`
+  }
   return null
+}
+
+/** The row's copy of a checked `handshake`: as the hook.json has it, without a null `json` or `text`. */
+function handshakeRow({ when, respond }) {
+  return {
+    when: { pointer: when.pointer, equals: when.equals },
+    respond: { status: respond.status, ...(given(respond.json) ? { json: { ...respond.json } } : { text: respond.text }) },
+  }
 }
 
 const text = (value) => (typeof value === 'string' ? value : '')
@@ -343,7 +413,7 @@ export function parseHookFile(source, { path = HOOK_FILE } = {}) {
   // A setup that breaks a rule is left off the row, with a warning: it only
   // shows how to set the vendor up, so the hook is still listed (a host
   // reading a setup it cannot check drops it the same way).
-  const why = doc.setup === undefined ? null : setupProblem(doc.setup, doc.inputs ?? [], doc.events.map((event) => event.name))
+  const why = doc.setup === undefined ? null : setupProblem(doc.setup, doc.inputs, doc.events.map((event) => event.name))
   const setup = why ? undefined : doc.setup
   const dir = path.slice(0, path.length - HOOK_FILE.length)
   return {
@@ -357,7 +427,8 @@ export function parseHookFile(source, { path = HOOK_FILE } = {}) {
       category: filed.category,
       file: path,
       icon: `${dir}${doc.icon}`,
-      inputs: (doc.inputs ?? []).map((input) => ({
+      // hookProblem holds every hook to a required secret input, so inputs is there.
+      inputs: doc.inputs.map((input) => ({
         name: input.name,
         ...(input.label ? { label: input.label } : {}),
         ...(input.placeholder ? { placeholder: input.placeholder } : {}),
@@ -378,6 +449,7 @@ export function parseHookFile(source, { path = HOOK_FILE } = {}) {
               ...(setup.sendsUnticked === undefined ? {} : { sendsUnticked: setup.sendsUnticked }),
             },
           }),
+      ...(doc.handshake === undefined || doc.handshake === null ? {} : { handshake: handshakeRow(doc.handshake) }),
     },
   }
 }
