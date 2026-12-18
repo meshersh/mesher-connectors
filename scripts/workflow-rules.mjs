@@ -14,15 +14,16 @@
  * lists its packages in a `mesher-workflows.json` at its root.
  *
  * These are the rules of the design (§2, "The package"), which mesher, this
- * catalog and the CI of meshersh/mesher-workflows share. meshersh/mesher-sdks
- * is writing them as JSON schemas and a Rust validator; until those are
- * released, they are written out here, and when they are, this changes to
- * agree with them. The manifest's `workflow` block is checked as
- * `mesher-manifest`'s `WorkflowSpec::violations` checks it, plus the
- * `settings` rules of the design (§1).
+ * catalog and the CI of meshersh/mesher-workflows share: `mesher-manifest`'s
+ * `package` module (`validate_index`, `validate_package`) and its
+ * `workflow::settings_violations`, written out here word for word until a
+ * release of mesher-manifest ships them. The manifest's `workflow` block is
+ * checked as `WorkflowSpec::violations` checks it. Two of mesher's own rules
+ * go further: a schedule that never fires, and a schedule input over 64 KiB,
+ * are refused, since mesher refuses to create such a cron job.
  */
 
-import { CONNECTOR_ID_RE, parseClassification, parseFilePath } from './catalog-rules.mjs'
+import { CONNECTOR_ID_RE, parseClassification } from './catalog-rules.mjs'
 
 /** The file at a repository's root that lists its workflows. */
 export const WORKFLOW_INDEX_FILE = 'mesher-workflows.json'
@@ -34,7 +35,7 @@ export const WORKFLOW_FILE = 'workflow.json'
 export const WORKFLOW_MANIFEST_VERSION = 1
 
 /** The most workflows one repository lists. */
-export const WORKFLOW_INDEX_MAX = 1000
+export const WORKFLOW_INDEX_MAX = 256
 
 /** The keys an index holds, and the keys of one of its entries. */
 export const WORKFLOW_INDEX_KEYS = new Set(['$schema', 'manifestVersion', 'workflows'])
@@ -77,10 +78,12 @@ export const MAX_TRIGGER_EVENTS = 8
 export const MAX_SCHEDULES = 8
 export const MAX_EXAMPLES = 8
 export const README_MAX_BYTES = 64 * 1024
+export const EXAMPLE_MAX_BYTES = 256 * 1024
 
-/** The most characters of a title, and bytes of a summary or a `why`. */
-export const MAX_TITLE_CHARS = 80
-export const MAX_TEXT_BYTES = 512
+/** The most characters of a title, a summary and a `why`. */
+export const MAX_TITLE_CHARS = 128
+export const MAX_SUMMARY_CHARS = 512
+export const MAX_WHY_CHARS = 256
 
 /** mesher's cron limits (`crates/domain/src/cron/job.rs`). */
 export const MAX_SCHEDULE_CHARS = 100
@@ -104,23 +107,24 @@ export const STEP_KEYS = new Set(['name', 'title', 'description', 'ok', 'err', '
 /** The connectors every host has, which a workflow uses without listing them. */
 export const BUILT_IN_CONNECTORS = new Set(['cron', 'workflows', 'time', 'math', 'hash', 'strings', 'slices', 'manage'])
 
-const REPO_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})\/[A-Za-z0-9._-]{1,100}$/
-const HOOK_NAME_RE = /^[a-z][a-z0-9-]{0,63}$/
+const REPO_RE = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/(?!\.\.?$)[A-Za-z0-9._-]{1,100}$/
+const HOOK_NAME_RE = /^[a-z][a-z0-9_-]{0,63}$/
 const EVENT_NAME_RE = /^[a-z][a-z0-9._-]{0,63}$/
 const CHOICE_RE = /^[a-z][a-z0-9_-]{0,63}$/
 const STEP_NAME_RE = /^[a-z][a-z0-9_]*$/
-const SEGMENT_RE = /^[A-Za-z0-9_-][A-Za-z0-9_.-]*$/
-/** Property names that look like a credential, which settings never hold (§1). */
-const SECRET_NAME_RE = /token|secret|password/i
-const PATH_MAX_LEN = 256
+/** Property names that look like a credential, which settings never hold (§1): `is_secret_name`. */
+const SECRET_NAME_RE = /token|secret|password|apikey|api_key|api-key/i
+/** The values a schema holds as data, not as schemas: `DATA_KEYWORDS`. */
+const DATA_KEYWORDS = new Set(['const', 'enum', 'examples', 'default'])
+export const PATH_MAX_LEN = 255
 
 const fail = (reason) => ({ ok: false, reason })
 const isPlainObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value)
 const bytes = (text) => Buffer.byteLength(text, 'utf8')
 const unknownKeys = (object, keys) => Object.keys(object).filter((key) => !keys.has(key))
 const quoted = (keys) => keys.map((key) => `"${key}"`).join(', ')
-const isText = (value, max) => typeof value === 'string' && value.trim() !== '' && bytes(value) <= max
-const isTitle = (value) => typeof value === 'string' && value.trim() !== '' && [...value].length <= MAX_TITLE_CHARS && !/[\u0000-\u001f\u007f]/.test(value)
+/** `Found::text`: not blank, and at most `max` characters. */
+const isText = (value, max) => typeof value === 'string' && value.trim() !== '' && [...value].length <= max
 
 /** Parses JSON that must be an object, or says why it is not one. */
 export function jsonObject(source, path) {
@@ -153,45 +157,57 @@ export function parseWorkflowIndex(source) {
   if (doc.workflows.length > WORKFLOW_INDEX_MAX) return bad(`lists ${doc.workflows.length} workflows, at most ${WORKFLOW_INDEX_MAX} are allowed.`)
   const paths = []
   for (const entry of doc.workflows) {
-    if (!isPlainObject(entry) || Object.keys(entry).length !== 1 || !('package' in entry)) {
+    if (!isPlainObject(entry) || Object.keys(entry).length !== 1 || typeof entry.package !== 'string') {
       return bad('each workflow is { "package": "<path>/workflow.json" } and nothing else.')
     }
-    const parsed = parseFilePath(entry.package)
-    if (!parsed.ok) return bad(parsed.reason)
-    if (parsed.path !== WORKFLOW_FILE && !parsed.path.endsWith(`/${WORKFLOW_FILE}`)) return bad(`"${parsed.path}" is not a ${WORKFLOW_FILE}.`)
-    if (paths.length > 0 && paths.at(-1) >= parsed.path) return bad(`"${parsed.path}" is listed twice or out of path order.`)
-    paths.push(parsed.path)
+    const path = entry.package
+    const problem = pathProblem(path)
+    if (problem) return bad(`${problem}.`)
+    if (path !== WORKFLOW_FILE && !path.endsWith(`/${WORKFLOW_FILE}`)) return bad(`"${path}" is not a ${WORKFLOW_FILE}.`)
+    if (paths.includes(path)) return bad(`"${path}" is listed twice.`)
+    paths.push(path)
   }
   return { ok: true, workflows: paths }
 }
 
+/** `check_path`: null, or why `path` is not a relative path a package may name. */
+export function pathProblem(path) {
+  const relative =
+    typeof path === 'string' &&
+    path !== '' &&
+    bytes(path) <= PATH_MAX_LEN &&
+    !path.includes('\\') &&
+    !/\p{Cc}/u.test(path) &&
+    path.split('/').every((segment) => segment !== '' && segment !== '.' && segment !== '..')
+  return relative
+    ? null
+    : `${JSON.stringify(path ?? null)} is not a relative path of at most ${PATH_MAX_LEN} bytes with no empty, "." or ".." segment and no backslash`
+}
+
 /**
- * A path a package names, relative to the package file, with one of
- * `extensions`: `{ ok, path }`, the path from the repository's root, or why
- * it is not one. No empty, `.` or `..` segment, as the manifest path rules
- * say, so it can go into a raw URL as written.
+ * A path a package names, relative to the package file: `{ ok, path }`, the
+ * path from the repository's root, or why it is not one (`check_path`).
  */
-export function packagePath(value, packageFile, extensions) {
-  const what = `"${typeof value === 'string' ? value : JSON.stringify(value ?? null)}"`
-  if (typeof value !== 'string' || value.length === 0 || value.length > PATH_MAX_LEN) {
-    return fail(`${what} is not a path: 1 to ${PATH_MAX_LEN} characters.`)
-  }
-  if (!value.split('/').every((segment) => SEGMENT_RE.test(segment) && segment !== '.' && segment !== '..')) {
-    return fail(`${what} is not a path relative to the package: letters, digits, '-', '_' and '.' in segments, no empty, "." or ".." segment.`)
-  }
-  if (!extensions.some((extension) => value.endsWith(extension))) return fail(`${what} must end in ${extensions.join(' or ')}.`)
+export function packagePath(value, packageFile) {
+  const problem = pathProblem(value)
+  if (problem) return fail(`${problem}.`)
   const dir = packageFile.includes('/') ? packageFile.slice(0, packageFile.lastIndexOf('/') + 1) : ''
   return { ok: true, path: `${dir}${value}` }
 }
 
-/** A JSON pointer that names a key in settings, such as `/llm/provider`: its segments, or null. */
+/** `path` with each segment percent-encoded, for a raw URL. */
+export const urlPath = (path) => path.split('/').map(encodeURIComponent).join('/')
+
+/**
+ * A JSON pointer into settings, such as `/llm/provider` (`is_json_pointer`,
+ * not empty): its segments, or null.
+ */
 export function pointerSegments(pointer) {
-  if (typeof pointer !== 'string' || !pointer.startsWith('/') || pointer.length > PATH_MAX_LEN) return null
-  const segments = pointer
+  if (typeof pointer !== 'string' || !pointer.startsWith('/') || /~(?![01])/.test(pointer)) return null
+  return pointer
     .slice(1)
     .split('/')
     .map((segment) => segment.replaceAll('~1', '/').replaceAll('~0', '~'))
-  return segments.every((segment) => segment !== '') ? segments : null
 }
 
 /** The value at `segments` in `value`, or undefined. */
@@ -450,41 +466,45 @@ function safeRegExp(pattern) {
   }
 }
 
-/** Every sub-schema of `schema`, with its pointer, the root first. */
-function* subSchemas(schema, path = '') {
-  if (!isPlainObject(schema)) return
-  yield [schema, path]
-  for (const key of ['properties', 'patternProperties', '$defs', 'definitions']) {
-    if (!isPlainObject(schema[key])) continue
-    for (const [name, part] of Object.entries(schema[key])) yield* subSchemas(part, `${path}/${key}/${escape(name)}`)
-  }
-  for (const key of ['items', 'additionalProperties', 'propertyNames', 'contains', 'not', 'if', 'then', 'else']) {
-    yield* subSchemas(schema[key], `${path}/${key}`)
-  }
-  for (const key of ['allOf', 'anyOf', 'oneOf', 'prefixItems']) {
-    if (Array.isArray(schema[key])) for (const [i, part] of schema[key].entries()) yield* subSchemas(part, `${path}/${key}/${i}`)
-  }
-}
-
 /**
- * null, or why `workflow.settings` is refused (§1): a JSON Schema for an
- * object, at most 32 KiB, that holds no secret: no `writeOnly: true`, no
- * `format: "password"`, and no property named like a token, a secret or a
- * password. Credentials belong to connectors.
+ * null, or why `workflow.settings` is refused (§1, `settings_violations`): a
+ * JSON Schema of at most 32 KiB that holds no secret, anywhere in it but in
+ * the values it holds as data (`const`, `enum`, `examples`, `default`): no
+ * `writeOnly: true`, no `format: "password"`, and no property named like a
+ * token, a secret, a password or an API key. Credentials belong to
+ * connectors.
  */
 export function settingsSchemaProblem(schema) {
-  if (!isPlainObject(schema)) return 'settings must be a JSON Schema object'
-  if (bytes(JSON.stringify(schema)) > SETTINGS_SCHEMA_MAX_BYTES) return `settings is over ${SETTINGS_SCHEMA_MAX_BYTES} bytes`
-  if (schema.type !== 'object') return 'settings must be the schema of an object ("type": "object")'
-  for (const [part, path] of subSchemas(schema)) {
-    const where = `settings${path}`
-    if (part.writeOnly === true) return `${where}: settings hold no secrets, so nothing is "writeOnly"; credentials belong to connectors`
-    if (part.format === 'password') return `${where}: settings hold no secrets, so no "format": "password"; credentials belong to connectors`
-    for (const name of [...Object.keys(isPlainObject(part.properties) ? part.properties : {}), ...(Array.isArray(part.required) ? part.required : [])]) {
-      if (typeof name === 'string' && SECRET_NAME_RE.test(name)) {
-        return `${where}: the property "${name}" looks like a credential (token, secret, password); credentials belong to connectors`
+  if (!isPlainObject(schema) && typeof schema !== 'boolean') return 'settings must be a JSON Schema'
+  const size = bytes(JSON.stringify(schema))
+  if (size > SETTINGS_SCHEMA_MAX_BYTES) return `the settings schema takes ${size} bytes as JSON, over the limit of ${SETTINGS_SCHEMA_MAX_BYTES}`
+  return secretProblem(schema, '')
+}
+
+/** The first place in `value`, part of a settings schema at `at`, that could hold a secret, or null. */
+function secretProblem(value, at) {
+  const where = `settings${at}`
+  if (Array.isArray(value)) {
+    for (const [i, item] of value.entries()) {
+      const problem = secretProblem(item, `${at}/${i}`)
+      if (problem) return problem
+    }
+    return null
+  }
+  if (!isPlainObject(value)) return null
+  if (value.writeOnly === true) return `${where}/writeOnly: settings are not secret: a write-only value belongs to a connector's credentials`
+  if (value.format === 'password') return `${where}/format: settings are not secret: a password belongs to a connector's credentials`
+  for (const [key, child] of Object.entries(value)) {
+    if (DATA_KEYWORDS.has(key)) continue
+    const path = `${at}/${escape(key)}`
+    if ((key === 'properties' || key === 'patternProperties') && isPlainObject(child)) {
+      const name = Object.keys(child).find((candidate) => SECRET_NAME_RE.test(candidate))
+      if (name !== undefined) {
+        return `settings${path}/${escape(name)}: "${name}" looks like a credential (token, secret, password or API key): settings are not secret, so it belongs to a connector`
       }
     }
+    const problem = secretProblem(child, path)
+    if (problem) return problem
   }
   return null
 }
@@ -560,7 +580,7 @@ function connectorEntry(entry, i) {
   const choice = 'choice' in entry
   const extra = unknownKeys(entry, choice ? CHOICE_KEYS : CONNECTOR_KEYS)
   if (extra.length > 0) return { problem: `${at}: a ${choice ? 'choice' : 'connector'} holds no ${quoted(extra)}` }
-  if (!isText(entry.why, MAX_TEXT_BYTES)) return { problem: `${at}: "why" says, in 1 to ${MAX_TEXT_BYTES} bytes, what the workflow uses it for` }
+  if (!isText(entry.why, MAX_WHY_CHARS)) return { problem: `${at}: "why" says, in 1 to ${MAX_WHY_CHARS} characters, what the workflow uses it for` }
   if (!choice) {
     const problem = memberProblem(entry, at)
     if (problem) return { problem }
@@ -664,7 +684,7 @@ function parseSchedules(raw) {
     if (!isPlainObject(entry)) return { problem: `${at} must be an object` }
     const extra = unknownKeys(entry, SCHEDULE_KEYS)
     if (extra.length > 0) return { problem: `${at}: a schedule holds no ${quoted(extra)}` }
-    if (!isTitle(entry.title)) return { problem: `${at}: "title" is 1 to ${MAX_TITLE_CHARS} characters` }
+    if (!isText(entry.title, MAX_TITLE_CHARS)) return { problem: `${at}: "title" is 1 to ${MAX_TITLE_CHARS} characters` }
     const cron = cronProblem(entry.schedule)
     if (cron) return { problem: `${at}: "schedule": ${cron}` }
     if (entry.timeZone !== undefined && !isTimeZone(entry.timeZone)) return { problem: `${at}: ${JSON.stringify(entry.timeZone)} is not a time zone, such as UTC` }
@@ -692,8 +712,8 @@ function parseExamples(raw, path) {
     if (!isPlainObject(entry)) return { problem: `${at} must be an object` }
     const extra = unknownKeys(entry, EXAMPLE_KEYS)
     if (extra.length > 0) return { problem: `${at}: an example holds only "title" and "input", not ${quoted(extra)}` }
-    if (!isTitle(entry.title)) return { problem: `${at}: "title" is 1 to ${MAX_TITLE_CHARS} characters` }
-    const input = packagePath(entry.input, path, ['.json'])
+    if (!isText(entry.title, MAX_TITLE_CHARS)) return { problem: `${at}: "title" is 1 to ${MAX_TITLE_CHARS} characters` }
+    const input = packagePath(entry.input, path)
     if (!input.ok) return { problem: `${at}: "input": ${input.reason}` }
     examples.push({ title: entry.title, input: input.path })
   }
@@ -721,14 +741,15 @@ export function parseWorkflowFile(source, { path = WORKFLOW_FILE } = {}) {
   if (typeof doc.name !== 'string' || !CONNECTOR_ID_RE.test(doc.name)) {
     return bad(`${JSON.stringify(doc.name ?? null)} is not a workflow name: a lowercase letter, then up to 62 lowercase letters, digits or '-'`)
   }
-  const manifest = packagePath(doc.manifest, path, ['.json'])
+  const manifest = packagePath(doc.manifest, path)
   if (!manifest.ok) return bad(`"manifest": ${manifest.reason.replace(/\.$/, '')}`)
-  if (!isTitle(doc.title)) return bad(`"title" is 1 to ${MAX_TITLE_CHARS} characters`)
-  if (!isText(doc.summary, MAX_TEXT_BYTES)) return bad(`"summary" says what the workflow does, in 1 to ${MAX_TEXT_BYTES} bytes`)
-  const readme = packagePath(doc.readme, path, ['.md'])
+  if (!isText(doc.title, MAX_TITLE_CHARS)) return bad(`"title" is 1 to ${MAX_TITLE_CHARS} characters`)
+  if (!isText(doc.summary, MAX_SUMMARY_CHARS)) return bad(`"summary" says what the workflow does, in 1 to ${MAX_SUMMARY_CHARS} characters`)
+  const readme = packagePath(doc.readme, path)
   if (!readme.ok) return bad(`"readme": ${readme.reason.replace(/\.$/, '')}`)
-  const icon = packagePath(doc.icon, path, ['.svg', '.png'])
+  const icon = packagePath(doc.icon, path)
   if (!icon.ok) return bad(`"icon": ${icon.reason.replace(/\.$/, '')}`)
+  if (!/\.(svg|png)$/i.test(doc.icon)) return bad(`"icon": ${JSON.stringify(doc.icon)} is neither an .svg nor a .png`)
   const filed = parseClassification(doc.group, doc.category)
   if (!filed.ok) return bad(filed.reason.replace(/\.$/, ''))
   const connectors = parseConnectors(doc.connectors)
@@ -753,6 +774,7 @@ export function parseWorkflowFile(source, { path = WORKFLOW_FILE } = {}) {
       summary: doc.summary,
       readme: readme.path,
       icon: icon.path,
+      iconType: /\.png$/i.test(doc.icon) ? 'image/png' : 'image/svg+xml',
       group: filed.group,
       category: filed.category,
       entries: connectors.entries,
@@ -769,11 +791,11 @@ export function parseWorkflowFile(source, { path = WORKFLOW_FILE } = {}) {
 /**
  * The checks that need the package and its manifest's `workflow` block
  * together: every connector the workflow says it uses is listed (directly
- * or as an option) or built in; each choice is kept at a setting the
- * settings schema declares; `settingsExample` holds to that schema and picks
- * an option of each choice; each schedule's input holds to the input schema.
- * `{ problem }` or `{ warnings }`: a schema keyword this cannot check is a
- * warning, not a reason.
+ * or as an option) or built in; `settingsExample` holds to the settings
+ * schema and picks an option of each choice; each schedule's input holds to
+ * the input schema. `{ problem }` or `{ warnings }`: a schema keyword this
+ * cannot check, or a choice kept at a setting the settings schema does not
+ * declare, is a warning, not a reason.
  */
 export function packageAgainstSpec(workflow, spec) {
   const warnings = []
@@ -782,8 +804,9 @@ export function packageAgainstSpec(workflow, spec) {
   if (missing.length > 0) return { problem: `the workflow uses ${missing.join(', ')}, which "connectors" does not list` }
   const settings = spec.settings
   for (const choice of workflow.choices) {
-    if (settings === undefined) return { problem: `the choice "${choice.choice}" is kept at ${choice.setting}, but the manifest declares no "workflow.settings"` }
-    if (!declaresSetting(settings, choice.segments)) return { problem: `the choice "${choice.choice}" is kept at ${choice.setting}, which "workflow.settings" does not declare` }
+    if (settings === undefined || !declaresSetting(settings, choice.segments)) {
+      warnings.push(`${workflow.file}: the choice "${choice.choice}" is kept at ${choice.setting}, which "workflow.settings" does not declare.`)
+    }
   }
   const check = (what, schema, value) => {
     if (schema === undefined) return null
@@ -798,12 +821,12 @@ export function packageAgainstSpec(workflow, spec) {
     for (const choice of workflow.choices) {
       const picked = valueAt(workflow.settingsExample, choice.segments)
       if (picked !== undefined && !choice.options.some((option) => option.name === picked)) {
-        return { problem: `"settingsExample" picks ${JSON.stringify(picked)} at ${choice.setting}, not an option of the choice "${choice.choice}"` }
+        return { problem: `"settingsExample" has ${JSON.stringify(picked)} at ${choice.setting}, not one of the options (${choice.options.map((option) => option.name).join(', ')})` }
       }
     }
   }
   for (const [i, schedule] of workflow.schedules.entries()) {
-    const problem = check(`schedules/${i} "input"`, spec.input, schedule.input ?? null)
+    const problem = schedule.input === undefined ? null : check(`schedules/${i} "input"`, spec.input, schedule.input)
     if (problem) return { problem }
   }
   return { warnings }

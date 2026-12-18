@@ -13,6 +13,8 @@ import test from 'node:test'
 
 import {
   BUILT_IN_CONNECTORS,
+  pathProblem,
+  urlPath,
   cronProblem,
   declaresSetting,
   isTimeZone,
@@ -34,9 +36,9 @@ const index = (doc) => parseWorkflowIndex(JSON.stringify(doc))
 const pkg = (overrides) => parseWorkflowFile(JSON.stringify(packageDoc(overrides)), { path: PATH })
 const reason = (overrides) => pkg(overrides).reason
 
-test('an index lists its packages in path order', () => {
-  const listed = index({ $schema: 'x', manifestVersion: 1, workflows: [{ package: 'a/workflow.json' }, { package: 'workflow.json' }] })
-  assert.deepEqual(listed, { ok: true, workflows: ['a/workflow.json', 'workflow.json'] })
+test('an index lists its packages, in the order it gives', () => {
+  const listed = index({ $schema: 'x', manifestVersion: 1, workflows: [{ package: 'workflow.json' }, { package: 'a b/workflow.json' }] })
+  assert.deepEqual(listed, { ok: true, workflows: ['workflow.json', 'a b/workflow.json'] })
 })
 
 test('an index that breaks a rule lists nothing, and says why', () => {
@@ -48,32 +50,33 @@ test('an index that breaks a rule lists nothing, and says why', () => {
   assert.equal(bad({ $schema: 1, manifestVersion: 1 }), '"$schema" must be a string.')
   assert.equal(bad({ manifestVersion: 2 }), '"manifestVersion" must be 1.')
   assert.match(bad({ manifestVersion: 1, workflows: [] }), /^"workflows" lists each workflow/)
-  assert.equal(bad({ manifestVersion: 1, workflows: Array(1001).fill({ package: 'workflow.json' }) }), 'lists 1001 workflows, at most 1000 are allowed.')
+  assert.equal(bad({ manifestVersion: 1, workflows: Array(257).fill({ package: 'workflow.json' }) }), 'lists 257 workflows, at most 256 are allowed.')
   assert.match(bad({ manifestVersion: 1, workflows: [{ manifest: 'workflow.json' }] }), /^each workflow is/)
-  assert.match(bad({ manifestVersion: 1, workflows: [{ package: '../workflow.json' }] }), /no empty, "\." or "\.\." segment/)
-  assert.equal(bad({ manifestVersion: 1, workflows: [{ package: 'a/manifest.json' }] }), '"a/manifest.json" is not a workflow.json.')
+  assert.match(bad({ manifestVersion: 1, workflows: [{ package: 1 }] }), /^each workflow is/)
   assert.equal(
-    bad({ manifestVersion: 1, workflows: [{ package: 'b/workflow.json' }, { package: 'a/workflow.json' }] }),
-    '"a/workflow.json" is listed twice or out of path order.',
+    bad({ manifestVersion: 1, workflows: [{ package: '../workflow.json' }] }),
+    '"../workflow.json" is not a relative path of at most 255 bytes with no empty, "." or ".." segment and no backslash.',
   )
+  assert.equal(bad({ manifestVersion: 1, workflows: [{ package: 'a/manifest.json' }] }), '"a/manifest.json" is not a workflow.json.')
+  assert.equal(bad({ manifestVersion: 1, workflows: [{ package: 'a/workflow.json' }, { package: 'a/workflow.json' }] }), '"a/workflow.json" is listed twice.')
 })
 
 test('a package names its files relative to itself, never above it', () => {
-  assert.deepEqual(packagePath('examples/x.json', PATH, ['.json']), { ok: true, path: 'workflows/pr-ci-loop/examples/x.json' })
-  assert.deepEqual(packagePath('README.md', 'workflow.json', ['.md']), { ok: true, path: 'README.md' })
-  assert.match(packagePath('', PATH, ['.md']).reason, /^"" is not a path: 1 to 256/)
-  assert.match(packagePath(7, PATH, ['.md']).reason, /^"7" is not a path/)
-  assert.match(packagePath(undefined, PATH, ['.md']).reason, /^"null" is not a path/)
-  assert.match(packagePath('../x.md', PATH, ['.md']).reason, /no empty, "\." or "\.\." segment/)
-  assert.match(packagePath('a//x.md', PATH, ['.md']).reason, /no empty/)
-  assert.match(packagePath('./x.md', PATH, ['.md']).reason, /no empty/)
-  assert.equal(packagePath('x.txt', PATH, ['.svg', '.png']).reason, '"x.txt" must end in .svg or .png.')
+  assert.deepEqual(packagePath('examples/x.json', PATH), { ok: true, path: 'workflows/pr-ci-loop/examples/x.json' })
+  assert.deepEqual(packagePath('READ ME.txt', 'workflow.json'), { ok: true, path: 'READ ME.txt' })
+  assert.equal(urlPath('a b/c#d.md'), 'a%20b/c%23d.md')
+  const refused = (path) => `${JSON.stringify(path ?? null)} is not a relative path of at most 255 bytes with no empty, "." or ".." segment and no backslash.`
+  for (const path of ['', 7, undefined, '../x.md', 'a//x.md', './x.md', '/x.md', 'a\\x.md', 'a\nx.md', 'x'.repeat(256)]) {
+    assert.equal(packagePath(path, PATH).reason, refused(path), JSON.stringify(path))
+  }
+  assert.equal(pathProblem('x'.repeat(255)), null)
 })
 
 test('pointers name keys in settings', () => {
   assert.deepEqual(pointerSegments('/llm/provider'), ['llm', 'provider'])
   assert.deepEqual(pointerSegments('/repos/acme~1api/x~0y'), ['repos', 'acme/api', 'x~y'])
-  for (const bad of ['', 'llm', '/', '/a//b', 7, `/${'a'.repeat(300)}`]) assert.equal(pointerSegments(bad), null)
+  assert.deepEqual(pointerSegments('/a//b'), ['a', '', 'b'])
+  for (const bad of ['', 'llm', '/a~2', '/a~', 7]) assert.equal(pointerSegments(bad), null)
   assert.equal(valueAt({ a: { b: 1 } }, ['a', 'b']), 1)
   assert.equal(valueAt({ a: 1 }, ['a', 'b']), undefined)
   assert.equal(valueAt({}, ['a']), undefined)
@@ -188,17 +191,18 @@ test('JSON Schema: what it cannot check is said, not failed', () => {
   assert.deepEqual(schemaErrors(deep, 'x').unchecked, ['(depth)'])
 })
 
-test('settings hold no secrets, and are the schema of an object', () => {
+test('settings hold no secrets', () => {
   assert.equal(settingsSchemaProblem(specDoc().settings), null)
-  assert.equal(settingsSchemaProblem([]), 'settings must be a JSON Schema object')
-  assert.equal(settingsSchemaProblem({ type: 'object', description: 'x'.repeat(33 * 1024) }), 'settings is over 32768 bytes')
-  assert.equal(settingsSchemaProblem({ type: 'array' }), 'settings must be the schema of an object ("type": "object")')
-  assert.match(settingsSchemaProblem({ type: 'object', properties: { a: { writeOnly: true } } }), /^settings\/properties\/a: settings hold no secrets, so nothing is "writeOnly"/)
-  assert.match(settingsSchemaProblem({ type: 'object', $defs: { k: { format: 'password' } } }), /^settings\/\$defs\/k: settings hold no secrets, so no "format": "password"/)
-  assert.match(settingsSchemaProblem({ type: 'object', properties: { apiToken: {} } }), /the property "apiToken" looks like a credential/)
-  assert.match(settingsSchemaProblem({ type: 'object', items: { properties: { clientSecret: {} } } }), /^settings\/items: the property "clientSecret"/)
-  assert.match(settingsSchemaProblem({ type: 'object', required: ['Password'] }), /the property "Password"/)
-  assert.match(settingsSchemaProblem({ type: 'object', anyOf: [{ required: [1, 'token'] }] }), /^settings\/anyOf\/0: the property "token"/)
+  assert.equal(settingsSchemaProblem(true), null)
+  assert.equal(settingsSchemaProblem({ type: 'object', default: { token: 'x' }, enum: [{ writeOnly: true }], properties: { a: { examples: [{ format: 'password' }] } } }), null)
+  assert.equal(settingsSchemaProblem([]), 'settings must be a JSON Schema')
+  assert.match(settingsSchemaProblem({ type: 'object', description: 'x'.repeat(33 * 1024) }), /^the settings schema takes \d+ bytes as JSON, over the limit of 32768$/)
+  assert.equal(settingsSchemaProblem({ type: 'object', properties: { a: { writeOnly: true } } }), "settings/properties/a/writeOnly: settings are not secret: a write-only value belongs to a connector's credentials")
+  assert.equal(settingsSchemaProblem({ $defs: { k: { format: 'password' } } }), "settings/$defs/k/format: settings are not secret: a password belongs to a connector's credentials")
+  assert.match(settingsSchemaProblem({ type: 'object', properties: { apiToken: {} } }), /^settings\/properties\/apiToken: "apiToken" looks like a credential/)
+  assert.match(settingsSchemaProblem({ items: { patternProperties: { '^Api-Key': {} } } }), /^settings\/items\/patternProperties\/\^Api-Key: /)
+  assert.match(settingsSchemaProblem({ anyOf: [{ type: 'string' }, { properties: { clientSecret: {} } }] }), /^settings\/anyOf\/1\/properties\/clientSecret: /)
+  assert.equal(settingsSchemaProblem({ type: 'object', required: ['password'], properties: [] }), null)
   assert.equal(declaresSetting(specDoc().settings, ['llm', 'provider']), true)
   assert.equal(declaresSetting(specDoc().settings, ['llm', 'model']), false)
   assert.equal(declaresSetting({ type: 'object' }, ['llm']), false)
@@ -231,7 +235,7 @@ test("a manifest's workflow block holds to mesher-manifest's checks", () => {
   assert.equal(problem({ uses: Array.from({ length: 33 }, (_, i) => `c${i}`) }), 'a workflow names at most 32 connectors it uses, not 33')
   assert.equal(problem({ uses: ['Not An Id'] }), '"workflow.uses": "Not An Id" is not a connector name')
   assert.equal(problem({ uses: ['gmail', 'gmail'] }), '"workflow.uses": gmail is named twice')
-  assert.equal(problem({ settings: { type: 'string' } }), 'settings must be the schema of an object ("type": "object")')
+  assert.equal(problem({ settings: { properties: { token: {} } } }), 'settings/properties/token: "token" looks like a credential (token, secret, password or API key): settings are not secret, so it belongs to a connector')
 })
 
 test('a valid package is read with its paths from the root and its connectors in order', () => {
@@ -271,20 +275,23 @@ test('every rule of the package, broken, says which', () => {
     [{ manifestVersion: 2 }, '"manifestVersion" must be 1'],
     [{ name: 'PR' }, '"PR" is not a workflow name'],
     [{ name: undefined }, 'null is not a workflow name'],
-    [{ manifest: '../manifest.json' }, '"manifest": "../manifest.json" is not a path relative to the package'],
-    [{ title: '' }, '"title" is 1 to 80 characters'],
-    [{ title: 'x'.repeat(81) }, '"title" is 1 to 80 characters'],
-    [{ title: 'a\nb' }, '"title" is 1 to 80 characters'],
+    [{ manifest: '../manifest.json' }, '"manifest": "../manifest.json" is not a relative path'],
+    [{ title: '' }, '"title" is 1 to 128 characters'],
+    [{ title: 'é'.repeat(129) }, '"title" is 1 to 128 characters'],
     [{ summary: ' ' }, '"summary" says what the workflow does'],
-    [{ readme: 'README.txt' }, '"readme": "README.txt" must end in .md'],
-    [{ icon: 'icon.gif' }, '"icon": "icon.gif" must end in .svg or .png'],
+    [{ summary: 'x'.repeat(513) }, '"summary" says what the workflow does, in 1 to 512 characters'],
+    [{ readme: '../README.md' }, '"readme": "../README.md" is not a relative path'],
+    [{ icon: '/icon.svg' }, '"icon": "/icon.svg" is not a relative path'],
+    [{ icon: 'icon.gif' }, '"icon": "icon.gif" is neither an .svg nor a .png'],
     [{ group: 'nope' }, '"nope" is not a group'],
     [{ connectors: {} }, '"connectors" must be an array'],
     [{ connectors: Array(33).fill({}) }, 'lists 33 connectors, at most 32'],
     [{ connectors: [1] }, 'connectors/0 must be an object'],
     [{ connectors: [{ name: 'a', repo: 'o/r', why: 'x', kind: 1 }] }, 'connectors/0: a connector holds no "kind"'],
     [{ connectors: [{ choice: 'llm', name: 'a' }] }, 'connectors/0: a choice holds no "name"'],
-    [{ connectors: [{ name: 'a', repo: 'o/r' }] }, 'connectors/0: "why" says, in 1 to 512 bytes'],
+    [{ connectors: [{ name: 'a', repo: 'o/r' }] }, 'connectors/0: "why" says, in 1 to 256 characters'],
+    [{ connectors: [{ name: 'a', repo: 'o/r', why: 'x'.repeat(257) }] }, 'connectors/0: "why" says, in 1 to 256 characters'],
+    [{ connectors: [{ name: 'a', repo: 'o/..', why: 'x' }] }, 'connectors/0: "repo" is the GitHub repository'],
     [{ connectors: [{ name: 'A', repo: 'o/r', why: 'x' }] }, 'connectors/0: "A" is not a connector name'],
     [{ connectors: [{ repo: 'o/r', why: 'x' }] }, 'connectors/0: null is not a connector name'],
     [{ connectors: [{ name: 'a', repo: 'o', why: 'x' }] }, 'connectors/0: "repo" is the GitHub repository that publishes a'],
@@ -323,7 +330,7 @@ test('every rule of the package, broken, says which', () => {
     [{ schedules: Array(9).fill({}) }, 'lists 9 schedules, at most 8'],
     [{ schedules: [1] }, 'schedules/0 must be an object'],
     [{ schedules: [{ cron: 1 }] }, 'schedules/0: a schedule holds no "cron"'],
-    [{ schedules: [{ schedule: '@daily' }] }, 'schedules/0: "title" is 1 to 80 characters'],
+    [{ schedules: [{ schedule: '@daily' }] }, 'schedules/0: "title" is 1 to 128 characters'],
     [{ schedules: [{ title: 't', schedule: '@often' }] }, 'schedules/0: "schedule": @often: not a known macro'],
     [{ schedules: [{ title: 't', schedule: '@daily', timeZone: 'Mars/Olympus' }] }, 'schedules/0: "Mars/Olympus" is not a time zone'],
     [{ schedules: [{ title: 't', schedule: '@daily', input: 'x'.repeat(64 * 1024) }] }, 'schedules/0: "input" is over 65536 bytes'],
@@ -334,8 +341,8 @@ test('every rule of the package, broken, says which', () => {
     [{ examples: Array(9).fill({}) }, 'lists 9 examples, at most 8'],
     [{ examples: [1] }, 'examples/0 must be an object'],
     [{ examples: [{ title: 't', input: 'a.json', output: 1 }] }, 'examples/0: an example holds only "title" and "input", not "output"'],
-    [{ examples: [{ input: 'a.json' }] }, 'examples/0: "title" is 1 to 80 characters'],
-    [{ examples: [{ title: 't', input: 'a.yaml' }] }, 'examples/0: "input": "a.yaml" must end in .json.'],
+    [{ examples: [{ input: 'a.json' }] }, 'examples/0: "title" is 1 to 128 characters'],
+    [{ examples: [{ title: 't', input: '../a.json' }] }, 'examples/0: "input": "../a.json" is not a relative path'],
   ]
   for (const [overrides, expected] of cases) {
     const got = reason(overrides)
@@ -349,16 +356,17 @@ test('the package and its manifest agree', () => {
   assert.ok(BUILT_IN_CONNECTORS.has('time'))
   const problem = (spec, overrides = {}) => packageAgainstSpec(pkg(overrides).workflow, specDoc(spec)).problem
   assert.equal(problem({ uses: ['github', 'gmail', 'cron'] }), 'the workflow uses github, gmail, which "connectors" does not list')
-  assert.equal(problem({ settings: undefined }, { settingsExample: undefined }), 'the choice "llm" is kept at /llm/provider, but the manifest declares no "workflow.settings"')
-  assert.equal(problem({ settings: { type: 'object', properties: { llm: {} } } }), 'the choice "llm" is kept at /llm/provider, which "workflow.settings" does not declare')
+  const undeclared = `${PATH}: the choice "llm" is kept at /llm/provider, which "workflow.settings" does not declare.`
+  assert.deepEqual(packageAgainstSpec(pkg({ settingsExample: undefined }).workflow, specDoc({ settings: undefined })), { warnings: [undeclared] })
+  assert.deepEqual(packageAgainstSpec(pkg({ settingsExample: undefined }).workflow, specDoc({ settings: { type: 'object', properties: { llm: {} } } })), { warnings: [undeclared] })
   assert.equal(problem({ settings: undefined, uses: [] }, { connectors: [], settingsExample: { a: 1 } }), '"settingsExample" is given, but the manifest declares no "workflow.settings"')
   assert.equal(problem({}, { settingsExample: { llm: {} } }), '"settingsExample" does not hold to its schema: /llm/provider is required')
   assert.equal(problem({}, { settingsExample: { llm: { provider: 'anthropic' }, repos: { a: { workspaceId: 'short' } } } }), '"settingsExample" does not hold to its schema: /repos/a/workspaceId: must have at least 11 characters')
   const offChoice = specDoc()
   offChoice.settings.properties.llm.properties.provider = { type: 'string' }
-  assert.equal(packageAgainstSpec(pkg({ settingsExample: { llm: { provider: 'mistral' } } }).workflow, offChoice).problem, '"settingsExample" picks "mistral" at /llm/provider, not an option of the choice "llm"')
-  assert.equal(problem({}, { schedules: [{ title: 't', schedule: '@daily' }] }), 'schedules/0 "input" does not hold to its schema: /: must be object, not null')
-  assert.deepEqual(packageAgainstSpec(pkg({ settingsExample: undefined }).workflow, specDoc()), { warnings: [] })
+  assert.equal(packageAgainstSpec(pkg({ settingsExample: { llm: { provider: 'mistral' } } }).workflow, offChoice).problem, '"settingsExample" has "mistral" at /llm/provider, not one of the options (anthropic, openai)')
+  assert.equal(problem({}, { schedules: [{ title: 't', schedule: '@daily', input: [] }] }), 'schedules/0 "input" does not hold to its schema: /: must be object, not array')
+  assert.deepEqual(packageAgainstSpec(pkg({ settingsExample: undefined, schedules: [{ title: 't', schedule: '@daily' }] }).workflow, specDoc()), { warnings: [] })
   assert.deepEqual(packageAgainstSpec(pkg({ schedules: [{ title: 't', schedule: '@daily' }] }).workflow, specDoc({ input: undefined })), { warnings: [] })
   const loose = specDoc({ input: { type: 'object', dependentRequired: {} } })
   assert.deepEqual(packageAgainstSpec(pkg().workflow, loose), {

@@ -720,47 +720,52 @@ is not listed, with the reason. A workflow is listed when:
 - its repository is licensed MIT or Apache-2.0, and its root
   `mesher-workflows.json` is
   `{ "manifestVersion": 1, "workflows": [{ "package": "workflows/<name>/workflow.json" }] }`,
-  in path order, with up to 1000 packages;
+  with 1 to 256 packages, none listed twice;
 - its newest `<name>-v<semver>` tag that is not a pre-release has a release
   carrying `<name>.wasm` and `<name>.wasm.sha256`;
-- at that tag, its `workflow.json` follows the package rules
-  ([`scripts/workflow-rules.mjs`](scripts/workflow-rules.mjs), until
-  mesher-sdks publishes the schema and validator):
-  - `manifestVersion` 1, a `name` like a connector's, and `manifest`,
-    `readme` (`.md`) and `icon` (`.svg`/`.png`) paths relative to the
-    package, with no `..`;
-  - a `title` of up to 80 characters, a `summary` of up to 512 bytes, and a
+- at that tag, its `workflow.json` follows the package rules of
+  mesher-manifest's `validate_package`, which
+  [`scripts/workflow-rules.mjs`](scripts/workflow-rules.mjs) repeats:
+  - `manifestVersion` 1 and a `name` like a connector's;
+  - `manifest`, `readme`, `icon` (`.svg` or `.png`) and example paths
+    relative to the package: at most 255 bytes, with no empty, `.` or `..`
+    segment and no backslash;
+  - a `title` of up to 128 characters, a `summary` of up to 512, and a
     `group` and `category` from the table;
-  - up to 32 `connectors`, each `{ name, repo, why, optional? }` or a
-    choice `{ choice, setting, why, options }` of 2 to 8 `{ name, repo }`;
-  - up to 8 `triggers` `{ hook, repo, events (1 to 8), optional? }`;
-  - up to 8 `schedules` `{ title, schedule, timeZone?, input?, optional? }`,
-    where the schedule is mesher's cron and the time zone an IANA name;
+  - up to 32 `connectors`, each `{ name, repo, why, optional? }` (`why` of up
+    to 256 characters) or a choice `{ choice, setting, why, options }`, where
+    `setting` is a JSON pointer into the settings and `options` lists 2 to 8
+    `{ name, repo }`, no name listed twice;
+  - up to 8 `triggers` `{ hook, repo, events (1 to 8), optional? }`, one
+    per hook;
+  - up to 8 `schedules` `{ title, schedule, timeZone?, input?, optional? }`:
+    mesher's cron (five fields or a macro, and one that fires), an IANA time
+    zone, and an input of at most 64 KiB;
   - an optional `settingsExample`, and up to 8 `examples` `{ title, input }`;
 - the manifest it links passes the connector rules above, has the package's
   name and the tag's version, and has a `workflow` block that passes
   mesher-manifest's checks (steps, start, `uses`). Its optional `settings`
-  is the JSON Schema of an object, at most 32 KiB, with no secrets: no
-  `writeOnly`, no `format: "password"`, and no property named like a token,
-  secret or password;
+  is a JSON Schema of at most 32 KiB that holds no secret. Outside `const`,
+  `enum`, `examples` and `default`, that means no `writeOnly: true`, no
+  `format: "password"`, and no property named like a token, secret,
+  password or API key;
 - each connector in `workflow.uses` is listed in the package (directly or as
   an option), or is built in (`cron`, `workflows`, `time`, `math`, `hash`,
   `strings`, `slices`, `manage`);
-- each choice's `setting` is declared in the settings schema;
-  `settingsExample` holds to that schema and picks an option of each choice;
-  and each schedule's `input`, and each example's input file (at most
-  64 KiB), holds to the workflow's `input` schema. Schema keywords the
-  builder does not check (a remote `$ref`, for example) are listed as
-  warnings, and are not treated as failures;
-- the readme is at most 64 KiB, and the icon is a safe SVG or PNG (the rules
-  above);
-- each `connectors[].repo`/`name` is listed in `catalog.json` as a
-  component or a remote server of that repository, from any repository: the
-  `agentrq` server comes from agentrq/agentrq. Each `triggers[].hook` and its
-  `events` are listed in `hooks-catalog.json` under that repository. A
-  required connector or trigger that is missing keeps the workflow out. An
-  optional one, or an option of a choice, is left off the row with a warning,
-  and the workflow stays listed. A choice with no option left keeps it out.
+- `settingsExample` holds to the settings schema, and where it sets a
+  choice's `setting`, the value is one of that choice's options. Each
+  schedule's `input`, and each example input file (JSON of at most 256 KiB),
+  holds to the workflow's `input` schema. Two things are only warnings: a
+  schema keyword the builder does not check (a remote `$ref`, for example),
+  and a choice kept at a setting the settings schema does not declare;
+- the readme is UTF-8 of at most 64 KiB, and the icon is a safe SVG or PNG
+  (the rules above);
+- every `connectors[].repo`/`name` is listed in `catalog.json` as a
+  component or a remote server of that repository. That holds for optional
+  ones and for every option of a choice too, from any repository: the
+  `agentrq` server comes from agentrq/agentrq. Every `triggers[].hook`, and
+  each of its `events`, is listed in `hooks-catalog.json` under that
+  repository.
 
 The row is read at the release tag, like a hook's. A read that fails (a
 timeout, a 5xx, a rate limit) leaves nothing out: the workflow, or the whole

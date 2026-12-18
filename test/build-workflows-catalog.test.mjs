@@ -79,7 +79,7 @@ function fetchersFor(fullName = REPO, extra = {}) {
   })
   urls.set(at(PATH), JSON.stringify(packageDoc()))
   urls.set(at(`${DIR}/manifest.json`), JSON.stringify(manifestDoc()))
-  urls.set(at(`${DIR}/README.md`), '# PR CI loop\n')
+  urls.set(at(`${DIR}/README.md`), Buffer.from('# PR CI loop\n'))
   urls.set(at(`${DIR}/icon.svg`), Buffer.from(SVG))
   urls.set(at(`${DIR}/examples/ci-failed.json`), JSON.stringify({ repo: 'acme/api' }))
   for (const [url, value] of Object.entries(extra)) urls.set(url, value)
@@ -143,10 +143,11 @@ test('a release with no digest, or marked as a pre-release, is listed with a war
 })
 
 test('what a schema keyword or the manifest only warns about is passed on', async () => {
-  const loose = manifestDoc({ extra: 1 }, specDoc({ input: { type: 'object', dependentRequired: {} } }))
+  const loose = manifestDoc({ extra: 1 }, specDoc({ input: { type: 'object', dependentRequired: {} }, settings: { type: 'object' } }))
   const result = await read({ [at(`${DIR}/manifest.json`)]: JSON.stringify(loose) })
   assert.deepEqual(result.warnings, [
     `${DIR}/manifest.json has a key the server does not know: "extra". Today's server refuses a manifest with an unknown key.`,
+    `${PATH}: the choice "llm" is kept at /llm/provider, which "workflow.settings" does not declare.`,
     `${PATH}: schedules/0 "input" was checked without dependentRequired, which the catalog does not check.`,
     `${DIR}/examples/ci-failed.json was checked without dependentRequired, which the catalog does not check.`,
   ])
@@ -174,11 +175,12 @@ test('every way a workflow cannot be installed or imported keeps it out, with wh
     [manifest({ workflow: undefined }), `${DIR}/manifest.json: the manifest has no "workflow" block, so it is not a workflow.`],
     [manifest({}, specDoc({ uses: ['gmail'] })), `${PATH}: the workflow uses gmail, which "connectors" does not list.`],
     [{ [at(`${DIR}/README.md`)]: null }, `${PATH}: its readme ${DIR}/README.md is not in ${TAG}.`],
-    [{ [at(`${DIR}/README.md`)]: 'x'.repeat(64 * 1024 + 1) }, `${DIR}/README.md has 65537 bytes, at most 65536.`],
+    [{ [at(`${DIR}/README.md`)]: Buffer.alloc(64 * 1024 + 1, 'x') }, `${DIR}/README.md has 65537 bytes, over the limit of 65536.`],
+    [{ [at(`${DIR}/README.md`)]: Buffer.from([0xff, 0xfe]) }, `${DIR}/README.md is not UTF-8 text.`],
     [{ [at(`${DIR}/icon.svg`)]: null }, `${PATH}: its icon ${DIR}/icon.svg is not in ${TAG}.`],
     [{ [at(`${DIR}/icon.svg`)]: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script/></svg>') }, `${DIR}/icon.svg: not a safe icon: an SVG icon may not use <script>.`],
     [{ [at(`${DIR}/examples/ci-failed.json`)]: null }, `${PATH}: the example input ${DIR}/examples/ci-failed.json is not in ${TAG}.`],
-    [{ [at(`${DIR}/examples/ci-failed.json`)]: ' '.repeat(64 * 1024 + 1) }, `${DIR}/examples/ci-failed.json has 65537 bytes, and a run's input has at most 65536.`],
+    [{ [at(`${DIR}/examples/ci-failed.json`)]: ' '.repeat(256 * 1024 + 1) }, `${DIR}/examples/ci-failed.json has 262145 bytes, over the limit of 262144.`],
     [{ [at(`${DIR}/examples/ci-failed.json`)]: '{' }, /^workflows\/pr-ci-loop\/examples\/ci-failed\.json is not valid JSON/],
     [{ [at(`${DIR}/examples/ci-failed.json`)]: '{}' }, `${DIR}/examples/ci-failed.json is not an input the workflow takes: /repo is required.`],
   ]
@@ -196,28 +198,21 @@ test('every way a workflow cannot be installed or imported keeps it out, with wh
 
 test('connectors and triggers resolve against the catalogs, from any repository', () => {
   const workflow = (overrides) => parseWorkflowFile(JSON.stringify(packageDoc(overrides)), { path: PATH }).workflow
-  const ok = resolve(workflow({ connectors: [{ name: 'agentrq', repo: 'AgentRQ/AgentRQ', why: 'x' }] }), catalogs())
-  assert.deepEqual(ok.connectors, [{ name: 'agentrq', repo: 'AgentRQ/AgentRQ', why: 'x', kind: 'remote' }])
-  assert.equal(resolve(workflow({ connectors: [{ name: 'gmail', repo: 'meshersh/mesher-connectors', why: 'x' }] }), catalogs()).reason, `${PATH}: meshersh/mesher-connectors publishes no connector "gmail" the connector catalog lists.`)
-  assert.equal(resolve(workflow({ connectors: [{ name: 'agentrq', repo: 'someone/else', why: 'x' }] }), catalogs()).reason, `${PATH}: someone/else publishes no connector "agentrq" the connector catalog lists.`)
-  const optional = resolve(workflow({ connectors: [{ name: 'gmail', repo: 'meshersh/mesher-connectors', why: 'x', optional: true }] }), catalogs())
-  assert.deepEqual(optional, { connectors: [], triggers: packageDoc().triggers, warnings: [`${PATH}: the optional connector "gmail" is left off: meshersh/mesher-connectors publishes no connector "gmail" the connector catalog lists.`] })
-  const choice = (options) => workflow({ connectors: [{ choice: 'llm', setting: '/llm/provider', why: 'x', options }] })
-  const partly = resolve(choice([{ name: 'anthropic', repo: 'meshersh/mesher-connectors' }, { name: 'mistral', repo: 'meshersh/mesher-connectors' }]), catalogs())
-  assert.deepEqual(partly.connectors[0].options, [{ name: 'anthropic', repo: 'meshersh/mesher-connectors', kind: 'component' }])
-  assert.deepEqual(partly.warnings, [`${PATH}: "mistral" is left out of the choice "llm": meshersh/mesher-connectors publishes no connector "mistral" the connector catalog lists.`])
-  assert.equal(
-    resolve(choice([{ name: 'a', repo: 'x/y' }, { name: 'b', repo: 'x/y' }]), catalogs()).reason,
-    `${PATH}: the choice "llm" has no option the connector catalog lists.`,
-  )
-  const trigger = (triggers) => resolve(workflow({ triggers }), catalogs())
-  assert.equal(trigger([{ hook: 'agentrq', repo: 'meshersh/mesher-hooks', events: ['task.completed'] }]).reason, `${PATH}: meshersh/mesher-hooks publishes no hook "agentrq" the hooks catalog lists.`)
-  assert.equal(trigger([{ hook: 'github', repo: 'meshersh/mesher-hooks', events: ['ci.failed', 'ci.broke', 'x.y'] }]).reason, `${PATH}: the hook "github" of meshersh/mesher-hooks sends no "ci.broke", "x.y".`)
-  assert.deepEqual(trigger([{ hook: 'circleci', repo: 'meshersh/mesher-hooks', events: ['workflow.failed'], optional: true }, { hook: 'buildkite', repo: 'Meshersh/Mesher-Hooks', events: ['build.failed'], optional: true }]), {
-    connectors: resolve(workflow({}), catalogs()).connectors,
-    triggers: [{ hook: 'buildkite', repo: 'Meshersh/Mesher-Hooks', events: ['build.failed'], optional: true }],
-    warnings: [`${PATH}: the optional trigger "circleci" is left off: meshersh/mesher-hooks publishes no hook "circleci" the hooks catalog lists.`],
-  })
+  const ok = resolve(workflow({ connectors: [{ name: 'agentrq', repo: 'AgentRQ/AgentRQ', why: 'x', optional: true }] }), catalogs())
+  assert.deepEqual(ok.connectors, [{ name: 'agentrq', repo: 'AgentRQ/AgentRQ', kind: 'remote', why: 'x', optional: true }])
+  const reason = (overrides) => resolve(workflow(overrides), catalogs()).reason
+  assert.equal(reason({ connectors: [{ name: 'gmail', repo: 'meshersh/mesher-connectors', why: 'x' }] }), `${PATH}: meshersh/mesher-connectors publishes no connector "gmail" the connector catalog lists.`)
+  assert.equal(reason({ connectors: [{ name: 'agentrq', repo: 'someone/else', why: 'x' }] }), `${PATH}: someone/else publishes no connector "agentrq" the connector catalog lists.`)
+  // Optional or not, and every option of a choice: an import could not set it up.
+  assert.equal(reason({ connectors: [{ name: 'gmail', repo: 'meshersh/mesher-connectors', why: 'x', optional: true }] }), `${PATH}: meshersh/mesher-connectors publishes no connector "gmail" the connector catalog lists.`)
+  const options = [{ name: 'anthropic', repo: 'meshersh/mesher-connectors' }, { name: 'mistral', repo: 'meshersh/mesher-connectors' }]
+  assert.equal(reason({ connectors: [{ choice: 'llm', setting: '/llm/provider', why: 'x', options }] }), `${PATH}: meshersh/mesher-connectors publishes no connector "mistral" the connector catalog lists.`)
+  const trigger = (triggers) => reason({ triggers })
+  assert.equal(trigger([{ hook: 'agentrq', repo: 'meshersh/mesher-hooks', events: ['task.completed'] }]), `${PATH}: meshersh/mesher-hooks publishes no hook "agentrq" the hooks catalog lists.`)
+  assert.equal(trigger([{ hook: 'circleci', repo: 'meshersh/mesher-hooks', events: ['workflow.failed'], optional: true }]), `${PATH}: meshersh/mesher-hooks publishes no hook "circleci" the hooks catalog lists.`)
+  assert.equal(trigger([{ hook: 'github', repo: 'meshersh/mesher-hooks', events: ['ci.failed', 'ci.broke', 'x.y'] }]), `${PATH}: the hook "github" of meshersh/mesher-hooks declares no "ci.broke", "x.y".`)
+  const optional = [{ hook: 'buildkite', repo: 'Meshersh/Mesher-Hooks', events: ['build.failed'], optional: true }]
+  assert.deepEqual(resolve(workflow({ triggers: optional }), catalogs()).triggers, optional)
 })
 
 test('the catalogs are indexed by repository, whatever they hold', () => {
@@ -243,7 +238,7 @@ test('two packages of one repository cannot share a name', async () => {
     [raw(REPO, 'again/workflow.json')]: copy,
     [atTag(REPO, TAG, 'again/workflow.json')]: copy,
     [atTag(REPO, TAG, 'again/manifest.json')]: JSON.stringify(manifestDoc()),
-    [atTag(REPO, TAG, 'again/README.md')]: '# again',
+    [atTag(REPO, TAG, 'again/README.md')]: Buffer.from('# again'),
     [atTag(REPO, TAG, 'again/icon.svg')]: Buffer.from(SVG),
     [atTag(REPO, TAG, 'again/examples/ci-failed.json')]: '{"repo":"a/b"}',
   })
