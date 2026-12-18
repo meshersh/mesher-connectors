@@ -12,7 +12,7 @@
 
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { mkdtemp, readFile, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { execPath } from 'node:process'
@@ -442,4 +442,5 @@ test('run as a program, it writes workflows-catalog.json, and exits non-zero whe
   const failed = await run({ OFFLINE_GITHUB_FAIL: '1' })
   assert.equal(failed.code, 1)
   assert.match(failed.stderr, /fetch failed/)
+  await rm(dir, { recursive: true })
 })
