@@ -48,6 +48,7 @@
     { "file": "remote-connectors/software/developer-tools/fly-io/remote-connector.json" },
     { "file": "remote-connectors/software/developer-tools/fullstory/remote-connector.json" },
     { "file": "remote-connectors/software/developer-tools/gis-cloud/remote-connector.json" },
+    { "file": "remote-connectors/software/developer-tools/github-actions/remote-connector.json" },
     { "file": "remote-connectors/software/developer-tools/github/remote-connector.json" },
     { "file": "remote-connectors/software/developer-tools/gitlab/remote-connector.json" },
     { "file": "remote-connectors/software/developer-tools/grafana/remote-connector.json" },

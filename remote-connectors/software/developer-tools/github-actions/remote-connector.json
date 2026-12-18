@@ -1,0 +1,30 @@
+{
+  "url": "https://api.githubcopilot.com/mcp/x/actions",
+  "group": "software",
+  "category": "developer-tools",
+  "name": "github-actions",
+  "title": "GitHub Actions",
+  "description": "Work with GitHub Actions: list workflows, workflow runs, jobs and artifacts, read job logs (or the logs of every failed job of a run at once), and run, re-run, re-run only the failed jobs of, or cancel a workflow run. GitHub's own remote MCP server for github.com (not GitHub Enterprise Server), with only its actions toolset; the github server has the others. GitHub registers no OAuth clients on the fly: create a GitHub OAuth App (Settings > Developer settings > OAuth Apps > New OAuth App) with mesher's callback, <your mesher address>/oauth/callback, as its Authorization callback URL, then give mesher its client ID and a client secret; the same OAuth App serves github too. mesher asks for the repo scope, which reading logs and running workflows of private repositories need. Or skip the OAuth App and connect with a GitHub personal access token (classic with repo, or fine-grained with Actions read and write): mesher sends it as a bearer token, and the tools can do what its scopes allow.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/developer-tools/github-actions/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "oauth": {
+    "scopes": [
+      "repo"
+    ],
+    "clientSecretRequired": true
+  },
+  "apiKey": {
+    "header": "Authorization",
+    "prefix": "Bearer ",
+    "label": "GitHub personal access token",
+    "help": "A classic token with the repo scope, or a fine-grained token with Actions read and write.",
+    "docsUrl": "https://github.com/settings/personal-access-tokens/new"
+  }
+}
