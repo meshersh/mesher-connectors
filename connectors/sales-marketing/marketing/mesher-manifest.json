@@ -3,6 +3,10 @@
   "manifestVersion": 1,
   "group": "sales-marketing",
   "category": "marketing",
+  "connectors": [
+    { "manifest": "connectors/sales-marketing/marketing/facebook-lead-ads/manifest.json" },
+    { "manifest": "connectors/sales-marketing/marketing/google-ads/manifest.json" }
+  ],
   "remotes": [
     { "file": "remote-connectors/sales-marketing/marketing/abency/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/activecampaign/remote-connector.json" },

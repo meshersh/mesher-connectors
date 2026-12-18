@@ -1,9 +1,10 @@
 # mesher-connectors
 
-[mesher.sh](https://mesher.sh) connectors for AI model APIs. Each one is a
+[mesher.sh](https://mesher.sh) connectors for AI model, productivity and
+marketing APIs. Each one is a
 Rust `wasm32-wasip2` component built on
 [mesher-sdk](https://crates.io/crates/mesher-sdk), and the `mesher` host
-serves it as an MCP server and as a CLI app. Your API key stays with the host,
+serves it as an MCP server and as a CLI app. Your API key or sign-in stays with the host,
 which adds it to each request after the request leaves the component.
 
 ### AI models (`connectors/ai/ai/`)
@@ -21,6 +22,24 @@ The `aimodels` bundle in [mesher-manifest.json](mesher-manifest.json)
 installs four API-key connectors at once: `anthropic`, `google-vertex-key`,
 `openai` and `typesafe-jev` (not `google-vertex`, which signs in with Google,
 nor `openai-decisions`).
+
+### Productivity (`connectors/productivity/`)
+
+| Connector | Key | Tools |
+| --- | --- | --- |
+| [`discord`](connectors/productivity/communication/discord) | Bot token (`Authorization: Bot`) | `listServers` (servers with their channels), `readMessages`, `sendMessage` (channel or DM; embeds, files, replies, safe mentions), `editMessage`, `deleteMessage`, `react`, `createThread` (thread or forum post), `editChannel`, `findMembers`, `manageRoles` |
+| [`google-forms`](connectors/productivity/documents/google-forms) | Google sign-in (OAuth 2.0) | `createForm` (with its questions; optionally published), `getForm`, `addQuestions`, `updateFormInfo`, `updateQuestion` and `deleteQuestion` (by id or title), `publishForm`, `getResponses` (answers by question title; `since` filter, pages) |
+| [`google-gmail`](connectors/productivity/email/google-gmail) | Google sign-in (OAuth 2.0, `gmail.modify`) | `searchEmails` (Gmail search, whole messages), `readThread`, `sendEmail` (HTML, attachments up to 35 MB), `replyToEmail` (reply all, threaded), `forwardEmail` (with attachments), `saveDraft`, `sendDraft`, `discardDraft`, `organizeEmail` (archive, trash, read, star, labels by id or search), `getAttachment`, `manageLabels`, `getProfile` |
+
+`google-gmail` calls the Gmail API itself, so it can send, reply and forward;
+Google's remote `gmail` server only drafts.
+
+### Sales and marketing (`connectors/sales-marketing/marketing/`)
+
+| Connector | Key | Tools |
+| --- | --- | --- |
+| [`facebook-lead-ads`](connectors/sales-marketing/marketing/facebook-lead-ads) | Facebook Login (OAuth 2.0) or `Authorization: Bearer` (system user / Page token) | `listPages` (Pages with their lead forms), `listForms`, `getLeads` (by form or ad, since/until, answers keyed by question), `getLead`, `createForm`, `setFormStatus` (archive/reactivate), `leadWebhook` (leadgen subscription) |
+| [`google-ads`](connectors/sales-marketing/marketing/google-ads) | Google sign-in (OAuth 2.0) | `listAccounts`, `query` (GAQL), `performanceReport` (account, campaign, ad group, ad, keyword or search term; money in currency units), `updateCampaign` (pause, enable, remove, rename, daily budget), `manageKeywords` (add, pause, rebid, remove, negatives), `keywordIdeas`, `createSearchCampaign` (paused, one atomic mutate), `mutate` |
 
 ### Remote MCP servers (`remote-connectors/`)
 
@@ -410,6 +429,10 @@ connectors/
     openai/
     openai-decisions/
     typesafe-jev/
+  productivity/communication/discord/
+  productivity/documents/google-forms/
+  productivity/email/google-gmail/
+  sales-marketing/marketing/{facebook-lead-ads,google-ads}/
 remote-connectors/
   productivity/cloud-storage/         group productivity, category cloud-storage
     mesher-manifest.json              the category index
