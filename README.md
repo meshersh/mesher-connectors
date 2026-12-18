@@ -502,7 +502,8 @@ crates/vertex/                        what the Vertex AI connectors share
 scripts/                              ci.sh (every CI job), check-coverage.mjs, affected.mjs, release-plan.mjs,
                                       release-assets.sh, build-catalog.mjs, catalog-rules.mjs,
                                       icon-rules.mjs, build-hooks-catalog.mjs, hook-rules.mjs,
-                                      build-workflows-catalog.mjs, workflow-rules.mjs
+                                      build-workflows-catalog.mjs, workflow-rules.mjs, sync-schemas.mjs
+schemas/                              copies of meshersh/mesher's workflow package, index and manifest schemas
 test/                                 the repository rules below, and the scripts' tests
 catalog.json                          the public connector catalog (generated, see Catalog)
 hooks-catalog.json                    the public hooks catalog (generated, see Hooks catalog)
@@ -715,57 +716,95 @@ per workflow:
 
 Each connector carries the `kind` the connector catalog gives it
 (`component` or `remote`). `excluded` lists each repository or workflow that
-is not listed, with the reason. A workflow is listed when:
+is not listed, with `rules` and a `reason`. `rules` are the codes of the
+rules it breaks. They are mesher-manifest's `PackageRule` codes, so an author
+sees the same words here, in mesher and in their own CI: `package-*` for the
+package and `index-*` for the index. A broken rule of the linked manifest is
+`package-manifest`, and its message quotes the manifest's own code
+(`manifest-schema`, `workflow-shape`, `workflow-graph` or
+`workflow-settings`). The catalog's own rules are `catalog-license`,
+`catalog-release`, `catalog-read` and `catalog-duplicate-name`. `reason`
+names the file (and the tag it was read at), then each violation as
+mesher-manifest prints one, `<pointer>: <message> [<rule>]`:
 
-- its repository is licensed MIT or Apache-2.0, and its root
-  `mesher-workflows.json` is
-  `{ "manifestVersion": 1, "workflows": [{ "package": "workflows/<name>/workflow.json" }] }`,
-  with 1 to 256 packages, none listed twice;
+```text
+workflows/pr-ci-loop/workflow.json at pr-ci-loop-v0.1.0: /connectors: the manifest's workflow.uses/0 is gmail, which is neither listed here (directly or as an option) nor built in (cron, workflows, time, math, hash, strings, slices, manage) [package-uses]
+```
+
+The shape of `mesher-workflows.json`, of `workflow.json` and of the
+manifest's `workflow` block is meshersh/mesher's JSON Schemas:
+`schemas/mesher-workflows.schema.json`, `schemas/mesher-workflow.schema.json`
+and `$defs/workflow` of `schemas/manifest.schema.json`. `schemas/` holds byte-for-byte
+copies of mesher's `schemas/` on main. meshersh/mesher is private, so
+[`scripts/sync-schemas.mjs`](scripts/sync-schemas.mjs) compares them
+through GitHub's contents API, with a token that can read it
+(`GITHUB_TOKEN=$(gh auth token) npm run sync:schemas`; `-- --write` copies
+mesher's files over them). The Update catalog run does the same when the
+`MESHER_SCHEMAS_TOKEN` secret is set. While the copies differ, it does not
+rebuild the workflows catalog. A test holds the copies to the JSON Schema
+keywords the builder checks. A workflow is listed when:
+
+- its repository is licensed MIT or Apache-2.0 (`catalog-license`), and its
+  root `mesher-workflows.json` holds to the index schema
+  (`{ "manifestVersion": 1, "workflows": [{ "package": "workflows/<name>/workflow.json" }] }`,
+  1 to 256 packages, none listed twice) and its paths are at most 255
+  bytes (`index-*`);
 - its newest `<name>-v<semver>` tag that is not a pre-release has a release
-  carrying `<name>.wasm` and `<name>.wasm.sha256`;
-- at that tag, its `workflow.json` follows the package rules of
-  mesher-manifest's `validate_package`, which
-  [`scripts/workflow-rules.mjs`](scripts/workflow-rules.mjs) repeats:
-  - `manifestVersion` 1 and a `name` like a connector's;
-  - `manifest`, `readme`, `icon` (`.svg` or `.png`) and example paths
-    relative to the package: at most 255 bytes, with no empty, `.` or `..`
-    segment and no backslash;
-  - a `title` of up to 128 characters, a `summary` of up to 512, and a
-    `group` and `category` from the table;
-  - up to 32 `connectors`, each `{ name, repo, why, optional? }` (`why` of up
-    to 256 characters) or a choice `{ choice, setting, why, options }`, where
-    `setting` is a JSON pointer into the settings and `options` lists 2 to 8
-    `{ name, repo }`, no name listed twice;
-  - up to 8 `triggers` `{ hook, repo, events (1 to 8), optional? }`, one
-    per hook;
-  - up to 8 `schedules` `{ title, schedule, timeZone?, input?, optional? }`:
-    mesher's cron (five fields or a macro, and one that fires), an IANA time
-    zone, and an input of at most 64 KiB;
-  - an optional `settingsExample`, and up to 8 `examples` `{ title, input }`;
+  carrying `<name>.wasm` and `<name>.wasm.sha256` (`catalog-release`);
+- at that tag, its `workflow.json` holds to the package schema, with each
+  part of the schema mapped to its rule: `package-name`, `package-path`,
+  `package-icon` (`.svg` or `.png`), `package-text`,
+  `package-classification`, `package-connectors`, `package-connector`,
+  `package-repo`, `package-choice`, `package-choice-options`,
+  `package-choice-setting`, `package-triggers`, `package-trigger`,
+  `package-trigger-events`, `package-schedules`, `package-examples`, and
+  `package-shape` for the rest. It must also pass what
+  [`scripts/workflow-rules.mjs`](scripts/workflow-rules.mjs) checks beyond
+  the schema, as mesher-manifest's `validate_package` does:
+  - no blank title, summary, `why` or schedule or example title;
+  - paths of at most 255 bytes with no control character, and repository
+    names that are not `.` or `..`;
+  - each connector (options included), choice, choice `setting` and
+    trigger hook listed once;
+  - mesher's cron for each schedule (five fields or a macro, and one that
+    fires), an IANA time zone, and an input of at most 64 KiB;
+  - a `settingsExample` of at most 64 KiB;
 - the manifest it links passes the connector rules above, has the package's
-  name and the tag's version, and has a `workflow` block that passes
-  mesher-manifest's checks (steps, start, `uses`). Its optional `settings`
-  is a JSON Schema of at most 32 KiB that holds no secret. Outside `const`,
-  `enum`, `examples` and `default`, that means no `writeOnly: true`, no
-  `format: "password"`, and no property named like a token, secret,
-  password or API key;
+  name and the tag's version, and is a workflow's (`package-manifest`):
+  - its `workflow` block holds to the manifest schema's `$defs/workflow`;
+  - it has no tools, auth, inputs, remote server, network, files or machine
+    tools;
+  - its step names are valid and unique, its `uses` are unique connector
+    ids, its start and every `ok`/`err` target are declared, and every
+    step can be reached from the start;
+  - its optional `settings` is at most 32 KiB and holds no secret. Outside
+    `const`, `enum`, `examples` and `default`, that means no
+    `writeOnly: true`, no `format: "password"`, and no property named like a
+    token, secret, password or API key;
 - each connector in `workflow.uses` is listed in the package (directly or as
   an option), or is built in (`cron`, `workflows`, `time`, `math`, `hash`,
-  `strings`, `slices`, `manage`);
-- `settingsExample` holds to the settings schema, and where it sets a
-  choice's `setting`, the value is one of that choice's options. Each
-  schedule's `input`, and each example input file (JSON of at most 256 KiB),
-  holds to the workflow's `input` schema. Two things are only warnings: a
+  `strings`, `slices`, `manage`) (`package-uses`);
+- `settingsExample` holds to the settings schema
+  (`package-settings-example`), and where it sets a choice's `setting`, the
+  value is one of that choice's options (`package-choice-setting`). Each
+  schedule's `input` holds to the workflow's `input` schema
+  (`package-schedule-input`), and so does each example input file, JSON of
+  at most 256 KiB (`package-example-input`). Two things are only warnings: a
   schema keyword the builder does not check (a remote `$ref`, for example),
   and a choice kept at a setting the settings schema does not declare;
-- the readme is UTF-8 of at most 64 KiB, and the icon is a safe SVG or PNG
-  (the rules above);
+- the manifest, readme, icon and example inputs are there (`package-file`),
+  the readme is UTF-8 of at most 64 KiB (`package-readme`), and the icon is
+  a safe SVG or PNG (`package-icon`, the rules above);
 - every `connectors[].repo`/`name` is listed in `catalog.json` as a
-  component or a remote server of that repository. That holds for optional
-  ones and for every option of a choice too, from any repository: the
-  `agentrq` server comes from agentrq/agentrq. Every `triggers[].hook`, and
-  each of its `events`, is listed in `hooks-catalog.json` under that
-  repository.
+  component or a remote server of that repository
+  (`package-unknown-connector`). That holds for optional ones and for every
+  option of a choice too, from any repository: the `agentrq` server comes
+  from agentrq/agentrq. Every `triggers[].hook` is listed in
+  `hooks-catalog.json` under that repository (`package-unknown-hook`), and
+  so is each of its `events` (`package-hook-event`).
+
+Once its manifest is read, a workflow's exclusion lists every rule it
+breaks, not just the first.
 
 The row is read at the release tag, like a hook's. A read that fails (a
 timeout, a 5xx, a rate limit) leaves nothing out: the workflow, or the whole

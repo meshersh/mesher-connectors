@@ -12,6 +12,7 @@
     "coverage": "node scripts/check-coverage.mjs",
     "build:catalog": "node scripts/build-catalog.mjs",
     "build:hooks-catalog": "node scripts/build-hooks-catalog.mjs",
-    "build:workflows-catalog": "node scripts/build-workflows-catalog.mjs"
+    "build:workflows-catalog": "node scripts/build-workflows-catalog.mjs",
+    "sync:schemas": "node scripts/sync-schemas.mjs"
   }
 }
