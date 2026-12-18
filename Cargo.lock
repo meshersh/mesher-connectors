@@ -171,6 +171,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "google-forms"
+version = "0.1.0"
+dependencies = [
+ "mesher-connectors-kit",
+ "mesher-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "google-vertex"
 version = "0.1.0"
 dependencies = [

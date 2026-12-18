@@ -1,0 +1,1507 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "google-forms",
+  "group": "productivity",
+  "category": "documents",
+  "title": "Google Forms",
+  "version": "0.1.0",
+  "description": "Google Forms through Google sign-in: create a form with its questions in one call, read it, add, change and delete questions by id or title, publish it, and read responses keyed by question title.",
+  "websiteUrl": "https://www.google.com/forms/about/",
+  "instructions": "Google Forms in your Google account, signed in with Google. Sign-in uses this connector's own Google OAuth client: an admin enables the Google Forms API (forms.googleapis.com) in a Google Cloud project, sets up its OAuth consent screen with the forms.body and forms.responses.readonly scopes, creates a Web application OAuth client there, adds mesher's redirect URI to it and stores its client id and secret; each user then signs in, granting those two scopes. createForm makes a form with its title, description and questions in one call (simple types: text, paragraph, multipleChoice, checkboxes, dropdown, scale, date, time); it stays unpublished unless publish is true, and publishForm publishes, closes or unpublishes it later. getForm reads it; addQuestions appends questions; updateFormInfo changes the title and description; updateQuestion and deleteQuestion find a question by item id or title. getResponses answers a page of responses with answers keyed by question title, as text. formId takes the form id or its edit link. Who may respond follows the form's sharing in Google Drive, which these tools leave alone; deleting a form is a Drive operation too. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://google-forms/forms/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export google-forms); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R29vZ2xlIEZvcm1zPC90aXRsZT48cGF0aCBmaWxsPSIjNzI0OEI5IiBkPSJNMTQuNzI3IDZoNmwtNi02djZ6bTAgLjcyN0gxNFYwSDQuOTFjLS45MDUgMC0xLjYzNy43MzItMS42MzcgMS42MzZ2MjAuNzI4YzAgLjkwNC43MzIgMS42MzYgMS42MzYgMS42MzZoMTQuMTgyYy45MDQgMCAxLjYzNi0uNzMyIDEuNjM2LTEuNjM2VjYuNzI3aC02ek03LjkxIDE3LjMxOGEuODE5LjgxOSAwIDEgMSAuMDAxLTEuNjM4LjgxOS44MTkgMCAwIDEgMCAxLjYzOHptMC0zLjI3M2EuODE5LjgxOSAwIDEgMSAuMDAxLTEuNjM3LjgxOS44MTkgMCAwIDEgMCAxLjYzN3ptMC0zLjI3MmEuODE5LjgxOSAwIDEgMSAuMDAxLTEuNjM4LjgxOS44MTkgMCAwIDEgMCAxLjYzOHptOSA2LjQwOWgtNi44MTh2LTEuMzY0aDYuODE4djEuMzY0em0wLTMuMjczaC02LjgxOHYtMS4zNjRoNi44MTh2MS4zNjR6bTAtMy4yNzNoLTYuODE4VjkuMjczaDYuODE4djEuMzYzeiIvPjwvc3ZnPg==",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "oauth2",
+        "grants": [
+          "authorization_code"
+        ],
+        "authorizationUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+        "tokenUrl": "https://oauth2.googleapis.com/token",
+        "scopes": [
+          {
+            "name": "https://www.googleapis.com/auth/forms.body",
+            "description": "See, create and edit your Google Forms: create forms, read them, change their questions, title and description, and publish or unpublish them"
+          },
+          {
+            "name": "https://www.googleapis.com/auth/forms.responses.readonly",
+            "description": "See the responses to your Google Forms (getResponses); never changes them"
+          }
+        ],
+        "pkce": true,
+        "clientSecretRequired": true,
+        "extraAuthParams": {
+          "access_type": "offline",
+          "prompt": "consent"
+        }
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the Google Forms API is; it must be allowed below",
+      "type": "string",
+      "default": "https://forms.googleapis.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://forms.googleapis.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 60000,
+    "cli": {
+      "timeoutMs": 60000
+    }
+  },
+  "tools": [
+    {
+      "name": "createForm",
+      "title": "Create a form",
+      "description": "Create a form with its title, description and questions in one call, published at once or left unpublished for review.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The title responders see; also the file's name in Google Drive",
+            "examples": [
+              "Team lunch"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Text under the title",
+            "examples": [
+              "Pick a day and tell us how the last one went."
+            ]
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "description": "text (one line), paragraph, multipleChoice (one answer), checkboxes (several answers), dropdown, scale (a linear scale), date or time",
+                  "enum": [
+                    "text",
+                    "paragraph",
+                    "multipleChoice",
+                    "checkboxes",
+                    "dropdown",
+                    "scale",
+                    "date",
+                    "time"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The question",
+                  "examples": [
+                    "Which day suits you?"
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Help text under the question"
+                },
+                "required": {
+                  "type": "boolean",
+                  "description": "Whether an answer is required; default: not required"
+                },
+                "options": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": "multipleChoice, checkboxes and dropdown: the choices, in order",
+                  "examples": [
+                    [
+                      "Monday",
+                      "Wednesday",
+                      "Friday"
+                    ]
+                  ]
+                },
+                "low": {
+                  "type": "integer",
+                  "description": "scale: the lowest value; default 1",
+                  "examples": [
+                    1
+                  ]
+                },
+                "high": {
+                  "type": "integer",
+                  "description": "scale: the highest value, above low; default 5",
+                  "examples": [
+                    5
+                  ]
+                },
+                "lowLabel": {
+                  "type": "string",
+                  "description": "scale: the label at the low end",
+                  "examples": [
+                    "Poor"
+                  ]
+                },
+                "highLabel": {
+                  "type": "string",
+                  "description": "scale: the label at the high end",
+                  "examples": [
+                    "Excellent"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The questions, in order; default: none"
+          },
+          "publish": {
+            "type": "boolean",
+            "description": "true: publish the form and take responses once its questions are on it; default false: leave it unpublished (publishForm opens it later)"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "title": "Team lunch",
+            "description": "Pick a day and tell us how the last one went.",
+            "questions": [
+              {
+                "type": "multipleChoice",
+                "title": "Which day suits you?",
+                "options": [
+                  "Monday",
+                  "Wednesday",
+                  "Friday"
+                ],
+                "required": true
+              },
+              {
+                "type": "scale",
+                "title": "How was the last lunch?",
+                "low": 1,
+                "high": 5,
+                "lowLabel": "Poor",
+                "highLabel": "Excellent"
+              },
+              {
+                "type": "paragraph",
+                "title": "Anything else?"
+              }
+            ],
+            "publish": true
+          },
+          {
+            "title": "Draft survey"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "description": "The title responders see"
+          },
+          "description": {
+            "type": "string"
+          },
+          "documentTitle": {
+            "type": "string",
+            "description": "The file's name in Google Drive"
+          },
+          "responderUri": {
+            "type": "string",
+            "description": "The link to share with responders"
+          },
+          "linkedSheetId": {
+            "type": "string",
+            "description": "The Google Sheet that collects the responses, if one is linked"
+          },
+          "published": {
+            "type": "boolean",
+            "description": "Whether the form is published; missing on legacy forms, which cannot be published through the API"
+          },
+          "acceptingResponses": {
+            "type": "boolean",
+            "description": "Whether the form takes responses now"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The item id: pass it as question to updateQuestion or deleteQuestion"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "paragraph",
+                    "multipleChoice",
+                    "checkboxes",
+                    "dropdown",
+                    "scale",
+                    "date",
+                    "time",
+                    "rating",
+                    "fileUpload",
+                    "grid",
+                    "checkboxGrid",
+                    "other"
+                  ],
+                  "description": "grid and checkboxGrid ask one question per row; rating, fileUpload and grids are made in Google Forms itself"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The choices (a grid's columns)"
+                },
+                "other": {
+                  "type": "boolean",
+                  "description": "true when the question also has an \"Other:\" box"
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "A grid's rows"
+                },
+                "low": {
+                  "type": "integer",
+                  "description": "scale: the lowest value"
+                },
+                "high": {
+                  "type": "integer",
+                  "description": "scale: the highest value; rating: the number of icons"
+                },
+                "lowLabel": {
+                  "type": "string"
+                },
+                "highLabel": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "type",
+                "required"
+              ]
+            },
+            "description": "The questions and grids, in form order; text, images, videos and page breaks are left out"
+          }
+        },
+        "required": [
+          "formId",
+          "title",
+          "questions"
+        ],
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "title": "Team lunch",
+            "description": "Pick a day and tell us how the last one went.",
+            "documentTitle": "Team lunch",
+            "responderUri": "https://docs.google.com/forms/d/e/1FAIpQLSf3vX9bQ2mK8rT5yW1nZ7cJ4hL6pD0aE/viewform",
+            "published": true,
+            "acceptingResponses": true,
+            "questions": [
+              {
+                "id": "4c1e9b2a",
+                "title": "Which day suits you?",
+                "type": "multipleChoice",
+                "required": true,
+                "options": [
+                  "Monday",
+                  "Wednesday",
+                  "Friday"
+                ]
+              },
+              {
+                "id": "1d7f03e5",
+                "title": "How was the last lunch?",
+                "type": "scale",
+                "required": false,
+                "low": 1,
+                "high": 5,
+                "lowLabel": "Poor",
+                "highLabel": "Excellent"
+              },
+              {
+                "id": "6a2b8c41",
+                "title": "Anything else?",
+                "type": "paragraph",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getForm",
+      "title": "Get a form",
+      "description": "Read a form: its title, description, links, publish state and questions with their ids, types, choices and bounds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The form id (from createForm or the form's edit link …/forms/d/<id>/edit), or the edit link itself; not the responder link (…/forms/d/e/…)",
+            "examples": [
+              "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ"
+            ]
+          }
+        },
+        "required": [
+          "formId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ"
+          },
+          {
+            "formId": "https://docs.google.com/forms/d/1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ/edit"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "description": "The title responders see"
+          },
+          "description": {
+            "type": "string"
+          },
+          "documentTitle": {
+            "type": "string",
+            "description": "The file's name in Google Drive"
+          },
+          "responderUri": {
+            "type": "string",
+            "description": "The link to share with responders"
+          },
+          "linkedSheetId": {
+            "type": "string",
+            "description": "The Google Sheet that collects the responses, if one is linked"
+          },
+          "published": {
+            "type": "boolean",
+            "description": "Whether the form is published; missing on legacy forms, which cannot be published through the API"
+          },
+          "acceptingResponses": {
+            "type": "boolean",
+            "description": "Whether the form takes responses now"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The item id: pass it as question to updateQuestion or deleteQuestion"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "paragraph",
+                    "multipleChoice",
+                    "checkboxes",
+                    "dropdown",
+                    "scale",
+                    "date",
+                    "time",
+                    "rating",
+                    "fileUpload",
+                    "grid",
+                    "checkboxGrid",
+                    "other"
+                  ],
+                  "description": "grid and checkboxGrid ask one question per row; rating, fileUpload and grids are made in Google Forms itself"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The choices (a grid's columns)"
+                },
+                "other": {
+                  "type": "boolean",
+                  "description": "true when the question also has an \"Other:\" box"
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "A grid's rows"
+                },
+                "low": {
+                  "type": "integer",
+                  "description": "scale: the lowest value"
+                },
+                "high": {
+                  "type": "integer",
+                  "description": "scale: the highest value; rating: the number of icons"
+                },
+                "lowLabel": {
+                  "type": "string"
+                },
+                "highLabel": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "type",
+                "required"
+              ]
+            },
+            "description": "The questions and grids, in form order; text, images, videos and page breaks are left out"
+          }
+        },
+        "required": [
+          "formId",
+          "title",
+          "questions"
+        ],
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "title": "Team lunch",
+            "description": "Pick a day and tell us how the last one went.",
+            "documentTitle": "Team lunch",
+            "responderUri": "https://docs.google.com/forms/d/e/1FAIpQLSf3vX9bQ2mK8rT5yW1nZ7cJ4hL6pD0aE/viewform",
+            "published": true,
+            "acceptingResponses": true,
+            "questions": [
+              {
+                "id": "4c1e9b2a",
+                "title": "Which day suits you?",
+                "type": "multipleChoice",
+                "required": true,
+                "options": [
+                  "Monday",
+                  "Wednesday",
+                  "Friday"
+                ]
+              },
+              {
+                "id": "1d7f03e5",
+                "title": "How was the last lunch?",
+                "type": "scale",
+                "required": false,
+                "low": 1,
+                "high": 5,
+                "lowLabel": "Poor",
+                "highLabel": "Excellent"
+              },
+              {
+                "id": "6a2b8c41",
+                "title": "Anything else?",
+                "type": "paragraph",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "addQuestions",
+      "title": "Add questions",
+      "description": "Append questions to the end of a form in one call, answering the added questions with their ids.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The form id (from createForm or the form's edit link …/forms/d/<id>/edit), or the edit link itself; not the responder link (…/forms/d/e/…)",
+            "examples": [
+              "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ"
+            ]
+          },
+          "questions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "description": "text (one line), paragraph, multipleChoice (one answer), checkboxes (several answers), dropdown, scale (a linear scale), date or time",
+                  "enum": [
+                    "text",
+                    "paragraph",
+                    "multipleChoice",
+                    "checkboxes",
+                    "dropdown",
+                    "scale",
+                    "date",
+                    "time"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The question",
+                  "examples": [
+                    "Which day suits you?"
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Help text under the question"
+                },
+                "required": {
+                  "type": "boolean",
+                  "description": "Whether an answer is required; default: not required"
+                },
+                "options": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": "multipleChoice, checkboxes and dropdown: the choices, in order",
+                  "examples": [
+                    [
+                      "Monday",
+                      "Wednesday",
+                      "Friday"
+                    ]
+                  ]
+                },
+                "low": {
+                  "type": "integer",
+                  "description": "scale: the lowest value; default 1",
+                  "examples": [
+                    1
+                  ]
+                },
+                "high": {
+                  "type": "integer",
+                  "description": "scale: the highest value, above low; default 5",
+                  "examples": [
+                    5
+                  ]
+                },
+                "lowLabel": {
+                  "type": "string",
+                  "description": "scale: the label at the low end",
+                  "examples": [
+                    "Poor"
+                  ]
+                },
+                "highLabel": {
+                  "type": "string",
+                  "description": "scale: the label at the high end",
+                  "examples": [
+                    "Excellent"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The questions to add, in order"
+          }
+        },
+        "required": [
+          "formId",
+          "questions"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "questions": [
+              {
+                "type": "checkboxes",
+                "title": "Dietary needs",
+                "options": [
+                  "Vegetarian",
+                  "Vegan",
+                  "Gluten-free"
+                ]
+              },
+              {
+                "type": "date",
+                "title": "Earliest date you can make",
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string"
+          },
+          "added": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The item id: pass it as question to updateQuestion or deleteQuestion"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "paragraph",
+                    "multipleChoice",
+                    "checkboxes",
+                    "dropdown",
+                    "scale",
+                    "date",
+                    "time",
+                    "rating",
+                    "fileUpload",
+                    "grid",
+                    "checkboxGrid",
+                    "other"
+                  ],
+                  "description": "grid and checkboxGrid ask one question per row; rating, fileUpload and grids are made in Google Forms itself"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The choices (a grid's columns)"
+                },
+                "other": {
+                  "type": "boolean",
+                  "description": "true when the question also has an \"Other:\" box"
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "A grid's rows"
+                },
+                "low": {
+                  "type": "integer",
+                  "description": "scale: the lowest value"
+                },
+                "high": {
+                  "type": "integer",
+                  "description": "scale: the highest value; rating: the number of icons"
+                },
+                "lowLabel": {
+                  "type": "string"
+                },
+                "highLabel": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "type",
+                "required"
+              ]
+            },
+            "description": "The questions added, in order"
+          }
+        },
+        "required": [
+          "formId",
+          "added"
+        ],
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "added": [
+              {
+                "id": "2e9d4f70",
+                "title": "Dietary needs",
+                "type": "checkboxes",
+                "required": false,
+                "options": [
+                  "Vegetarian",
+                  "Vegan",
+                  "Gluten-free"
+                ]
+              },
+              {
+                "id": "7b3a1c58",
+                "title": "Earliest date you can make",
+                "type": "date",
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "updateFormInfo",
+      "title": "Update form info",
+      "description": "Change a form's title, description or both.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The form id (from createForm or the form's edit link …/forms/d/<id>/edit), or the edit link itself; not the responder link (…/forms/d/e/…)",
+            "examples": [
+              "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The new title responders see (the Drive file keeps its name)",
+            "examples": [
+              "Team lunch: March"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "The new text under the title; empty clears it"
+          }
+        },
+        "required": [
+          "formId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "title": "Team lunch: March",
+            "description": "Vote by Friday."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "description": "The title responders see"
+          },
+          "description": {
+            "type": "string"
+          },
+          "documentTitle": {
+            "type": "string",
+            "description": "The file's name in Google Drive"
+          },
+          "responderUri": {
+            "type": "string",
+            "description": "The link to share with responders"
+          },
+          "linkedSheetId": {
+            "type": "string",
+            "description": "The Google Sheet that collects the responses, if one is linked"
+          },
+          "published": {
+            "type": "boolean",
+            "description": "Whether the form is published; missing on legacy forms, which cannot be published through the API"
+          },
+          "acceptingResponses": {
+            "type": "boolean",
+            "description": "Whether the form takes responses now"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The item id: pass it as question to updateQuestion or deleteQuestion"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "paragraph",
+                    "multipleChoice",
+                    "checkboxes",
+                    "dropdown",
+                    "scale",
+                    "date",
+                    "time",
+                    "rating",
+                    "fileUpload",
+                    "grid",
+                    "checkboxGrid",
+                    "other"
+                  ],
+                  "description": "grid and checkboxGrid ask one question per row; rating, fileUpload and grids are made in Google Forms itself"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The choices (a grid's columns)"
+                },
+                "other": {
+                  "type": "boolean",
+                  "description": "true when the question also has an \"Other:\" box"
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "A grid's rows"
+                },
+                "low": {
+                  "type": "integer",
+                  "description": "scale: the lowest value"
+                },
+                "high": {
+                  "type": "integer",
+                  "description": "scale: the highest value; rating: the number of icons"
+                },
+                "lowLabel": {
+                  "type": "string"
+                },
+                "highLabel": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "type",
+                "required"
+              ]
+            },
+            "description": "The questions and grids, in form order; text, images, videos and page breaks are left out"
+          }
+        },
+        "required": [
+          "formId",
+          "title",
+          "questions"
+        ],
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "title": "Team lunch: March",
+            "description": "Vote by Friday.",
+            "documentTitle": "Team lunch",
+            "responderUri": "https://docs.google.com/forms/d/e/1FAIpQLSf3vX9bQ2mK8rT5yW1nZ7cJ4hL6pD0aE/viewform",
+            "published": true,
+            "acceptingResponses": true,
+            "questions": [
+              {
+                "id": "4c1e9b2a",
+                "title": "Which day suits you?",
+                "type": "multipleChoice",
+                "required": true,
+                "options": [
+                  "Monday",
+                  "Wednesday",
+                  "Friday"
+                ]
+              },
+              {
+                "id": "1d7f03e5",
+                "title": "How was the last lunch?",
+                "type": "scale",
+                "required": false,
+                "low": 1,
+                "high": 5,
+                "lowLabel": "Poor",
+                "highLabel": "Excellent"
+              },
+              {
+                "id": "6a2b8c41",
+                "title": "Anything else?",
+                "type": "paragraph",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "updateQuestion",
+      "title": "Update a question",
+      "description": "Change one question's title, help text, required flag or choices, finding it by id or title.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The form id (from createForm or the form's edit link …/forms/d/<id>/edit), or the edit link itself; not the responder link (…/forms/d/e/…)",
+            "examples": [
+              "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The question: its item id (getForm's questions[].id), question id, or title (any case)",
+            "examples": [
+              "Which day suits you?",
+              "4c1e9b2a"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The new question text"
+          },
+          "description": {
+            "type": "string",
+            "description": "The new help text; empty clears it"
+          },
+          "required": {
+            "type": "boolean",
+            "description": "Whether an answer is required"
+          },
+          "options": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "multipleChoice, checkboxes and dropdown: the new choices, replacing every choice (an \"Other:\" box too); the question keeps its type",
+            "examples": [
+              [
+                "Monday",
+                "Tuesday",
+                "Thursday"
+              ]
+            ]
+          }
+        },
+        "required": [
+          "formId",
+          "question"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "question": "Which day suits you?",
+            "options": [
+              "Monday",
+              "Tuesday",
+              "Thursday"
+            ],
+            "required": true
+          },
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "question": "6a2b8c41",
+            "title": "Anything else we should know?"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string"
+          },
+          "question": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The item id: pass it as question to updateQuestion or deleteQuestion"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "paragraph",
+                  "multipleChoice",
+                  "checkboxes",
+                  "dropdown",
+                  "scale",
+                  "date",
+                  "time",
+                  "rating",
+                  "fileUpload",
+                  "grid",
+                  "checkboxGrid",
+                  "other"
+                ],
+                "description": "grid and checkboxGrid ask one question per row; rating, fileUpload and grids are made in Google Forms itself"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The choices (a grid's columns)"
+              },
+              "other": {
+                "type": "boolean",
+                "description": "true when the question also has an \"Other:\" box"
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "A grid's rows"
+              },
+              "low": {
+                "type": "integer",
+                "description": "scale: the lowest value"
+              },
+              "high": {
+                "type": "integer",
+                "description": "scale: the highest value; rating: the number of icons"
+              },
+              "lowLabel": {
+                "type": "string"
+              },
+              "highLabel": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "type",
+              "required"
+            ]
+          }
+        },
+        "required": [
+          "formId",
+          "question"
+        ],
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "question": {
+              "id": "4c1e9b2a",
+              "title": "Which day suits you?",
+              "type": "multipleChoice",
+              "required": true,
+              "options": [
+                "Monday",
+                "Tuesday",
+                "Thursday"
+              ]
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "deleteQuestion",
+      "title": "Delete a question",
+      "description": "Delete one question or grid from a form, finding it by id or title.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The form id (from createForm or the form's edit link …/forms/d/<id>/edit), or the edit link itself; not the responder link (…/forms/d/e/…)",
+            "examples": [
+              "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The question: its item id (getForm's questions[].id), question id, or title (any case)",
+            "examples": [
+              "Which day suits you?",
+              "4c1e9b2a"
+            ]
+          }
+        },
+        "required": [
+          "formId",
+          "question"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "question": "Anything else?"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string"
+          },
+          "deleted": {
+            "type": "string",
+            "description": "The item id of the deleted question"
+          },
+          "title": {
+            "type": "string",
+            "description": "Its title"
+          }
+        },
+        "required": [
+          "formId",
+          "deleted",
+          "title"
+        ],
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "deleted": "6a2b8c41",
+            "title": "Anything else?"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "publishForm",
+      "title": "Publish or unpublish a form",
+      "description": "Publish a form so it takes responses, close it to responses while it stays published, or unpublish it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The form id (from createForm or the form's edit link …/forms/d/<id>/edit), or the edit link itself; not the responder link (…/forms/d/e/…)",
+            "examples": [
+              "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ"
+            ]
+          },
+          "published": {
+            "type": "boolean",
+            "description": "true: publish (responders can open the form); false: unpublish (it takes no responses)"
+          },
+          "acceptingResponses": {
+            "type": "boolean",
+            "description": "Whether the form takes responses; default: the same as published. published true with acceptingResponses false shows a closed form"
+          }
+        },
+        "required": [
+          "formId",
+          "published"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "published": true
+          },
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "published": true,
+            "acceptingResponses": false
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "acceptingResponses": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "formId",
+          "published",
+          "acceptingResponses"
+        ],
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "published": true,
+            "acceptingResponses": true
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getResponses",
+      "title": "Get responses",
+      "description": "Read a page of a form's responses, each with its answers keyed by question title as text, optionally only those submitted since a time.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The form id (from createForm or the form's edit link …/forms/d/<id>/edit), or the edit link itself; not the responder link (…/forms/d/e/…)",
+            "examples": [
+              "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ"
+            ]
+          },
+          "since": {
+            "type": "string",
+            "description": "Only responses submitted at or after this time: RFC 3339 in UTC (ending in Z)",
+            "examples": [
+              "2026-12-01T00:00:00Z"
+            ]
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The most responses to answer; default: up to 5000",
+            "examples": [
+              100
+            ]
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "nextPageToken of the page before; give the same since"
+          }
+        },
+        "required": [
+          "formId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ"
+          },
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "since": "2026-12-01T00:00:00Z",
+            "pageSize": 100
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string"
+          },
+          "responses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "responseId": {
+                  "type": "string"
+                },
+                "submittedAt": {
+                  "type": "string",
+                  "description": "When it was last submitted, RFC 3339"
+                },
+                "respondentEmail": {
+                  "type": "string",
+                  "description": "When the form collects emails"
+                },
+                "totalScore": {
+                  "type": "number",
+                  "description": "A graded quiz's score"
+                },
+                "answers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "By question title, in form order (a grid row's under \"grid [row]\"; a repeated or blank title gets the question id after it); several choices are joined by \", \", a file is \"name (Drive file id)\"; answers to deleted questions come last under their question id"
+                }
+              },
+              "required": [
+                "responseId",
+                "answers"
+              ]
+            }
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "Pass as pageToken for the next page; missing on the last page"
+          }
+        },
+        "required": [
+          "formId",
+          "responses"
+        ],
+        "examples": [
+          {
+            "formId": "1FAIpQLSdXkq0n2-mR7bY3kXcVq9tL0eW8uJm4hZ5aNpQ",
+            "responses": [
+              {
+                "responseId": "ACYDBNj8kX2",
+                "submittedAt": "2026-12-02T09:14:31.208Z",
+                "answers": {
+                  "Which day suits you?": "Wednesday",
+                  "How was the last lunch?": "4",
+                  "Anything else?": "More vegetarian options, please."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

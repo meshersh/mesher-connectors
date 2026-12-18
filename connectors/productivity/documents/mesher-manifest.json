@@ -3,6 +3,9 @@
   "manifestVersion": 1,
   "group": "productivity",
   "category": "documents",
+  "connectors": [
+    { "manifest": "connectors/productivity/documents/google-forms/manifest.json" }
+  ],
   "remotes": [
     { "file": "remote-connectors/productivity/documents/ambiguous/remote-connector.json" },
     { "file": "remote-connectors/productivity/documents/beautiful-ai-mcp/remote-connector.json" },
