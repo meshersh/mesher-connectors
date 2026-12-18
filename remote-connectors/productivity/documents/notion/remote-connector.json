@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.notion.com/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "notion",
+  "title": "Notion",
+  "description": "Notion's own hosted MCP server. Search the workspace and its connected sources; create, update and organize pages; read and add comments; work with databases, their properties and views; upload and read files. Only workspace members can connect (not guests), and an Enterprise admin may limit it to approved clients. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/notion/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.wpvibe.ai/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "wpforms",
+  "title": "WPForms",
+  "description": "WPForms through WPVibe, SeedProd's hosted MCP server for WordPress. Build forms from a description, edit their fields and settings, and browse and search entries (a paid WPForms license) on your sites. The site needs WordPress 6.9 or later, WPForms 1.10.2 or later and the free WPVibe plugin (WPForms > Tools > AI MCP), and must be reachable from the internet; after signing in, ask to connect the site by its URL. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/wpforms/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

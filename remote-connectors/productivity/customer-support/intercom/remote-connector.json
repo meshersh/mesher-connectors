@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.intercom.com/mcp",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "intercom",
+  "title": "Intercom (US)",
+  "description": "Intercom's own hosted MCP server, for workspaces hosted in the US (app.intercom.com). Search and read conversations, contacts and companies; add internal notes and update conversations; list, search, create and update Help Center articles; list audiences, admins and teams. EU workspaces use Intercom (EU); Australian workspaces are not supported yet. A local mesher's callback works as is; a hosted mesher's callback URL must first be added to Intercom's allowlist through Intercom support. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/intercom/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

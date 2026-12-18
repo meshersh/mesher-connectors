@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.thinkific.com/mcp",
+  "group": "data",
+  "category": "education",
+  "name": "thinkific",
+  "title": "Thinkific",
+  "description": "Thinkific's own hosted MCP server (beta). List, create and publish courses, bundles and products; build course outlines, chapters and text lessons; read users, enrollments, certificates, groups and communities. Needs a Grow plan or above and the Site Owner or Site Admin role. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/data/education/thinkific/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

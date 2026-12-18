@@ -3,6 +3,10 @@
   "manifestVersion": 1,
   "group": "sales-marketing",
   "category": "marketing",
+  "connectors": [
+    { "manifest": "connectors/sales-marketing/marketing/facebook-lead-ads/manifest.json" },
+    { "manifest": "connectors/sales-marketing/marketing/google-ads/manifest.json" }
+  ],
   "remotes": [
     { "file": "remote-connectors/sales-marketing/marketing/abency/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/activecampaign/remote-connector.json" },
@@ -29,10 +33,12 @@
     { "file": "remote-connectors/sales-marketing/marketing/brevo/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/buffer/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/cafeteria/remote-connector.json" },
+    { "file": "remote-connectors/sales-marketing/marketing/callrail/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/clickfunnels/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/d-and-b-digital-audiences/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/faraday/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/finny/remote-connector.json" },
+    { "file": "remote-connectors/sales-marketing/marketing/flodesk/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/growsurf/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/helena-by-enrich-labs/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/jasper/remote-connector.json" },
@@ -41,6 +47,7 @@
     { "file": "remote-connectors/sales-marketing/marketing/klaviyo/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/klue/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/leadfeeder/remote-connector.json" },
+    { "file": "remote-connectors/sales-marketing/marketing/leadpages/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/lemlist/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/lena/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/lifesight/remote-connector.json" },

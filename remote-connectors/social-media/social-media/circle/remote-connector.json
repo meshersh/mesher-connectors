@@ -1,0 +1,17 @@
+{
+  "url": "https://app.circle.so/api/mcp",
+  "group": "social-media",
+  "category": "social-media",
+  "name": "circle",
+  "title": "Circle",
+  "description": "Circle's own hosted MCP server for a Circle community. Through the Admin API: members and invites, spaces, posts, access groups, events and engagement data, with each action counted against the plan's monthly Admin API limit. Only community admins can connect, choosing read only or full access at sign-in. A local mesher's callback works as is; for a hosted mesher, a community admin first adds its callback URL (<your mesher address>/oauth/callback) under Settings > Developers > MCP callback URLs. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/social-media/social-media/circle/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

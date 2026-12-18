@@ -1,0 +1,17 @@
+{
+  "url": "https://api.xero.com/mcp/v1",
+  "group": "finance",
+  "category": "finance",
+  "name": "xero",
+  "title": "Xero",
+  "description": "Xero's own hosted MCP server. Read and write invoices, contacts, bank transactions, payments, manual journals and settings, and read profit and loss, balance sheet, trial balance and aged reports, for each Xero organisation the user connects. Xero registers no OAuth clients on the fly: create an app in the Xero Developer portal using the PKCE (\"Mobile or desktop apps, or AI assistants\") type, add mesher's callback (<your mesher address>/oauth/callback) as its redirect URI, then give mesher its client ID. Apps on Xero's free developer plan reach only the demo company.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/xero/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

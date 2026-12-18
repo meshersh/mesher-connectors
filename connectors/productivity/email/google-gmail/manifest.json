@@ -1,0 +1,1802 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "google-gmail",
+  "group": "productivity",
+  "category": "email",
+  "title": "Gmail",
+  "version": "0.1.0",
+  "description": "Gmail through Google sign-in: search and read whole messages and threads, send, reply and forward with attachments, drafts, organize mail by outcome (archive, trash, mark read, star, label), download attachments and manage labels.",
+  "websiteUrl": "https://developers.google.com/workspace/gmail/api",
+  "instructions": "Gmail through Google sign-in. Sign-in uses this connector's own Google OAuth client: an admin enables the Gmail API in a Google Cloud project (APIs & Services > Library > Gmail API), configures its OAuth consent screen, creates a Web application OAuth client there, adds mesher's redirect URI to it and stores its client id and secret; each user then signs in, granting the gmail.modify scope. gmail.modify is a restricted scope: until Google verifies the app, an External app in Testing lets only its listed test users sign in and their sign-in lapses after 7 days (an Internal app serves everyone in its Workspace). searchEmails finds mail with Gmail's search syntax (from:, is:unread, has:attachment, newer_than:7d...) and returns each message whole; readThread returns a conversation. sendEmail, replyToEmail and forwardEmail send at once: use saveDraft when the user should review first, then sendDraft. organizeEmail archives, trashes, marks read or labels by id or by search; prefer archive to trash, and nothing here deletes mail for good. getAttachment downloads a file (CLI: -o saves it); attach files with attachment/attachments (base64; CLI: -f attachment.contentBase64=<file>). manageLabels lists, creates, updates and deletes labels; getProfile says whose mailbox it is. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://google-gmail/gmail/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export google-gmail); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R21haWw8L3RpdGxlPjxwYXRoIGZpbGw9IiNFQTQzMzUiIGQ9Ik0yNCA1LjQ1N3YxMy45MDljMCAuOTA0LS43MzIgMS42MzYtMS42MzYgMS42MzZoLTMuODE5VjExLjczTDEyIDE2LjY0bC02LjU0NS00LjkxdjkuMjczSDEuNjM2QTEuNjM2IDEuNjM2IDAgMCAxIDAgMTkuMzY2VjUuNDU3YzAtMi4wMjMgMi4zMDktMy4xNzggMy45MjctMS45NjRMNS40NTUgNC42NCAxMiA5LjU0OGw2LjU0NS00LjkxIDEuNTI4LTEuMTQ1QzIxLjY5IDIuMjggMjQgMy40MzQgMjQgNS40NTd6Ii8+PC9zdmc+",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "oauth2",
+        "grants": [
+          "authorization_code"
+        ],
+        "authorizationUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+        "tokenUrl": "https://oauth2.googleapis.com/token",
+        "scopes": [
+          {
+            "name": "https://www.googleapis.com/auth/gmail.modify",
+            "description": "Read, send, draft, label, archive and trash your mail, but never delete it for good: the one Gmail scope that covers every tool (sending a draft, changing labels in bulk and reading the profile each need it or a broader one)"
+          }
+        ],
+        "pkce": true,
+        "clientSecretRequired": true,
+        "extraAuthParams": {
+          "access_type": "offline",
+          "prompt": "consent"
+        }
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the API is; it must be allowed below",
+      "type": "string",
+      "default": "https://gmail.googleapis.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://gmail.googleapis.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "searchEmails",
+      "title": "Search emails",
+      "description": "Search the mailbox with Gmail's search syntax and get each message whole: headers, labels, text (and HTML on request) and attachments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Gmail search, as in the search box; empty: every message but spam and trash",
+            "examples": [
+              "from:ana@example.com is:unread newer_than:7d",
+              "has:attachment filename:pdf subject:invoice",
+              "in:inbox category:primary"
+            ]
+          },
+          "maxResults": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "How many messages, newest first"
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "nextPageToken of an earlier answer, for the next messages"
+          },
+          "includeHtml": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also return each message's HTML body"
+          },
+          "userId": {
+            "type": "string",
+            "description": "The mailbox: me (the signed-in user, the default) or its address",
+            "default": "me"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "query": "is:unread in:inbox",
+            "maxResults": 5
+          },
+          {
+            "query": "from:ana@example.com has:attachment newer_than:30d"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "threadId": {
+                  "type": "string"
+                },
+                "labelIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Such as INBOX, UNREAD, STARRED, SENT, or Label_… ids"
+                },
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "cc": {
+                  "type": "string"
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string",
+                  "description": "The Date header"
+                },
+                "snippet": {
+                  "type": "string"
+                },
+                "bodyText": {
+                  "type": "string",
+                  "description": "The plain-text body; from the HTML when there is none"
+                },
+                "bodyHtml": {
+                  "type": "string",
+                  "description": "The HTML body, with includeHtml"
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "attachmentId": {
+                        "type": "string",
+                        "description": "Download it with getAttachment; absent when the data is inline"
+                      },
+                      "filename": {
+                        "type": "string"
+                      },
+                      "mimeType": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": "integer",
+                        "description": "Bytes"
+                      }
+                    },
+                    "required": [
+                      "filename",
+                      "mimeType",
+                      "size"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "threadId",
+                "labelIds",
+                "from",
+                "to",
+                "cc",
+                "subject",
+                "date",
+                "snippet",
+                "bodyText",
+                "attachments"
+              ]
+            }
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "Pass as pageToken for more"
+          },
+          "resultSizeEstimate": {
+            "type": "integer",
+            "description": "Roughly how many messages match"
+          }
+        },
+        "required": [
+          "messages",
+          "resultSizeEstimate"
+        ],
+        "examples": [
+          {
+            "messages": [
+              {
+                "id": "19a2b3c4d5e6f708",
+                "threadId": "19a2b3c4d5e6f708",
+                "labelIds": [
+                  "INBOX",
+                  "UNREAD",
+                  "IMPORTANT"
+                ],
+                "from": "Ana Ruiz <ana@example.com>",
+                "to": "you@example.com",
+                "cc": "",
+                "subject": "Q3 report",
+                "date": "Tue, 15 Dec 2026 09:12:03 +0100",
+                "snippet": "Hi, the Q3 report is attached. Can you review it by Friday?",
+                "bodyText": "Hi,\r\n\r\nThe Q3 report is attached. Can you review it by Friday?\r\n\r\nAna\r\n",
+                "attachments": [
+                  {
+                    "attachmentId": "ANGjdJ8w…",
+                    "filename": "q3-report.pdf",
+                    "mimeType": "application/pdf",
+                    "size": 48213
+                  }
+                ]
+              }
+            ],
+            "nextPageToken": "09876543210987654321",
+            "resultSizeEstimate": 12
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "readThread",
+      "title": "Read a thread",
+      "description": "Read a whole conversation in one call: every message, oldest first, with headers, labels, text and attachments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "threadId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The conversation: threadId of a message",
+            "examples": [
+              "19a2b3c4d5e6f708"
+            ]
+          },
+          "includeHtml": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also return each message's HTML body"
+          },
+          "userId": {
+            "type": "string",
+            "description": "The mailbox: me (the signed-in user, the default) or its address",
+            "default": "me"
+          }
+        },
+        "required": [
+          "threadId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "threadId": "19a2b3c4d5e6f708"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string",
+            "description": "The first message's subject"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "threadId": {
+                  "type": "string"
+                },
+                "labelIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Such as INBOX, UNREAD, STARRED, SENT, or Label_… ids"
+                },
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "cc": {
+                  "type": "string"
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string",
+                  "description": "The Date header"
+                },
+                "snippet": {
+                  "type": "string"
+                },
+                "bodyText": {
+                  "type": "string",
+                  "description": "The plain-text body; from the HTML when there is none"
+                },
+                "bodyHtml": {
+                  "type": "string",
+                  "description": "The HTML body, with includeHtml"
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "attachmentId": {
+                        "type": "string",
+                        "description": "Download it with getAttachment; absent when the data is inline"
+                      },
+                      "filename": {
+                        "type": "string"
+                      },
+                      "mimeType": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": "integer",
+                        "description": "Bytes"
+                      }
+                    },
+                    "required": [
+                      "filename",
+                      "mimeType",
+                      "size"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "threadId",
+                "labelIds",
+                "from",
+                "to",
+                "cc",
+                "subject",
+                "date",
+                "snippet",
+                "bodyText",
+                "attachments"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "subject",
+          "messages"
+        ],
+        "examples": [
+          {
+            "id": "19a2b3c4d5e6f708",
+            "subject": "Q3 report",
+            "messages": [
+              {
+                "id": "19a2b3c4d5e6f708",
+                "threadId": "19a2b3c4d5e6f708",
+                "labelIds": [
+                  "INBOX",
+                  "UNREAD",
+                  "IMPORTANT"
+                ],
+                "from": "Ana Ruiz <ana@example.com>",
+                "to": "you@example.com",
+                "cc": "",
+                "subject": "Q3 report",
+                "date": "Tue, 15 Dec 2026 09:12:03 +0100",
+                "snippet": "Hi, the Q3 report is attached. Can you review it by Friday?",
+                "bodyText": "Hi,\r\n\r\nThe Q3 report is attached. Can you review it by Friday?\r\n\r\nAna\r\n",
+                "attachments": [
+                  {
+                    "attachmentId": "ANGjdJ8w…",
+                    "filename": "q3-report.pdf",
+                    "mimeType": "application/pdf",
+                    "size": 48213
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "sendEmail",
+      "title": "Send an email",
+      "description": "Send a new email at once, with an HTML version and attachments; the connector builds the MIME message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            },
+            "description": "Recipients: name@example.com or Name <name@example.com>",
+            "examples": [
+              [
+                "ana@example.com",
+                "Bo Li <bo@example.com>"
+              ]
+            ]
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            },
+            "description": "Cc recipients: name@example.com or Name <name@example.com>",
+            "examples": [
+              [
+                "ana@example.com",
+                "Bo Li <bo@example.com>"
+              ]
+            ]
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            },
+            "description": "Bcc recipients, hidden from the others: name@example.com or Name <name@example.com>",
+            "examples": [
+              [
+                "ana@example.com",
+                "Bo Li <bo@example.com>"
+              ]
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "description": "One line; any language",
+            "examples": [
+              "Q3 report"
+            ]
+          },
+          "body": {
+            "type": "string",
+            "description": "The plain-text body",
+            "examples": [
+              "Hi Ana,\n\nThe report is attached.\n\nBo"
+            ]
+          },
+          "htmlBody": {
+            "type": "string",
+            "description": "An HTML version of the body, sent as its alternative; body stays the plain text",
+            "examples": [
+              "<p>Hi Ana,</p><p>The report is <b>attached</b>.</p>"
+            ]
+          },
+          "attachment": {
+            "type": "object",
+            "description": "A file to attach (CLI: -f attachment.contentBase64=<file>)",
+            "properties": {
+              "filename": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255,
+                "description": "The file name the recipient sees",
+                "examples": [
+                  "report.pdf"
+                ]
+              },
+              "mimeType": {
+                "type": "string",
+                "description": "Its media type; default: from the file name's extension",
+                "examples": [
+                  "application/pdf"
+                ]
+              },
+              "contentBase64": {
+                "type": "string",
+                "contentEncoding": "base64",
+                "description": "The file's bytes in base64 (a getAttachment contentBase64 passes as is)"
+              }
+            },
+            "required": [
+              "filename",
+              "contentBase64"
+            ],
+            "additionalProperties": false
+          },
+          "attachments": {
+            "type": "array",
+            "description": "More files to attach, after attachment; the whole message may be at most 35 MB, files base64-encoded",
+            "items": {
+              "type": "object",
+              "properties": {
+                "filename": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255,
+                  "description": "The file name the recipient sees",
+                  "examples": [
+                    "report.pdf"
+                  ]
+                },
+                "mimeType": {
+                  "type": "string",
+                  "description": "Its media type; default: from the file name's extension",
+                  "examples": [
+                    "application/pdf"
+                  ]
+                },
+                "contentBase64": {
+                  "type": "string",
+                  "description": "The file's bytes in base64"
+                }
+              },
+              "required": [
+                "filename",
+                "contentBase64"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "userId": {
+            "type": "string",
+            "description": "The mailbox: me (the signed-in user, the default) or its address",
+            "default": "me"
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "body"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "to": [
+              "ana@example.com"
+            ],
+            "subject": "Lunch on Friday?",
+            "body": "Hi Ana,\n\nLunch on Friday at 12:30?\n\nBo"
+          },
+          {
+            "to": [
+              "Ana Ruiz <ana@example.com>"
+            ],
+            "cc": [
+              "team@example.com"
+            ],
+            "subject": "Q3 report",
+            "body": "Hi Ana,\n\nThe report is attached.",
+            "attachment": {
+              "filename": "q3.csv",
+              "contentBase64": "cmVnaW9uLHNhbGVzCkVVLDEyMDAK"
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The message sent"
+          },
+          "threadId": {
+            "type": "string",
+            "description": "Its conversation"
+          },
+          "labelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "threadId",
+          "labelIds"
+        ],
+        "examples": [
+          {
+            "id": "19a2b4f0c1d2e3f4",
+            "threadId": "19a2b3c4d5e6f708",
+            "labelIds": [
+              "SENT"
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "replyToEmail",
+      "title": "Reply to an email",
+      "description": "Reply to a message in its thread: to its sender (or Reply-To), or to everyone with replyAll, with Re: and the threading headers set.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The message to answer: id from searchEmails or readThread",
+            "examples": [
+              "19a2b3c4d5e6f708"
+            ]
+          },
+          "body": {
+            "type": "string",
+            "description": "The plain-text reply",
+            "examples": [
+              "Thanks Ana, I will review it by Friday."
+            ]
+          },
+          "htmlBody": {
+            "type": "string",
+            "description": "An HTML version of the body, sent as its alternative; body stays the plain text",
+            "examples": [
+              "<p>Hi Ana,</p><p>The report is <b>attached</b>.</p>"
+            ]
+          },
+          "replyAll": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also copy everyone else on the message (not you)"
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            },
+            "description": "More Cc recipients: name@example.com or Name <name@example.com>",
+            "examples": [
+              [
+                "ana@example.com",
+                "Bo Li <bo@example.com>"
+              ]
+            ]
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            },
+            "description": "Bcc recipients: name@example.com or Name <name@example.com>",
+            "examples": [
+              [
+                "ana@example.com",
+                "Bo Li <bo@example.com>"
+              ]
+            ]
+          },
+          "attachment": {
+            "type": "object",
+            "description": "A file to attach (CLI: -f attachment.contentBase64=<file>)",
+            "properties": {
+              "filename": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255,
+                "description": "The file name the recipient sees",
+                "examples": [
+                  "report.pdf"
+                ]
+              },
+              "mimeType": {
+                "type": "string",
+                "description": "Its media type; default: from the file name's extension",
+                "examples": [
+                  "application/pdf"
+                ]
+              },
+              "contentBase64": {
+                "type": "string",
+                "contentEncoding": "base64",
+                "description": "The file's bytes in base64 (a getAttachment contentBase64 passes as is)"
+              }
+            },
+            "required": [
+              "filename",
+              "contentBase64"
+            ],
+            "additionalProperties": false
+          },
+          "attachments": {
+            "type": "array",
+            "description": "More files to attach, after attachment; the whole message may be at most 35 MB, files base64-encoded",
+            "items": {
+              "type": "object",
+              "properties": {
+                "filename": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255,
+                  "description": "The file name the recipient sees",
+                  "examples": [
+                    "report.pdf"
+                  ]
+                },
+                "mimeType": {
+                  "type": "string",
+                  "description": "Its media type; default: from the file name's extension",
+                  "examples": [
+                    "application/pdf"
+                  ]
+                },
+                "contentBase64": {
+                  "type": "string",
+                  "description": "The file's bytes in base64"
+                }
+              },
+              "required": [
+                "filename",
+                "contentBase64"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "userId": {
+            "type": "string",
+            "description": "The mailbox: me (the signed-in user, the default) or its address",
+            "default": "me"
+          }
+        },
+        "required": [
+          "messageId",
+          "body"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "messageId": "19a2b3c4d5e6f708",
+            "body": "Thanks Ana, I will review it by Friday."
+          },
+          {
+            "messageId": "19a2b3c4d5e6f708",
+            "body": "Works for me.",
+            "replyAll": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The message sent"
+          },
+          "threadId": {
+            "type": "string",
+            "description": "Its conversation"
+          },
+          "labelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "threadId",
+          "labelIds"
+        ],
+        "examples": [
+          {
+            "id": "19a2b4f0c1d2e3f4",
+            "threadId": "19a2b3c4d5e6f708",
+            "labelIds": [
+              "SENT"
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "forwardEmail",
+      "title": "Forward an email",
+      "description": "Forward a message with an optional note: its headers, text, HTML and (unless told not to) its attachments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The message to forward",
+            "examples": [
+              "19a2b3c4d5e6f708"
+            ]
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            },
+            "description": "Recipients: name@example.com or Name <name@example.com>",
+            "examples": [
+              [
+                "ana@example.com",
+                "Bo Li <bo@example.com>"
+              ]
+            ]
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            },
+            "description": "Cc recipients: name@example.com or Name <name@example.com>",
+            "examples": [
+              [
+                "ana@example.com",
+                "Bo Li <bo@example.com>"
+              ]
+            ]
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            },
+            "description": "Bcc recipients: name@example.com or Name <name@example.com>",
+            "examples": [
+              [
+                "ana@example.com",
+                "Bo Li <bo@example.com>"
+              ]
+            ]
+          },
+          "body": {
+            "type": "string",
+            "description": "A note above the forwarded message",
+            "examples": [
+              "FYI, see Ana's report below."
+            ]
+          },
+          "includeAttachments": {
+            "type": "boolean",
+            "default": true,
+            "description": "Carry the message's attachments"
+          },
+          "userId": {
+            "type": "string",
+            "description": "The mailbox: me (the signed-in user, the default) or its address",
+            "default": "me"
+          }
+        },
+        "required": [
+          "messageId",
+          "to"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "messageId": "19a2b3c4d5e6f708",
+            "to": [
+              "finance@example.com"
+            ],
+            "body": "FYI, see the report below."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The message sent"
+          },
+          "threadId": {
+            "type": "string",
+            "description": "Its conversation"
+          },
+          "labelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "threadId",
+          "labelIds"
+        ],
+        "examples": [
+          {
+            "id": "19a2b5a6b7c8d9e0",
+            "threadId": "19a2b5a6b7c8d9e0",
+            "labelIds": [
+              "SENT"
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveDraft",
+      "title": "Save a draft",
+      "description": "Create a draft for the user to review, or replace the content of draftId; inReplyToMessageId makes it a reply in that thread.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "draftId": {
+            "type": "string",
+            "description": "Replace this draft's whole content instead of creating one",
+            "examples": [
+              "r-5521437301295146473"
+            ]
+          },
+          "inReplyToMessageId": {
+            "type": "string",
+            "description": "Make it a reply to this message: its thread, threading headers, and by default its sender and Re: subject",
+            "examples": [
+              "19a2b3c4d5e6f708"
+            ]
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            },
+            "description": "Recipients; with inReplyToMessageId, default: the sender: name@example.com or Name <name@example.com>",
+            "examples": [
+              [
+                "ana@example.com",
+                "Bo Li <bo@example.com>"
+              ]
+            ]
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            },
+            "description": "Cc recipients: name@example.com or Name <name@example.com>",
+            "examples": [
+              [
+                "ana@example.com",
+                "Bo Li <bo@example.com>"
+              ]
+            ]
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3
+            },
+            "description": "Bcc recipients: name@example.com or Name <name@example.com>",
+            "examples": [
+              [
+                "ana@example.com",
+                "Bo Li <bo@example.com>"
+              ]
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "description": "One line; with inReplyToMessageId, default: Re: and its subject",
+            "examples": [
+              "Q3 report"
+            ]
+          },
+          "body": {
+            "type": "string",
+            "description": "The plain-text body"
+          },
+          "htmlBody": {
+            "type": "string",
+            "description": "An HTML version of the body, sent as its alternative; body stays the plain text",
+            "examples": [
+              "<p>Hi Ana,</p><p>The report is <b>attached</b>.</p>"
+            ]
+          },
+          "attachment": {
+            "type": "object",
+            "description": "A file to attach (CLI: -f attachment.contentBase64=<file>)",
+            "properties": {
+              "filename": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255,
+                "description": "The file name the recipient sees",
+                "examples": [
+                  "report.pdf"
+                ]
+              },
+              "mimeType": {
+                "type": "string",
+                "description": "Its media type; default: from the file name's extension",
+                "examples": [
+                  "application/pdf"
+                ]
+              },
+              "contentBase64": {
+                "type": "string",
+                "contentEncoding": "base64",
+                "description": "The file's bytes in base64 (a getAttachment contentBase64 passes as is)"
+              }
+            },
+            "required": [
+              "filename",
+              "contentBase64"
+            ],
+            "additionalProperties": false
+          },
+          "attachments": {
+            "type": "array",
+            "description": "More files to attach, after attachment; the whole message may be at most 35 MB, files base64-encoded",
+            "items": {
+              "type": "object",
+              "properties": {
+                "filename": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255,
+                  "description": "The file name the recipient sees",
+                  "examples": [
+                    "report.pdf"
+                  ]
+                },
+                "mimeType": {
+                  "type": "string",
+                  "description": "Its media type; default: from the file name's extension",
+                  "examples": [
+                    "application/pdf"
+                  ]
+                },
+                "contentBase64": {
+                  "type": "string",
+                  "description": "The file's bytes in base64"
+                }
+              },
+              "required": [
+                "filename",
+                "contentBase64"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "userId": {
+            "type": "string",
+            "description": "The mailbox: me (the signed-in user, the default) or its address",
+            "default": "me"
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "to": [
+              "ana@example.com"
+            ],
+            "subject": "Contract renewal",
+            "body": "Hi Ana,\n\nHere is a first draft of the terms."
+          },
+          {
+            "inReplyToMessageId": "19a2b3c4d5e6f708",
+            "body": "Thanks, looks good."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "draftId": {
+            "type": "string",
+            "description": "For sendDraft, discardDraft or another saveDraft"
+          },
+          "messageId": {
+            "type": "string",
+            "description": "The draft's message, which changes with each save"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "draftId",
+          "messageId",
+          "threadId"
+        ],
+        "examples": [
+          {
+            "draftId": "r-5521437301295146473",
+            "messageId": "19a2b6c7d8e9f0a1",
+            "threadId": "19a2b3c4d5e6f708"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "sendDraft",
+      "title": "Send a draft",
+      "description": "Send a saved draft as it is.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "draftId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "draftId of saveDraft",
+            "examples": [
+              "r-5521437301295146473"
+            ]
+          },
+          "userId": {
+            "type": "string",
+            "description": "The mailbox: me (the signed-in user, the default) or its address",
+            "default": "me"
+          }
+        },
+        "required": [
+          "draftId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "draftId": "r-5521437301295146473"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The message sent"
+          },
+          "threadId": {
+            "type": "string",
+            "description": "Its conversation"
+          },
+          "labelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "threadId",
+          "labelIds"
+        ],
+        "examples": [
+          {
+            "id": "19a2b6c7d8e9f0a1",
+            "threadId": "19a2b3c4d5e6f708",
+            "labelIds": [
+              "SENT"
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "discardDraft",
+      "title": "Discard a draft",
+      "description": "Delete a draft for good; it does not go to the trash.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "draftId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "draftId of saveDraft",
+            "examples": [
+              "r-5521437301295146473"
+            ]
+          },
+          "userId": {
+            "type": "string",
+            "description": "The mailbox: me (the signed-in user, the default) or its address",
+            "default": "me"
+          }
+        },
+        "required": [
+          "draftId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "draftId": "r-5521437301295146473"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "draftId": {
+            "type": "string"
+          },
+          "discarded": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "draftId",
+          "discarded"
+        ],
+        "examples": [
+          {
+            "draftId": "r-5521437301295146473",
+            "discarded": true
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "organizeEmail",
+      "title": "Organize email",
+      "description": "Archive, trash, restore, mark read or unread, star, or label messages and threads, picked by id or by a Gmail search, in one call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "archive",
+              "moveToInbox",
+              "trash",
+              "untrash",
+              "markRead",
+              "markUnread",
+              "star",
+              "unstar",
+              "addLabels",
+              "removeLabels"
+            ],
+            "description": "What to do; trash keeps mail 30 days, nothing here deletes it for good"
+          },
+          "messageIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Messages to change",
+            "examples": [
+              [
+                "19a2b3c4d5e6f708"
+              ]
+            ]
+          },
+          "threadIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Whole conversations to change",
+            "examples": [
+              [
+                "19a2b3c4d5e6f708"
+              ]
+            ]
+          },
+          "query": {
+            "type": "string",
+            "description": "Change every message this Gmail search finds (5000 per call; more: true says call again)",
+            "examples": [
+              "in:inbox older_than:30d category:promotions"
+            ]
+          },
+          "labelIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "maxItems": 100,
+            "description": "For addLabels and removeLabels: label ids from manageLabels list",
+            "examples": [
+              [
+                "Label_3"
+              ]
+            ]
+          },
+          "userId": {
+            "type": "string",
+            "description": "The mailbox: me (the signed-in user, the default) or its address",
+            "default": "me"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "action": "archive",
+            "query": "in:inbox older_than:30d category:promotions"
+          },
+          {
+            "action": "markRead",
+            "threadIds": [
+              "19a2b3c4d5e6f708"
+            ]
+          },
+          {
+            "action": "addLabels",
+            "messageIds": [
+              "19a2b3c4d5e6f708"
+            ],
+            "labelIds": [
+              "Label_3"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "messagesChanged": {
+            "type": "integer"
+          },
+          "threadsChanged": {
+            "type": "integer"
+          },
+          "more": {
+            "type": "boolean",
+            "description": "The search found more than one call changes: call again"
+          }
+        },
+        "required": [
+          "action",
+          "messagesChanged",
+          "threadsChanged",
+          "more"
+        ],
+        "examples": [
+          {
+            "action": "archive",
+            "messagesChanged": 214,
+            "threadsChanged": 0,
+            "more": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getAttachment",
+      "title": "Get an attachment",
+      "description": "Download a message's attachment by attachmentId or file name (or its only one) as base64.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The message holding it",
+            "examples": [
+              "19a2b3c4d5e6f708"
+            ]
+          },
+          "attachmentId": {
+            "type": "string",
+            "description": "attachmentId from searchEmails or readThread"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Or the file name",
+            "examples": [
+              "q3-report.pdf"
+            ]
+          },
+          "userId": {
+            "type": "string",
+            "description": "The mailbox: me (the signed-in user, the default) or its address",
+            "default": "me"
+          }
+        },
+        "required": [
+          "messageId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "messageId": "19a2b3c4d5e6f708",
+            "filename": "q3-report.pdf"
+          },
+          {
+            "messageId": "19a2b3c4d5e6f708"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "description": "Bytes"
+          },
+          "contentBase64": {
+            "type": "string",
+            "contentEncoding": "base64",
+            "description": "The bytes, standard base64 (CLI: -o saves the file)"
+          }
+        },
+        "required": [
+          "messageId",
+          "filename",
+          "mimeType",
+          "size",
+          "contentBase64"
+        ],
+        "examples": [
+          {
+            "messageId": "19a2b3c4d5e6f708",
+            "filename": "q3.csv",
+            "mimeType": "text/csv",
+            "size": 20,
+            "contentBase64": "cmVnaW9uLHNhbGVzCkVVLDEyMDAK"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageLabels",
+      "title": "Manage labels",
+      "description": "List the mailbox's labels, or create, update (rename, show or hide, colour) or delete one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "create",
+              "update",
+              "delete"
+            ]
+          },
+          "labelId": {
+            "type": "string",
+            "description": "For update and delete: id from list",
+            "examples": [
+              "Label_3"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "For create and update; / nests it: Clients/Acme",
+            "examples": [
+              "Clients/Acme"
+            ]
+          },
+          "messageListVisibility": {
+            "type": "string",
+            "enum": [
+              "show",
+              "hide"
+            ],
+            "description": "Whether its messages show it in the message list"
+          },
+          "labelListVisibility": {
+            "type": "string",
+            "enum": [
+              "labelShow",
+              "labelShowIfUnread",
+              "labelHide"
+            ],
+            "description": "Whether it shows in the label list"
+          },
+          "color": {
+            "type": "object",
+            "description": "Colours from Gmail's palette",
+            "properties": {
+              "textColor": {
+                "type": "string",
+                "examples": [
+                  "#ffffff"
+                ]
+              },
+              "backgroundColor": {
+                "type": "string",
+                "examples": [
+                  "#16a766"
+                ]
+              }
+            },
+            "required": [
+              "textColor",
+              "backgroundColor"
+            ],
+            "additionalProperties": false
+          },
+          "userId": {
+            "type": "string",
+            "description": "The mailbox: me (the signed-in user, the default) or its address",
+            "default": "me"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "action": "list"
+          },
+          {
+            "action": "create",
+            "name": "Clients/Acme"
+          },
+          {
+            "action": "update",
+            "labelId": "Label_3",
+            "name": "Clients/Acme Corp"
+          },
+          {
+            "action": "delete",
+            "labelId": "Label_3"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "labels": {
+            "type": "array",
+            "description": "With list",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "system",
+                    "user"
+                  ]
+                },
+                "messageListVisibility": {
+                  "type": "string"
+                },
+                "labelListVisibility": {
+                  "type": "string"
+                },
+                "color": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "label": {
+            "type": "object",
+            "description": "With create and update",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          },
+          "deleted": {
+            "type": "string",
+            "description": "With delete: the label id"
+          }
+        },
+        "examples": [
+          {
+            "labels": [
+              {
+                "id": "INBOX",
+                "name": "INBOX",
+                "type": "system"
+              },
+              {
+                "id": "Label_3",
+                "name": "Clients/Acme",
+                "type": "user",
+                "messageListVisibility": "show",
+                "labelListVisibility": "labelShow"
+              }
+            ]
+          },
+          {
+            "label": {
+              "id": "Label_3",
+              "name": "Clients/Acme",
+              "type": "user",
+              "messageListVisibility": "show",
+              "labelListVisibility": "labelShow"
+            }
+          },
+          {
+            "deleted": "Label_3"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getProfile",
+      "title": "Get the profile",
+      "description": "The mailbox's address and how many messages and threads it holds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "The mailbox: me (the signed-in user, the default) or its address",
+            "default": "me"
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "examples": [
+          {}
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "emailAddress": {
+            "type": "string"
+          },
+          "messagesTotal": {
+            "type": "integer"
+          },
+          "threadsTotal": {
+            "type": "integer"
+          },
+          "historyId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "emailAddress",
+          "messagesTotal",
+          "threadsTotal",
+          "historyId"
+        ],
+        "examples": [
+          {
+            "emailAddress": "you@example.com",
+            "messagesTotal": 48213,
+            "threadsTotal": 30122,
+            "historyId": "5821943"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

@@ -10,6 +10,8 @@
     { "file": "remote-connectors/productivity/customer-support/epiq-access/remote-connector.json" },
     { "file": "remote-connectors/productivity/customer-support/gainsight-customer-communities/remote-connector.json" },
     { "file": "remote-connectors/productivity/customer-support/gainsight-staircase-ai/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/intercom-eu/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/intercom/remote-connector.json" },
     { "file": "remote-connectors/productivity/customer-support/lorikeet/remote-connector.json" },
     { "file": "remote-connectors/productivity/customer-support/pylon/remote-connector.json" },
     { "file": "remote-connectors/productivity/customer-support/richpanel-ai/remote-connector.json" },

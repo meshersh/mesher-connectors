@@ -5,6 +5,7 @@
   "category": "project-management",
   "remotes": [
     { "file": "remote-connectors/productivity/project-management/adobe-workfront/remote-connector.json" },
+    { "file": "remote-connectors/productivity/project-management/asana/remote-connector.json" },
     { "file": "remote-connectors/productivity/project-management/astravue-app/remote-connector.json" },
     { "file": "remote-connectors/productivity/project-management/atlassian/remote-connector.json" },
     { "file": "remote-connectors/productivity/project-management/chaser/remote-connector.json" },
@@ -16,6 +17,7 @@
     { "file": "remote-connectors/productivity/project-management/harvest/remote-connector.json" },
     { "file": "remote-connectors/productivity/project-management/hive/remote-connector.json" },
     { "file": "remote-connectors/productivity/project-management/linear/remote-connector.json" },
+    { "file": "remote-connectors/productivity/project-management/monday/remote-connector.json" },
     { "file": "remote-connectors/productivity/project-management/planning-center/remote-connector.json" },
     { "file": "remote-connectors/productivity/project-management/productboard/remote-connector.json" },
     { "file": "remote-connectors/productivity/project-management/productive/remote-connector.json" },

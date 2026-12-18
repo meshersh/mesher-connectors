@@ -4,6 +4,7 @@
   "group": "productivity",
   "category": "cloud-storage",
   "remotes": [
+    { "file": "remote-connectors/productivity/cloud-storage/dropbox/remote-connector.json" },
     { "file": "remote-connectors/productivity/cloud-storage/egnyte/remote-connector.json" },
     { "file": "remote-connectors/productivity/cloud-storage/google-drive/remote-connector.json" },
     { "file": "remote-connectors/productivity/cloud-storage/papermark/remote-connector.json" },

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.flodesk.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "flodesk",
+  "title": "Flodesk",
+  "description": "Flodesk's own hosted MCP server. Read account details, email performance, subscribers, segments, workflows, forms and checkout totals; create, update, segment and unsubscribe subscribers, with a preview before bulk changes. It cannot send or edit emails, workflows or forms. Flodesk is rolling it out gradually. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/flodesk/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

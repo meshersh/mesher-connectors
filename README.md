@@ -1,9 +1,10 @@
 # mesher-connectors
 
-[mesher.sh](https://mesher.sh) connectors for AI model APIs. Each one is a
+[mesher.sh](https://mesher.sh) connectors for AI model, productivity and
+marketing APIs. Each one is a
 Rust `wasm32-wasip2` component built on
 [mesher-sdk](https://crates.io/crates/mesher-sdk), and the `mesher` host
-serves it as an MCP server and as a CLI app. Your API key stays with the host,
+serves it as an MCP server and as a CLI app. Your API key or sign-in stays with the host,
 which adds it to each request after the request leaves the component.
 
 ### AI models (`connectors/ai/ai/`)
@@ -21,6 +22,24 @@ The `aimodels` bundle in [mesher-manifest.json](mesher-manifest.json)
 installs four API-key connectors at once: `anthropic`, `google-vertex-key`,
 `openai` and `typesafe-jev` (not `google-vertex`, which signs in with Google,
 nor `openai-decisions`).
+
+### Productivity (`connectors/productivity/`)
+
+| Connector | Key | Tools |
+| --- | --- | --- |
+| [`discord`](connectors/productivity/communication/discord) | Bot token (`Authorization: Bot`) | `listServers` (servers with their channels), `readMessages`, `sendMessage` (channel or DM; embeds, files, replies, safe mentions), `editMessage`, `deleteMessage`, `react`, `createThread` (thread or forum post), `editChannel`, `findMembers`, `manageRoles` |
+| [`google-forms`](connectors/productivity/documents/google-forms) | Google sign-in (OAuth 2.0) | `createForm` (with its questions; optionally published), `getForm`, `addQuestions`, `updateFormInfo`, `updateQuestion` and `deleteQuestion` (by id or title), `publishForm`, `getResponses` (answers by question title; `since` filter, pages) |
+| [`google-gmail`](connectors/productivity/email/google-gmail) | Google sign-in (OAuth 2.0, `gmail.modify`) | `searchEmails` (Gmail search, whole messages), `readThread`, `sendEmail` (HTML, attachments up to 35 MB), `replyToEmail` (reply all, threaded), `forwardEmail` (with attachments), `saveDraft`, `sendDraft`, `discardDraft`, `organizeEmail` (archive, trash, read, star, labels by id or search), `getAttachment`, `manageLabels`, `getProfile` |
+
+`google-gmail` calls the Gmail API itself, so it can send, reply and forward;
+Google's remote `gmail` server only drafts.
+
+### Sales and marketing (`connectors/sales-marketing/marketing/`)
+
+| Connector | Key | Tools |
+| --- | --- | --- |
+| [`facebook-lead-ads`](connectors/sales-marketing/marketing/facebook-lead-ads) | Facebook Login (OAuth 2.0) or `Authorization: Bearer` (system user / Page token) | `listPages` (Pages with their lead forms), `listForms`, `getLeads` (by form or ad, since/until, answers keyed by question), `getLead`, `createForm`, `setFormStatus` (archive/reactivate), `leadWebhook` (leadgen subscription) |
+| [`google-ads`](connectors/sales-marketing/marketing/google-ads) | Google sign-in (OAuth 2.0) | `listAccounts`, `query` (GAQL), `performanceReport` (account, campaign, ad group, ad, keyword or search term; money in currency units), `updateCampaign` (pause, enable, remove, rename, daily budget), `manageKeywords` (add, pause, rebid, remove, negatives), `keywordIdeas`, `createSearchCampaign` (paused, one atomic mutate), `mutate` |
 
 ### Remote MCP servers (`remote-connectors/`)
 
@@ -220,6 +239,53 @@ clients on the fly (Client ID Metadata Documents only) and takes no static
 key, so mesher cannot sign in to it yet. Their icons are the vendors' own
 marks, 48x48.
 
+Twenty-one business-app servers, each the vendor's own, were probed live
+(an unauthenticated `initialize`, their RFC 9728 and RFC 8414 metadata, and
+a registration with a loopback callback) and checked against the vendor's
+setup docs:
+
+- `notion`, `typeform`, `monday`, `flodesk`, `leadpages`, `wpforms`
+  (WPForms through SeedProd's WPVibe), `honeybook`, `thinkific`,
+  `callrail`, `circle`, `intercom` and `intercom-eu` register mesher as a
+  client on the fly, so their files have no `oauth`. Some vendors gate the
+  callback: monday.com's admin approves each new client and callback,
+  Intercom allows loopback callbacks and others only through its support,
+  and Circle allows loopback callbacks and others once a community admin
+  adds them (Settings › Developers). Intercom runs one server per region,
+  so the EU one is an entry of its own and both titles name their region.
+- `slack`, `hubspot`, `asana`, `zoom` and `docusign` register no clients on
+  the fly and need a client secret, so their `oauth` sets
+  `clientSecretRequired`; each description says where to create the app
+  (a Slack internal app, a HubSpot MCP connector, an Asana MCP app, a Zoom
+  General app, a Docusign integration key on its MCP allowlist).
+  `docusign` asks for the six scopes Docusign's custom-connector guide
+  names; the others ask for what their servers list (Asana's MCP apps take
+  only `default`, HubSpot's derive their scopes from the tools granted).
+- `xero` needs a Xero PKCE app, which has no secret, so its file has no
+  `oauth`: mesher asks for the client ID.
+- `salesforce` is the hosted `sobject-all` server. Salesforce's
+  authorization server lists a registration endpoint that refuses
+  anonymous clients (`invalid_client`), so a person gives the consumer key
+  of their External Client App (or Headless Toolkit agent) as the client
+  ID; the read-only, no-delete and sandbox URLs are in its description.
+- `dropbox` registers a client on the fly for loopback callbacks only, so a
+  hosted mesher needs a Dropbox app of its own; its `oauth` adds
+  `token_access_type=offline`, without which Dropbox issues no refresh
+  token.
+- `spoki` takes a key (below).
+
+Left out, with the reason: Cognito Forms, QuickBooks Online and WhatsApp
+Business (Meta) serve only the AI clients they list; Constant Contact
+(`https://mcp.apps.constantcontact.com/cc_public_api/mcp`) takes Client ID
+Metadata Documents only; Jobber documents no way to bring a client; Zendesk,
+Gravity Forms and WooCommerce serve one URL per account or site; Microsoft
+Work IQ (`https://workiq.svc.cloud.microsoft/mcp`: Outlook, OneDrive,
+SharePoint and Teams) names the authorization server
+`https://login.microsoftonline.com/organizations/v2.0`, whose metadata gives
+the issuer `https://login.microsoftonline.com/{tenantid}/v2.0`, which mesher
+refuses as a mismatch; and the Microsoft Teams server is legacy and per
+tenant.
+
 #### Servers that take an API key (`apiKey`)
 
 Some hosted servers have no OAuth and take only an API key; others take a
@@ -337,6 +403,13 @@ the key is made, with the least access that works:
   by URL in Advanced mode. A wrong token is refused at `initialize` (403),
   so the files need no key check.
 
+The `spoki` server takes only a key too
+([MCP auth and URL](https://support.spoki.com/en/docs/integrations/spoki-mcp-auth-and-url/)):
+Spoki registers no OAuth clients on the fly, so its file takes the key from
+Integrations › Spoki MCP › Request Api Key, sent as is (no prefix) in
+`X-Spoki-Api-Key`. A wrong key is refused at `initialize` (401,
+`invalid_api_key`), so the file needs no key check.
+
 Render's server lists its tools for any key and refuses a wrong one only
 when a tool is called, so its file names a key check: `list_workspaces`,
 which lists the workspaces the key reaches and changes nothing in the
@@ -410,6 +483,10 @@ connectors/
     openai/
     openai-decisions/
     typesafe-jev/
+  productivity/communication/discord/
+  productivity/documents/google-forms/
+  productivity/email/google-gmail/
+  sales-marketing/marketing/{facebook-lead-ads,google-ads}/
 remote-connectors/
   productivity/cloud-storage/         group productivity, category cloud-storage
     mesher-manifest.json              the category index
