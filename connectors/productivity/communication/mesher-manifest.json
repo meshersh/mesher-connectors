@@ -3,6 +3,9 @@
   "manifestVersion": 1,
   "group": "productivity",
   "category": "communication",
+  "connectors": [
+    { "manifest": "connectors/productivity/communication/discord/manifest.json" }
+  ],
   "remotes": [
     { "file": "remote-connectors/productivity/communication/agentphone/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/bird/remote-connector.json" },

@@ -1,0 +1,1610 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "discord",
+  "group": "productivity",
+  "category": "communication",
+  "title": "Discord",
+  "version": "0.1.0",
+  "description": "Discord through your bot's token: the servers and channels it is in, reading and sending messages (also DMs, with embeds and files), edits, deletes, reactions, threads and forum posts, channel settings, member search and roles.",
+  "websiteUrl": "https://discord.com/developers/applications",
+  "instructions": "Discord as your bot. Setup: at https://discord.com/developers/applications create an application, open Bot, Reset Token and copy it (mesher discord auth login takes it; mesher sends it as Authorization: Bot <token>). On the same Bot page turn on Message Content Intent under Privileged Gateway Intents: without it Discord gives the bot empty text for other people's messages (readMessages then says so in note). Server Members Intent is not needed. Invite the bot: OAuth2 > URL Generator, scope bot, permissions View Channels, Send Messages, Send Messages in Threads, Create Public Threads, Create Private Threads, Read Message History, Add Reactions, Embed Links, Attach Files, plus Manage Messages (delete others' messages), Manage Threads and Manage Channels (editChannel) and Manage Roles (manageRoles, only for roles below the bot's highest role) as needed; open the URL and pick the server. Use: listServers first for server, channel and role ids and names. Tools take a channel as channelId, or as channel (its name) with guild (id or name). readMessages reads newest first and pages with before/after; sendMessage posts text up to 2000 characters (longer is refused, not split), embeds, files (base64), replies (replyTo) and DMs (userId), with @everyone and @here muted unless mentions includes everyone; editMessage, deleteMessage and react act on a message by channelId and messageId; createThread starts threads and forum posts; editChannel archives or locks threads and sets topics; findMembers and manageRoles handle members and roles. Errors quote Discord, with the field that is wrong and, on 429, when to retry. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://discord/discord-bot/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export discord); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+RGlzY29yZDwvdGl0bGU+PHBhdGggZmlsbD0iIzU4NjVGMiIgZD0iTTIwLjMxNyA0LjM2OThhMTkuNzkxMyAxOS43OTEzIDAgMDAtNC44ODUxLTEuNTE1Mi4wNzQxLjA3NDEgMCAwMC0uMDc4NS4wMzcxYy0uMjExLjM3NTMtLjQ0NDcuODY0OC0uNjA4MyAxLjI0OTUtMS44NDQ3LS4yNzYyLTMuNjgtLjI3NjItNS40ODY4IDAtLjE2MzYtLjM5MzMtLjQwNTgtLjg3NDItLjYxNzctMS4yNDk1YS4wNzcuMDc3IDAgMDAtLjA3ODUtLjAzNyAxOS43MzYzIDE5LjczNjMgMCAwMC00Ljg4NTIgMS41MTUuMDY5OS4wNjk5IDAgMDAtLjAzMjEuMDI3N0MuNTMzNCA5LjA0NTgtLjMxOSAxMy41Nzk5LjA5OTIgMTguMDU3OGEuMDgyNC4wODI0IDAgMDAuMDMxMi4wNTYxYzIuMDUyOCAxLjUwNzYgNC4wNDEzIDIuNDIyOCA1Ljk5MjkgMy4wMjk0YS4wNzc3LjA3NzcgMCAwMC4wODQyLS4wMjc2Yy40NjE2LS42MzA0Ljg3MzEtMS4yOTUyIDEuMjI2LTEuOTk0MmEuMDc2LjA3NiAwIDAwLS4wNDE2LS4xMDU3Yy0uNjUyOC0uMjQ3Ni0xLjI3NDMtLjU0OTUtMS44NzIyLS44OTIzYS4wNzcuMDc3IDAgMDEtLjAwNzYtLjEyNzdjLjEyNTgtLjA5NDMuMjUxNy0uMTkyMy4zNzE4LS4yOTE0YS4wNzQzLjA3NDMgMCAwMS4wNzc2LS4wMTA1YzMuOTI3OCAxLjc5MzMgOC4xOCAxLjc5MzMgMTIuMDYxNCAwYS4wNzM5LjA3MzkgMCAwMS4wNzg1LjAwOTVjLjEyMDIuMDk5LjI0Ni4xOTgxLjM3MjguMjkyNGEuMDc3LjA3NyAwIDAxLS4wMDY2LjEyNzYgMTIuMjk4NiAxMi4yOTg2IDAgMDEtMS44NzMuODkxNC4wNzY2LjA3NjYgMCAwMC0uMDQwNy4xMDY3Yy4zNjA0LjY5OC43NzE5IDEuMzYyOCAxLjIyNSAxLjk5MzJhLjA3Ni4wNzYgMCAwMC4wODQyLjAyODZjMS45NjEtLjYwNjcgMy45NDk1LTEuNTIxOSA2LjAwMjMtMy4wMjk0YS4wNzcuMDc3IDAgMDAuMDMxMy0uMDU1MmMuNTAwNC01LjE3Ny0uODM4Mi05LjY3MzktMy41NDg1LTEzLjY2MDRhLjA2MS4wNjEgMCAwMC0uMDMxMi0uMDI4NnpNOC4wMiAxNS4zMzEyYy0xLjE4MjUgMC0yLjE1NjktMS4wODU3LTIuMTU2OS0yLjQxOSAwLTEuMzMzMi45NTU1LTIuNDE4OSAyLjE1Ny0yLjQxODkgMS4yMTA4IDAgMi4xNzU3IDEuMDk1MiAyLjE1NjggMi40MTkgMCAxLjMzMzItLjk1NTUgMi40MTg5LTIuMTU2OSAyLjQxODl6bTcuOTc0OCAwYy0xLjE4MjUgMC0yLjE1NjktMS4wODU3LTIuMTU2OS0yLjQxOSAwLTEuMzMzMi45NTU0LTIuNDE4OSAyLjE1NjktMi40MTg5IDEuMjEwOCAwIDIuMTc1NyAxLjA5NTIgMi4xNTY4IDIuNDE5IDAgMS4zMzMyLS45NDYgMi40MTg5LTIuMTU2OCAyLjQxODlaIi8+PC9zdmc+",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "header",
+        "name": "Authorization",
+        "prefix": "Bot "
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the API is (requests go to <base>/api/v10); it must be allowed below",
+      "type": "string",
+      "default": "https://discord.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://discord.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "listServers",
+      "title": "List servers and channels",
+      "description": "The servers the bot is in, each with its text, announcement and forum channels (id, name, type, topic, category) and optionally its roles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guild": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Only this server, by id or name",
+            "examples": [
+              "Acme"
+            ]
+          },
+          "withRoles": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also list each server's roles, highest first"
+          },
+          "includeVoice": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also list voice and stage channels"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "guild": "Acme",
+            "withRoles": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "servers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "memberCount": {
+                  "type": "integer"
+                },
+                "channels": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "text",
+                          "announcement",
+                          "forum",
+                          "media",
+                          "voice",
+                          "stage"
+                        ]
+                      },
+                      "topic": {
+                        "type": "string"
+                      },
+                      "category": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type"
+                    ]
+                  }
+                },
+                "roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "mentionable": {
+                        "type": "boolean"
+                      },
+                      "managed": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "mentionable",
+                      "managed"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "note": {
+            "type": "string",
+            "description": "Set when the bot is in more than 10 servers: channels are then left out"
+          }
+        },
+        "required": [
+          "servers"
+        ],
+        "examples": [
+          {
+            "servers": [
+              {
+                "id": "1000000000000000001",
+                "name": "Acme",
+                "memberCount": 42,
+                "channels": [
+                  {
+                    "id": "1100000000000000001",
+                    "name": "general",
+                    "type": "text",
+                    "topic": "Anything goes"
+                  },
+                  {
+                    "id": "1100000000000000002",
+                    "name": "deploys",
+                    "type": "text",
+                    "category": "Engineering"
+                  },
+                  {
+                    "id": "1100000000000000003",
+                    "name": "ideas",
+                    "type": "forum",
+                    "category": "Engineering"
+                  }
+                ],
+                "roles": [
+                  {
+                    "id": "1200000000000000001",
+                    "name": "Admin",
+                    "mentionable": false,
+                    "managed": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "readMessages",
+      "title": "Read messages",
+      "description": "A channel's messages, newest first: the latest, or before, after or around a message, following pages up to limit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "The channel's id (from listServers or a Discord link). Give channelId, or channel with guild",
+            "examples": [
+              "1100000000000000001"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The channel's name, with or without #, looked up in guild (or in every server when the bot is in at most 10)",
+            "examples": [
+              "general"
+            ]
+          },
+          "guild": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The server, by id or name, that channel is in",
+            "examples": [
+              "Acme"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 50,
+            "description": "How many messages (pages of 100 are followed); at most 100 with around"
+          },
+          "before": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "Read messages older than this message id (page back with the last answer's oldestId)",
+            "examples": [
+              "1300000000000000050"
+            ]
+          },
+          "after": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "Read messages newer than this message id (page forward with newestId)",
+            "examples": [
+              "1300000000000000010"
+            ]
+          },
+          "around": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "Read messages around this message id",
+            "examples": [
+              "1300000000000000030"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "guild": "Acme",
+            "channel": "general",
+            "limit": 20
+          },
+          {
+            "channelId": "1100000000000000001",
+            "before": "1300000000000000050",
+            "limit": 200
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "type": "string"
+                    },
+                    "globalName": {
+                      "type": "string"
+                    },
+                    "bot": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "username",
+                    "bot"
+                  ]
+                },
+                "content": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": "string"
+                },
+                "edited": {
+                  "type": "string"
+                },
+                "replyTo": {
+                  "type": "string"
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "filename": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "contentType": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "filename",
+                      "url",
+                      "size"
+                    ]
+                  }
+                },
+                "embeds": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "reactions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "emoji": {
+                        "type": "string"
+                      },
+                      "count": {
+                        "type": "integer"
+                      },
+                      "me": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "emoji",
+                      "count",
+                      "me"
+                    ]
+                  }
+                },
+                "threadId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "author",
+                "content",
+                "timestamp"
+              ]
+            }
+          },
+          "more": {
+            "type": "boolean",
+            "description": "More messages may follow in the paging direction"
+          },
+          "oldestId": {
+            "type": "string"
+          },
+          "newestId": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "description": "Set when messages came back without text (the Message Content intent is off)"
+          }
+        },
+        "required": [
+          "channelId",
+          "messages",
+          "more"
+        ],
+        "examples": [
+          {
+            "channelId": "1100000000000000001",
+            "messages": [
+              {
+                "id": "1300000000000000002",
+                "author": {
+                  "id": "1400000000000000001",
+                  "username": "ada",
+                  "globalName": "Ada",
+                  "bot": false
+                },
+                "content": "Same here, thanks!",
+                "timestamp": "2026-12-18T09:15:00.000000+00:00",
+                "replyTo": "1300000000000000001",
+                "reactions": [
+                  {
+                    "emoji": "👍",
+                    "count": 2,
+                    "me": false
+                  }
+                ]
+              },
+              {
+                "id": "1300000000000000001",
+                "author": {
+                  "id": "1400000000000000002",
+                  "username": "grace",
+                  "bot": false
+                },
+                "content": "The release notes are up",
+                "timestamp": "2026-12-18T09:10:00.000000+00:00",
+                "attachments": [
+                  {
+                    "filename": "notes.pdf",
+                    "url": "https://cdn.discordapp.com/attachments/1100000000000000001/1500000000000000001/notes.pdf",
+                    "contentType": "application/pdf",
+                    "size": 48213
+                  }
+                ],
+                "threadId": "1300000000000000001"
+              }
+            ],
+            "more": false,
+            "oldestId": "1300000000000000001",
+            "newestId": "1300000000000000002"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "sendMessage",
+      "title": "Send a message",
+      "description": "Post a message to a channel, or to a user as a direct message, with embeds, files, a reply and safe mentions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "The channel's id (from listServers or a Discord link). Give channelId, or channel with guild",
+            "examples": [
+              "1100000000000000001"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The channel's name, with or without #, looked up in guild (or in every server when the bot is in at most 10)",
+            "examples": [
+              "general"
+            ]
+          },
+          "guild": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The server, by id or name, that channel is in",
+            "examples": [
+              "Acme"
+            ]
+          },
+          "userId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "Send a direct message to this user instead of to a channel",
+            "examples": [
+              "1400000000000000001"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "The text, Discord markdown, at most 2000 characters (longer text is refused, never split): mention a user as <@id>, a role as <@&id>, a channel as <#id>",
+            "examples": [
+              "Build **green** on main :white_check_mark:"
+            ]
+          },
+          "embeds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A rich embed as Discord takes it: title (256), description (4096), url, color (integer), fields [{name, value, inline}] (25), footer {text}, author {name}, image {url}, thumbnail {url}, timestamp"
+            },
+            "maxItems": 10,
+            "description": "Up to 10 embeds, at most 6000 characters of text in all",
+            "examples": [
+              [
+                {
+                  "title": "Deploy finished",
+                  "description": "v2.4.1 is live",
+                  "color": 5763719,
+                  "fields": [
+                    {
+                      "name": "Duration",
+                      "value": "4m 12s",
+                      "inline": true
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          "files": {
+            "type": "array",
+            "maxItems": 10,
+            "description": "Up to 10 files to attach (25 MiB in all)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "filename": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The file's name, with its extension; an embed can show an image as attachment://<filename>",
+                  "examples": [
+                    "report.csv"
+                  ]
+                },
+                "data": {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "description": "The bytes, base64 (or a data: URL)"
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 1024,
+                  "description": "Alt text"
+                },
+                "spoiler": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Blur it until clicked"
+                }
+              },
+              "required": [
+                "filename",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "replyTo": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "Reply to this message, in the same channel",
+            "examples": [
+              "1300000000000000001"
+            ]
+          },
+          "mentions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "users",
+                "roles",
+                "everyone"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Which mentions in the text notify: default users and roles; add everyone to let @everyone and @here notify",
+            "examples": [
+              [
+                "users"
+              ]
+            ]
+          },
+          "pingReply": {
+            "type": "boolean",
+            "default": false,
+            "description": "With replyTo, notify the author of the message replied to"
+          },
+          "silent": {
+            "type": "boolean",
+            "default": false,
+            "description": "Send without push and desktop notifications"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "guild": "Acme",
+            "channel": "deploys",
+            "content": "v2.4.1 is live"
+          },
+          {
+            "channelId": "1100000000000000001",
+            "content": "Thanks, merged.",
+            "replyTo": "1300000000000000001"
+          },
+          {
+            "userId": "1400000000000000001",
+            "content": "Your report is attached.",
+            "files": [
+              {
+                "filename": "report.csv",
+                "data": "aWQsdG90YWwKMSw0Mgo="
+              }
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "channelId": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "description": "A link that opens the message; set when the server is known (a channel named with guild, or a DM)"
+          }
+        },
+        "required": [
+          "id",
+          "channelId",
+          "timestamp"
+        ],
+        "examples": [
+          {
+            "id": "1300000000000000003",
+            "channelId": "1100000000000000002",
+            "timestamp": "2026-12-18T09:20:00.000000+00:00",
+            "url": "https://discord.com/channels/1000000000000000001/1100000000000000002/1300000000000000003"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "editMessage",
+      "title": "Edit a message",
+      "description": "Replace the text or embeds of a message the bot sent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "The message's channel",
+            "examples": [
+              "1100000000000000002"
+            ]
+          },
+          "messageId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "The message, one the bot sent",
+            "examples": [
+              "1300000000000000003"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "The new text, at most 2000 characters; an empty string removes it when embeds remain",
+            "examples": [
+              "Build **green** on main :white_check_mark:"
+            ]
+          },
+          "embeds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A rich embed as Discord takes it: title (256), description (4096), url, color (integer), fields [{name, value, inline}] (25), footer {text}, author {name}, image {url}, thumbnail {url}, timestamp"
+            },
+            "maxItems": 10,
+            "description": "The new embeds; [] removes them",
+            "examples": [
+              [
+                {
+                  "title": "Deploy finished",
+                  "description": "v2.4.1 is live",
+                  "color": 5763719,
+                  "fields": [
+                    {
+                      "name": "Duration",
+                      "value": "4m 12s",
+                      "inline": true
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          "mentions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "users",
+                "roles",
+                "everyone"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Which mentions in the text notify: default users and roles; add everyone to let @everyone and @here notify",
+            "examples": [
+              [
+                "users"
+              ]
+            ]
+          }
+        },
+        "required": [
+          "channelId",
+          "messageId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "channelId": "1100000000000000002",
+            "messageId": "1300000000000000003",
+            "content": "v2.4.2 is live (hotfix)"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "channelId": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "edited": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "channelId",
+          "content"
+        ],
+        "examples": [
+          {
+            "id": "1300000000000000003",
+            "channelId": "1100000000000000002",
+            "content": "v2.4.2 is live (hotfix)",
+            "edited": "2026-12-18T09:25:00.000000+00:00"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "deleteMessage",
+      "title": "Delete a message",
+      "description": "Delete a message: the bot's own, or anyone's where the bot may manage messages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "The message's channel",
+            "examples": [
+              "1100000000000000002"
+            ]
+          },
+          "messageId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "The message to delete",
+            "examples": [
+              "1300000000000000003"
+            ]
+          }
+        },
+        "required": [
+          "channelId",
+          "messageId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "channelId": "1100000000000000002",
+            "messageId": "1300000000000000003"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "string"
+          },
+          "channelId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deleted",
+          "channelId"
+        ],
+        "examples": [
+          {
+            "deleted": "1300000000000000003",
+            "channelId": "1100000000000000002"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "react",
+      "title": "React to a message",
+      "description": "Add the bot's reaction to a message, or remove it, with a Unicode emoji or a server's custom emoji.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "The message's channel",
+            "examples": [
+              "1100000000000000001"
+            ]
+          },
+          "messageId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "The message",
+            "examples": [
+              "1300000000000000001"
+            ]
+          },
+          "emoji": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The emoji itself (👍), or a custom emoji as name:id or <:name:id>",
+            "examples": [
+              "👍",
+              "shipit:1600000000000000001"
+            ]
+          },
+          "remove": {
+            "type": "boolean",
+            "default": false,
+            "description": "Remove the bot's reaction instead"
+          }
+        },
+        "required": [
+          "channelId",
+          "messageId",
+          "emoji"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "channelId": "1100000000000000001",
+            "messageId": "1300000000000000001",
+            "emoji": "✅"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "emoji": {
+            "type": "string"
+          },
+          "reacted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "channelId",
+          "messageId",
+          "emoji",
+          "reacted"
+        ],
+        "examples": [
+          {
+            "channelId": "1100000000000000001",
+            "messageId": "1300000000000000001",
+            "emoji": "✅",
+            "reacted": true
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createThread",
+      "title": "Create a thread or forum post",
+      "description": "Start a thread from a message, a new thread in a channel with an optional first message, or a post in a forum.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "The channel's id (from listServers or a Discord link). Give channelId, or channel with guild",
+            "examples": [
+              "1100000000000000001"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The channel's name, with or without #, looked up in guild (or in every server when the bot is in at most 10)",
+            "examples": [
+              "general"
+            ]
+          },
+          "guild": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The server, by id or name, that channel is in",
+            "examples": [
+              "Acme"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The thread's or post's title",
+            "examples": [
+              "Incident 2026-12-18"
+            ]
+          },
+          "messageId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "Start the thread from this message (public)",
+            "examples": [
+              "1300000000000000001"
+            ]
+          },
+          "private": {
+            "type": "boolean",
+            "default": false,
+            "description": "A private thread (text channels only): only those added or mentioned see it"
+          },
+          "autoArchiveMinutes": {
+            "type": "integer",
+            "enum": [
+              60,
+              1440,
+              4320,
+              10080
+            ],
+            "description": "Archive after this many minutes without activity"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "The first message: required (or embeds or files) for a forum post, posted into the new thread otherwise",
+            "examples": [
+              "Build **green** on main :white_check_mark:"
+            ]
+          },
+          "embeds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A rich embed as Discord takes it: title (256), description (4096), url, color (integer), fields [{name, value, inline}] (25), footer {text}, author {name}, image {url}, thumbnail {url}, timestamp"
+            },
+            "maxItems": 10,
+            "description": "Up to 10 embeds, at most 6000 characters of text in all",
+            "examples": [
+              [
+                {
+                  "title": "Deploy finished",
+                  "description": "v2.4.1 is live",
+                  "color": 5763719,
+                  "fields": [
+                    {
+                      "name": "Duration",
+                      "value": "4m 12s",
+                      "inline": true
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          "files": {
+            "type": "array",
+            "maxItems": 10,
+            "description": "Up to 10 files to attach (25 MiB in all)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "filename": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The file's name, with its extension; an embed can show an image as attachment://<filename>",
+                  "examples": [
+                    "report.csv"
+                  ]
+                },
+                "data": {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "description": "The bytes, base64 (or a data: URL)"
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 1024,
+                  "description": "Alt text"
+                },
+                "spoiler": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Blur it until clicked"
+                }
+              },
+              "required": [
+                "filename",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "mentions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "users",
+                "roles",
+                "everyone"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Which mentions in the text notify: default users and roles; add everyone to let @everyone and @here notify",
+            "examples": [
+              [
+                "users"
+              ]
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "description": "A forum post's tags, by name or id",
+            "examples": [
+              [
+                "bug"
+              ]
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "channelId": "1100000000000000001",
+            "messageId": "1300000000000000001",
+            "name": "Release notes discussion"
+          },
+          {
+            "guild": "Acme",
+            "channel": "ideas",
+            "name": "Dark mode",
+            "content": "Who else wants it?",
+            "tags": [
+              "feature"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "public-thread",
+              "private-thread",
+              "announcement-thread"
+            ]
+          },
+          "parentId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string",
+            "description": "The first message, when one was posted"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type"
+        ],
+        "examples": [
+          {
+            "id": "1700000000000000001",
+            "name": "Dark mode",
+            "type": "public-thread",
+            "parentId": "1100000000000000003",
+            "messageId": "1700000000000000001",
+            "url": "https://discord.com/channels/1000000000000000001/1700000000000000001"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "editChannel",
+      "title": "Edit a channel or thread",
+      "description": "Change a channel's name, topic or slowmode, or archive, lock or reopen a thread.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "The channel's id (from listServers or a Discord link). Give channelId, or channel with guild",
+            "examples": [
+              "1100000000000000001"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The channel's name, with or without #, looked up in guild (or in every server when the bot is in at most 10)",
+            "examples": [
+              "general"
+            ]
+          },
+          "guild": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The server, by id or name, that channel is in",
+            "examples": [
+              "Acme"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The new name"
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "The new topic (1024 characters outside forums)"
+          },
+          "slowmodeSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 21600,
+            "description": "Seconds a member waits between messages; 0 turns slowmode off"
+          },
+          "archived": {
+            "type": "boolean",
+            "description": "Archive (true) or reopen (false) a thread"
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "Lock a thread so only moderators can reopen it"
+          },
+          "autoArchiveMinutes": {
+            "type": "integer",
+            "enum": [
+              60,
+              1440,
+              4320,
+              10080
+            ],
+            "description": "A thread's archive delay"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "channelId": "1700000000000000001",
+            "archived": true
+          },
+          {
+            "guild": "Acme",
+            "channel": "general",
+            "topic": "Release day: see #deploys"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type"
+        ],
+        "examples": [
+          {
+            "id": "1700000000000000001",
+            "name": "Dark mode",
+            "type": "public-thread",
+            "archived": true,
+            "locked": false,
+            "url": "https://discord.com/channels/1000000000000000001/1700000000000000001"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findMembers",
+      "title": "Find members",
+      "description": "Search a server's members whose username or nickname starts with a text, with their roles by name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guild": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The server, by id or name",
+            "examples": [
+              "Acme"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The start of a username or nickname",
+            "examples": [
+              "ada"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 25,
+            "description": "The most members to return"
+          }
+        },
+        "required": [
+          "guild",
+          "query"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "guild": "Acme",
+            "query": "ada"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": "string"
+                },
+                "globalName": {
+                  "type": "string"
+                },
+                "nick": {
+                  "type": "string"
+                },
+                "bot": {
+                  "type": "boolean"
+                },
+                "joinedAt": {
+                  "type": "string"
+                },
+                "roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "username",
+                "bot",
+                "roles"
+              ]
+            }
+          }
+        },
+        "required": [
+          "guildId",
+          "members"
+        ],
+        "examples": [
+          {
+            "guildId": "1000000000000000001",
+            "members": [
+              {
+                "id": "1400000000000000001",
+                "username": "ada",
+                "globalName": "Ada",
+                "nick": "Ada L.",
+                "bot": false,
+                "joinedAt": "2025-03-01T12:00:00.000000+00:00",
+                "roles": [
+                  {
+                    "id": "1200000000000000002",
+                    "name": "Engineering"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageRoles",
+      "title": "Add or remove a role",
+      "description": "Give a member a role or take it away, the role named by id or name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guild": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The server, by id or name",
+            "examples": [
+              "Acme"
+            ]
+          },
+          "userId": {
+            "type": "string",
+            "pattern": "^[0-9]{1,20}$",
+            "description": "The member (findMembers gives ids)",
+            "examples": [
+              "1400000000000000001"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The role, by id or name",
+            "examples": [
+              "Engineering"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "remove"
+            ],
+            "description": "Give the role (add) or take it away (remove)"
+          }
+        },
+        "required": [
+          "guild",
+          "userId",
+          "role",
+          "action"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "guild": "Acme",
+            "userId": "1400000000000000001",
+            "role": "Engineering",
+            "action": "add"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "role": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "remove"
+            ]
+          }
+        },
+        "required": [
+          "guildId",
+          "userId",
+          "role",
+          "action"
+        ],
+        "examples": [
+          {
+            "guildId": "1000000000000000001",
+            "userId": "1400000000000000001",
+            "role": {
+              "id": "1200000000000000002",
+              "name": "Engineering"
+            },
+            "action": "add"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

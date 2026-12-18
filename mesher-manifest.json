@@ -3,6 +3,7 @@
   "manifestVersion": 1,
   "categories": [
     { "group": "ai", "category": "ai", "index": "connectors/ai/ai/mesher-manifest.json" },
+    { "group": "productivity", "category": "communication", "index": "connectors/productivity/communication/mesher-manifest.json" },
     { "group": "productivity", "category": "documents", "index": "connectors/productivity/documents/mesher-manifest.json" },
     { "group": "ai", "category": "design", "index": "remote-connectors/ai/design/mesher-manifest.json" },
     { "group": "ai", "category": "machine-learning", "index": "remote-connectors/ai/machine-learning/mesher-manifest.json" },
@@ -20,7 +21,6 @@
     { "group": "productivity", "category": "automation", "index": "remote-connectors/productivity/automation/mesher-manifest.json" },
     { "group": "productivity", "category": "calendar", "index": "remote-connectors/productivity/calendar/mesher-manifest.json" },
     { "group": "productivity", "category": "cloud-storage", "index": "remote-connectors/productivity/cloud-storage/mesher-manifest.json" },
-    { "group": "productivity", "category": "communication", "index": "remote-connectors/productivity/communication/mesher-manifest.json" },
     { "group": "productivity", "category": "customer-support", "index": "remote-connectors/productivity/customer-support/mesher-manifest.json" },
     { "group": "productivity", "category": "email", "index": "remote-connectors/productivity/email/mesher-manifest.json" },
     { "group": "productivity", "category": "hr", "index": "remote-connectors/productivity/hr/mesher-manifest.json" },
