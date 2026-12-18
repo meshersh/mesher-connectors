@@ -501,10 +501,12 @@ crates/kit/                           what every connector shares: transport and
 crates/vertex/                        what the Vertex AI connectors share
 scripts/                              ci.sh (every CI job), check-coverage.mjs, affected.mjs, release-plan.mjs,
                                       release-assets.sh, build-catalog.mjs, catalog-rules.mjs,
-                                      icon-rules.mjs, build-hooks-catalog.mjs, hook-rules.mjs
+                                      icon-rules.mjs, build-hooks-catalog.mjs, hook-rules.mjs,
+                                      build-workflows-catalog.mjs, workflow-rules.mjs
 test/                                 the repository rules below, and the scripts' tests
 catalog.json                          the public connector catalog (generated, see Catalog)
 hooks-catalog.json                    the public hooks catalog (generated, see Hooks catalog)
+workflows-catalog.json                the public workflows catalog (generated, see Workflows catalog)
 catalog-excluded.json                 the repositories the catalog left out, and why
 ```
 
@@ -687,6 +689,84 @@ carries its `release`, and its `icon` as a raw URL at the tag. Two
 repositories listing a hook of one name are both listed, each with
 `nameConflicts`; a host installs one of them, and refuses the other while it
 is installed.
+
+### Workflows catalog
+
+[workflows-catalog.json](workflows-catalog.json) lists ready-made workflows
+that mesher can import (the components and packages of
+meshersh/mesher-workflows, for example). It covers every public repository with
+the `mesher-workflow` topic and a `mesher-workflows.json` at its root. It is
+built by
+[`scripts/build-workflows-catalog.mjs`](scripts/build-workflows-catalog.mjs)
+in the same Update catalog run, after the other two catalogs, because each
+workflow is checked against them (`npm run build:workflows-catalog` locally;
+it reads `catalog.json` and `hooks-catalog.json` from disk). There is one row
+per workflow:
+
+- the repository: `repo`, `html_url`, `license`, `stars`;
+- what the package says: `name`, `title`, `summary`, `group`, `category`,
+  `connectors`, `triggers`, `schedules` and `examples`;
+- the release: `version`, `tag`, `release` (asset and checksum);
+- raw URLs at the tag: `icon`, `readme`;
+- the package and manifest paths: `file`, `manifest`;
+- `settings`, whether the workflow declares settings;
+- the ranking: `rank`, `score`, `warnings`, and `nameConflicts` when another
+  repository has a workflow of the same name.
+
+Each connector carries the `kind` the connector catalog gives it
+(`component` or `remote`). `excluded` lists each repository or workflow that
+is not listed, with the reason. A workflow is listed when:
+
+- its repository is licensed MIT or Apache-2.0, and its root
+  `mesher-workflows.json` is
+  `{ "manifestVersion": 1, "workflows": [{ "package": "workflows/<name>/workflow.json" }] }`,
+  in path order, with up to 1000 packages;
+- its newest `<name>-v<semver>` tag that is not a pre-release has a release
+  carrying `<name>.wasm` and `<name>.wasm.sha256`;
+- at that tag, its `workflow.json` follows the package rules
+  ([`scripts/workflow-rules.mjs`](scripts/workflow-rules.mjs), until
+  mesher-sdks publishes the schema and validator):
+  - `manifestVersion` 1, a `name` like a connector's, and `manifest`,
+    `readme` (`.md`) and `icon` (`.svg`/`.png`) paths relative to the
+    package, with no `..`;
+  - a `title` of up to 80 characters, a `summary` of up to 512 bytes, and a
+    `group` and `category` from the table;
+  - up to 32 `connectors`, each `{ name, repo, why, optional? }` or a
+    choice `{ choice, setting, why, options }` of 2 to 8 `{ name, repo }`;
+  - up to 8 `triggers` `{ hook, repo, events (1 to 8), optional? }`;
+  - up to 8 `schedules` `{ title, schedule, timeZone?, input?, optional? }`,
+    where the schedule is mesher's cron and the time zone an IANA name;
+  - an optional `settingsExample`, and up to 8 `examples` `{ title, input }`;
+- the manifest it links passes the connector rules above, has the package's
+  name and the tag's version, and has a `workflow` block that passes
+  mesher-manifest's checks (steps, start, `uses`). Its optional `settings`
+  is the JSON Schema of an object, at most 32 KiB, with no secrets: no
+  `writeOnly`, no `format: "password"`, and no property named like a token,
+  secret or password;
+- each connector in `workflow.uses` is listed in the package (directly or as
+  an option), or is built in (`cron`, `workflows`, `time`, `math`, `hash`,
+  `strings`, `slices`, `manage`);
+- each choice's `setting` is declared in the settings schema;
+  `settingsExample` holds to that schema and picks an option of each choice;
+  and each schedule's `input`, and each example's input file (at most
+  64 KiB), holds to the workflow's `input` schema. Schema keywords the
+  builder does not check (a remote `$ref`, for example) are listed as
+  warnings, and are not treated as failures;
+- the readme is at most 64 KiB, and the icon is a safe SVG or PNG (the rules
+  above);
+- each `connectors[].repo`/`name` is listed in `catalog.json` as a
+  component or a remote server of that repository, from any repository: the
+  `agentrq` server comes from agentrq/agentrq. Each `triggers[].hook` and its
+  `events` are listed in `hooks-catalog.json` under that repository. A
+  required connector or trigger that is missing keeps the workflow out. An
+  optional one, or an option of a choice, is left off the row with a warning,
+  and the workflow stays listed. A choice with no option left keeps it out.
+
+The row is read at the release tag, like a hook's. A read that fails (a
+timeout, a 5xx, a rate limit) leaves nothing out: the workflow, or the whole
+repository, stays as the last catalog had it, with a warning. If
+`catalog.json` or `hooks-catalog.json` can't be read, the build fails, and
+`workflows-catalog.json` stays as it was.
 
 ## License
 

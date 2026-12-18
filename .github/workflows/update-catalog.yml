@@ -6,7 +6,9 @@ name: Update catalog
 
 # Rebuilds catalog.json, the public connector catalog mesher reads for public
 # discovery (MESHER_PUBLIC_CATALOG_URL overrides where it reads it from), and
-# its companion catalog-excluded.json.
+# its companion catalog-excluded.json; then hooks-catalog.json, and
+# workflows-catalog.json, whose workflows are resolved against the two
+# catalogs built just before it.
 #
 # Runs on a schedule rather than on demand because mesher reads the committed
 # file, not GitHub's search API: one machine spends the rate limit once a day
@@ -32,6 +34,8 @@ on:
       - "scripts/icon-rules.mjs"
       - "scripts/hook-rules.mjs"
       - "scripts/build-hooks-catalog.mjs"
+      - "scripts/build-workflows-catalog.mjs"
+      - "scripts/workflow-rules.mjs"
       - ".github/workflows/update-catalog.yml"
 
 # A scheduled run and a manual one can collide. The newer one has strictly
@@ -56,7 +60,7 @@ jobs:
           node-version: "22"
 
       - name: Test the builder before trusting its output
-        run: node --test test/build-catalog.test.mjs test/catalog-rules.test.mjs test/icon-rules.test.mjs test/hook-rules.test.mjs test/build-hooks-catalog.test.mjs
+        run: node --test test/build-catalog.test.mjs test/catalog-rules.test.mjs test/icon-rules.test.mjs test/hook-rules.test.mjs test/build-hooks-catalog.test.mjs test/workflow-rules.test.mjs test/build-workflows-catalog.test.mjs
 
       - name: Build the catalog
         id: build
@@ -75,8 +79,19 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/build-hooks-catalog.mjs
 
+      # After both: a workflow is listed only when its connectors and hooks
+      # are in the catalogs on disk now. Like the hooks catalog, one that
+      # cannot be built today holds back neither of the others, and
+      # workflows-catalog.json stays as it was.
+      - name: Build the workflows catalog
+        id: workflows
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/build-workflows-catalog.mjs
+
       - name: Commit the catalog
-        if: steps.build.outputs.changed == 'true' || steps.hooks.outputs.changed == 'true'
+        if: steps.build.outputs.changed == 'true' || steps.hooks.outputs.changed == 'true' || steps.workflows.outputs.changed == 'true'
         env:
           # gh reads GH_TOKEN, not GITHUB_TOKEN.
           GH_TOKEN: ${{ github.token }}
@@ -97,11 +112,11 @@ jobs:
           done
           branch="catalog/update-$RUN_ID"
           git checkout -b "$branch"
-          git add catalog.json catalog-excluded.json hooks-catalog.json
-          git commit -m 'Update the connector and hooks catalogs'
+          git add catalog.json catalog-excluded.json hooks-catalog.json workflows-catalog.json
+          git commit -m 'Update the connector, hooks and workflows catalogs'
           git push -u origin "$branch"
-          gh pr create --title 'Update the connector and hooks catalogs' \
-            --body 'Daily rebuild of catalog.json and hooks-catalog.json by the Update catalog workflow.' \
+          gh pr create --title 'Update the connector, hooks and workflows catalogs' \
+            --body 'Daily rebuild of catalog.json, hooks-catalog.json and workflows-catalog.json by the Update catalog workflow.' \
             --head "$branch" --base main
           gh pr merge "$branch" --merge --delete-branch
 
@@ -111,6 +126,8 @@ jobs:
           CHANGED: ${{ steps.build.outputs.changed }}
           HOOKS_OUTCOME: ${{ steps.hooks.outcome }}
           HOOKS_CHANGED: ${{ steps.hooks.outputs.changed }}
+          WORKFLOWS_OUTCOME: ${{ steps.workflows.outcome }}
+          WORKFLOWS_CHANGED: ${{ steps.workflows.outputs.changed }}
         run: |
           if [ "$CHANGED" = true ]; then
             echo "### Connector catalog updated" >> "$GITHUB_STEP_SUMMARY"
@@ -127,4 +144,14 @@ jobs:
               echo "### No change to the hooks catalog" >> "$GITHUB_STEP_SUMMARY"
             fi
             jq -r '"\(.counts.hooks) hooks in \(.counts.listed) repositories, \(.counts.warned) with warnings, \(.counts.excluded) excluded"' hooks-catalog.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$WORKFLOWS_OUTCOME" != success ]; then
+            echo "### The workflows catalog could not be built: it is unchanged (see the step's log)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            if [ "$WORKFLOWS_CHANGED" = true ]; then
+              echo "### Workflows catalog updated" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "### No change to the workflows catalog" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            jq -r '"\(.counts.listed) workflows in \(.counts.repositories) repositories, \(.counts.warned) with warnings, \(.counts.excluded) excluded"' workflows-catalog.json >> "$GITHUB_STEP_SUMMARY"
           fi
