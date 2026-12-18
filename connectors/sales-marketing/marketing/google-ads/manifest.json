@@ -1,0 +1,1986 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "google-ads",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "title": "Google Ads",
+  "version": "0.1.0",
+  "description": "Google Ads through Google sign-in: the accounts you reach, performance reports and GAQL queries, campaign, budget and keyword changes, keyword ideas, new search campaigns and any other mutate.",
+  "websiteUrl": "https://ads.google.com",
+  "instructions": "Google Ads through Google sign-in, on the REST API (v26). Setup: in a Google Cloud project, enable the Google Ads API and create a Web application OAuth client, add mesher's redirect URI to it and store its client id and secret; each user then signs in with a Google account that has access to the Ads accounts, granting the adwords scope. No developer token is needed (Google retired them in September 2026): API access belongs to the Cloud project, at the level shown on the Google Ads API Overview page (console.cloud.google.com/google/ads-apis/overview): Test (test accounts only, the default), Explorer (production accounts, 2,880 operations a day, no keyword ideas), Basic or Standard. Optional inputs: customer_id, the account calls use when they name none, and login_customer_id, a manager account to sign in through. Start with listAccounts (ids, currencies, managers; pass an account's loginCustomerId when it has one). performanceReport gives the common report by account, campaign, ad group, ad, keyword or search term without GAQL; query runs any GAQL. updateCampaign pauses, enables, removes, renames or rebudgets a campaign; manageKeywords adds, pauses, rebids or removes keywords and adds negatives; createSearchCampaign builds a paused search campaign with budget, ad group, keywords and a responsive search ad in one atomic change; mutate sends any other change. keywordIdeas finds keywords with search volumes and bids. Amounts in and out are currency units (the account's currency), not micros, except in query and mutate, which speak the API's micros. Changes take validateOnly to check first. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://google-ads/google-ads/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export google-ads); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R29vZ2xlIEFkczwvdGl0bGU+PHBhdGggZmlsbD0iIzQyODVGNCIgZD0iTTMuOTk5OCAyMi45MjkxQzEuNzkwOCAyMi45MjkxIDAgMjEuMTM4MyAwIDE4LjkyOTNzMS43OTA4LTMuOTk5OCAzLjk5OTgtMy45OTk4IDMuOTk5OCAxLjc5MDggMy45OTk4IDMuOTk5OC0xLjc5MDggMy45OTk4LTMuOTk5OCAzLjk5OTh6bTE5LjQ2NDMtNi4wMDA0TDE1LjQ2MzIgMy4wNzJDMTQuMzU4NiAxLjE1ODcgMTEuOTEyMS41MDI4IDkuOTk4OCAxLjYwNzRTNy40Mjk1IDUuMTU4NSA4LjUzNDEgNy4wNzE4bDguMDAwOSAxMy44NTY3YzEuMTA0NiAxLjkxMzMgMy41NTExIDIuNTY3OSA1LjQ2NDQgMS40NjQ2IDEuOTEzNC0xLjEwNDYgMi41NjgtMy41NTExIDEuNDY0Ny01LjQ2NDR6TTcuNTEzNyA0Ljg0MzhMMS41NjQ1IDE1LjE0ODRBNC41IDQuNSAwIDAgMSA0IDE0LjQyOTdjMi41NTk3LS4wMDc1IDQuNjI0OCAyLjE1ODUgNC40OTQxIDQuNzE0OGwzLjIxNjgtNS41NzIzLTMuNjA5NC02LjI1Yy0uNDQ5OS0uNzc5My0uNjMyMi0xLjYzOTQtLjU4NzgtMi40Nzg0eiIvPjwvc3ZnPg==",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "oauth2",
+        "grants": [
+          "authorization_code"
+        ],
+        "authorizationUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+        "tokenUrl": "https://oauth2.googleapis.com/token",
+        "scopes": [
+          {
+            "name": "https://www.googleapis.com/auth/adwords",
+            "description": "See, edit, create and delete your Google Ads accounts and data (the API's only scope)"
+          }
+        ],
+        "pkce": true,
+        "clientSecretRequired": true,
+        "extraAuthParams": {
+          "access_type": "offline",
+          "prompt": "consent"
+        }
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "customer_id",
+      "title": "Default account",
+      "description": "The customer id calls use when they name none, such as 123-456-7890 (listAccounts lists them)",
+      "type": "string"
+    },
+    {
+      "name": "login_customer_id",
+      "title": "Manager account",
+      "description": "A manager account to sign in through (login-customer-id) when calls name none; leave empty for accounts you reach directly",
+      "type": "string"
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the API is; it must be allowed below",
+      "type": "string",
+      "default": "https://googleads.googleapis.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://googleads.googleapis.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 300000,
+    "cli": {
+      "timeoutMs": 300000
+    }
+  },
+  "tools": [
+    {
+      "name": "listAccounts",
+      "title": "List accounts",
+      "description": "The Google Ads accounts you can reach, directly or through a manager account, with name, currency, time zone, manager and test flags and status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "depth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10,
+            "default": 1,
+            "description": "How many levels below a manager account to list; 0 lists only the accounts you reach directly"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "depth": 0
+          },
+          {
+            "depth": 3
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "customerId": {
+                  "type": "string",
+                  "description": "Digits only: pass it as customerId"
+                },
+                "descriptiveName": {
+                  "type": "string"
+                },
+                "currencyCode": {
+                  "type": "string",
+                  "description": "ISO 4217, the currency of every amount in the account"
+                },
+                "timeZone": {
+                  "type": "string"
+                },
+                "manager": {
+                  "type": "boolean",
+                  "description": "A manager account: it holds no campaigns, its clients do"
+                },
+                "testAccount": {
+                  "type": "boolean"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ENABLED",
+                    "CANCELED",
+                    "SUSPENDED",
+                    "CLOSED",
+                    "UNKNOWN"
+                  ]
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "level": {
+                  "type": "integer",
+                  "description": "0: reached directly; 1 and more: that far below the manager in loginCustomerId"
+                },
+                "loginCustomerId": {
+                  "type": "string",
+                  "description": "For an account reached through a manager: pass it as loginCustomerId"
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Why the account could not be described (a cancelled account, say)"
+                }
+              },
+              "required": [
+                "customerId"
+              ]
+            }
+          }
+        },
+        "required": [
+          "accounts"
+        ],
+        "examples": [
+          {
+            "accounts": [
+              {
+                "customerId": "9876543210",
+                "descriptiveName": "Acme Agency MCC",
+                "currencyCode": "USD",
+                "timeZone": "America/New_York",
+                "manager": true,
+                "testAccount": false,
+                "status": "ENABLED",
+                "hidden": false,
+                "level": 0
+              },
+              {
+                "customerId": "1234567890",
+                "descriptiveName": "Acme Shoes",
+                "currencyCode": "EUR",
+                "timeZone": "Europe/Berlin",
+                "manager": false,
+                "testAccount": false,
+                "status": "ENABLED",
+                "hidden": false,
+                "level": 1,
+                "loginCustomerId": "9876543210"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "query",
+      "title": "Run a GAQL query",
+      "description": "Run any Google Ads Query Language (GAQL) query for one account and get its rows as the API returns them, following pages up to maxRows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The GAQL query: SELECT fields FROM resource [WHERE ...] [ORDER BY ...] [LIMIT n]; money fields are micros (1,000,000 = one unit of the account's currency)",
+            "examples": [
+              "SELECT campaign.id, campaign.name, campaign.status, metrics.clicks, metrics.cost_micros FROM campaign WHERE segments.date DURING LAST_7_DAYS ORDER BY metrics.cost_micros DESC LIMIT 20",
+              "SELECT ad_group.id, ad_group.name, ad_group.cpc_bid_micros FROM ad_group WHERE campaign.id = 111222333 AND ad_group.status = 'ENABLED'"
+            ]
+          },
+          "customerId": {
+            "type": "string",
+            "description": "The account: its customer id, with or without dashes; default: the customer_id input (listAccounts lists them)",
+            "examples": [
+              "123-456-7890"
+            ]
+          },
+          "loginCustomerId": {
+            "type": "string",
+            "description": "The manager account to sign in through (login-customer-id), when the account is reached through one; default: the login_customer_id input (listAccounts gives it as loginCustomerId)",
+            "examples": [
+              "987-654-3210"
+            ]
+          },
+          "maxRows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50000,
+            "default": 1000,
+            "description": "The most rows to return (pages of 10,000 are followed); prefer LIMIT in the query"
+          },
+          "returnTotalResultsCount": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also return how many rows match, ignoring LIMIT"
+          },
+          "returnSummaryRow": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also return the metrics totalled over every row"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "query": "SELECT campaign.id, campaign.name, metrics.clicks, metrics.cost_micros FROM campaign WHERE segments.date DURING LAST_7_DAYS ORDER BY metrics.cost_micros DESC LIMIT 10",
+            "customerId": "123-456-7890"
+          },
+          {
+            "query": "SELECT ad_group_ad.ad.id, ad_group_ad.policy_summary.approval_status FROM ad_group_ad WHERE ad_group_ad.status = 'ENABLED'",
+            "maxRows": 200,
+            "returnTotalResultsCount": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The rows as the API returns them: one object per resource, fields in camelCase (campaign.cost_micros is metrics.costMicros), int64 values as strings, fields at their default value left out"
+          },
+          "rowCount": {
+            "type": "integer"
+          },
+          "fieldMask": {
+            "type": "string",
+            "description": "The fields selected, comma-separated, in camelCase"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More rows matched than maxRows"
+          },
+          "totalResultsCount": {
+            "type": "integer"
+          },
+          "summaryRow": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "customerId",
+          "rows",
+          "rowCount",
+          "truncated"
+        ],
+        "examples": [
+          {
+            "customerId": "1234567890",
+            "rows": [
+              {
+                "campaign": {
+                  "resourceName": "customers/1234567890/campaigns/111222333",
+                  "id": "111222333",
+                  "name": "Shoes - Search"
+                },
+                "metrics": {
+                  "clicks": "412",
+                  "costMicros": "251340000"
+                }
+              },
+              {
+                "campaign": {
+                  "resourceName": "customers/1234567890/campaigns/444555666",
+                  "id": "444555666",
+                  "name": "Brand"
+                },
+                "metrics": {
+                  "clicks": "98",
+                  "costMicros": "31200000"
+                }
+              }
+            ],
+            "rowCount": 2,
+            "fieldMask": "campaign.id,campaign.name,metrics.clicks,metrics.costMicros",
+            "truncated": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "performanceReport",
+      "title": "Performance report",
+      "description": "Impressions, clicks, CTR, average CPC, cost, conversions, conversion value and cost per conversion by account, campaign, ad group, ad, keyword or search term, with money in currency units.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "description": "The account: its customer id, with or without dashes; default: the customer_id input (listAccounts lists them)",
+            "examples": [
+              "123-456-7890"
+            ]
+          },
+          "loginCustomerId": {
+            "type": "string",
+            "description": "The manager account to sign in through (login-customer-id), when the account is reached through one; default: the login_customer_id input (listAccounts gives it as loginCustomerId)",
+            "examples": [
+              "987-654-3210"
+            ]
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "account",
+              "campaign",
+              "ad_group",
+              "ad",
+              "keyword",
+              "search_term"
+            ],
+            "default": "campaign",
+            "description": "One row per what"
+          },
+          "dateRange": {
+            "type": "string",
+            "enum": [
+              "TODAY",
+              "YESTERDAY",
+              "LAST_7_DAYS",
+              "LAST_14_DAYS",
+              "LAST_30_DAYS",
+              "LAST_BUSINESS_WEEK",
+              "LAST_WEEK_MON_SUN",
+              "LAST_WEEK_SUN_SAT",
+              "THIS_WEEK_MON_TODAY",
+              "THIS_WEEK_SUN_TODAY",
+              "THIS_MONTH",
+              "LAST_MONTH"
+            ],
+            "description": "A named range in the account's time zone; default LAST_30_DAYS. Or give startDate and endDate"
+          },
+          "startDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "First day, YYYY-MM-DD (with endDate)",
+            "examples": [
+              "2026-11-01"
+            ]
+          },
+          "endDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "Last day, YYYY-MM-DD, included",
+            "examples": [
+              "2026-11-01"
+            ]
+          },
+          "campaignIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "description": "Only these campaigns (campaign level and below)",
+            "examples": [
+              [
+                "111222333"
+              ]
+            ]
+          },
+          "adGroupIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "description": "Only these ad groups (ad_group level and below)"
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ENABLED",
+                "PAUSED",
+                "REMOVED"
+              ]
+            },
+            "description": "Only rows whose campaign, ad group, ad or keyword (by level) has one of these statuses",
+            "examples": [
+              [
+                "ENABLED"
+              ]
+            ]
+          },
+          "segmentByDate": {
+            "type": "boolean",
+            "default": false,
+            "description": "One row per day as well (adds date)"
+          },
+          "orderBy": {
+            "type": "string",
+            "enum": [
+              "cost",
+              "clicks",
+              "impressions",
+              "conversions",
+              "conversionsValue"
+            ],
+            "default": "cost",
+            "description": "Highest first (after the date, by day)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 100,
+            "description": "The most rows"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "level": "campaign",
+            "dateRange": "LAST_30_DAYS"
+          },
+          {
+            "level": "keyword",
+            "startDate": "2026-11-01",
+            "endDate": "2026-11-30",
+            "campaignIds": [
+              "111222333"
+            ],
+            "status": [
+              "ENABLED"
+            ],
+            "orderBy": "conversions",
+            "limit": 50
+          },
+          {
+            "level": "account",
+            "dateRange": "LAST_14_DAYS",
+            "segmentByDate": true
+          },
+          {
+            "level": "search_term",
+            "dateRange": "LAST_7_DAYS",
+            "orderBy": "clicks"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "currencyCode": {
+            "type": "string",
+            "description": "The currency of every amount (absent when no row matched)"
+          },
+          "level": {
+            "type": "string"
+          },
+          "dateRange": {
+            "type": "string",
+            "description": "The preset, or \"<start> to <end>\""
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "date (with segmentByDate); the level's fields: customerId, customerName (account); campaignId, campaignName, campaignStatus, channelType (campaign); adGroupId, adGroupName, adGroupStatus (ad_group); adId, adType, adStatus, finalUrls (ad); criterionId, keyword, matchType, keywordStatus (keyword); searchTerm, searchTermStatus (search_term), with campaign and ad group ids and names below campaign level; then the metrics. A field the API leaves out (at its default) is absent",
+              "properties": {
+                "date": {
+                  "type": "string"
+                },
+                "customerId": {
+                  "type": "string"
+                },
+                "customerName": {
+                  "type": "string"
+                },
+                "campaignId": {
+                  "type": "string"
+                },
+                "campaignName": {
+                  "type": "string"
+                },
+                "campaignStatus": {
+                  "type": "string"
+                },
+                "channelType": {
+                  "type": "string"
+                },
+                "adGroupId": {
+                  "type": "string"
+                },
+                "adGroupName": {
+                  "type": "string"
+                },
+                "adGroupStatus": {
+                  "type": "string"
+                },
+                "adId": {
+                  "type": "string"
+                },
+                "adType": {
+                  "type": "string"
+                },
+                "adStatus": {
+                  "type": "string"
+                },
+                "finalUrls": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "criterionId": {
+                  "type": "string"
+                },
+                "keyword": {
+                  "type": "string"
+                },
+                "matchType": {
+                  "type": "string"
+                },
+                "keywordStatus": {
+                  "type": "string"
+                },
+                "searchTerm": {
+                  "type": "string"
+                },
+                "searchTermStatus": {
+                  "type": "string"
+                },
+                "impressions": {
+                  "type": "integer"
+                },
+                "clicks": {
+                  "type": "integer"
+                },
+                "ctr": {
+                  "type": "number",
+                  "description": "Clicks / impressions, 0 to 1"
+                },
+                "averageCpc": {
+                  "type": "number",
+                  "description": "In currency units"
+                },
+                "cost": {
+                  "type": "number",
+                  "description": "In currency units"
+                },
+                "conversions": {
+                  "type": "number"
+                },
+                "conversionsValue": {
+                  "type": "number"
+                },
+                "costPerConversion": {
+                  "type": "number",
+                  "description": "In currency units"
+                }
+              }
+            }
+          },
+          "rowCount": {
+            "type": "integer"
+          },
+          "totalRows": {
+            "type": "integer",
+            "description": "How many rows matched, ignoring limit"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More rows matched than limit"
+          },
+          "totals": {
+            "type": "object",
+            "properties": {
+              "impressions": {
+                "type": "integer"
+              },
+              "clicks": {
+                "type": "integer"
+              },
+              "ctr": {
+                "type": "number",
+                "description": "Clicks / impressions, 0 to 1"
+              },
+              "averageCpc": {
+                "type": "number",
+                "description": "In currency units"
+              },
+              "cost": {
+                "type": "number",
+                "description": "In currency units"
+              },
+              "conversions": {
+                "type": "number"
+              },
+              "conversionsValue": {
+                "type": "number"
+              },
+              "costPerConversion": {
+                "type": "number",
+                "description": "In currency units"
+              }
+            },
+            "description": "The metrics over every matching row"
+          },
+          "query": {
+            "type": "string",
+            "description": "The GAQL the report ran: adapt it for query"
+          }
+        },
+        "required": [
+          "customerId",
+          "level",
+          "dateRange",
+          "rows",
+          "rowCount",
+          "truncated",
+          "query"
+        ],
+        "examples": [
+          {
+            "customerId": "1234567890",
+            "currencyCode": "EUR",
+            "level": "campaign",
+            "dateRange": "LAST_30_DAYS",
+            "rows": [
+              {
+                "campaignId": "111222333",
+                "campaignName": "Shoes - Search",
+                "campaignStatus": "ENABLED",
+                "channelType": "SEARCH",
+                "impressions": 18342,
+                "clicks": 412,
+                "ctr": 0.02246,
+                "averageCpc": 0.61,
+                "cost": 251.34,
+                "conversions": 23.0,
+                "conversionsValue": 1840.5,
+                "costPerConversion": 10.927826
+              }
+            ],
+            "rowCount": 1,
+            "totalRows": 1,
+            "truncated": false,
+            "totals": {
+              "impressions": 18342,
+              "clicks": 412,
+              "ctr": 0.02246,
+              "averageCpc": 0.61,
+              "cost": 251.34,
+              "conversions": 23.0,
+              "conversionsValue": 1840.5,
+              "costPerConversion": 10.927826
+            },
+            "query": "SELECT campaign.id, campaign.name, campaign.status, campaign.advertising_channel_type, customer.currency_code, metrics.impressions, metrics.clicks, metrics.ctr, metrics.average_cpc, metrics.cost_micros, metrics.conversions, metrics.conversions_value, metrics.cost_per_conversion FROM campaign WHERE segments.date DURING LAST_30_DAYS ORDER BY metrics.cost_micros DESC LIMIT 100"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "updateCampaign",
+      "title": "Update a campaign",
+      "description": "Pause, enable or remove a campaign, rename it or change its daily budget (in currency units), in one atomic change; says what it was before and after.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "description": "The account: its customer id, with or without dashes; default: the customer_id input (listAccounts lists them)",
+            "examples": [
+              "123-456-7890"
+            ]
+          },
+          "loginCustomerId": {
+            "type": "string",
+            "description": "The manager account to sign in through (login-customer-id), when the account is reached through one; default: the login_customer_id input (listAccounts gives it as loginCustomerId)",
+            "examples": [
+              "987-654-3210"
+            ]
+          },
+          "campaignId": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "The campaign",
+            "examples": [
+              "111222333"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ENABLED",
+              "PAUSED",
+              "REMOVED"
+            ],
+            "description": "ENABLED serves ads and spends; PAUSED stops; REMOVED deletes for good (cannot be undone, and takes no other change)"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A new name, unique in the account"
+          },
+          "dailyBudget": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "The new average daily budget in the account's currency (not micros)",
+            "examples": [
+              50
+            ]
+          },
+          "changeSharedBudget": {
+            "type": "boolean",
+            "default": false,
+            "description": "Allow changing a budget other campaigns share (it changes for all of them)"
+          },
+          "validateOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "Check the change with the API without making it"
+          }
+        },
+        "required": [
+          "campaignId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "campaignId": "111222333",
+            "status": "PAUSED"
+          },
+          {
+            "customerId": "123-456-7890",
+            "campaignId": "111222333",
+            "dailyBudget": 75,
+            "name": "Shoes - Search (EU)",
+            "validateOnly": true
+          },
+          {
+            "campaignId": "444555666",
+            "status": "REMOVED"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "campaignId": {
+            "type": "string"
+          },
+          "resourceName": {
+            "type": "string"
+          },
+          "validateOnly": {
+            "type": "boolean",
+            "description": "True: nothing changed, the change is valid"
+          },
+          "currencyCode": {
+            "type": "string"
+          },
+          "budgetResourceName": {
+            "type": "string"
+          },
+          "before": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "dailyBudget": {
+                "type": "number",
+                "description": "In currency units"
+              }
+            }
+          },
+          "after": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "dailyBudget": {
+                "type": "number",
+                "description": "In currency units"
+              }
+            }
+          }
+        },
+        "required": [
+          "customerId",
+          "campaignId",
+          "resourceName",
+          "validateOnly",
+          "before",
+          "after"
+        ],
+        "examples": [
+          {
+            "customerId": "1234567890",
+            "campaignId": "111222333",
+            "resourceName": "customers/1234567890/campaigns/111222333",
+            "validateOnly": false,
+            "currencyCode": "EUR",
+            "budgetResourceName": "customers/1234567890/campaignBudgets/777888999",
+            "before": {
+              "name": "Shoes - Search",
+              "status": "ENABLED",
+              "dailyBudget": 50.0
+            },
+            "after": {
+              "name": "Shoes - Search",
+              "status": "PAUSED",
+              "dailyBudget": 50.0
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageKeywords",
+      "title": "Manage keywords",
+      "description": "Add keywords to ad groups, pause, enable, rebid or remove existing ones, and add negative keywords to campaigns or ad groups, in one change.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "description": "The account: its customer id, with or without dashes; default: the customer_id input (listAccounts lists them)",
+            "examples": [
+              "123-456-7890"
+            ]
+          },
+          "loginCustomerId": {
+            "type": "string",
+            "description": "The manager account to sign in through (login-customer-id), when the account is reached through one; default: the login_customer_id input (listAccounts gives it as loginCustomerId)",
+            "examples": [
+              "987-654-3210"
+            ]
+          },
+          "adGroupId": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "The ad group of every add, update and remove that names none",
+            "examples": [
+              "555666777"
+            ]
+          },
+          "campaignId": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "The campaign of every negative keyword that names neither campaign nor ad group",
+            "examples": [
+              "111222333"
+            ]
+          },
+          "add": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "At most 80 characters and 10 words"
+                },
+                "matchType": {
+                  "type": "string",
+                  "enum": [
+                    "EXACT",
+                    "PHRASE",
+                    "BROAD"
+                  ],
+                  "description": "Match type"
+                },
+                "adGroupId": {
+                  "type": "string",
+                  "pattern": "^[0-9]+$"
+                },
+                "cpcBid": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Max CPC in currency units (manual CPC bidding); default: the ad group's"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ENABLED",
+                    "PAUSED"
+                  ],
+                  "default": "ENABLED"
+                }
+              },
+              "required": [
+                "text",
+                "matchType"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Keywords to add"
+          },
+          "update": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "criterionId": {
+                  "type": "string",
+                  "pattern": "^[0-9]+$",
+                  "description": "The keyword's id (performanceReport level keyword gives it)"
+                },
+                "adGroupId": {
+                  "type": "string",
+                  "pattern": "^[0-9]+$"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ENABLED",
+                    "PAUSED"
+                  ]
+                },
+                "cpcBid": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "New max CPC in currency units"
+                }
+              },
+              "required": [
+                "criterionId"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Keywords to pause, enable or rebid"
+          },
+          "remove": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "criterionId": {
+                  "type": "string",
+                  "pattern": "^[0-9]+$"
+                },
+                "adGroupId": {
+                  "type": "string",
+                  "pattern": "^[0-9]+$"
+                }
+              },
+              "required": [
+                "criterionId"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Keywords to remove for good"
+          },
+          "addNegatives": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "matchType": {
+                  "type": "string",
+                  "enum": [
+                    "EXACT",
+                    "PHRASE",
+                    "BROAD"
+                  ],
+                  "description": "Match type"
+                },
+                "campaignId": {
+                  "type": "string",
+                  "pattern": "^[0-9]+$"
+                },
+                "adGroupId": {
+                  "type": "string",
+                  "pattern": "^[0-9]+$",
+                  "description": "Exclude in this ad group instead of the campaign"
+                }
+              },
+              "required": [
+                "text",
+                "matchType"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Search terms to exclude"
+          },
+          "validateOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "Check the change with the API without making it"
+          },
+          "partialFailure": {
+            "type": "boolean",
+            "default": false,
+            "description": "Make the changes that are valid even when others fail (each failure comes back in its result); default: all or nothing"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "adGroupId": "555666777",
+            "add": [
+              {
+                "text": "running shoes",
+                "matchType": "PHRASE"
+              },
+              {
+                "text": "trail running shoes",
+                "matchType": "EXACT",
+                "cpcBid": 0.8
+              }
+            ]
+          },
+          {
+            "adGroupId": "555666777",
+            "update": [
+              {
+                "criterionId": "9988776655",
+                "status": "PAUSED"
+              }
+            ],
+            "remove": [
+              {
+                "criterionId": "9988770000"
+              }
+            ]
+          },
+          {
+            "campaignId": "111222333",
+            "addNegatives": [
+              {
+                "text": "free",
+                "matchType": "BROAD"
+              },
+              {
+                "text": "jobs",
+                "matchType": "PHRASE"
+              }
+            ],
+            "validateOnly": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "validateOnly": {
+            "type": "boolean"
+          },
+          "succeeded": {
+            "type": "integer"
+          },
+          "failed": {
+            "type": "integer"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "add",
+                    "update",
+                    "remove",
+                    "addNegative"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "matchType": {
+                  "type": "string"
+                },
+                "campaignId": {
+                  "type": "string"
+                },
+                "adGroupId": {
+                  "type": "string"
+                },
+                "criterionId": {
+                  "type": "string",
+                  "description": "The keyword's id in its ad group"
+                },
+                "resourceName": {
+                  "type": "string"
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Why this change failed (with partialFailure)"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "description": "One per change, in the order: add, update, remove, addNegatives"
+          }
+        },
+        "required": [
+          "customerId",
+          "validateOnly",
+          "succeeded",
+          "failed",
+          "results"
+        ],
+        "examples": [
+          {
+            "customerId": "1234567890",
+            "validateOnly": false,
+            "succeeded": 1,
+            "failed": 1,
+            "results": [
+              {
+                "action": "add",
+                "text": "running shoes",
+                "matchType": "PHRASE",
+                "adGroupId": "555666777",
+                "criterionId": "9988771111",
+                "resourceName": "customers/1234567890/adGroupCriteria/555666777~9988771111"
+              },
+              {
+                "action": "addNegative",
+                "text": "free",
+                "matchType": "BROAD",
+                "campaignId": "111222333",
+                "error": "Too low. (rangeError.TOO_LOW at mutate_operations[1].campaign_criterion_operation.create)"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "keywordIdeas",
+      "title": "Keyword ideas",
+      "description": "Keyword Planner ideas from seed keywords, a page URL or a whole site, with average monthly searches, competition and the top-of-page bid range in the account's currency.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "description": "The account: its customer id, with or without dashes; default: the customer_id input (listAccounts lists them)",
+            "examples": [
+              "123-456-7890"
+            ]
+          },
+          "loginCustomerId": {
+            "type": "string",
+            "description": "The manager account to sign in through (login-customer-id), when the account is reached through one; default: the login_customer_id input (listAccounts gives it as loginCustomerId)",
+            "examples": [
+              "987-654-3210"
+            ]
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "description": "Seed keywords (1 to 20)",
+            "examples": [
+              [
+                "running shoes",
+                "trail shoes"
+              ]
+            ]
+          },
+          "url": {
+            "type": "string",
+            "description": "A page to take ideas from (alone or with keywords)",
+            "examples": [
+              "https://www.example.com/shoes/trail"
+            ]
+          },
+          "site": {
+            "type": "string",
+            "description": "A whole site to take ideas from, such as www.example.com (alone)"
+          },
+          "language": {
+            "type": "string",
+            "description": "A language constant id or name, such as 1000 (English) or languageConstants/1001 (German); default: all languages",
+            "examples": [
+              "1000"
+            ]
+          },
+          "geoTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "description": "Location ids or geoTargetConstants/<id>, such as 2840 (United States) or 2276 (Germany); default: everywhere",
+            "examples": [
+              [
+                "2840"
+              ]
+            ]
+          },
+          "network": {
+            "type": "string",
+            "enum": [
+              "GOOGLE_SEARCH",
+              "GOOGLE_SEARCH_AND_PARTNERS"
+            ],
+            "default": "GOOGLE_SEARCH"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 50,
+            "description": "The most ideas"
+          },
+          "includeAdultKeywords": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "keywords": [
+              "running shoes"
+            ],
+            "language": "1000",
+            "geoTargets": [
+              "2840"
+            ],
+            "limit": 20
+          },
+          {
+            "url": "https://www.example.com/shoes/trail",
+            "keywords": [
+              "trail shoes"
+            ],
+            "geoTargets": [
+              "2276"
+            ],
+            "language": "1001"
+          },
+          {
+            "site": "www.example.com",
+            "limit": 100
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "currencyCode": {
+            "type": "string"
+          },
+          "ideas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "avgMonthlySearches": {
+                  "type": "integer",
+                  "description": "Averaged over the last 12 months"
+                },
+                "competition": {
+                  "type": "string",
+                  "enum": [
+                    "LOW",
+                    "MEDIUM",
+                    "HIGH",
+                    "UNKNOWN",
+                    "UNSPECIFIED"
+                  ]
+                },
+                "competitionIndex": {
+                  "type": "integer",
+                  "description": "0 to 100"
+                },
+                "lowTopOfPageBid": {
+                  "type": "number",
+                  "description": "20th percentile, currency units"
+                },
+                "highTopOfPageBid": {
+                  "type": "number",
+                  "description": "80th percentile, currency units"
+                },
+                "averageCpc": {
+                  "type": "number",
+                  "description": "Currency units"
+                }
+              },
+              "required": [
+                "text",
+                "avgMonthlySearches"
+              ]
+            }
+          },
+          "totalSize": {
+            "type": "integer",
+            "description": "How many ideas there are in all"
+          }
+        },
+        "required": [
+          "customerId",
+          "ideas"
+        ],
+        "examples": [
+          {
+            "customerId": "1234567890",
+            "currencyCode": "USD",
+            "ideas": [
+              {
+                "text": "running shoes",
+                "avgMonthlySearches": 246000,
+                "competition": "HIGH",
+                "competitionIndex": 100,
+                "lowTopOfPageBid": 0.93,
+                "highTopOfPageBid": 2.87,
+                "averageCpc": 1.42
+              },
+              {
+                "text": "best running shoes for women",
+                "avgMonthlySearches": 27100,
+                "competition": "HIGH",
+                "competitionIndex": 89,
+                "lowTopOfPageBid": 0.71,
+                "highTopOfPageBid": 2.05
+              }
+            ],
+            "totalSize": 1873
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createSearchCampaign",
+      "title": "Create a search campaign",
+      "description": "Create a whole Search campaign in one atomic change, paused: daily budget, bidding, locations and languages, an ad group, keywords and a responsive search ad.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "description": "The account: its customer id, with or without dashes; default: the customer_id input (listAccounts lists them)",
+            "examples": [
+              "123-456-7890"
+            ]
+          },
+          "loginCustomerId": {
+            "type": "string",
+            "description": "The manager account to sign in through (login-customer-id), when the account is reached through one; default: the login_customer_id input (listAccounts gives it as loginCustomerId)",
+            "examples": [
+              "987-654-3210"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "description": "Campaign name, unique in the account (the budget is named after it)",
+            "examples": [
+              "Trail shoes - Search"
+            ]
+          },
+          "dailyBudget": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Average daily budget in the account's currency (not micros)",
+            "examples": [
+              40
+            ]
+          },
+          "containsEuPoliticalAdvertising": {
+            "type": "boolean",
+            "description": "Your declaration, which the API requires: does the campaign carry political advertising aimed at the European Union?"
+          },
+          "bidding": {
+            "type": "string",
+            "enum": [
+              "MAXIMIZE_CLICKS",
+              "MAXIMIZE_CONVERSIONS",
+              "MANUAL_CPC"
+            ],
+            "default": "MAXIMIZE_CLICKS",
+            "description": "MAXIMIZE_CONVERSIONS needs conversion tracking; MANUAL_CPC needs maxCpc"
+          },
+          "maxCpc": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "MANUAL_CPC: the ad group's bid; MAXIMIZE_CLICKS: the highest bid allowed; currency units"
+          },
+          "targetCpa": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "MAXIMIZE_CONVERSIONS: the cost per conversion to aim for, currency units"
+          },
+          "searchPartners": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also show on Google search partner sites"
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Location ids (geo target constants), such as 2840 (United States); default: every location",
+            "examples": [
+              [
+                "2840"
+              ]
+            ]
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Language ids, such as 1000 (English); default: every language",
+            "examples": [
+              [
+                "1000"
+              ]
+            ]
+          },
+          "startDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "First day it may serve, YYYY-MM-DD; default: as soon as enabled",
+            "examples": [
+              "2026-11-01"
+            ]
+          },
+          "endDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "Last day it serves, YYYY-MM-DD; default: no end",
+            "examples": [
+              "2026-11-01"
+            ]
+          },
+          "adGroupName": {
+            "type": "string",
+            "description": "Default: \"<name> ad group\""
+          },
+          "keywords": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "matchType": {
+                  "type": "string",
+                  "enum": [
+                    "EXACT",
+                    "PHRASE",
+                    "BROAD"
+                  ],
+                  "description": "Match type"
+                }
+              },
+              "required": [
+                "text",
+                "matchType"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The ad group's keywords"
+          },
+          "ad": {
+            "type": "object",
+            "properties": {
+              "finalUrl": {
+                "type": "string",
+                "description": "The landing page",
+                "examples": [
+                  "https://www.example.com/shoes/trail"
+                ]
+              },
+              "headlines": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 15,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 30
+                },
+                "description": "3 to 15, at most 30 characters each"
+              },
+              "descriptions": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 4,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 90
+                },
+                "description": "2 to 4, at most 90 characters each"
+              },
+              "path1": {
+                "type": "string",
+                "maxLength": 15,
+                "description": "Display URL path, such as shoes"
+              },
+              "path2": {
+                "type": "string",
+                "maxLength": 15,
+                "description": "Second display path (with path1)"
+              }
+            },
+            "required": [
+              "finalUrl",
+              "headlines",
+              "descriptions"
+            ],
+            "additionalProperties": false,
+            "description": "The responsive search ad"
+          },
+          "validateOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "Check the change with the API without making it"
+          }
+        },
+        "required": [
+          "name",
+          "dailyBudget",
+          "containsEuPoliticalAdvertising",
+          "keywords",
+          "ad"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "Trail shoes - Search",
+            "dailyBudget": 40,
+            "containsEuPoliticalAdvertising": false,
+            "locations": [
+              "2840"
+            ],
+            "languages": [
+              "1000"
+            ],
+            "keywords": [
+              {
+                "text": "trail running shoes",
+                "matchType": "PHRASE"
+              },
+              {
+                "text": "trail shoes",
+                "matchType": "EXACT"
+              }
+            ],
+            "ad": {
+              "finalUrl": "https://www.example.com/shoes/trail",
+              "headlines": [
+                "Trail Running Shoes",
+                "Grip On Any Terrain",
+                "Free Returns"
+              ],
+              "descriptions": [
+                "Lightweight trail shoes built for mud, rock and miles.",
+                "Order today, free delivery over $50."
+              ],
+              "path1": "shoes",
+              "path2": "trail"
+            },
+            "validateOnly": true
+          },
+          {
+            "customerId": "1234567890",
+            "name": "Brand - Search",
+            "dailyBudget": 15,
+            "containsEuPoliticalAdvertising": false,
+            "bidding": "MANUAL_CPC",
+            "maxCpc": 0.5,
+            "keywords": [
+              {
+                "text": "acme shoes",
+                "matchType": "EXACT"
+              }
+            ],
+            "ad": {
+              "finalUrl": "https://www.example.com",
+              "headlines": [
+                "Acme Shoes",
+                "Official Store",
+                "Shop New Arrivals"
+              ],
+              "descriptions": [
+                "The official Acme store.",
+                "Free returns on every order."
+              ]
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "validateOnly": {
+            "type": "boolean",
+            "description": "True: nothing was created, the campaign is valid; the ids are absent"
+          },
+          "status": {
+            "type": "string",
+            "const": "PAUSED",
+            "description": "The new campaign's status: enable it with updateCampaign"
+          },
+          "campaignId": {
+            "type": "string"
+          },
+          "campaignResourceName": {
+            "type": "string"
+          },
+          "budgetResourceName": {
+            "type": "string"
+          },
+          "adGroupId": {
+            "type": "string"
+          },
+          "adGroupResourceName": {
+            "type": "string"
+          },
+          "keywordResourceNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "adResourceName": {
+            "type": "string"
+          },
+          "operations": {
+            "type": "integer",
+            "description": "How many operations the change had"
+          }
+        },
+        "required": [
+          "customerId",
+          "validateOnly",
+          "status",
+          "keywordResourceNames",
+          "operations"
+        ],
+        "examples": [
+          {
+            "customerId": "1234567890",
+            "validateOnly": false,
+            "status": "PAUSED",
+            "campaignId": "222333444",
+            "campaignResourceName": "customers/1234567890/campaigns/222333444",
+            "budgetResourceName": "customers/1234567890/campaignBudgets/888999000",
+            "adGroupId": "666777888",
+            "adGroupResourceName": "customers/1234567890/adGroups/666777888",
+            "keywordResourceNames": [
+              "customers/1234567890/adGroupCriteria/666777888~1112223334",
+              "customers/1234567890/adGroupCriteria/666777888~1112223335"
+            ],
+            "adResourceName": "customers/1234567890/adGroupAds/666777888~777888999000",
+            "operations": 8
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mutate",
+      "title": "Mutate resources",
+      "description": "Create, update or remove any Google Ads resources the other tools do not cover (ads, ad groups, bids, assets...) with GoogleAdsService.Mutate operations, atomic by default.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "description": "The account: its customer id, with or without dashes; default: the customer_id input (listAccounts lists them)",
+            "examples": [
+              "123-456-7890"
+            ]
+          },
+          "loginCustomerId": {
+            "type": "string",
+            "description": "The manager account to sign in through (login-customer-id), when the account is reached through one; default: the login_customer_id input (listAccounts gives it as loginCustomerId)",
+            "examples": [
+              "987-654-3210"
+            ]
+          },
+          "operations": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5000,
+            "items": {
+              "type": "object",
+              "minProperties": 1,
+              "maxProperties": 1
+            },
+            "description": "MutateOperation objects as the REST API takes them: one <resource>Operation key each, holding create, update (with updateMask, camelCase field names) or remove (a resource name); money in micros; negative ids in resource names (customers/<id>/adGroups/-1) name what an earlier operation creates",
+            "examples": [
+              [
+                {
+                  "adGroupOperation": {
+                    "update": {
+                      "resourceName": "customers/1234567890/adGroups/555666777",
+                      "cpcBidMicros": "750000"
+                    },
+                    "updateMask": "cpcBidMicros"
+                  }
+                }
+              ]
+            ]
+          },
+          "validateOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "Check the change with the API without making it"
+          },
+          "partialFailure": {
+            "type": "boolean",
+            "default": false,
+            "description": "Make the changes that are valid even when others fail (each failure comes back in its result); default: all or nothing"
+          },
+          "responseContentType": {
+            "type": "string",
+            "enum": [
+              "RESOURCE_NAME_ONLY",
+              "MUTABLE_RESOURCE"
+            ],
+            "default": "RESOURCE_NAME_ONLY",
+            "description": "MUTABLE_RESOURCE also returns each changed resource"
+          }
+        },
+        "required": [
+          "operations"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "operations": [
+              {
+                "adGroupOperation": {
+                  "update": {
+                    "resourceName": "customers/1234567890/adGroups/555666777",
+                    "status": "PAUSED"
+                  },
+                  "updateMask": "status"
+                }
+              }
+            ]
+          },
+          {
+            "customerId": "1234567890",
+            "validateOnly": true,
+            "operations": [
+              {
+                "adGroupAdOperation": {
+                  "update": {
+                    "resourceName": "customers/1234567890/adGroupAds/555666777~123456789012",
+                    "status": "PAUSED"
+                  },
+                  "updateMask": "status"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "validateOnly": {
+            "type": "boolean"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "One per operation as the API returns it, such as {adGroupResult: {resourceName}}; empty for a failed one (with partialFailure)"
+          },
+          "resourceNames": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": "Each result's resource name, null where it failed"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "operationIndex": {
+                  "type": "integer",
+                  "description": "The operation it is about, from 0"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "errorCode": {
+                  "type": "string",
+                  "description": "<kind>.<code>, such as rangeError.TOO_LOW"
+                },
+                "fieldPath": {
+                  "type": "string",
+                  "description": "The field, such as mutate_operations[1].ad_group_criterion_operation.create.keyword.text"
+                }
+              },
+              "required": [
+                "message",
+                "errorCode"
+              ]
+            },
+            "description": "The failed operations' errors (with partialFailure)"
+          }
+        },
+        "required": [
+          "customerId",
+          "validateOnly",
+          "results",
+          "resourceNames",
+          "errors"
+        ],
+        "examples": [
+          {
+            "customerId": "1234567890",
+            "validateOnly": false,
+            "results": [
+              {
+                "adGroupResult": {
+                  "resourceName": "customers/1234567890/adGroups/555666777"
+                }
+              }
+            ],
+            "resourceNames": [
+              "customers/1234567890/adGroups/555666777"
+            ],
+            "errors": []
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
