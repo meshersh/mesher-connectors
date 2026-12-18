@@ -1,0 +1,1546 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "facebook-lead-ads",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "title": "Facebook Lead Ads",
+  "version": "0.1.0",
+  "description": "Facebook Lead Ads through Meta's Graph API: your Pages and their lead forms, leads by form or ad with answers keyed by question, new forms, archiving, and the leadgen webhook.",
+  "websiteUrl": "https://www.facebook.com/business/ads/lead-ads",
+  "instructions": "Facebook Lead Ads through Meta's Graph API (v27.0). Sign in with Facebook Login through your own Meta app (a Business app with Facebook Login for Business; add mesher's redirect URI to its valid OAuth redirect URIs and store its App ID and App Secret as the OAuth client), or paste a token instead: a system user token from Business settings › System users (it does not expire; give it the scopes below and assign it the Pages), a long-lived user token, or a Page token. Scopes: leads_retrieval, pages_show_list, pages_read_engagement, pages_manage_metadata, pages_manage_ads, ads_management; reading other businesses' leads needs Meta's App Review, and an app in development mode reads only leads from people with a role on the app. Meta has no refresh tokens: when the sign-in's token expires, sign in again. Start with listPages (your Pages, your tasks on each and their forms), then listForms for a form's questions, getLeads for a form's or an ad's leads (since/until, limit, next cursor) and getLead for one lead (the leadgen_id of a webhook). createForm makes a form, setFormStatus archives or reactivates one, leadWebhook subscribes the app to a Page's leadgen webhook (your app's callback URL is set in the App Dashboard). Tools given a pageId act with that Page's token, which Meta asks for and rate-limits far less: pass it. Answers come back keyed by question key. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://facebook-lead-ads/lead-ads/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export facebook-lead-ads); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+RmFjZWJvb2s8L3RpdGxlPjxwYXRoIGZpbGw9IiMwODY2RkYiIGQ9Ik05LjEwMSAyMy42OTF2LTcuOThINi42Mjd2LTMuNjY3aDIuNDc0di0xLjU4YzAtNC4wODUgMS44NDgtNS45NzggNS44NTgtNS45NzguNDAxIDAgLjk1NS4wNDIgMS40NjguMTAzYTguNjggOC42OCAwIDAgMSAxLjE0MS4xOTV2My4zMjVhOC42MjMgOC42MjMgMCAwIDAtLjY1My0uMDM2IDI2LjgwNSAyNi44MDUgMCAwIDAtLjczMy0uMDA5Yy0uNzA3IDAtMS4yNTkuMDk2LTEuNjc1LjMwOWExLjY4NiAxLjY4NiAwIDAgMC0uNjc5LjYyMmMtLjI1OC40Mi0uMzc0Ljk5NS0uMzc0IDEuNzUydjEuMjk3aDMuOTE5bC0uMzg2IDIuMTAzLS4yODcgMS41NjRoLTMuMjQ2djguMjQ1QzE5LjM5NiAyMy4yMzggMjQgMTguMTc5IDI0IDEyLjA0NGMwLTYuNjI3LTUuMzczLTEyLTEyLTEycy0xMiA1LjM3My0xMiAxMmMwIDUuNjI4IDMuODc0IDEwLjM1IDkuMTAxIDExLjY0N1oiLz48L3N2Zz4=",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "tools": [
+    {
+      "name": "listPages",
+      "title": "List Pages and their lead forms",
+      "description": "List the Facebook Pages you manage, with your tasks on each and their newest lead forms (id, name, status, lead count), in one call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Most Pages to return; default 100"
+          },
+          "formsPerPage": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Newest forms to list per Page (one call each, with the Page's token); 0 skips them; default 25"
+          },
+          "after": {
+            "type": "string",
+            "description": "Continue after an earlier answer's next cursor"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "formsPerPage": 5
+          },
+          {
+            "limit": 10,
+            "formsPerPage": 0
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "tasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "What you may do on the Page: ADVERTISE (forms, leads), MANAGE, CREATE_CONTENT, MODERATE (webhooks), ANALYZE"
+                },
+                "forms": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string",
+                        "description": "ACTIVE, ARCHIVED, DRAFT or DELETED"
+                      },
+                      "locale": {
+                        "type": "string"
+                      },
+                      "createdTime": {
+                        "type": "string"
+                      },
+                      "leadsCount": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  }
+                },
+                "moreForms": {
+                  "type": "boolean",
+                  "description": "The Page has more forms than listed: listForms reads them all"
+                },
+                "formsError": {
+                  "type": "string",
+                  "description": "Why the Page's forms could not be read"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "tasks"
+              ]
+            }
+          },
+          "next": {
+            "type": "string",
+            "description": "Pass as after for more Pages"
+          }
+        },
+        "required": [
+          "count",
+          "pages"
+        ],
+        "examples": [
+          {
+            "count": 2,
+            "pages": [
+              {
+                "id": "104729381234567",
+                "name": "Example Motors",
+                "category": "Car dealership",
+                "tasks": [
+                  "ADVERTISE",
+                  "ANALYZE",
+                  "CREATE_CONTENT",
+                  "MESSAGING",
+                  "MODERATE",
+                  "MANAGE"
+                ],
+                "forms": [
+                  {
+                    "id": "987654321098765",
+                    "name": "Test drive – winter",
+                    "status": "ACTIVE",
+                    "locale": "EN_US",
+                    "createdTime": "2026-11-20T10:15:00+0000",
+                    "leadsCount": 214
+                  }
+                ],
+                "moreForms": false
+              },
+              {
+                "id": "104729381234999",
+                "name": "Example Bikes",
+                "category": "Bicycle shop",
+                "tasks": [
+                  "ANALYZE"
+                ],
+                "formsError": "Facebook answered 403: (#200) The user does not have permission to access this Page's lead forms (code 200)"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listForms",
+      "title": "List a Page's lead forms",
+      "description": "List a Page's lead forms, or read one, with status, locale, lead count, privacy policy and every question (key, label, type, options).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string",
+            "description": "The Page's numeric id (listPages gives it)",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "formId": {
+            "type": "string",
+            "description": "Read just this form",
+            "examples": [
+              "987654321098765"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Most forms to return; default 100"
+          },
+          "after": {
+            "type": "string",
+            "description": "Continue after an earlier answer's next cursor"
+          }
+        },
+        "required": [
+          "pageId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "pageId": "104729381234567"
+          },
+          {
+            "pageId": "104729381234567",
+            "formId": "987654321098765"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "forms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "ACTIVE, ARCHIVED, DRAFT or DELETED"
+                },
+                "locale": {
+                  "type": "string"
+                },
+                "createdTime": {
+                  "type": "string"
+                },
+                "leadsCount": {
+                  "type": "integer"
+                },
+                "privacyPolicyUrl": {
+                  "type": "string"
+                },
+                "followUpActionUrl": {
+                  "type": "string"
+                },
+                "questions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "description": "Names the answer in leads (answers, fields[].key)"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "EMAIL, FULL_NAME, PHONE, CUSTOM…"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ]
+                        }
+                      },
+                      "inlineContext": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "next": {
+            "type": "string",
+            "description": "Pass as after for more forms"
+          }
+        },
+        "required": [
+          "pageId",
+          "count",
+          "forms"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "count": 1,
+            "forms": [
+              {
+                "id": "987654321098765",
+                "name": "Test drive – winter",
+                "status": "ACTIVE",
+                "locale": "EN_US",
+                "createdTime": "2026-11-20T10:15:00+0000",
+                "leadsCount": 214,
+                "privacyPolicyUrl": "https://example.com/privacy",
+                "followUpActionUrl": "https://example.com/cars",
+                "questions": [
+                  {
+                    "key": "full_name",
+                    "label": "Full name",
+                    "type": "FULL_NAME"
+                  },
+                  {
+                    "key": "email",
+                    "label": "Email",
+                    "type": "EMAIL"
+                  },
+                  {
+                    "key": "car_model",
+                    "label": "Which model would you like to drive?",
+                    "type": "CUSTOM",
+                    "options": [
+                      {
+                        "key": "car_model_1",
+                        "value": "Model 3"
+                      },
+                      {
+                        "key": "car_model_2",
+                        "value": "Model Y"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getLeads",
+      "title": "Get leads",
+      "description": "Read the leads of a lead form or an ad, newest first, optionally between two times, following pages up to a limit, each with its answers keyed by question.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "description": "The form's leads (give formId or adId)",
+            "examples": [
+              "987654321098765"
+            ]
+          },
+          "adId": {
+            "type": "string",
+            "description": "The ad's leads (give formId or adId); needs ads_management and advertiser access",
+            "examples": [
+              "120210000000000001"
+            ]
+          },
+          "pageId": {
+            "type": "string",
+            "description": "The form's Page: read with the Page's token, which Meta rate-limits far less than a user's; recommended",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "since": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Only leads created at or after this: Unix seconds or ISO 8601 (2026-12-01, 2026-12-01T09:00:00Z, 2026-12-01T10:00+01:00; UTC without a zone)",
+            "examples": [
+              "2026-12-01",
+              1796083200
+            ]
+          },
+          "until": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Only leads created before this, as since",
+            "examples": [
+              "2026-12-18T00:00:00Z"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000,
+            "description": "Most leads to return; default 100"
+          },
+          "after": {
+            "type": "string",
+            "description": "Continue after an earlier answer's next cursor (same form or ad and filters)"
+          },
+          "labels": {
+            "type": "boolean",
+            "description": "Add each question's label to fields (one more call per form); default true"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "formId": "987654321098765",
+            "pageId": "104729381234567",
+            "since": "2026-12-01"
+          },
+          {
+            "adId": "120210000000000001",
+            "limit": 500
+          },
+          {
+            "formId": "987654321098765",
+            "pageId": "104729381234567",
+            "since": 1797465600,
+            "until": 1797552000,
+            "labels": false
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string"
+          },
+          "adId": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "leads": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The lead id (leadgen_id in webhooks)"
+                },
+                "createdTime": {
+                  "type": "string",
+                  "description": "When it was submitted, as Graph gives it: 2026-12-17T09:30:12+0000"
+                },
+                "formId": {
+                  "type": "string"
+                },
+                "adId": {
+                  "type": "string",
+                  "description": "Missing for organic leads, Ad Preview tests, or without advertiser access to the ad account"
+                },
+                "adName": {
+                  "type": "string"
+                },
+                "adsetId": {
+                  "type": "string"
+                },
+                "adsetName": {
+                  "type": "string"
+                },
+                "campaignId": {
+                  "type": "string"
+                },
+                "campaignName": {
+                  "type": "string"
+                },
+                "isOrganic": {
+                  "type": "boolean"
+                },
+                "platform": {
+                  "type": "string",
+                  "description": "Where it came from, such as fb or ig"
+                },
+                "answers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "Question key → answer (several values joined by \", \")"
+                },
+                "fields": {
+                  "type": "array",
+                  "description": "Every answer with its question's label (when the form can be read) and all its values",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "values": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "values"
+                    ]
+                  }
+                },
+                "disclaimers": {
+                  "type": "array",
+                  "description": "Custom disclaimer checkboxes and whether they were ticked",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string"
+                      },
+                      "checked": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "checked"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "createdTime",
+                "answers",
+                "fields",
+                "disclaimers"
+              ]
+            }
+          },
+          "next": {
+            "type": "string",
+            "description": "There are more leads: pass as after to read on"
+          }
+        },
+        "required": [
+          "count",
+          "leads"
+        ],
+        "examples": [
+          {
+            "formId": "987654321098765",
+            "count": 2,
+            "leads": [
+              {
+                "id": "1209876543210987",
+                "createdTime": "2026-12-17T09:30:12+0000",
+                "formId": "987654321098765",
+                "adId": "120210000000000001",
+                "adName": "Winter test drive",
+                "adsetId": "120210000000000002",
+                "adsetName": "Berlin 25-54",
+                "campaignId": "120210000000000003",
+                "campaignName": "Test drives Q4",
+                "isOrganic": false,
+                "platform": "fb",
+                "answers": {
+                  "full_name": "Joe Example",
+                  "email": "joe@example.com",
+                  "car_model": "Model Y"
+                },
+                "fields": [
+                  {
+                    "key": "full_name",
+                    "label": "Full name",
+                    "values": [
+                      "Joe Example"
+                    ]
+                  },
+                  {
+                    "key": "email",
+                    "label": "Email",
+                    "values": [
+                      "joe@example.com"
+                    ]
+                  },
+                  {
+                    "key": "car_model",
+                    "label": "Which model would you like to drive?",
+                    "values": [
+                      "Model Y"
+                    ]
+                  }
+                ],
+                "disclaimers": [
+                  {
+                    "key": "newsletter",
+                    "checked": true
+                  }
+                ]
+              },
+              {
+                "id": "1209876543210988",
+                "createdTime": "2026-12-16T18:02:45+0000",
+                "formId": "987654321098765",
+                "isOrganic": true,
+                "platform": "ig",
+                "answers": {
+                  "full_name": "Ana Muster",
+                  "email": "ana@example.org",
+                  "car_model": "Model 3"
+                },
+                "fields": [
+                  {
+                    "key": "full_name",
+                    "label": "Full name",
+                    "values": [
+                      "Ana Muster"
+                    ]
+                  },
+                  {
+                    "key": "email",
+                    "label": "Email",
+                    "values": [
+                      "ana@example.org"
+                    ]
+                  },
+                  {
+                    "key": "car_model",
+                    "label": "Which model would you like to drive?",
+                    "values": [
+                      "Model 3"
+                    ]
+                  }
+                ],
+                "disclaimers": [
+                  {
+                    "key": "newsletter",
+                    "checked": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getLead",
+      "title": "Get a lead",
+      "description": "Read one lead by id, such as the leadgen_id a webhook sends, with its answers keyed by question and its ad, ad set and campaign.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "leadId": {
+            "type": "string",
+            "description": "The lead's id (leadgen_id in a leadgen webhook)",
+            "examples": [
+              "1209876543210987"
+            ]
+          },
+          "pageId": {
+            "type": "string",
+            "description": "The lead's Page (page_id in the webhook): read with the Page's token; recommended",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "labels": {
+            "type": "boolean",
+            "description": "Add each question's label (one more call); default true"
+          }
+        },
+        "required": [
+          "leadId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "leadId": "1209876543210987",
+            "pageId": "104729381234567"
+          },
+          {
+            "leadId": "1209876543210987"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The lead id (leadgen_id in webhooks)"
+          },
+          "createdTime": {
+            "type": "string",
+            "description": "When it was submitted, as Graph gives it: 2026-12-17T09:30:12+0000"
+          },
+          "formId": {
+            "type": "string"
+          },
+          "adId": {
+            "type": "string",
+            "description": "Missing for organic leads, Ad Preview tests, or without advertiser access to the ad account"
+          },
+          "adName": {
+            "type": "string"
+          },
+          "adsetId": {
+            "type": "string"
+          },
+          "adsetName": {
+            "type": "string"
+          },
+          "campaignId": {
+            "type": "string"
+          },
+          "campaignName": {
+            "type": "string"
+          },
+          "isOrganic": {
+            "type": "boolean"
+          },
+          "platform": {
+            "type": "string",
+            "description": "Where it came from, such as fb or ig"
+          },
+          "answers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Question key → answer (several values joined by \", \")"
+          },
+          "fields": {
+            "type": "array",
+            "description": "Every answer with its question's label (when the form can be read) and all its values",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "key",
+                "values"
+              ]
+            }
+          },
+          "disclaimers": {
+            "type": "array",
+            "description": "Custom disclaimer checkboxes and whether they were ticked",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "checked": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "key",
+                "checked"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "createdTime",
+          "answers",
+          "fields",
+          "disclaimers"
+        ],
+        "examples": [
+          {
+            "id": "1209876543210987",
+            "createdTime": "2026-12-17T09:30:12+0000",
+            "formId": "987654321098765",
+            "adId": "120210000000000001",
+            "adName": "Winter test drive",
+            "adsetId": "120210000000000002",
+            "adsetName": "Berlin 25-54",
+            "campaignId": "120210000000000003",
+            "campaignName": "Test drives Q4",
+            "isOrganic": false,
+            "platform": "fb",
+            "answers": {
+              "full_name": "Joe Example",
+              "email": "joe@example.com",
+              "car_model": "Model Y"
+            },
+            "fields": [
+              {
+                "key": "full_name",
+                "label": "Full name",
+                "values": [
+                  "Joe Example"
+                ]
+              },
+              {
+                "key": "email",
+                "label": "Email",
+                "values": [
+                  "joe@example.com"
+                ]
+              },
+              {
+                "key": "car_model",
+                "label": "Which model would you like to drive?",
+                "values": [
+                  "Model Y"
+                ]
+              }
+            ],
+            "disclaimers": [
+              {
+                "key": "newsletter",
+                "checked": true
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createForm",
+      "title": "Create a lead form",
+      "description": "Create a lead form on a Page in one call: questions (standard ones such as EMAIL, FULL_NAME and PHONE, and custom ones with options), privacy policy, intro, disclaimer, thank-you page and locale.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string",
+            "description": "The Page's numeric id (listPages gives it)",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Names the form in Ads Manager",
+            "examples": [
+              "Test drive – winter"
+            ]
+          },
+          "questions": {
+            "type": "array",
+            "minItems": 1,
+            "description": "In order. A standard question needs only its type (its key is then the type in lower case, such as email); a CUSTOM one needs a key and a label",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "description": "CUSTOM, FULL_NAME, FIRST_NAME, LAST_NAME, EMAIL, WORK_EMAIL, PHONE, WORK_PHONE_NUMBER, CITY, STATE, PROVINCE, COUNTRY, ZIP, POST_CODE, STREET_ADDRESS, COMPANY_NAME, JOB_TITLE, DOB, GENDER, DATE_TIME, STORE_LOOKUP, … (Graph's question types)",
+                  "examples": [
+                    "EMAIL",
+                    "CUSTOM"
+                  ]
+                },
+                "key": {
+                  "type": "string",
+                  "description": "Names the answer in leads; unique in the form",
+                  "examples": [
+                    "car_model"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "description": "The question as people read it",
+                  "examples": [
+                    "Which model would you like to drive?"
+                  ]
+                },
+                "options": {
+                  "type": "array",
+                  "description": "Choices for a multiple-choice question: texts, or {key, value}",
+                  "items": {
+                    "type": [
+                      "string",
+                      "object"
+                    ]
+                  },
+                  "examples": [
+                    [
+                      "Model 3",
+                      "Model Y"
+                    ]
+                  ]
+                },
+                "inlineContext": {
+                  "type": "string",
+                  "description": "A hint shown under the question"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "privacyPolicyUrl": {
+            "type": "string",
+            "description": "Your privacy policy, linked from the form (Meta's lead ad policies ask for one)",
+            "examples": [
+              "https://example.com/privacy"
+            ]
+          },
+          "privacyPolicyLinkText": {
+            "type": "string",
+            "description": "The link's text, at most 70 characters",
+            "examples": [
+              "Example Motors privacy policy"
+            ]
+          },
+          "locale": {
+            "type": "string",
+            "description": "The form's language, which standard questions are shown in: EN_US, EN_GB, DE_DE, FR_FR, ES_ES, ES_LA, IT_IT, PT_BR, NL_NL, …",
+            "examples": [
+              "EN_US"
+            ]
+          },
+          "followUpActionUrl": {
+            "type": "string",
+            "description": "Where the website button at the end leads",
+            "examples": [
+              "https://example.com/cars"
+            ]
+          },
+          "thankYouPage": {
+            "type": "object",
+            "description": "The screen after sending",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "buttonType": {
+                "type": "string",
+                "description": "VIEW_WEBSITE, CALL_BUSINESS, MESSAGE_BUSINESS, DOWNLOAD, SCHEDULE_APPOINTMENT, VIEW_ON_FACEBOOK, PROMO_CODE, NONE, WHATSAPP, P2B_MESSENGER or BOOK_ON_WEBSITE; default VIEW_WEBSITE with a websiteUrl, else NONE"
+              },
+              "buttonText": {
+                "type": "string"
+              },
+              "websiteUrl": {
+                "type": "string"
+              },
+              "businessPhoneNumber": {
+                "type": "string"
+              },
+              "countryCode": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false
+          },
+          "intro": {
+            "type": "object",
+            "description": "An intro screen (Graph's context_card)",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string",
+                "enum": [
+                  "PARAGRAPH_STYLE",
+                  "LIST_STYLE"
+                ]
+              },
+              "content": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "A paragraph, or the list's items"
+              },
+              "buttonText": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "disclaimer": {
+            "type": "object",
+            "description": "A custom disclaimer with consent checkboxes; leads answer them in disclaimers",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "checkboxes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "required": {
+                      "type": "boolean",
+                      "description": "Default true"
+                    },
+                    "checkedByDefault": {
+                      "type": "boolean",
+                      "description": "Default false"
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          "questionPageHeadline": {
+            "type": "string",
+            "description": "A headline over the questions"
+          },
+          "blockOrganic": {
+            "type": "boolean",
+            "description": "Hide the form from people who were not shown the ad, so no organic leads come in"
+          },
+          "higherIntent": {
+            "type": "boolean",
+            "description": "Add a review step before sending (Meta's higher intent form type)"
+          },
+          "trackingParameters": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Your own key/value pairs kept with every lead",
+            "examples": [
+              {
+                "source": "winter_campaign"
+              }
+            ]
+          }
+        },
+        "required": [
+          "pageId",
+          "name",
+          "questions"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "name": "Test drive – winter",
+            "questions": [
+              {
+                "type": "FULL_NAME"
+              },
+              {
+                "type": "EMAIL"
+              },
+              {
+                "type": "PHONE"
+              },
+              {
+                "type": "CUSTOM",
+                "key": "car_model",
+                "label": "Which model would you like to drive?",
+                "options": [
+                  "Model 3",
+                  "Model Y"
+                ]
+              }
+            ],
+            "privacyPolicyUrl": "https://example.com/privacy",
+            "locale": "EN_US",
+            "thankYouPage": {
+              "title": "Thanks! We'll call you within a day.",
+              "websiteUrl": "https://example.com/cars",
+              "buttonText": "See the cars"
+            }
+          },
+          {
+            "pageId": "104729381234567",
+            "name": "Newsletter",
+            "questions": [
+              {
+                "type": "EMAIL"
+              }
+            ],
+            "privacyPolicyUrl": "https://example.com/privacy",
+            "disclaimer": {
+              "body": "We'll email you our monthly news.",
+              "checkboxes": [
+                {
+                  "key": "newsletter",
+                  "text": "Yes, send me the newsletter",
+                  "required": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string"
+          },
+          "pageId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "questions": {
+            "type": "array",
+            "description": "The questions sent, with the keys their answers will carry in leads",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "type"
+              ]
+            }
+          }
+        },
+        "required": [
+          "formId",
+          "pageId",
+          "name",
+          "questions"
+        ],
+        "examples": [
+          {
+            "formId": "987654321098765",
+            "pageId": "104729381234567",
+            "name": "Test drive – winter",
+            "questions": [
+              {
+                "key": "full_name",
+                "type": "FULL_NAME"
+              },
+              {
+                "key": "email",
+                "type": "EMAIL"
+              },
+              {
+                "key": "phone",
+                "type": "PHONE"
+              },
+              {
+                "key": "car_model",
+                "type": "CUSTOM",
+                "label": "Which model would you like to drive?"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "setFormStatus",
+      "title": "Archive or reactivate a form",
+      "description": "Archive a lead form (Facebook cannot delete one; an archived form takes no new ads) or make an archived form active again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "description": "The lead form's numeric id (listPages or listForms gives it)",
+            "examples": [
+              "987654321098765"
+            ]
+          },
+          "pageId": {
+            "type": "string",
+            "description": "The form's Page, whose token makes the change",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ARCHIVED",
+              "ACTIVE"
+            ]
+          }
+        },
+        "required": [
+          "formId",
+          "pageId",
+          "status"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "formId": "987654321098765",
+            "pageId": "104729381234567",
+            "status": "ARCHIVED"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "formId",
+          "status",
+          "success"
+        ],
+        "examples": [
+          {
+            "formId": "987654321098765",
+            "status": "ARCHIVED",
+            "success": true
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "leadWebhook",
+      "title": "Lead webhook on a Page",
+      "description": "Show which apps get a Page's webhooks and whether this app gets its leadgen events, or with subscribe turn those events on or off, keeping the app's other fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string",
+            "description": "The Page's numeric id (listPages gives it)",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "subscribe": {
+            "type": "boolean",
+            "description": "true subscribes this app to the Page's leadgen field, false unsubscribes it; leave out to only look"
+          },
+          "appId": {
+            "type": "string",
+            "description": "Your Meta App ID; default: the app_id input, else the OAuth client id",
+            "examples": [
+              "1234567890123456"
+            ]
+          }
+        },
+        "required": [
+          "pageId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "pageId": "104729381234567"
+          },
+          {
+            "pageId": "104729381234567",
+            "subscribe": true
+          },
+          {
+            "pageId": "104729381234567",
+            "subscribe": false,
+            "appId": "1234567890123456"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string"
+          },
+          "appId": {
+            "type": "string",
+            "description": "This app, when its id is known"
+          },
+          "subscribed": {
+            "type": "boolean",
+            "description": "This app gets the Page's leadgen events"
+          },
+          "changed": {
+            "type": "boolean"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "This app's fields on the Page"
+          },
+          "apps": {
+            "type": "array",
+            "description": "Every app subscribed to the Page",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "fields"
+              ]
+            }
+          }
+        },
+        "required": [
+          "pageId",
+          "changed",
+          "fields",
+          "apps"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "appId": "1234567890123456",
+            "subscribed": true,
+            "changed": true,
+            "fields": [
+              "leadgen"
+            ],
+            "apps": [
+              {
+                "id": "1234567890123456",
+                "name": "Example CRM sync",
+                "fields": [
+                  "leadgen"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "oauth2",
+        "grants": [
+          "authorization_code"
+        ],
+        "authorizationUrl": "https://www.facebook.com/v27.0/dialog/oauth",
+        "tokenUrl": "https://graph.facebook.com/v27.0/oauth/access_token",
+        "scopes": [
+          {
+            "name": "leads_retrieval",
+            "description": "Read the leads your Pages' lead forms collect"
+          },
+          {
+            "name": "pages_show_list",
+            "description": "List the Pages you manage"
+          },
+          {
+            "name": "pages_read_engagement",
+            "description": "Read your Pages and get their Page tokens"
+          },
+          {
+            "name": "pages_manage_metadata",
+            "description": "Subscribe the app to a Page's leadgen webhook"
+          },
+          {
+            "name": "pages_manage_ads",
+            "description": "Create and archive lead forms on your Pages"
+          },
+          {
+            "name": "ads_management",
+            "description": "Read the ad, ad set and campaign of each lead, and leads by ad"
+          }
+        ],
+        "clientSecretRequired": true
+      },
+      {
+        "type": "bearer"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "app_id",
+      "title": "Meta App ID",
+      "description": "Your Meta app's id, which leadWebhook uses to find this app's subscription; empty: the OAuth client id",
+      "type": "string"
+    },
+    {
+      "name": "api_version",
+      "title": "Graph API version",
+      "description": "The Graph API version every call uses, such as v27.0",
+      "type": "string",
+      "default": "v27.0"
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the Graph API is; it must be allowed below",
+      "type": "string",
+      "default": "https://graph.facebook.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://graph.facebook.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  }
+}
