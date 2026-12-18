@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.api.honeybook.com/mcp",
+  "group": "sales-marketing",
+  "category": "crm",
+  "name": "honeybook",
+  "title": "HoneyBook",
+  "description": "HoneyBook's own hosted MCP server. Read invoices and payments, contracts and files, projects, leads and the booking pipeline, and create projects or update client details (writes apply at once, with no undo); it also answers questions from HoneyBook's Help Center. Signs in with OAuth.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/crm/honeybook/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

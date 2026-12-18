@@ -1,0 +1,20 @@
+{
+  "url": "https://mcp.zoom.us/mcp/zoom/streamable",
+  "group": "productivity",
+  "category": "communication",
+  "name": "zoom",
+  "title": "Zoom",
+  "description": "Zoom's own hosted MCP server. Search and ask across meetings, chat, Docs and Phone with Zoom AI; read meeting summaries, recordings and transcripts; create, update and delete meetings and change in-meeting controls; read, create and share Zoom Docs and Hub files. Needs a paid Zoom Workplace license with meeting summaries or Smart Recording on. Zoom registers no OAuth clients on the fly: in the Zoom App Marketplace, build a General app, add mesher's callback (<your mesher address>/oauth/callback) as its OAuth redirect URL and allow list entry, add the scopes of the tools you want, then give mesher its client ID and client secret. Regional gateways (mcp-eu, mcp-au, mcp-ca, mcp-in, mcp-sa, mcp-sg.zoom.us) can be added by URL in Advanced mode.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/zoom/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "oauth": {
+    "clientSecretRequired": true
+  }
+}

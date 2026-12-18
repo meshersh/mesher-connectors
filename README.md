@@ -239,6 +239,53 @@ clients on the fly (Client ID Metadata Documents only) and takes no static
 key, so mesher cannot sign in to it yet. Their icons are the vendors' own
 marks, 48x48.
 
+Twenty-one business-app servers, each the vendor's own, were probed live
+(an unauthenticated `initialize`, their RFC 9728 and RFC 8414 metadata, and
+a registration with a loopback callback) and checked against the vendor's
+setup docs:
+
+- `notion`, `typeform`, `monday`, `flodesk`, `leadpages`, `wpforms`
+  (WPForms through SeedProd's WPVibe), `honeybook`, `thinkific`,
+  `callrail`, `circle`, `intercom` and `intercom-eu` register mesher as a
+  client on the fly, so their files have no `oauth`. Some vendors gate the
+  callback: monday.com's admin approves each new client and callback,
+  Intercom allows loopback callbacks and others only through its support,
+  and Circle allows loopback callbacks and others once a community admin
+  adds them (Settings › Developers). Intercom runs one server per region,
+  so the EU one is an entry of its own and both titles name their region.
+- `slack`, `hubspot`, `asana`, `zoom` and `docusign` register no clients on
+  the fly and need a client secret, so their `oauth` sets
+  `clientSecretRequired`; each description says where to create the app
+  (a Slack internal app, a HubSpot MCP connector, an Asana MCP app, a Zoom
+  General app, a Docusign integration key on its MCP allowlist).
+  `docusign` asks for the six scopes Docusign's custom-connector guide
+  names; the others ask for what their servers list (Asana's MCP apps take
+  only `default`, HubSpot's derive their scopes from the tools granted).
+- `xero` needs a Xero PKCE app, which has no secret, so its file has no
+  `oauth`: mesher asks for the client ID.
+- `salesforce` is the hosted `sobject-all` server. Salesforce's
+  authorization server lists a registration endpoint that refuses
+  anonymous clients (`invalid_client`), so a person gives the consumer key
+  of their External Client App (or Headless Toolkit agent) as the client
+  ID; the read-only, no-delete and sandbox URLs are in its description.
+- `dropbox` registers a client on the fly for loopback callbacks only, so a
+  hosted mesher needs a Dropbox app of its own; its `oauth` adds
+  `token_access_type=offline`, without which Dropbox issues no refresh
+  token.
+- `spoki` takes a key (below).
+
+Left out, with the reason: Cognito Forms, QuickBooks Online and WhatsApp
+Business (Meta) serve only the AI clients they list; Constant Contact
+(`https://mcp.apps.constantcontact.com/cc_public_api/mcp`) takes Client ID
+Metadata Documents only; Jobber documents no way to bring a client; Zendesk,
+Gravity Forms and WooCommerce serve one URL per account or site; Microsoft
+Work IQ (`https://workiq.svc.cloud.microsoft/mcp`: Outlook, OneDrive,
+SharePoint and Teams) names the authorization server
+`https://login.microsoftonline.com/organizations/v2.0`, whose metadata gives
+the issuer `https://login.microsoftonline.com/{tenantid}/v2.0`, which mesher
+refuses as a mismatch; and the Microsoft Teams server is legacy and per
+tenant.
+
 #### Servers that take an API key (`apiKey`)
 
 Some hosted servers have no OAuth and take only an API key; others take a
@@ -355,6 +402,13 @@ the key is made, with the least access that works:
   (`https://api.sonarqube.au/mcp`) is named in their descriptions, to add
   by URL in Advanced mode. A wrong token is refused at `initialize` (403),
   so the files need no key check.
+
+The `spoki` server takes only a key too
+([MCP auth and URL](https://support.spoki.com/en/docs/integrations/spoki-mcp-auth-and-url/)):
+Spoki registers no OAuth clients on the fly, so its file takes the key from
+Integrations › Spoki MCP › Request Api Key, sent as is (no prefix) in
+`X-Spoki-Api-Key`. A wrong key is refused at `initialize` (401,
+`invalid_api_key`), so the file needs no key check.
 
 Render's server lists its tools for any key and refuses a wrong one only
 when a tool is called, so its file names a key check: `list_workspaces`,

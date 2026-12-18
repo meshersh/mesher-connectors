@@ -1,0 +1,17 @@
+{
+  "url": "https://api.typeform.com/mcp",
+  "group": "productivity",
+  "category": "documents",
+  "name": "typeform",
+  "title": "Typeform",
+  "description": "Typeform's own hosted MCP server. Build, edit, preview and publish forms and their logic; read responses and insights; manage themes, workspaces, contacts, automations and webhooks. Accounts in an EU data center use https://api.eu.typeform.com/mcp or https://api.typeform.eu/mcp instead, by URL in Advanced mode. Signs in with OAuth (personal access tokens are not accepted).",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/documents/typeform/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

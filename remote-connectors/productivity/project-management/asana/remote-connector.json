@@ -1,0 +1,20 @@
+{
+  "url": "https://mcp.asana.com/v2/mcp",
+  "group": "productivity",
+  "category": "project-management",
+  "name": "asana",
+  "title": "Asana",
+  "description": "Asana's own hosted MCP server (V2). Search tasks and projects; read tasks, projects, portfolios, users, teams and notifications; create, update, comment on and delete tasks; create and update projects and post status updates. Asana registers no OAuth clients on the fly: create an app of type MCP app at app.asana.com/0/my-apps, add mesher's callback (<your mesher address>/oauth/callback) as its redirect URL, make it available to your workspace under Manage distribution, then give mesher its client ID and client secret.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/project-management/asana/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "oauth": {
+    "clientSecretRequired": true
+  }
+}

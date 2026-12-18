@@ -1,0 +1,20 @@
+{
+  "url": "https://mcp.slack.com/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "slack",
+  "title": "Slack",
+  "description": "Slack's own hosted MCP server. Search messages, files, channels and people; read channel history and threads; send, schedule and draft messages; add reactions and pins; create, read and update canvases; upload files; and work with Slack Lists and to-dos, acting as the signed-in user. Slack registers no OAuth clients on the fly, and only internal apps (installed in the workspace that created them) or Slack Marketplace apps may use the server: create an app at api.slack.com/apps, add mesher's callback (<your mesher address>/oauth/callback) as a redirect URL under OAuth & Permissions, then give mesher its client ID and client secret. Workspaces that require app approval need an admin to approve it.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/slack/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "oauth": {
+    "clientSecretRequired": true
+  }
+}
