@@ -286,6 +286,58 @@ the issuer `https://login.microsoftonline.com/{tenantid}/v2.0`, which mesher
 refuses as a mismatch; and the Microsoft Teams server is legacy and per
 tenant.
 
+Four more vendors' own servers need the person's own OAuth app, or a
+mesher on the person's own machine. Each was probed live the same way:
+
+- `meta-ads` (`https://mcp.facebook.com/ads`): Meta's registration
+  endpoint answers `invalid_client_metadata` ("Dynamic registration is not
+  available for this client") to every client it does not list, so the
+  person gives the ID of a Meta app of their own (use case "Create & manage
+  ads with ads MCP server", mesher's callback in its Facebook Login for
+  Business settings) as the OAuth client ID. It is a public client with
+  PKCE, so no secret; its `oauth` asks for the seven permissions Meta's
+  setup guide names (`ads_mcp_management`, `ads_read`, `ads_management`,
+  `catalog_management`, `business_management`, `pages_show_list`,
+  `instagram_basic`), not the ten its metadata lists. Meta grants no
+  refresh token. Its icon is Meta's mark.
+- `google-cloud-sql` (`https://sqladmin.googleapis.com/mcp`) is Google's
+  Cloud SQL server, for MySQL, PostgreSQL and SQL Server. Like the
+  Workspace servers above, it needs a Google OAuth client and its secret,
+  with offline access. It asks for `cloud-platform`, not just `cloudsql`
+  (the one scope its metadata lists), because a built-in database user's
+  password is read from Secret Manager during the call. The server lists
+  its tools without a token and asks for one only when a tool is called.
+- `aws-<region>` (eight entries, one per region:
+  `https://aws-mcp.<region>.api.aws/mcp?oauth=initialize`) is the AWS MCP
+  Server, which reaches every AWS API (CloudWatch, Amazon Connect, the
+  Redshift Data API) through one script tool. Without `?oauth=initialize`
+  it initializes and lists its tools with no token, and mesher would not
+  ask to sign in.
+- `vimeo` (`https://mcp.vimeo.com/mcp`) registers every client as one
+  shared app.
+
+AWS Sign-in and Vimeo accept only loopback callbacks (`127.0.0.1` or
+`localhost`, any port) and the hosted AI clients they list. A hosted
+mesher's https callback is refused (`invalid_redirect_uri`, `redirect_uri
+not allowed`). A remote file has no field to say so, and neither the catalog
+nor mesher checks callbacks. So these entries are listed like any other,
+and their descriptions say "Works with a local mesher only". The CLI signs
+in on `http://127.0.0.1:<port>/oauth/callback`. Unlike `dropbox`, which
+also accepts a Dropbox app of the person's own, neither has a fallback for
+a hosted mesher.
+
+`intuit-accountant-suite` (`https://mcp.quickbooks.intuit.com/mcp/accountant`)
+was removed in December 2026. Intuit's edge answers `403 Access Denied` to
+every request without an `Authorization` header, including the first,
+unauthenticated `initialize` call and the path's RFC 9728 metadata. A
+dummy bearer token gets `401` with no `resource_metadata`. So mesher cannot
+find the sign-in (`mesher install` stops at "the server refused the
+credential (403)"). Its registration endpoint answers 403 too. QuickBooks'
+developer-beta server sits behind the same edge.
+`tiktok-for-business` now uses TikTok's documented progressive-disclosure
+URL (`.../open_mcp/tt-ads-mcp-layer`), in place of the undocumented
+`tt-ads-mcp-layer-anthropic`, which probes the same.
+
 #### Servers that take an API key (`apiKey`)
 
 Some hosted servers have no OAuth and take only an API key; others take a

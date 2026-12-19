@@ -18,6 +18,7 @@
     { "file": "remote-connectors/ai/video-audio/splice/remote-connector.json" },
     { "file": "remote-connectors/ai/video-audio/tella/remote-connector.json" },
     { "file": "remote-connectors/ai/video-audio/videodb/remote-connector.json" },
+    { "file": "remote-connectors/ai/video-audio/vimeo/remote-connector.json" },
     { "file": "remote-connectors/ai/video-audio/wistia/remote-connector.json" }
   ]
 }

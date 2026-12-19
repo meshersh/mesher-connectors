@@ -1,10 +1,10 @@
 {
-  "url": "https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer-anthropic",
+  "url": "https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer",
   "group": "sales-marketing",
   "category": "marketing",
   "name": "tiktok-for-business",
   "title": "TikTok for Business",
-  "description": "TikTok for Business' hosted MCP server lets AI tools use the TikTok Ads platform. Agents can manage advertising campaigns, pull performance reports, configure audiences and handle creatives and catalogs, with 39 tools. Signs in with OAuth.",
+  "description": "TikTok for Business' hosted MCP server lets AI tools use the TikTok Ads platform: manage campaigns, ad groups and ads, pull performance reports, configure audiences and handle creatives and catalogs. This is its progressive-disclosure server: about 40 core tools load at first, and the agent finds the rest on demand. Signs in with OAuth. TikTok's full server, with about 400 tools loaded at once, is https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat (by URL in Advanced mode).",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/tiktok-for-business/icon.png",

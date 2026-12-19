@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.vimeo.com/mcp",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "vimeo",
+  "title": "Vimeo",
+  "description": "Vimeo's own hosted MCP server: search your videos and showcases, read comments, transcripts and analytics, and publish, edit or delete videos. It works with any Vimeo account; some features and limits depend on the plan, and team members reach team content their role allows. The sign-in asks for every Vimeo permission, deletion included. Works with a local mesher only: Vimeo signs every client in through one shared app that accepts loopback callbacks (127.0.0.1 or localhost) and the AI clients it lists, and refuses a hosted mesher's callback; a Vimeo app of your own cannot stand in.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/vimeo/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}
