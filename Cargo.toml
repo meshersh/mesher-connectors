@@ -14,7 +14,7 @@ base64 = "0.23"
 indexmap = { version = "2", features = ["serde"] }
 mesher-connectors-kit = { path = "crates/kit" }
 mesher-connectors-vertex = { path = "crates/vertex" }
-mesher-sdk = "0.2"
+mesher-sdk = "0.7"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] } # agents order options and keys on purpose
 

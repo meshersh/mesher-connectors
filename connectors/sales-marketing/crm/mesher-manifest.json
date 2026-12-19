@@ -4,6 +4,7 @@
   "group": "sales-marketing",
   "category": "crm",
   "connectors": [
+    { "manifest": "connectors/sales-marketing/crm/copper/manifest.json" },
     { "manifest": "connectors/sales-marketing/crm/zendesk-sell/manifest.json" }
   ],
   "remotes": [

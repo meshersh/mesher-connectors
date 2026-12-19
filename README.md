@@ -39,6 +39,7 @@ Google's remote `gmail` server only drafts.
 
 | Connector | Key | Tools |
 | --- | --- | --- |
+| [`copper`](connectors/sales-marketing/crm/copper) | API key (`X-PW-AccessToken`) and the email of its user (`X-PW-UserEmail`) | `getAccount` (users, pipelines with stages, lead statuses, sources, loss reasons, contact and activity types, custom fields), `findRecords` (people, companies, leads, opportunities, tasks, projects by Copper's filters; ISO dates), `getRecord` (by id or a person by email, with custom fields by name, related records, activities), `saveRecord` (create, update, find-or-create a person by email, upsert a lead), `moveOpportunity` (stage or pipeline by name, won, lost with a reason), `convertLead` (person, company, opportunity in a named stage), `logActivity` (note, call or meeting by type name), `findActivities` (by record, type, date) |
 | [`zendesk-sell`](connectors/sales-marketing/crm/zendesk-sell) | Personal access token (`Authorization: Bearer`) | `getAccount` (users, pipelines with stages, loss reasons, call outcomes), `findRecords` (leads, contacts, deals by Sell's filters, owner, stage name), `getRecord` (with notes, open tasks, calls, deals, stage, contact), `saveRecord` (create, update, find-or-create by match), `moveDeal` (stage by name or category, loss reason), `addNote`, `saveTask` (create, complete, reassign), `logCall` (outcome by name), `findActivity` (notes, tasks, calls; overdue, mine) |
 | [`facebook-lead-ads`](connectors/sales-marketing/marketing/facebook-lead-ads) | Facebook Login (OAuth 2.0) or `Authorization: Bearer` (system user / Page token) | `listPages` (Pages with their lead forms), `listForms`, `getLeads` (by form or ad, since/until, answers keyed by question), `getLead`, `createForm`, `setFormStatus` (archive/reactivate), `leadWebhook` (leadgen subscription) |
 | [`google-ads`](connectors/sales-marketing/marketing/google-ads) | Google sign-in (OAuth 2.0) | `listAccounts`, `query` (GAQL), `performanceReport` (account, campaign, ad group, ad, keyword or search term; money in currency units), `updateCampaign` (pause, enable, remove, rename, daily budget), `manageKeywords` (add, pause, rebid, remove, negatives), `keywordIdeas`, `createSearchCampaign` (paused, one atomic mutate), `mutate` |
@@ -535,7 +536,9 @@ API errors come back as tool errors that quote the provider, for example
 
 A component needs a mesher whose catalog reads category indexes and
 per-connector releases (group and category in every manifest, mesher-sdk
-0.2); an older one cannot read this repository's index at all. Install it
+0.2); an older one cannot read this repository's index at all. `copper`
+takes its key and its user's email as one two-key header credential
+(`second`, mesher-sdk 0.7), which an older mesher refuses. Install it
 from Discover in the mesher web UI (search for the connector or the
 `aimodels` bundle), or with the CLI from the asset of its own release (tag
 `<name>-v<version>`, see [Release](#release)):

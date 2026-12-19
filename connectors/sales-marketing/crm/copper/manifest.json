@@ -1,0 +1,1754 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "copper",
+  "group": "sales-marketing",
+  "category": "crm",
+  "title": "Copper CRM",
+  "version": "0.1.0",
+  "description": "Copper CRM through your API key: search, read, create and update people, companies, leads, opportunities, tasks and projects, move opportunities through pipeline stages, convert leads, and log and search notes, calls and meetings.",
+  "websiteUrl": "https://developer.copper.com/",
+  "instructions": "Copper CRM (formerly ProsperWorks) through its Developer API v1 at api.copper.com/developer_api/v1. Setup: in Copper open System settings > API Keys and generate a key; mesher copper auth login takes the key, then the email of the Copper user who generated it, and mesher sends them as X-PW-AccessToken and X-PW-UserEmail (the connector adds X-PW-Application: developer_api). The key acts as that user. Use: getAccount first for users, pipelines with their stages, lead statuses, customer sources, loss reasons, contact types, activity types and custom field definitions. findRecords searches people, companies, leads, opportunities, tasks or projects by Copper's own filter names (emails, assignee_ids, pipeline_stage_ids, status_ids, statuses…); getRecord reads one by id (or a person by email) with its custom fields by name, its related records and newest activities; saveRecord creates, updates by id, finds-or-creates a person by email or upserts a lead, with fields in Copper's names (a task is a record too); moveOpportunity moves an opportunity to a stage or pipeline by name, or marks it Won, Lost with a loss reason, or Abandoned; convertLead turns a lead into a person with a company and an opportunity; logActivity logs a note, call or meeting on a record; findActivities searches activities by record, type and date. Dates go in as ISO 8601 or Unix seconds and come back as Unix seconds; an opportunity's close_date is text (MM/DD/YYYY). Copper allows 180 requests a minute. Errors quote Copper. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://copper/copper-crm/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export copper); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHRpdGxlPkNvcHBlcjwvdGl0bGU+PGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iMjQiIGZpbGw9IiNGRjM0NjUiLz48cGF0aCBmaWxsPSIjRkZGIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNCAyNCkgc2NhbGUoMC42OTMwKSB0cmFuc2xhdGUoLTM5LjI4NSAtMTkuNTM4KSIgZD0iTTM5LjQ5NzQgMzguMjk4NUMzNi44NTkxIDM4LjI5ODUgMzQuNDM2MiAzNy44NDYyIDMyLjIyOCAzNi45NDM4QzMwLjAxOTcgMzYuMDQwNyAyOC4xMDUxIDM0Ljc3OTggMjYuNDg2MiAzMy4xNjMxQzI0Ljg2NTIgMzEuNTQ2MyAyMy42MDM1IDI5LjYzMTcgMjIuNjk4MiAyNy40MjAyQzIxLjc5MzMgMjUuMjA4OCAyMS4zNDAzIDIyLjc3MjYgMjEuMzQwMyAyMC4xMDg4QzIxLjM0MDMgMTcuMzk4NyAyMS44NDY1IDE0Ljg2NTcgMjIuODU5NCAxMi41MTIyQzIzLjg3MiAxMC4xNTggMjUuMjcyNiA4LjExMzU2IDI3LjA2MzEgNi4zNzcyMkMyOC44NTI0IDQuNjQyMzMgMzAuOTQ5NCAzLjI3NDkzIDMzLjM1MTEgMi4yNzYxMUMzNS43NTI4IDEuMjc3MjkgMzguMzQyNyAwLjc3ODI0NCA0MS4xMjI0IDAuNzc4MjQ0QzQzLjE5NDIgMC43NzgyNDQgNDUuMTM3NiAxLjA3NTQzIDQ2Ljk1MTMgMS42Njk0M0M0OC43NjMzIDIuMjY0ODggNTAuMzQyMyAzLjA4NTAzIDUxLjY4NDEgNC4xMzA2QzUzLjAyNjUgNS4xNzY5IDU0LjA4NjkgNi40MjU0MiA1NC44NjM2IDcuODc1MDlDNTUuNjQxMSA5LjMyNjkzIDU2LjAyOTUgMTAuODYwMyA1Ni4wMjk1IDEyLjQ3NjNDNTYuMDI5NSAxNC4yODQxIDU1LjQ2NDEgMTUuNzkzMiA1NC4zMzQyIDE3LjAwNThDNTMuMjAzNSAxOC4yMTg4IDUxLjgxMzYgMTguODI0OCA1MC4xNjU3IDE4LjgyNDhDNDguNDY5NyAxOC44MjQ4IDQ3LjA1NzIgMTguMjMwOCA0NS45MjY5IDE3LjA0MTdDNDQuNzk2MiAxNS44NTMzIDQ0LjIzMTIgMTQuMzU1NSA0NC4yMzEyIDEyLjU0NzdDNDQuMjMxMiAxMi4wMjUxIDQ0LjI4OTQgMTEuNTI1NCA0NC40MDc4IDExLjA0OTlDNDQuNTI0OCAxMC41NzQ3IDQ0LjcwMTQgOS44ODQ2OSA0NC45MzY5IDguOTgwODJDNDUuMTcyNyA4LjE3MyA0NS4zMjYgNy41NjY2NyA0NS4zOTcxIDcuMTYyMjJDNDUuNDY3MSA2Ljc1ODg1IDQ1LjUwMjYgNi4zMTg1MSA0NS41MDI2IDUuODQyMjlDNDUuNTAyNiA0LjYwNjQ1IDQ1LjEwMzggMy41OTU2NyA0NC4zMDk1IDIuODExNEM0My41MTM3IDIuMDI2NDEgNDIuNTExMSAxLjYzMzkxIDQxLjMwMzMgMS42MzM5MUM0MC4yMzM2IDEuNjMzOTEgMzkuMjQ1OCAxLjk4MTExIDM4LjM0MDUgMi42NzE4N0MzNy40MzQyIDMuMzYyNjQgMzYuNjQ0MSA0LjMwNDkyIDM1Ljk3MDQgNS40OTYxOUMzNS4yOTU5IDYuNjg4OSAzNC43NjE4IDguMTA1OTUgMzQuMzY2MiA5Ljc1MTY5QzMzLjk3MTQgMTEuMzk2NyAzMy43NzQ3IDEzLjE0ODYgMzMuNzc0NyAxNS4wMDc1QzMzLjc3NDcgMTkuMzQ2NyAzNC44NTc2IDIyLjc5MTQgMzcuMDI0NiAyNS4zNDIxQzM5LjE5MDUgMjcuODkzMiA0Mi4xMTE2IDI5LjE2ODIgNDUuNzg1NSAyOS4xNjgyQzQ3Ljg1NzcgMjkuMTY4MiA0OS43NDE0IDI4Ljc3NiA1MS40Mzc1IDI3Ljk5MThDNTMuMTMyNCAyNy4yMDY4IDU0Ljc4MDcgMjUuOTgyNSA1Ni4zODI3IDI0LjMxNzZMNTcuMjMwMiAyNC43NDUyQzUzLjIyNjUgMzMuNzgxNyA0Ny4zMTQ5IDM4LjI5ODUgMzkuNDk3NCAzOC4yOTg1WiIvPjwvc3ZnPg==",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "keyUrl": "https://developer.copper.com/introduction/authentication.html",
+    "schemes": [
+      {
+        "type": "header",
+        "name": "X-PW-AccessToken",
+        "second": {
+          "name": "X-PW-UserEmail"
+        }
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the API is (requests go to <base>/developer_api/v1); it must be allowed below",
+      "type": "string",
+      "default": "https://api.copper.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://api.copper.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "getAccount",
+      "title": "Get the account and its lookups",
+      "description": "The account, your user, the users, pipelines with their stages, lead statuses, customer sources, loss reasons, contact types, activity types and custom field definitions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "uniqueItems": true,
+            "description": "The sections to give (one request each); all of them when unset",
+            "items": {
+              "type": "string",
+              "enum": [
+                "account",
+                "me",
+                "users",
+                "pipelines",
+                "leadStatuses",
+                "customerSources",
+                "lossReasons",
+                "contactTypes",
+                "activityTypes",
+                "customFields"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "include": [
+              "me",
+              "pipelines",
+              "activityTypes"
+            ]
+          },
+          {
+            "include": [
+              "customFields"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "me": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Up to 200 users"
+          },
+          "pipelines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Each with stages [{id, name, win_probability}] in order"
+          },
+          "leadStatuses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "customerSources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "lossReasons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "contactTypes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "activityTypes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "User types (Note is id 0) then system ones, each with category"
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Definitions: id, name, data_type, available_on, options"
+          }
+        },
+        "examples": [
+          {
+            "account": {
+              "id": 10049,
+              "name": "Acme Sales",
+              "primary_timezone": "America/Los_Angeles",
+              "settings": {
+                "setting_team_permissions_enabled": false,
+                "setting_enable_leads": true
+              }
+            },
+            "me": {
+              "id": 137658,
+              "name": "Jo Park",
+              "email": "jo@acme.example",
+              "groups": [
+                {
+                  "id": 1,
+                  "name": "Sales"
+                }
+              ]
+            },
+            "users": [
+              {
+                "id": 137658,
+                "name": "Jo Park",
+                "email": "jo@acme.example"
+              },
+              {
+                "id": 137659,
+                "name": "Ana Ruiz",
+                "email": "ana@acme.example"
+              }
+            ],
+            "pipelines": [
+              {
+                "id": 213214,
+                "name": "Sales",
+                "type": "opportunity",
+                "is_revenue": true,
+                "stages": [
+                  {
+                    "id": 987790,
+                    "name": "Qualified",
+                    "win_probability": 5
+                  },
+                  {
+                    "id": 987791,
+                    "name": "Follow-up",
+                    "win_probability": 10
+                  },
+                  {
+                    "id": 987792,
+                    "name": "Presentation",
+                    "win_probability": 20
+                  },
+                  {
+                    "id": 987793,
+                    "name": "Contract Sent",
+                    "win_probability": 40
+                  },
+                  {
+                    "id": 987794,
+                    "name": "Negotiation",
+                    "win_probability": 80
+                  }
+                ]
+              },
+              {
+                "id": 213215,
+                "name": "Renewals",
+                "type": "opportunity",
+                "is_revenue": true,
+                "stages": [
+                  {
+                    "id": 987800,
+                    "name": "Upcoming",
+                    "win_probability": 50
+                  },
+                  {
+                    "id": 987801,
+                    "name": "Negotiation",
+                    "win_probability": 80
+                  }
+                ]
+              }
+            ],
+            "leadStatuses": [
+              {
+                "id": 208231,
+                "name": "New",
+                "order": 1,
+                "is_default": true
+              },
+              {
+                "id": 208232,
+                "name": "Unqualified",
+                "order": 2,
+                "is_default": false
+              }
+            ],
+            "customerSources": [
+              {
+                "id": 331242,
+                "name": "Email"
+              },
+              {
+                "id": 331243,
+                "name": "Cold Call"
+              }
+            ],
+            "lossReasons": [
+              {
+                "id": 75341,
+                "name": "Price"
+              },
+              {
+                "id": 75342,
+                "name": "Competitor"
+              }
+            ],
+            "contactTypes": [
+              {
+                "id": 451490,
+                "name": "Potential Customer"
+              },
+              {
+                "id": 451492,
+                "name": "Current Customer"
+              }
+            ],
+            "activityTypes": [
+              {
+                "id": 0,
+                "category": "user",
+                "name": "Note",
+                "is_disabled": false,
+                "count_as_interaction": false
+              },
+              {
+                "id": 190711,
+                "category": "user",
+                "name": "Phone Call",
+                "is_disabled": false,
+                "count_as_interaction": true
+              },
+              {
+                "id": 190712,
+                "category": "user",
+                "name": "Meeting",
+                "is_disabled": false,
+                "count_as_interaction": true
+              },
+              {
+                "id": 1,
+                "category": "system",
+                "name": "Property Changed",
+                "is_disabled": false,
+                "count_as_interaction": false
+              }
+            ],
+            "customFields": [
+              {
+                "id": 100764,
+                "name": "Source detail",
+                "data_type": "String",
+                "available_on": [
+                  "person",
+                  "lead"
+                ]
+              },
+              {
+                "id": 126240,
+                "name": "Tier",
+                "data_type": "Dropdown",
+                "available_on": [
+                  "person",
+                  "company"
+                ],
+                "options": [
+                  {
+                    "id": 167776,
+                    "name": "Gold",
+                    "rank": 1
+                  },
+                  {
+                    "id": 167777,
+                    "name": "Silver",
+                    "rank": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findRecords",
+      "title": "Search records",
+      "description": "One page of people, companies, leads, opportunities, tasks or projects matching Copper's search filters, with the total.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "person",
+              "company",
+              "lead",
+              "opportunity",
+              "task",
+              "project"
+            ],
+            "description": "The record kind"
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Copper's search filters by its names, all of which must match: name, emails, phone_number, assignee_ids (-2 none), company_ids, contact_type_ids, status_ids (leads; opportunities 0 Open, 1 Won, 2 Lost, 3 Abandoned), pipeline_ids, pipeline_stage_ids, primary_contact_ids, customer_source_ids, loss_reason_ids, statuses (tasks: Open, Completed), tags, city, state, country, followed, include_converted_leads, minimum_/maximum_ monetary_value, interaction_count and *_date (created, modified, close, interaction, stage_change, due), custom_fields. Dates take ISO 8601 or Unix seconds",
+            "examples": [
+              {
+                "emails": [
+                  "jane@acme.example"
+                ]
+              },
+              {
+                "pipeline_stage_ids": [
+                  987792
+                ],
+                "status_ids": [
+                  0
+                ]
+              }
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Copper's sort key for the kind, such as name, date_modified, date_created, monetary_value, due_date, stage",
+            "examples": [
+              "date_modified"
+            ]
+          },
+          "sortDirection": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "type": "opportunity",
+            "filters": {
+              "pipeline_stage_ids": [
+                987792
+              ],
+              "assignee_ids": [
+                137658
+              ],
+              "status_ids": [
+                0
+              ]
+            },
+            "sortBy": "monetary_value",
+            "sortDirection": "desc"
+          },
+          {
+            "type": "person",
+            "filters": {
+              "emails": [
+                "jane@acme.example"
+              ]
+            }
+          },
+          {
+            "type": "task",
+            "filters": {
+              "statuses": [
+                "Open"
+              ],
+              "maximum_due_date": "2026-12-31"
+            },
+            "sortBy": "due_date"
+          },
+          {
+            "type": "lead",
+            "filters": {
+              "minimum_created_date": "2026-12-01T00:00:00Z"
+            },
+            "page": 2,
+            "pageSize": 50
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "more": {
+            "type": "boolean",
+            "description": "Ask for page + 1"
+          },
+          "total": {
+            "type": "integer",
+            "description": "At most this many records match (Copper's X-PW-TOTAL)"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Records as Copper gives them, in its snake_case names; dates in Unix seconds"
+          }
+        },
+        "required": [
+          "type",
+          "page",
+          "pageSize",
+          "more",
+          "records"
+        ],
+        "examples": [
+          {
+            "type": "opportunity",
+            "page": 1,
+            "pageSize": 20,
+            "more": false,
+            "records": [
+              {
+                "id": 4956209,
+                "name": "Acme - 50 seats",
+                "assignee_id": 137658,
+                "close_date": "1/31/2027",
+                "company_id": 13349319,
+                "company_name": "Acme",
+                "customer_source_id": 331242,
+                "details": null,
+                "loss_reason_id": null,
+                "pipeline_id": 213214,
+                "pipeline_stage_id": 987792,
+                "pipeline_type": "opportunity",
+                "primary_contact_id": 27140359,
+                "priority": "High",
+                "status": "Open",
+                "tags": [
+                  "q1"
+                ],
+                "interaction_count": 3,
+                "monetary_value": 25000,
+                "monetary_unit": "USD",
+                "win_probability": 20,
+                "date_last_contacted": 1798490000,
+                "date_created": 1798210000,
+                "date_modified": 1798490000,
+                "custom_fields": []
+              }
+            ],
+            "total": 1
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getRecord",
+      "title": "Get a record with its related records and activity",
+      "description": "One record by id, or a person by email, with its custom fields by name, its related records and its newest activities.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "person",
+              "company",
+              "lead",
+              "opportunity",
+              "task",
+              "project"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "email": {
+            "type": "string",
+            "description": "A person's email, instead of id",
+            "examples": [
+              "jane@acme.example"
+            ]
+          },
+          "related": {
+            "type": "boolean",
+            "default": true,
+            "description": "Also fetch the related people, companies, opportunities, tasks and projects (not for leads)"
+          },
+          "activities": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200,
+            "default": 10,
+            "description": "The most activities to list, newest first; 0 for none"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "type": "person",
+            "id": 27140359,
+            "activities": 5
+          },
+          {
+            "type": "person",
+            "email": "jane@acme.example"
+          },
+          {
+            "type": "opportunity",
+            "id": 4956209,
+            "related": false,
+            "activities": 0
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "record": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "The record as Copper gives it"
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "String, Dropdown, Date, MultiSelect…"
+                },
+                "value": {},
+                "label": {
+                  "description": "A dropdown's or multi-select's option names"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "type",
+                "value"
+              ]
+            },
+            "description": "The custom fields with a value, by name"
+          },
+          "related": {
+            "type": "object",
+            "description": "Related records by type: person, company, opportunity, task, project; other for any other type",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "activities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Each with its type's name in type.name"
+          }
+        },
+        "required": [
+          "type",
+          "record"
+        ],
+        "examples": [
+          {
+            "type": "person",
+            "customFields": [
+              {
+                "id": 100764,
+                "name": "Source detail",
+                "type": "String",
+                "value": "Webinar"
+              },
+              {
+                "id": 126240,
+                "name": "Tier",
+                "type": "Dropdown",
+                "value": 167776,
+                "label": "Gold"
+              }
+            ],
+            "related": {
+              "company": [
+                {
+                  "id": 13349319,
+                  "name": "Acme",
+                  "email_domain": "acme.example",
+                  "assignee_id": 137658
+                }
+              ],
+              "opportunity": [
+                {
+                  "id": 4956209,
+                  "name": "Acme - 50 seats",
+                  "assignee_id": 137658,
+                  "close_date": "1/31/2027",
+                  "company_id": 13349319,
+                  "company_name": "Acme",
+                  "customer_source_id": 331242,
+                  "details": null,
+                  "loss_reason_id": null,
+                  "pipeline_id": 213214,
+                  "pipeline_stage_id": 987792,
+                  "pipeline_type": "opportunity",
+                  "primary_contact_id": 27140359,
+                  "priority": "High",
+                  "status": "Open",
+                  "tags": [
+                    "q1"
+                  ],
+                  "interaction_count": 3,
+                  "monetary_value": 25000,
+                  "monetary_unit": "USD",
+                  "win_probability": 20,
+                  "date_last_contacted": 1798490000,
+                  "date_created": 1798210000,
+                  "date_modified": 1798490000,
+                  "custom_fields": []
+                }
+              ],
+              "task": [
+                {
+                  "id": 81449125,
+                  "name": "Send the security questionnaire",
+                  "related_resource": {
+                    "id": 4956209,
+                    "type": "opportunity"
+                  },
+                  "assignee_id": 137658,
+                  "due_date": 1798563600,
+                  "reminder_date": null,
+                  "completed_date": null,
+                  "priority": "High",
+                  "status": "Open",
+                  "details": null,
+                  "tags": [],
+                  "custom_fields": [],
+                  "date_created": 1798500100,
+                  "date_modified": 1798500100
+                }
+              ]
+            },
+            "activities": [
+              {
+                "id": 3064242278,
+                "parent": {
+                  "id": 27140359,
+                  "type": "person"
+                },
+                "type": {
+                  "id": 190711,
+                  "category": "user",
+                  "name": "Phone Call"
+                },
+                "user_id": 137658,
+                "details": "Demo call: wants SSO before signing.",
+                "activity_date": 1798490000,
+                "old_value": null,
+                "new_value": null,
+                "date_created": 1798490100,
+                "date_modified": 1798490100
+              }
+            ],
+            "record": {
+              "id": 27140359,
+              "name": "Jane Doe",
+              "prefix": null,
+              "first_name": "Jane",
+              "middle_name": null,
+              "last_name": "Doe",
+              "suffix": null,
+              "address": {
+                "street": "1 Market St",
+                "city": "San Francisco",
+                "state": "CA",
+                "postal_code": "94105",
+                "country": "US"
+              },
+              "assignee_id": 137658,
+              "company_id": 13349319,
+              "company_name": "Acme",
+              "contact_type_id": 451492,
+              "details": null,
+              "emails": [
+                {
+                  "email": "jane@acme.example",
+                  "category": "work"
+                }
+              ],
+              "phone_numbers": [
+                {
+                  "number": "+1 415 555 0100",
+                  "category": "mobile"
+                }
+              ],
+              "socials": [],
+              "tags": [
+                "vip"
+              ],
+              "title": "CTO",
+              "websites": [],
+              "custom_fields": [
+                {
+                  "custom_field_definition_id": 100764,
+                  "value": "Webinar"
+                },
+                {
+                  "custom_field_definition_id": 126240,
+                  "value": 167776
+                }
+              ],
+              "date_created": 1798200000,
+              "date_modified": 1798500000,
+              "interaction_count": 4
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveRecord",
+      "title": "Create, update or upsert a record",
+      "description": "Creates a person, company, lead, opportunity, task or project, updates one by id, finds-or-creates a person by email, or upserts a lead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "person",
+              "company",
+              "lead",
+              "opportunity",
+              "task",
+              "project"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Update this record with fields"
+          },
+          "match": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "enum": [
+                  "email",
+                  "name",
+                  "custom"
+                ],
+                "description": "email (people and leads), name or custom (leads)"
+              },
+              "value": {
+                "description": "The email or name; for custom {custom_field_definition_id, value}"
+              }
+            },
+            "required": [
+              "field",
+              "value"
+            ],
+            "additionalProperties": false,
+            "description": "People: the person with this email is updated with fields (or answered as found when there are none), else created. Leads: Copper's upsert, one match updated, none created, several refused with their ids"
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "What to set, by Copper's names. All kinds: name (required on create), assignee_id, details, tags (the whole list), custom_fields [{custom_field_definition_id, value}]. People: emails [{email, category}], phone_numbers [{number, category}], address {street, city, state, postal_code, country}, title, contact_type_id, websites, socials, company_id (on create; Copper changes a person's company only through its Related Items API). Companies: email_domain, address, phone_numbers, primary_contact_id, contact_type_id. Leads: email {email, category}, phone_numbers, address, company_name, title, status, customer_source_id, monetary_value. Opportunities: primary_contact_id, company_id, pipeline_id, pipeline_stage_id, status, monetary_value, close_date (text, as MM/DD/YYYY), priority (None, Low, Medium, High), win_probability, customer_source_id, loss_reason_id. Tasks: related_resource {type, id}, due_date, reminder_date, status (Open, Completed), priority. Projects: related_resource, status. Dates ending in _date but close_date take ISO 8601 or Unix seconds",
+            "examples": [
+              {
+                "name": "Jane Doe",
+                "emails": [
+                  {
+                    "email": "jane@acme.example",
+                    "category": "work"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "type": "person",
+            "match": {
+              "field": "email",
+              "value": "jane@acme.example"
+            },
+            "fields": {
+              "name": "Jane Doe",
+              "title": "CTO",
+              "phone_numbers": [
+                {
+                  "number": "+1 415 555 0100",
+                  "category": "mobile"
+                }
+              ]
+            }
+          },
+          {
+            "type": "opportunity",
+            "fields": {
+              "name": "Acme - 50 seats",
+              "primary_contact_id": 27140359,
+              "pipeline_id": 213214,
+              "monetary_value": 25000,
+              "close_date": "1/31/2027"
+            }
+          },
+          {
+            "type": "task",
+            "fields": {
+              "name": "Send the security questionnaire",
+              "related_resource": {
+                "type": "opportunity",
+                "id": 4956209
+              },
+              "due_date": "2026-12-22T17:00:00Z",
+              "priority": "High"
+            }
+          },
+          {
+            "type": "task",
+            "id": 81449125,
+            "fields": {
+              "status": "Completed"
+            }
+          },
+          {
+            "type": "lead",
+            "match": {
+              "field": "email",
+              "value": "sam@globex.example"
+            },
+            "fields": {
+              "name": "Sam Lee",
+              "email": {
+                "email": "sam@globex.example",
+                "category": "work"
+              },
+              "company_name": "Globex",
+              "tags": [
+                "webinar"
+              ]
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "created",
+              "updated",
+              "found",
+              "upserted"
+            ]
+          },
+          "record": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "The record as Copper answers it"
+          }
+        },
+        "required": [
+          "type",
+          "action",
+          "record"
+        ],
+        "examples": [
+          {
+            "type": "person",
+            "action": "created",
+            "record": {
+              "id": 27140359,
+              "name": "Jane Doe",
+              "prefix": null,
+              "first_name": "Jane",
+              "middle_name": null,
+              "last_name": "Doe",
+              "suffix": null,
+              "address": {
+                "street": "1 Market St",
+                "city": "San Francisco",
+                "state": "CA",
+                "postal_code": "94105",
+                "country": "US"
+              },
+              "assignee_id": 137658,
+              "company_id": 13349319,
+              "company_name": "Acme",
+              "contact_type_id": 451492,
+              "details": null,
+              "emails": [
+                {
+                  "email": "jane@acme.example",
+                  "category": "work"
+                }
+              ],
+              "phone_numbers": [
+                {
+                  "number": "+1 415 555 0100",
+                  "category": "mobile"
+                }
+              ],
+              "socials": [],
+              "tags": [
+                "vip"
+              ],
+              "title": "CTO",
+              "websites": [],
+              "custom_fields": [
+                {
+                  "custom_field_definition_id": 100764,
+                  "value": "Webinar"
+                },
+                {
+                  "custom_field_definition_id": 126240,
+                  "value": 167776
+                }
+              ],
+              "date_created": 1798200000,
+              "date_modified": 1798500000,
+              "interaction_count": 4
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "moveOpportunity",
+      "title": "Move an opportunity",
+      "description": "Moves an opportunity to a stage or pipeline by name, or marks it won, lost (with a loss reason by name) or abandoned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The opportunity"
+          },
+          "stage": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "A stage's name or id, in the opportunity's pipeline unless pipeline names another"
+          },
+          "pipeline": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "A pipeline's name or id; alone, it moves to the pipeline's first stage"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Open",
+              "Won",
+              "Lost",
+              "Abandoned"
+            ]
+          },
+          "lossReason": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "With status Lost: a loss reason's name or id"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "id": 4956209,
+            "stage": "Contract Sent"
+          },
+          {
+            "id": 4956209,
+            "status": "Lost",
+            "lossReason": "Price"
+          },
+          {
+            "id": 4956209,
+            "pipeline": "Renewals",
+            "stage": "Negotiation"
+          },
+          {
+            "id": 4956209,
+            "status": "Won"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "moved": {
+            "type": "boolean",
+            "description": "false when it was already there: nothing was sent"
+          },
+          "from": {
+            "type": "object",
+            "properties": {
+              "pipelineId": {
+                "type": "integer"
+              },
+              "stageId": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string"
+              },
+              "pipeline": {
+                "type": "string"
+              },
+              "stage": {
+                "type": "string"
+              },
+              "lossReasonId": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "pipelineId",
+              "stageId",
+              "status"
+            ]
+          },
+          "to": {
+            "type": "object",
+            "properties": {
+              "pipelineId": {
+                "type": "integer"
+              },
+              "stageId": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string"
+              },
+              "pipeline": {
+                "type": "string"
+              },
+              "stage": {
+                "type": "string"
+              },
+              "lossReasonId": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "pipelineId",
+              "stageId",
+              "status"
+            ]
+          },
+          "opportunity": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "moved",
+          "from",
+          "to",
+          "opportunity"
+        ],
+        "examples": [
+          {
+            "moved": true,
+            "from": {
+              "pipelineId": 213214,
+              "stageId": 987792,
+              "status": "Open"
+            },
+            "to": {
+              "pipelineId": 213214,
+              "stageId": 987793,
+              "status": "Open",
+              "pipeline": "Sales",
+              "stage": "Contract Sent"
+            },
+            "opportunity": {
+              "id": 4956209,
+              "name": "Acme - 50 seats",
+              "assignee_id": 137658,
+              "close_date": "1/31/2027",
+              "company_id": 13349319,
+              "company_name": "Acme",
+              "customer_source_id": 331242,
+              "details": null,
+              "loss_reason_id": null,
+              "pipeline_id": 213214,
+              "pipeline_stage_id": 987793,
+              "pipeline_type": "opportunity",
+              "primary_contact_id": 27140359,
+              "priority": "High",
+              "status": "Open",
+              "tags": [
+                "q1"
+              ],
+              "interaction_count": 3,
+              "monetary_value": 25000,
+              "monetary_unit": "USD",
+              "win_probability": 40,
+              "date_last_contacted": 1798490000,
+              "date_created": 1798210000,
+              "date_modified": 1798580000,
+              "custom_fields": []
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "convertLead",
+      "title": "Convert a lead",
+      "description": "Converts a lead into a person, optionally with a company and an opportunity in a pipeline stage named by its name; the lead is removed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The lead"
+          },
+          "person": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "contactTypeId": {
+                "type": "integer"
+              },
+              "assigneeId": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Overrides for the new person"
+          },
+          "company": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "An existing company"
+              },
+              "name": {
+                "type": "string",
+                "description": "An existing company's name, else a new one; \"\" for no company"
+              },
+              "exactMatch": {
+                "type": "boolean",
+                "description": "Match the name exactly, not fuzzily"
+              }
+            },
+            "additionalProperties": false,
+            "description": "id or name; without it Copper uses the lead's company name"
+          },
+          "opportunity": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "pipeline": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "description": "Name or id"
+              },
+              "stage": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "description": "Name or id; the pipeline's first stage when unset"
+              },
+              "monetaryValue": {
+                "type": "number"
+              },
+              "assigneeId": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "Also create this opportunity"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "id": 8982702,
+            "company": {
+              "name": "Globex",
+              "exactMatch": true
+            },
+            "opportunity": {
+              "name": "Globex - pilot",
+              "pipeline": "Sales",
+              "stage": "Qualified",
+              "monetaryValue": 12000
+            }
+          },
+          {
+            "id": 8982702,
+            "person": {
+              "contactTypeId": 451490,
+              "assigneeId": 137659
+            },
+            "company": {
+              "name": ""
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "leadId": {
+            "type": "integer"
+          },
+          "person": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "company": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "opportunity": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "leadId"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "person": {
+              "id": 27140400,
+              "first_name": "Sam",
+              "last_name": "Lee",
+              "assignee_id": 137658,
+              "contact_type_id": 451492,
+              "emails": [
+                {
+                  "email": "sam@globex.example",
+                  "category": "work"
+                }
+              ],
+              "tags": [
+                "webinar"
+              ],
+              "title": "Head of Ops",
+              "date_created": 1798200000,
+              "date_modified": 1798500000,
+              "name": "Sam Lee",
+              "company_id": 13349400,
+              "company_name": "Globex"
+            },
+            "company": {
+              "id": 13349400,
+              "name": "Globex",
+              "assignee_id": 137658,
+              "email_domain": "globex.example",
+              "date_created": 1798580000,
+              "date_modified": 1798580000
+            },
+            "opportunity": {
+              "id": 4956300,
+              "name": "Globex - pilot",
+              "company_id": 13349400,
+              "primary_contact_id": 27140400,
+              "pipeline_id": 213214,
+              "pipeline_stage_id": 987790,
+              "monetary_value": 12000,
+              "status": "Open",
+              "date_created": 1798580000,
+              "date_modified": 1798580000
+            },
+            "leadId": 8982702
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "logActivity",
+      "title": "Log a note, call or meeting",
+      "description": "Logs a note, or any enabled user activity type by name (Phone Call, Meeting…), on a person, company, lead, opportunity, project or task.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parent": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "company",
+                  "lead",
+                  "opportunity",
+                  "task",
+                  "project"
+                ]
+              },
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ],
+            "additionalProperties": false,
+            "description": "The record it is about"
+          },
+          "type": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "A user activity type's name or id; Note when unset",
+            "examples": [
+              "Phone Call"
+            ]
+          },
+          "details": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What happened"
+          },
+          "activityDate": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "When it happened (ISO 8601 or Unix seconds); now when unset"
+          }
+        },
+        "required": [
+          "parent",
+          "details"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "parent": {
+              "type": "opportunity",
+              "id": 4956209
+            },
+            "details": "Security review booked for Monday."
+          },
+          {
+            "parent": {
+              "type": "person",
+              "id": 27140359
+            },
+            "type": "Phone Call",
+            "details": "Demo call: wants SSO before signing.",
+            "activityDate": "2026-12-18T15:00:00Z"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "activity": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "The activity as Copper answers it, with type.name"
+          }
+        },
+        "required": [
+          "activity"
+        ],
+        "examples": [
+          {
+            "activity": {
+              "id": 3064242301,
+              "parent": {
+                "id": 4956209,
+                "type": "opportunity"
+              },
+              "type": {
+                "id": 0,
+                "category": "user",
+                "name": "Note"
+              },
+              "user_id": 137658,
+              "details": "Security review booked for Monday.",
+              "activity_date": 1798500000,
+              "old_value": null,
+              "new_value": null,
+              "date_created": 1798500000,
+              "date_modified": 1798500000
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findActivities",
+      "title": "Search activities",
+      "description": "One page of activities, of one record or the whole account, by type name and date, each with its type's name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parent": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "company",
+                  "lead",
+                  "opportunity",
+                  "task",
+                  "project"
+                ]
+              },
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ],
+            "additionalProperties": false,
+            "description": "Only this record's activities"
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Activity type names or ids (user or system)"
+          },
+          "from": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "On or after (ISO 8601 or Unix seconds)"
+          },
+          "to": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "On or before (ISO 8601 or Unix seconds)"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "parent": {
+              "type": "person",
+              "id": 27140359
+            },
+            "types": [
+              "Phone Call",
+              "Meeting"
+            ]
+          },
+          {
+            "types": [
+              "Phone Call"
+            ],
+            "from": "2026-12-14",
+            "to": "2026-12-20T23:59:59Z",
+            "pageSize": 100
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "activities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Each with its type's name in type.name"
+          }
+        },
+        "required": [
+          "page",
+          "pageSize",
+          "more",
+          "activities"
+        ],
+        "examples": [
+          {
+            "page": 1,
+            "pageSize": 20,
+            "more": false,
+            "activities": [
+              {
+                "id": 3064242278,
+                "parent": {
+                  "id": 27140359,
+                  "type": "person"
+                },
+                "type": {
+                  "id": 190711,
+                  "category": "user",
+                  "name": "Phone Call"
+                },
+                "user_id": 137658,
+                "details": "Demo call: wants SSO before signing.",
+                "activity_date": 1798490000,
+                "old_value": null,
+                "new_value": null,
+                "date_created": 1798490100,
+                "date_modified": 1798490100
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
