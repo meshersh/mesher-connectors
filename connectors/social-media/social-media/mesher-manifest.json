@@ -4,7 +4,8 @@
   "group": "social-media",
   "category": "social-media",
   "connectors": [
-    { "manifest": "connectors/social-media/social-media/facebook-pages/manifest.json" }
+    { "manifest": "connectors/social-media/social-media/facebook-pages/manifest.json" },
+    { "manifest": "connectors/social-media/social-media/instagram-business/manifest.json" }
   ],
   "remotes": [
     { "file": "remote-connectors/social-media/social-media/circle/remote-connector.json" },
