@@ -1,0 +1,1689 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "chartbeat",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "title": "Chartbeat",
+  "version": "0.1.0",
+  "description": "Chartbeat through an API key: who is reading the site right now (concurrents, engagement, sources, referrers, locations, top pages), historical traffic and engagement queries, recurring daily, weekly or monthly reports, headline and image tests, and the articles that drive subscriptions.",
+  "instructions": "Chartbeat's real-time, historical (Advanced Queries), headline testing and conversion APIs at api.chartbeat.com. Setup: in Chartbeat open Settings > API keys (https://chartbeat.com/publishing/settings/api-keys/), create a key with access to all calls for your sites and copy it; mesher chartbeat auth login takes it, and mesher sends it in the X-CB-AK header. Every tool names a site with host, its Chartbeat site ID (usually the root domain), else the host input set in the connector's settings. getLiveOverview and getLiveTopPages show who is reading now. runHistoricalQuery runs a query over past days and returns its rows (it waits up to waitSeconds and answers a queryId to resume a slow one). listRecurringReports, getRecurringReport, createRecurringReport and cancelRecurringReport manage daily, weekly or monthly reports (cancel cannot be undone: confirm first). getHeadlineTests reads headline and image tests; getTopConvertingArticles the articles that drove conversions. Historical queries and recurring reports need Advanced Queries (a Premium feature), headline tests and conversions their add-ons. Chartbeat limits each site's requests per minute and its terms ask that stored data be refreshed within 24 hours. Errors quote Chartbeat. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://chartbeat/chartbeat/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export chartbeat); read it before the first call.",
+  "websiteUrl": "https://docs.chartbeat.com/cbp/api",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48dGl0bGU+Q2hhcnRiZWF0PC90aXRsZT48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjI0IiBmaWxsPSIjMUY0NTY0Ii8+PHBhdGggZmlsbD0iI0U5RURGMCIgZD0iTTk3IDUzSDE2NkwxNjEgNTlIOTJaTTU3IDY1SDE1NkwxNDQgNzlINDVaTTM4IDg1SDEzOUwxMjQgMTAySDI0Wk0xNjMgNTJIMTcyTDkyIDE0MUg4M1oiLz48L3N2Zz4K",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "header",
+        "name": "X-CB-AK"
+      }
+    ],
+    "keyUrl": "https://chartbeat.com/publishing/settings/api-keys/"
+  },
+  "inputs": [
+    {
+      "name": "host",
+      "title": "Default site",
+      "description": "The Chartbeat site ID (usually the root domain) calls use when they name none",
+      "type": "string"
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the Chartbeat API is; it must be allowed below",
+      "type": "string",
+      "default": "https://api.chartbeat.com"
+    },
+    {
+      "name": "dashapi_base_url",
+      "title": "Dashboard API base URL",
+      "description": "Where Chartbeat's dashboard API (the recurring report list) is; it must be allowed below",
+      "type": "string",
+      "default": "https://dashapi.chartbeat.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://api.chartbeat.com",
+        "https://dashapi.chartbeat.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 300000,
+    "cli": {
+      "timeoutMs": 300000
+    }
+  },
+  "tools": [
+    {
+      "name": "getLiveOverview",
+      "title": "Get the live overview",
+      "description": "Who is on the site right now: concurrents, engagement, traffic sources, devices and top pages, with top referrers and locations, in one call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The Chartbeat site ID (usually the root domain, as in the tracking code's domain); default: the host input",
+            "examples": [
+              "example.com"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "description": "Only this page (as Chartbeat records it, host and path); the geo section always covers the whole site",
+            "examples": [
+              "example.com/2026/12/19/news/storm-warning.html"
+            ]
+          },
+          "section": {
+            "type": "string",
+            "description": "Only visitors in this section (overview only)",
+            "examples": [
+              "news"
+            ]
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "overview",
+                "referrers",
+                "geo"
+              ]
+            },
+            "minItems": 1,
+            "default": [
+              "overview",
+              "referrers",
+              "geo"
+            ],
+            "description": "Parts to fetch, one request each: overview (quickstats), referrers, geo (countries, regions, cities, metro codes)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 10,
+            "description": "Most referrers and locations of each kind"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "host": "example.com",
+            "sections": [
+              "overview"
+            ],
+            "section": "news"
+          },
+          {
+            "path": "example.com/2026/12/19/news/storm-warning.html",
+            "sections": [
+              "overview",
+              "referrers"
+            ],
+            "limit": 5
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "description": "host and the sections asked for",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "overview": {
+            "type": "object",
+            "description": "Concurrents now (people; read, write, idle; article; by source direct, internal, links, search, social; new; recirc), platform counts, histograms as median, avg, sum and count, and toppages"
+          },
+          "referrers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "referrer": {
+                  "type": "string"
+                },
+                "concurrents": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "geo": {
+            "type": "object",
+            "description": "countries, regions, cities and metroCodes, each a list of name and concurrents, most first"
+          }
+        },
+        "required": [
+          "host"
+        ],
+        "examples": [
+          {
+            "host": "example.com",
+            "overview": {
+              "people": 180292,
+              "read": 41159,
+              "write": 1180,
+              "idle": 137953,
+              "article": 128057,
+              "pages": 4085,
+              "direct": 17373,
+              "internal": 84490,
+              "links": 7286,
+              "search": 36358,
+              "social": 34785,
+              "new": 27214,
+              "recirc": 21402,
+              "platform": {
+                "a": 0,
+                "d": 143512,
+                "m": 34354,
+                "t": 0
+              },
+              "engaged_time": {
+                "median": 30,
+                "avg": 61.403,
+                "sum": 11070442,
+                "count": 180292
+              },
+              "scroll": {
+                "median": 2,
+                "avg": 3.067,
+                "sum": 1184617,
+                "count": 386281
+              },
+              "toppages": [
+                {
+                  "path": "example.com/",
+                  "visitors": 43984
+                },
+                {
+                  "path": "example.com/2026/12/19/news/storm-warning.html",
+                  "visitors": 6523
+                }
+              ]
+            },
+            "referrers": [
+              {
+                "referrer": "Google Search",
+                "concurrents": 3120
+              },
+              {
+                "referrer": "Facebook",
+                "concurrents": 1240
+              }
+            ],
+            "geo": {
+              "countries": [
+                {
+                  "name": "US",
+                  "concurrents": 1696
+                },
+                {
+                  "name": "ES",
+                  "concurrents": 265
+                }
+              ],
+              "regions": [
+                {
+                  "name": "US-NY",
+                  "concurrents": 288
+                },
+                {
+                  "name": "ES-29",
+                  "concurrents": 188
+                }
+              ],
+              "cities": [
+                {
+                  "name": "London",
+                  "concurrents": 175
+                },
+                {
+                  "name": "Madrid",
+                  "concurrents": 162
+                }
+              ],
+              "metroCodes": [
+                {
+                  "name": "501",
+                  "concurrents": 334
+                },
+                {
+                  "name": "511",
+                  "concurrents": 157
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getLiveTopPages",
+      "title": "Get the live top pages",
+      "description": "The pages with the most readers right now (or sorted by engaged time, new or returning visitors, or a traffic source), with authors, sections, sources, devices and engagement.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The Chartbeat site ID (usually the root domain, as in the tracking code's domain); default: the host input",
+            "examples": [
+              "example.com"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 10,
+            "description": "Most pages"
+          },
+          "sortBy": {
+            "type": "string",
+            "enum": [
+              "concurrents",
+              "engaged_time",
+              "new",
+              "returning",
+              "social",
+              "links",
+              "internal",
+              "direct",
+              "search"
+            ],
+            "default": "concurrents",
+            "description": "Rank pages by concurrents, engaged time, new or returning visitors, or visitors from a traffic source"
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only pages in these sections",
+            "examples": [
+              [
+                "news",
+                "politics"
+              ]
+            ]
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only pages by these authors",
+            "examples": [
+              [
+                "kim lee"
+              ]
+            ]
+          },
+          "minConcurrents": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Leave out pages with fewer concurrents (useful when sorting by engaged time)"
+          },
+          "recirculation": {
+            "type": "boolean",
+            "default": false,
+            "description": "Add each article page's recirculation list (now_on)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "host": "example.com",
+            "limit": 1,
+            "sections": [
+              "news"
+            ]
+          },
+          {
+            "sortBy": "engaged_time",
+            "minConcurrents": 50,
+            "limit": 20
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "description": "The pages, busiest first (or by sortBy)",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "authors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sections": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "concurrents": {
+                  "type": "number"
+                },
+                "stats": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "host",
+          "pages"
+        ],
+        "examples": [
+          {
+            "host": "example.com",
+            "pages": [
+              {
+                "path": "example.com/2026/12/19/news/storm-warning.html",
+                "title": "Storm warning issued for the coast",
+                "host": "example.com",
+                "authors": [
+                  "kim lee"
+                ],
+                "sections": [
+                  "news",
+                  "weather"
+                ],
+                "concurrents": 6523,
+                "stats": {
+                  "people": 6523,
+                  "read": 2410,
+                  "write": 3,
+                  "idle": 4110,
+                  "article": 6523,
+                  "direct": 820,
+                  "internal": 1710,
+                  "links": 260,
+                  "search": 2290,
+                  "social": 1443,
+                  "new": 2875,
+                  "recirc": 940,
+                  "platform": {
+                    "a": 0,
+                    "d": 2210,
+                    "m": 4102,
+                    "t": 211
+                  },
+                  "engaged_time": {
+                    "median": 45,
+                    "avg": 71.2,
+                    "sum": 464438,
+                    "count": 6523
+                  },
+                  "toprefs": [
+                    {
+                      "visitors": 2210,
+                      "domain": "Google Search"
+                    },
+                    {
+                      "visitors": 1301,
+                      "domain": "Facebook"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "runHistoricalQuery",
+      "title": "Run a historical query",
+      "description": "Traffic and engagement over past days (Advanced Queries): submits the query, waits for Chartbeat to run it and returns its rows; a slow query answers its queryId to resume.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The Chartbeat site ID (usually the root domain, as in the tracking code's domain); default: the host input",
+            "examples": [
+              "example.com"
+            ]
+          },
+          "start": {
+            "type": "string",
+            "description": "YYYY-MM-DD, today, yesterday or NdaysAgo (counted in UTC)",
+            "default": "7daysAgo",
+            "examples": [
+              "2026-12-01"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "description": "YYYY-MM-DD, today, yesterday or NdaysAgo (counted in UTC)",
+            "default": "today",
+            "examples": [
+              "yesterday"
+            ]
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "page_avg_scroll",
+                "page_avg_time",
+                "page_scroll_starts",
+                "page_total_time",
+                "page_uniques",
+                "page_views",
+                "page_views_loyal",
+                "page_views_quality",
+                "video_avg_time",
+                "video_loads",
+                "video_play_rate",
+                "video_plays"
+              ]
+            },
+            "minItems": 1,
+            "description": "Columns of figures: page_* for the page endpoint, video_* for video"
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "author",
+                "canonical_referrer",
+                "city",
+                "client_day",
+                "client_hour",
+                "client_minute",
+                "contenttype",
+                "country",
+                "device",
+                "distribution",
+                "internal_path",
+                "os",
+                "page_load_hist",
+                "pagetype",
+                "pagewidth_hist",
+                "path",
+                "publish_date",
+                "referrer",
+                "referrer_type",
+                "region",
+                "scroll_hist",
+                "section",
+                "site_experience",
+                "sponsor",
+                "subdomain",
+                "subscriber",
+                "title",
+                "time_hist",
+                "tz_day",
+                "tz_hour",
+                "tz_minute",
+                "tz_month",
+                "utc_day",
+                "utc_hour",
+                "utc_minute",
+                "utm_campaign",
+                "utm_content",
+                "utm_medium",
+                "utm_source",
+                "utm_term",
+                "visit_frequency",
+                "page_path",
+                "play_state",
+                "video_path",
+                "video_title"
+              ]
+            },
+            "description": "Columns to group by, one row per combination (tz_day for a daily series, path and title for top pages)"
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "description": "Only rows matching, by filter name: a value or a list of values. Page: author, canonical_referrer, city, contenttype, country, device, distribution, internal_path, path, pagetype, publish_date, referrer, referrer_type, section, site_experience, sponsor, subdomain, subscriber, title, utm_campaign, utm_content, utm_medium, utm_source, utm_term, visit_frequency (publish_date takes only match_query_range). Video: device, page_path, video_path",
+            "examples": [
+              {
+                "section": "news",
+                "device": [
+                  "mobile",
+                  "tablet"
+                ]
+              }
+            ]
+          },
+          "sortColumn": {
+            "type": "string",
+            "description": "A metric or dimension of the query; default: the first metric"
+          },
+          "sortOrder": {
+            "type": "string",
+            "enum": [
+              "desc",
+              "asc"
+            ],
+            "default": "desc"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 100,
+            "description": "Most rows"
+          },
+          "timezone": {
+            "type": "string",
+            "default": "UTC",
+            "description": "Olson time zone the days are read in",
+            "examples": [
+              "America/New_York"
+            ]
+          },
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "page",
+              "video"
+            ],
+            "default": "page",
+            "description": "Page traffic, or video data (sites with the Video add-on; the host gets video@ in front)"
+          },
+          "queryId": {
+            "type": "string",
+            "description": "Resume a query this tool started (or fetch a recurring report's past run by its runId): give it without the query fields",
+            "examples": [
+              "4ed64430-9049-469b-8eee-e38d265017dc"
+            ]
+          },
+          "waitSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 240,
+            "default": 60,
+            "description": "How long to wait for Chartbeat to finish before answering the queryId"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "host": "example.com",
+            "start": "2026-12-12",
+            "end": "2026-12-18",
+            "metrics": [
+              "page_views",
+              "page_uniques",
+              "page_avg_time"
+            ],
+            "dimensions": [
+              "path",
+              "title"
+            ],
+            "limit": 2,
+            "timezone": "America/New_York"
+          },
+          {
+            "metrics": [
+              "page_views"
+            ],
+            "dimensions": [
+              "tz_day"
+            ],
+            "sortColumn": "tz_day",
+            "sortOrder": "asc",
+            "start": "30daysAgo",
+            "end": "yesterday",
+            "filters": {
+              "section": "news",
+              "device": [
+                "mobile",
+                "tablet"
+              ]
+            }
+          },
+          {
+            "endpoint": "video",
+            "metrics": [
+              "video_plays",
+              "video_loads"
+            ],
+            "dimensions": [
+              "video_title"
+            ],
+            "limit": 20
+          },
+          {
+            "queryId": "4ed64430-9049-469b-8eee-e38d265017dc",
+            "waitSeconds": 120
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "description": "The query's status, and its rows once completed",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "queryId": {
+            "type": "string",
+            "description": "Give it back to resume"
+          },
+          "status": {
+            "type": "string",
+            "description": "completed (or downloaded) with rows; submitted or running when time ran out"
+          },
+          "waitedSeconds": {
+            "type": "integer"
+          },
+          "rowCount": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "One object per row: each dimension and metric asked for"
+          }
+        },
+        "required": [
+          "host",
+          "queryId",
+          "status",
+          "waitedSeconds"
+        ],
+        "examples": [
+          {
+            "host": "example.com",
+            "queryId": "4ed64430-9049-469b-8eee-e38d265017dc",
+            "status": "completed",
+            "waitedSeconds": 18,
+            "rowCount": 2,
+            "rows": [
+              {
+                "path": "example.com/2026/12/15/news/budget-vote.html",
+                "title": "The budget vote, explained",
+                "page_views": 184220,
+                "page_uniques": 151004,
+                "page_avg_time": 52.3
+              },
+              {
+                "path": "example.com/2026/12/17/sports/final-score.html",
+                "title": "Final score: 3-2",
+                "page_views": 120871,
+                "page_uniques": 99310,
+                "page_avg_time": 38.9
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listRecurringReports",
+      "title": "List recurring reports",
+      "description": "The site's active recurring queries (daily, weekly or monthly reports): their ids, names, metrics, dimensions, filters and next run.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The Chartbeat site ID (usually the root domain, as in the tracking code's domain); default: the host input",
+            "examples": [
+              "example.com"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "host": "example.com"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "description": "Every active recurring query of the site",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "reports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "queryId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                },
+                "dateRange": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "week",
+                    "month"
+                  ]
+                },
+                "endpoint": {
+                  "type": "string"
+                },
+                "metrics": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "dimensions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "filters": {
+                  "type": "object"
+                },
+                "nextReportTime": {
+                  "type": "string",
+                  "description": "UTC"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "host",
+          "count",
+          "reports"
+        ],
+        "examples": [
+          {
+            "host": "example.com",
+            "count": 1,
+            "reports": [
+              {
+                "queryId": "10d92ad1-b3ae-4304-9b00-9cebe8e7e88d",
+                "name": "Daily sections",
+                "status": "active",
+                "dateRange": "day",
+                "endpoint": "page",
+                "metrics": [
+                  "page_views",
+                  "page_views_quality"
+                ],
+                "dimensions": [
+                  "section"
+                ],
+                "filters": {
+                  "device": [
+                    "mobile"
+                  ]
+                },
+                "sortColumn": [
+                  "page_views desc"
+                ],
+                "rowLimit": 100,
+                "timezone": "America/New_York",
+                "emailAddresses": [],
+                "nextReportTime": "2026-12-20T05:00:00Z",
+                "submittedAt": "2026-11-02T14:09:11Z",
+                "expiresAt": "2027-11-02T14:09:11Z"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getRecurringReport",
+      "title": "Get a recurring report",
+      "description": "A recurring report's latest rows (or a past run's), its run status and the list of its past runs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The Chartbeat site ID (usually the root domain, as in the tracking code's domain); default: the host input",
+            "examples": [
+              "example.com"
+            ]
+          },
+          "queryId": {
+            "type": "string",
+            "description": "From listRecurringReports or createRecurringReport",
+            "examples": [
+              "10d92ad1-b3ae-4304-9b00-9cebe8e7e88d"
+            ]
+          },
+          "runId": {
+            "type": "string",
+            "description": "A past run (from runs); default: the latest",
+            "examples": [
+              "3a6a5258-f3b9-4257-b073-c56cd7e4d711"
+            ]
+          }
+        },
+        "required": [
+          "queryId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "host": "example.com",
+            "queryId": "10d92ad1-b3ae-4304-9b00-9cebe8e7e88d"
+          },
+          {
+            "queryId": "10d92ad1-b3ae-4304-9b00-9cebe8e7e88d",
+            "runId": "3a6a5258-f3b9-4257-b073-c56cd7e4d711"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "description": "The report's state and rows: the latest run's once it completed, or runId's",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "queryId": {
+            "type": "string"
+          },
+          "runId": {
+            "type": "string",
+            "description": "The past run the rows are from"
+          },
+          "status": {
+            "type": "string",
+            "description": "The query's: active, …"
+          },
+          "runStatus": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The latest run's: null (not run yet), queued or completed"
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "runId": {
+                  "type": "string"
+                },
+                "through": {
+                  "type": "string",
+                  "description": "End of the data (UTC)"
+                }
+              }
+            }
+          },
+          "rowCount": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "host",
+          "queryId",
+          "runs"
+        ],
+        "examples": [
+          {
+            "host": "example.com",
+            "queryId": "10d92ad1-b3ae-4304-9b00-9cebe8e7e88d",
+            "status": "active",
+            "runStatus": "completed",
+            "runs": [
+              {
+                "runId": "358a1352-8236-4435-ad53-278d0207af3d",
+                "through": "2026-12-19T05:00:00Z"
+              },
+              {
+                "runId": "3a6a5258-f3b9-4257-b073-c56cd7e4d711",
+                "through": "2026-12-18T05:00:00Z"
+              }
+            ],
+            "rowCount": 2,
+            "rows": [
+              {
+                "section": "news",
+                "page_views": 912455,
+                "page_views_quality": 401230
+              },
+              {
+                "section": "sports",
+                "page_views": 640190,
+                "page_views_quality": 255108
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createRecurringReport",
+      "title": "Create a recurring report",
+      "description": "Sets up a query Chartbeat runs every day, week or month (and can email), for getRecurringReport to read after its first run.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The Chartbeat site ID (usually the root domain, as in the tracking code's domain); default: the host input",
+            "examples": [
+              "example.com"
+            ]
+          },
+          "dateRange": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ],
+            "description": "Each run covers the previous calendar day, week (Monday to Sunday) or month"
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "page_avg_scroll",
+                "page_avg_time",
+                "page_scroll_starts",
+                "page_total_time",
+                "page_uniques",
+                "page_views",
+                "page_views_loyal",
+                "page_views_quality",
+                "video_avg_time",
+                "video_loads",
+                "video_play_rate",
+                "video_plays"
+              ]
+            },
+            "minItems": 1,
+            "description": "Columns of figures: page_* for the page endpoint, video_* for video"
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "author",
+                "canonical_referrer",
+                "city",
+                "client_day",
+                "client_hour",
+                "client_minute",
+                "contenttype",
+                "country",
+                "device",
+                "distribution",
+                "internal_path",
+                "os",
+                "page_load_hist",
+                "pagetype",
+                "pagewidth_hist",
+                "path",
+                "publish_date",
+                "referrer",
+                "referrer_type",
+                "region",
+                "scroll_hist",
+                "section",
+                "site_experience",
+                "sponsor",
+                "subdomain",
+                "subscriber",
+                "title",
+                "time_hist",
+                "tz_day",
+                "tz_hour",
+                "tz_minute",
+                "tz_month",
+                "utc_day",
+                "utc_hour",
+                "utc_minute",
+                "utm_campaign",
+                "utm_content",
+                "utm_medium",
+                "utm_source",
+                "utm_term",
+                "visit_frequency",
+                "page_path",
+                "play_state",
+                "video_path",
+                "video_title"
+              ]
+            },
+            "description": "Columns to group by, one row per combination (tz_day for a daily series, path and title for top pages)"
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "description": "Only rows matching, by filter name: a value or a list of values. Page: author, canonical_referrer, city, contenttype, country, device, distribution, internal_path, path, pagetype, publish_date, referrer, referrer_type, section, site_experience, sponsor, subdomain, subscriber, title, utm_campaign, utm_content, utm_medium, utm_source, utm_term, visit_frequency (publish_date takes only match_query_range). Video: device, page_path, video_path",
+            "examples": [
+              {
+                "section": "news",
+                "device": [
+                  "mobile",
+                  "tablet"
+                ]
+              }
+            ]
+          },
+          "sortColumn": {
+            "type": "string",
+            "description": "A metric or dimension of the query; default: the first metric"
+          },
+          "sortOrder": {
+            "type": "string",
+            "enum": [
+              "desc",
+              "asc"
+            ],
+            "default": "desc"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 100,
+            "description": "Most rows"
+          },
+          "timezone": {
+            "type": "string",
+            "default": "UTC",
+            "description": "Olson time zone the days are read in",
+            "examples": [
+              "America/New_York"
+            ]
+          },
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "page",
+              "video"
+            ],
+            "default": "page",
+            "description": "Page traffic, or video data (sites with the Video add-on; the host gets video@ in front)"
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Who gets each run's results by email",
+            "examples": [
+              [
+                "editors@example.com"
+              ]
+            ]
+          },
+          "userId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Your Chartbeat user ID, if Chartbeat support gave you one"
+          }
+        },
+        "required": [
+          "dateRange",
+          "metrics"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "host": "example.com",
+            "dateRange": "day",
+            "metrics": [
+              "page_views",
+              "page_views_quality"
+            ],
+            "dimensions": [
+              "section"
+            ],
+            "timezone": "America/New_York"
+          },
+          {
+            "dateRange": "week",
+            "metrics": [
+              "page_views"
+            ],
+            "dimensions": [
+              "author"
+            ],
+            "filters": {
+              "pagetype": "Article"
+            },
+            "limit": 50,
+            "emails": [
+              "editors@example.com"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "queryId": {
+            "type": "string"
+          },
+          "dateRange": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "host",
+          "queryId",
+          "dateRange",
+          "endpoint"
+        ],
+        "examples": [
+          {
+            "host": "example.com",
+            "queryId": "10d92ad1-b3ae-4304-9b00-9cebe8e7e88d",
+            "dateRange": "day",
+            "endpoint": "page"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cancelRecurringReport",
+      "title": "Cancel a recurring report",
+      "description": "Stops a recurring query: Chartbeat runs it no more.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The Chartbeat site ID (usually the root domain, as in the tracking code's domain); default: the host input",
+            "examples": [
+              "example.com"
+            ]
+          },
+          "queryId": {
+            "type": "string",
+            "examples": [
+              "10d92ad1-b3ae-4304-9b00-9cebe8e7e88d"
+            ]
+          }
+        },
+        "required": [
+          "queryId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "host": "example.com",
+            "queryId": "10d92ad1-b3ae-4304-9b00-9cebe8e7e88d"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "queryId": {
+            "type": "string"
+          },
+          "cancelled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "host",
+          "queryId",
+          "cancelled"
+        ],
+        "examples": [
+          {
+            "host": "example.com",
+            "queryId": "10d92ad1-b3ae-4304-9b00-9cebe8e7e88d",
+            "cancelled": true
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getHeadlineTests",
+      "title": "Get headline tests",
+      "description": "Headline and image tests over a period: each finished test's winner and click-through, each variant's views and clicks, or every test's raw data including active ones.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The Chartbeat site ID (usually the root domain, as in the tracking code's domain); default: the host input",
+            "examples": [
+              "example.com"
+            ]
+          },
+          "report": {
+            "type": "string",
+            "enum": [
+              "tests",
+              "variants",
+              "raw"
+            ],
+            "default": "tests",
+            "description": "tests: one row per finished test (winner, CTR); variants: one row per variant (views, clicks, engaged clicks); raw: every detail, active tests too"
+          },
+          "start": {
+            "type": "string",
+            "description": "YYYY-MM-DD, today, yesterday or NdaysAgo (counted in UTC)",
+            "default": "7daysAgo",
+            "examples": [
+              "2026-12-01"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "description": "YYYY-MM-DD, today, yesterday or NdaysAgo (counted in UTC)",
+            "default": "today"
+          },
+          "timezone": {
+            "type": "string",
+            "default": "UTC",
+            "description": "Olson time zone the days are read in",
+            "examples": [
+              "America/New_York"
+            ]
+          },
+          "testType": {
+            "type": "string",
+            "enum": [
+              "all",
+              "headline",
+              "image",
+              "headline_and_image"
+            ],
+            "default": "all"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "all",
+              "active",
+              "archived"
+            ],
+            "default": "all",
+            "description": "Which tests (raw report only)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Most rows"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "host": "example.com",
+            "start": "2026-12-01",
+            "end": "2026-12-18"
+          },
+          {
+            "report": "variants",
+            "testType": "headline",
+            "start": "30daysAgo"
+          },
+          {
+            "report": "raw",
+            "status": "active",
+            "limit": 50
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "report": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Rows as Chartbeat sends them"
+          }
+        },
+        "required": [
+          "host",
+          "report",
+          "start",
+          "end",
+          "count",
+          "tests"
+        ],
+        "examples": [
+          {
+            "host": "example.com",
+            "report": "tests",
+            "start": "2026-12-01",
+            "end": "2026-12-18",
+            "count": 1,
+            "tests": [
+              {
+                "test_id": "8f14e45f-ea7c-4a1b-9f3b-0c7c1a2b3d4e",
+                "test_type": "headline",
+                "host": "example.com",
+                "domain": "example.com",
+                "path": "example.com/2026/12/15/news/budget-vote.html",
+                "location": "homepage",
+                "created_at": "2026-12-15T09:02:11Z",
+                "winner_found_at": "2026-12-15T09:48:40Z",
+                "stopped_at": "2026-12-15T09:48:40Z",
+                "num_variants": 3,
+                "winning_variant": "B",
+                "variant_id": "b",
+                "ctr_mean": 0.064,
+                "headline": "The budget vote, explained",
+                "status": "archived",
+                "test_duration_sec": 2789,
+                "sections": "news",
+                "created_by": "kim@example.com"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getTopConvertingArticles",
+      "title": "Get top converting articles",
+      "description": "The articles that drove the most conversions of one kind (subscriptions, registrations, newsletter signups…) over a period, with each article's event counts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "The Chartbeat site ID (usually the root domain, as in the tracking code's domain); default: the host input",
+            "examples": [
+              "example.com"
+            ]
+          },
+          "eventType": {
+            "type": "string",
+            "description": "category_action: a category (paywall, registration, newsletter_signup, offer, survey, unsubscribe, user_profile_info, download, donation, payment, search, save) and an action (shown, start, complete, cancel)",
+            "examples": [
+              "paywall_complete"
+            ]
+          },
+          "start": {
+            "type": "string",
+            "description": "ISO 8601 date-time, or YYYY-MM-DD, today, yesterday, NdaysAgo (midnight UTC)",
+            "examples": [
+              "2026-12-18T00:00:00Z"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "description": "Exclusive end, in the same forms",
+            "examples": [
+              "2026-12-19T00:00:00-05:00"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 10,
+            "description": "Most articles"
+          }
+        },
+        "required": [
+          "eventType"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "host": "example.com",
+            "eventType": "paywall_complete",
+            "start": "yesterday",
+            "end": "today",
+            "limit": 2
+          },
+          {
+            "eventType": "newsletter_signup_complete",
+            "start": "2026-12-18T08:00:00Z",
+            "end": "2026-12-18T11:00:00Z"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "eventType": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "articles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The article credited (last touch); null when the category has no shown event"
+                },
+                "count": {
+                  "type": "number",
+                  "description": "Events of eventType"
+                },
+                "events": {
+                  "type": "object",
+                  "description": "Counts by event type"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "host",
+          "eventType",
+          "count",
+          "articles"
+        ],
+        "examples": [
+          {
+            "host": "example.com",
+            "eventType": "paywall_complete",
+            "start": "2026-12-18T00:00:00Z",
+            "end": "2026-12-19T00:00:00Z",
+            "count": 2,
+            "articles": [
+              {
+                "path": "example.com/2026/12/15/news/budget-vote.html",
+                "count": 12,
+                "events": {
+                  "paywall_complete": 12,
+                  "paywall_shown": 270
+                }
+              },
+              {
+                "path": "example.com/2026/12/17/sports/final-score.html",
+                "count": 7,
+                "events": {
+                  "paywall_complete": 7,
+                  "paywall_shown": 198
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
