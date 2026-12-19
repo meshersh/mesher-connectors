@@ -34,10 +34,11 @@ nor `openai-decisions`).
 `google-gmail` calls the Gmail API itself, so it can send, reply and forward;
 Google's remote `gmail` server only drafts.
 
-### Sales and marketing (`connectors/sales-marketing/marketing/`)
+### Sales and marketing (`connectors/sales-marketing/`)
 
 | Connector | Key | Tools |
 | --- | --- | --- |
+| [`zendesk-sell`](connectors/sales-marketing/crm/zendesk-sell) | Personal access token (`Authorization: Bearer`) | `getAccount` (users, pipelines with stages, loss reasons, call outcomes), `findRecords` (leads, contacts, deals by Sell's filters, owner, stage name), `getRecord` (with notes, open tasks, calls, deals, stage, contact), `saveRecord` (create, update, find-or-create by match), `moveDeal` (stage by name or category, loss reason), `addNote`, `saveTask` (create, complete, reassign), `logCall` (outcome by name), `findActivity` (notes, tasks, calls; overdue, mine) |
 | [`facebook-lead-ads`](connectors/sales-marketing/marketing/facebook-lead-ads) | Facebook Login (OAuth 2.0) or `Authorization: Bearer` (system user / Page token) | `listPages` (Pages with their lead forms), `listForms`, `getLeads` (by form or ad, since/until, answers keyed by question), `getLead`, `createForm`, `setFormStatus` (archive/reactivate), `leadWebhook` (leadgen subscription) |
 | [`google-ads`](connectors/sales-marketing/marketing/google-ads) | Google sign-in (OAuth 2.0) | `listAccounts`, `query` (GAQL), `performanceReport` (account, campaign, ad group, ad, keyword or search term; money in currency units), `updateCampaign` (pause, enable, remove, rename, daily budget), `manageKeywords` (add, pause, rebid, remove, negatives), `keywordIdeas`, `createSearchCampaign` (paused, one atomic mutate), `mutate` |
 

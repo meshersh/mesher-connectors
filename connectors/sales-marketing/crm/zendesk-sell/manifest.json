@@ -1,0 +1,1633 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "zendesk-sell",
+  "group": "sales-marketing",
+  "category": "crm",
+  "title": "Zendesk Sell",
+  "version": "0.1.0",
+  "description": "Zendesk Sell CRM through your personal access token: find, read, create and update leads, contacts and deals (find-or-create by email or any filter), move deals through pipeline stages, and add notes, tasks and calls.",
+  "websiteUrl": "https://developer.zendesk.com/documentation/sales-crm/first-call/",
+  "instructions": "Zendesk Sell (formerly Base CRM) through its REST API v2 at api.getbase.com. Setup: in Sell open Settings > Integrations > OAuth > Access Tokens, add a personal access token and copy it (Sell shows it once); mesher zendesk-sell auth login takes it and mesher sends it as Authorization: Bearer <token>. The token acts as you, with your Sell permissions. Use: getAccount first for users, pipelines with their stages, loss reasons and call outcomes. findRecords finds leads, contacts or deals by Sell's own filter names (email, name, owner, stage by name…); getRecord reads one with its notes, open tasks, calls, a contact's deals and a deal's stage and contact; saveRecord creates, updates by id, or finds-or-creates by match (for example a contact by email), with fields in Sell's attribute names (tags replaces every tag); moveDeal moves a deal to a stage by name or category (won, lost) in its pipeline, with a loss reason; addNote, saveTask (create, reassign, complete) and logCall record activity; findActivity lists notes, tasks (overdue, mine) or calls. A deal needs a contact: saveRecord the contact first. Errors quote Sell with the field that is wrong. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://zendesk-sell/sell-crm/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export zendesk-sell); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDMzNjNEIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+WmVuZGVzazwvdGl0bGU+PHBhdGggZD0iTTEyLjkxNCAyLjkwNFYxNi4yOUwyNCAyLjkwNUgxMi45MTR6TTAgMi45MDZDMCA1Ljk2NiAyLjQ4MyA4LjQ1IDUuNTQzIDguNDVzNS41NDItMi40ODQgNS41NDMtNS41NDRIMHptMTEuMDg2IDQuODA3TDAgMjEuMDk2aDExLjA4NlY3LjcxM3ptNy4zNyA3Ljg0Yy0zLjA2MyAwLTUuNTQyIDIuNDgtNS41NDIgNS41NDNIMjRjMC0zLjA2LTIuNDgtNS41NDMtNS41NDMtNS41NDN6Ii8+PC9zdmc+",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "bearer"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the API is (requests go to <base>/v2); it must be allowed below",
+      "type": "string",
+      "default": "https://api.getbase.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://api.getbase.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "getAccount",
+      "title": "Get users, pipelines and stages",
+      "description": "The signed-in user and the account's users, pipelines with their stages, loss reasons and call outcomes: the ids and names the other tools take.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "users",
+                "pipelines",
+                "lossReasons",
+                "callOutcomes"
+              ]
+            },
+            "description": "Only these parts (the signed-in user always comes); all by default"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "include": [
+              "pipelines"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "me": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "description": "user or admin"
+              },
+              "status": {
+                "type": "string",
+                "description": "active or inactive"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "email",
+              "role",
+              "status"
+            ]
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "description": "user or admin"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "active or inactive"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "email",
+                "role",
+                "status"
+              ]
+            }
+          },
+          "pipelines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "disabled": {
+                  "type": "boolean"
+                },
+                "stages": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "category": {
+                        "type": "string",
+                        "description": "incoming, in_progress, won, lost or unqualified"
+                      },
+                      "pipelineId": {
+                        "type": "integer"
+                      },
+                      "position": {
+                        "type": "integer"
+                      },
+                      "likelihood": {
+                        "type": "integer"
+                      },
+                      "active": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "category",
+                      "pipelineId"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "disabled",
+                "stages"
+              ]
+            }
+          },
+          "lossReasons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "callOutcomes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "note": {
+            "type": "string",
+            "description": "Set when there were more than 1000 users and only the first 1000 are listed"
+          }
+        },
+        "required": [
+          "me"
+        ],
+        "examples": [
+          {
+            "me": {
+              "id": 501,
+              "name": "Jo Park",
+              "email": "jo@acme.example",
+              "role": "admin",
+              "status": "active"
+            },
+            "users": [
+              {
+                "id": 501,
+                "name": "Jo Park",
+                "email": "jo@acme.example",
+                "role": "admin",
+                "status": "active"
+              },
+              {
+                "id": 502,
+                "name": "Ana Ruiz",
+                "email": "ana@acme.example",
+                "role": "user",
+                "status": "active"
+              }
+            ],
+            "pipelines": [
+              {
+                "id": 1,
+                "name": "Sales Pipeline",
+                "disabled": false,
+                "stages": [
+                  {
+                    "id": 31,
+                    "name": "Incoming",
+                    "category": "incoming",
+                    "pipelineId": 1,
+                    "position": 1,
+                    "likelihood": 10,
+                    "active": true
+                  },
+                  {
+                    "id": 32,
+                    "name": "Qualified",
+                    "category": "in_progress",
+                    "pipelineId": 1,
+                    "position": 2,
+                    "likelihood": 25,
+                    "active": true
+                  },
+                  {
+                    "id": 35,
+                    "name": "Won",
+                    "category": "won",
+                    "pipelineId": 1,
+                    "position": 5,
+                    "active": false
+                  },
+                  {
+                    "id": 36,
+                    "name": "Lost",
+                    "category": "lost",
+                    "pipelineId": 1,
+                    "position": 6,
+                    "active": false
+                  }
+                ]
+              }
+            ],
+            "lossReasons": [
+              {
+                "id": 71,
+                "name": "Price"
+              },
+              {
+                "id": 72,
+                "name": "Went with a competitor"
+              }
+            ],
+            "callOutcomes": [
+              {
+                "id": 3,
+                "name": "Interested"
+              },
+              {
+                "id": 4,
+                "name": "Left voicemail"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findRecords",
+      "title": "Find leads, contacts or deals",
+      "description": "A page of leads, contacts or deals matching Sell's filters, an owner (me, email or name) and, for deals, a stage by name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "lead",
+              "contact",
+              "deal"
+            ],
+            "description": "The record kind"
+          },
+          "filters": {
+            "type": "object",
+            "description": "Sell's list filters by attribute name, all of which must match (exact values): contacts take name, first_name, last_name, email, phone, mobile, is_organization, contact_id (people of an organization), owner_id, creator_id, customer_status, prospect_status; leads take first_name, last_name, organization_name, status, email, phone, mobile, source_id, owner_id, creator_id; deals take name, contact_id, organization_id, stage_id, hot, value, estimated_close_date, source_id, owner_id, creator_id. Every kind takes ids (a list), address ({city, postal_code, state, country}) and custom_fields ({name: value}, for fields marked filterable in Sell)",
+            "additionalProperties": true,
+            "examples": [
+              {
+                "email": "jane@acme.example"
+              },
+              {
+                "custom_fields": {
+                  "external_id": "SKU01"
+                }
+              }
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A user: me, a user id, an email or a name",
+            "examples": [
+              "me",
+              "jo@acme.example"
+            ]
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Deals only: a stage's name, category (won, lost…) or id",
+            "examples": [
+              "Qualified"
+            ]
+          },
+          "pipeline": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Deals only: the pipeline (name or id) of stage, when several pipelines have a stage of that name"
+          },
+          "any": {
+            "type": "boolean",
+            "default": false,
+            "description": "Match records that meet any filter instead of all"
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "An attribute, :desc for newest or largest first",
+            "examples": [
+              "updated_at:desc"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "description": "The page, from 1"
+          },
+          "perPage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25,
+            "description": "Records per page, at most 100"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "type": "contact",
+            "filters": {
+              "email": "jane@acme.example"
+            }
+          },
+          {
+            "type": "deal",
+            "owner": "me",
+            "stage": "Qualified",
+            "sortBy": "value:desc"
+          },
+          {
+            "type": "lead",
+            "filters": {
+              "status": "New"
+            },
+            "perPage": 50
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "The record as Sell gives it (its attributes in Sell's snake_case names)",
+              "additionalProperties": true
+            }
+          },
+          "page": {
+            "type": "integer"
+          },
+          "more": {
+            "type": "boolean",
+            "description": "Whether a next page follows"
+          }
+        },
+        "required": [
+          "type",
+          "records",
+          "page",
+          "more"
+        ],
+        "examples": [
+          {
+            "type": "deal",
+            "records": [
+              {
+                "id": 9001,
+                "name": "Acme – 50 seats",
+                "contact_id": 4011,
+                "organization_id": 4010,
+                "owner_id": 501,
+                "value": "25000.00",
+                "currency": "USD",
+                "hot": true,
+                "stage_id": 32,
+                "estimated_close_date": "2027-01-31",
+                "last_stage_change_at": "2026-12-10T11:00:00Z",
+                "tags": [
+                  "q1"
+                ],
+                "created_at": "2026-11-20T10:00:00Z",
+                "updated_at": "2026-12-10T11:00:00Z"
+              }
+            ],
+            "page": 1,
+            "more": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getRecord",
+      "title": "Get a record with its activity",
+      "description": "One lead, contact or deal by id with its newest notes, open tasks and calls, a contact's deals, and a deal's stage and primary contact.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "lead",
+              "contact",
+              "deal"
+            ],
+            "description": "The record kind"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "related": {
+            "type": "boolean",
+            "default": true,
+            "description": "Also fetch notes, open tasks, calls, deals, stage and contact"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 10,
+            "description": "The most notes, tasks, calls and deals to list"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "type": "deal",
+            "id": 9001
+          },
+          {
+            "type": "contact",
+            "id": 4011,
+            "limit": 5
+          },
+          {
+            "type": "lead",
+            "id": 7301,
+            "related": false
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "record": {
+            "type": "object",
+            "description": "The record as Sell gives it (its attributes in Sell's snake_case names)",
+            "additionalProperties": true
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "openTasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "calls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Leads and contacts"
+          },
+          "deals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Contacts: the deals it is the primary contact of"
+          },
+          "stage": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string",
+                "description": "incoming, in_progress, won, lost or unqualified"
+              },
+              "pipelineId": {
+                "type": "integer"
+              },
+              "position": {
+                "type": "integer"
+              },
+              "likelihood": {
+                "type": "integer"
+              },
+              "active": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "category",
+              "pipelineId"
+            ]
+          },
+          "contact": {
+            "type": "object",
+            "description": "Deals: the primary contact",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type",
+          "record"
+        ],
+        "examples": [
+          {
+            "type": "deal",
+            "record": {
+              "id": 9001,
+              "name": "Acme – 50 seats",
+              "contact_id": 4011,
+              "organization_id": 4010,
+              "owner_id": 501,
+              "value": "25000.00",
+              "currency": "USD",
+              "hot": true,
+              "stage_id": 32,
+              "estimated_close_date": "2027-01-31",
+              "last_stage_change_at": "2026-12-10T11:00:00Z",
+              "tags": [
+                "q1"
+              ],
+              "created_at": "2026-11-20T10:00:00Z",
+              "updated_at": "2026-12-10T11:00:00Z"
+            },
+            "notes": [
+              {
+                "id": 551,
+                "creator_id": 501,
+                "resource_type": "deal",
+                "resource_id": 9001,
+                "content": "Jane wants a security review before signing.",
+                "is_important": true,
+                "type": "regular",
+                "tags": [],
+                "created_at": "2026-12-18T16:45:00Z",
+                "updated_at": "2026-12-18T16:45:00Z"
+              }
+            ],
+            "openTasks": [
+              {
+                "id": 881,
+                "creator_id": 501,
+                "owner_id": 501,
+                "resource_type": "deal",
+                "resource_id": 9001,
+                "content": "Send the security questionnaire",
+                "due_date": "2026-12-22T17:00:00Z",
+                "remind_at": null,
+                "completed": false,
+                "overdue": false,
+                "created_at": "2026-12-18T16:46:00Z",
+                "updated_at": "2026-12-18T16:46:00Z"
+              }
+            ],
+            "stage": {
+              "id": 32,
+              "name": "Qualified",
+              "category": "in_progress",
+              "pipelineId": 1,
+              "position": 2,
+              "likelihood": 25,
+              "active": true
+            },
+            "contact": {
+              "id": 4011,
+              "creator_id": 501,
+              "owner_id": 501,
+              "is_organization": false,
+              "contact_id": 4010,
+              "name": "Jane Doe",
+              "first_name": "Jane",
+              "last_name": "Doe",
+              "title": "CTO",
+              "email": "jane@acme.example",
+              "phone": "+1 415 555 0100",
+              "customer_status": "none",
+              "prospect_status": "current",
+              "tags": [
+                "vip"
+              ],
+              "custom_fields": {
+                "source": "Webinar"
+              },
+              "address": {
+                "line1": "1 Market St",
+                "city": "San Francisco",
+                "postal_code": "94105",
+                "state": "CA",
+                "country": "US"
+              },
+              "created_at": "2026-11-02T09:15:00Z",
+              "updated_at": "2026-12-18T16:40:00Z"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveRecord",
+      "title": "Create, update or find-or-create a record",
+      "description": "Creates a lead, contact or deal, updates one by id, or finds one by match (updating it, or creating it from match and fields when none matches).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "lead",
+              "contact",
+              "deal"
+            ],
+            "description": "The record kind"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Update this record"
+          },
+          "match": {
+            "type": "object",
+            "description": "Find the record by these filters (as findRecords' filters): one match is updated with fields, none creates the record from match and fields, several is an error listing them",
+            "additionalProperties": true,
+            "examples": [
+              {
+                "email": "jane@acme.example"
+              },
+              {
+                "custom_fields": {
+                  "external_id": "SKU01"
+                }
+              }
+            ]
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Attributes to set, by Sell's names. Contacts: is_organization (on create), name (organizations), first_name, last_name (people), contact_id (a person's organization), parent_organization_id, title, email, phone, mobile, website, description, industry, customer_status, prospect_status, owner_id, address {line1, city, postal_code, state, country}, billing_address, shipping_address, tags, custom_fields, fax, twitter, facebook, linkedin, skype. Leads: first_name, last_name, organization_name (last_name or organization_name required), status, source_id, unqualified_reason_id and the contact fields above but is_organization, name, contact_id, parent_organization_id, statuses and billing/shipping addresses. Deals: name and contact_id (required), value (a string with two decimals), currency, hot, stage_id, estimated_close_date, owner_id, source_id, loss_reason_id, unqualified_reason_id, customized_win_likelihood, last_stage_change_at, added_at, tags, custom_fields. tags replaces every tag",
+            "examples": [
+              {
+                "first_name": "Jane",
+                "last_name": "Doe",
+                "email": "jane@acme.example"
+              }
+            ]
+          },
+          "updateExisting": {
+            "type": "boolean",
+            "default": true,
+            "description": "With match: update the record found with fields; false leaves it as it is"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "type": "contact",
+            "match": {
+              "email": "jane@acme.example"
+            },
+            "fields": {
+              "first_name": "Jane",
+              "last_name": "Doe",
+              "title": "CTO"
+            }
+          },
+          {
+            "type": "deal",
+            "fields": {
+              "name": "Acme – 50 seats",
+              "contact_id": 4011,
+              "value": "25000.00",
+              "currency": "USD"
+            }
+          },
+          {
+            "type": "lead",
+            "id": 7301,
+            "fields": {
+              "status": "Working"
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "created",
+              "updated",
+              "found"
+            ]
+          },
+          "type": {
+            "type": "string"
+          },
+          "record": {
+            "type": "object",
+            "description": "The record as Sell gives it (its attributes in Sell's snake_case names)",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "action",
+          "type",
+          "record"
+        ],
+        "examples": [
+          {
+            "action": "updated",
+            "type": "contact",
+            "record": {
+              "id": 4011,
+              "creator_id": 501,
+              "owner_id": 501,
+              "is_organization": false,
+              "contact_id": 4010,
+              "name": "Jane Doe",
+              "first_name": "Jane",
+              "last_name": "Doe",
+              "title": "CTO",
+              "email": "jane@acme.example",
+              "phone": "+1 415 555 0100",
+              "customer_status": "none",
+              "prospect_status": "current",
+              "tags": [
+                "vip"
+              ],
+              "custom_fields": {
+                "source": "Webinar"
+              },
+              "address": {
+                "line1": "1 Market St",
+                "city": "San Francisco",
+                "postal_code": "94105",
+                "state": "CA",
+                "country": "US"
+              },
+              "created_at": "2026-11-02T09:15:00Z",
+              "updated_at": "2026-12-18T16:40:00Z"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "moveDeal",
+      "title": "Move a deal to a stage",
+      "description": "Moves a deal to a stage named by name, category (won, lost) or id, in its own pipeline unless another is named, with a loss reason for a lost stage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dealId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The stage's name, its category (incoming, in_progress, won, lost, unqualified) or its id",
+            "examples": [
+              "Won",
+              "lost",
+              "33"
+            ]
+          },
+          "pipeline": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Move the deal into this pipeline (name or id); the deal's own pipeline by default"
+          },
+          "lossReason": {
+            "type": "string",
+            "minLength": 1,
+            "description": "For a lost stage: the loss reason's name or id",
+            "examples": [
+              "Price"
+            ]
+          }
+        },
+        "required": [
+          "dealId",
+          "stage"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "dealId": 9001,
+            "stage": "Won"
+          },
+          {
+            "dealId": 9001,
+            "stage": "lost",
+            "lossReason": "Price"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "moved": {
+            "type": "boolean",
+            "description": "False when the deal was already there"
+          },
+          "deal": {
+            "type": "object",
+            "description": "The record as Sell gives it (its attributes in Sell's snake_case names)",
+            "additionalProperties": true
+          },
+          "from": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string",
+                "description": "incoming, in_progress, won, lost or unqualified"
+              },
+              "pipelineId": {
+                "type": "integer"
+              },
+              "position": {
+                "type": "integer"
+              },
+              "likelihood": {
+                "type": "integer"
+              },
+              "active": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "category",
+              "pipelineId"
+            ]
+          },
+          "to": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string",
+                "description": "incoming, in_progress, won, lost or unqualified"
+              },
+              "pipelineId": {
+                "type": "integer"
+              },
+              "position": {
+                "type": "integer"
+              },
+              "likelihood": {
+                "type": "integer"
+              },
+              "active": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "category",
+              "pipelineId"
+            ]
+          },
+          "lossReason": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "moved",
+          "deal",
+          "to"
+        ],
+        "examples": [
+          {
+            "moved": true,
+            "deal": {
+              "id": 9001,
+              "name": "Acme – 50 seats",
+              "contact_id": 4011,
+              "organization_id": 4010,
+              "owner_id": 501,
+              "value": "25000.00",
+              "currency": "USD",
+              "hot": true,
+              "stage_id": 36,
+              "estimated_close_date": "2027-01-31",
+              "last_stage_change_at": "2026-12-10T11:00:00Z",
+              "tags": [
+                "q1"
+              ],
+              "created_at": "2026-11-20T10:00:00Z",
+              "updated_at": "2026-12-10T11:00:00Z",
+              "loss_reason_id": 71
+            },
+            "from": {
+              "id": 32,
+              "name": "Qualified",
+              "category": "in_progress",
+              "pipelineId": 1,
+              "position": 2,
+              "likelihood": 25,
+              "active": true
+            },
+            "to": {
+              "id": 36,
+              "name": "Lost",
+              "category": "lost",
+              "pipelineId": 1,
+              "position": 6,
+              "active": false
+            },
+            "lossReason": {
+              "id": 71,
+              "name": "Price"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "addNote",
+      "title": "Add a note",
+      "description": "Adds a note to a lead, contact or deal.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "lead",
+              "contact",
+              "deal"
+            ],
+            "description": "The record kind"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The note's text"
+          },
+          "important": {
+            "type": "boolean",
+            "description": "Mark it important"
+          },
+          "restricted": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only its creator can see it"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "content"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "type": "deal",
+            "id": 9001,
+            "content": "Jane wants a security review before signing.",
+            "important": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "object",
+            "description": "The record as Sell gives it (its attributes in Sell's snake_case names)",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "examples": [
+          {
+            "note": {
+              "id": 551,
+              "creator_id": 501,
+              "resource_type": "deal",
+              "resource_id": 9001,
+              "content": "Jane wants a security review before signing.",
+              "is_important": true,
+              "type": "regular",
+              "tags": [],
+              "created_at": "2026-12-18T16:45:00Z",
+              "updated_at": "2026-12-18T16:45:00Z"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveTask",
+      "title": "Create, update or complete a task",
+      "description": "Creates a task on a lead, contact or deal (or floating), or with taskId changes, reassigns, completes or reopens one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Change this task; without it a task is created"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "lead",
+              "contact",
+              "deal"
+            ],
+            "description": "The record kind"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The lead, contact or deal the task is about (with type)"
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What to do; required to create"
+          },
+          "dueDate": {
+            "type": "string",
+            "description": "When it is due, ISO 8601",
+            "examples": [
+              "2026-12-22T17:00:00Z"
+            ]
+          },
+          "remindAt": {
+            "type": "string",
+            "description": "When to remind the owner, ISO 8601, before dueDate"
+          },
+          "completed": {
+            "type": "boolean",
+            "description": "true completes the task, false reopens it"
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Who does it: me, a user id, an email or a name; the token's user by default",
+            "examples": [
+              "me",
+              "jo@acme.example"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "type": "deal",
+            "id": 9001,
+            "content": "Send the security questionnaire",
+            "dueDate": "2026-12-22T17:00:00Z"
+          },
+          {
+            "taskId": 881,
+            "completed": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "created",
+              "updated"
+            ]
+          },
+          "task": {
+            "type": "object",
+            "description": "The record as Sell gives it (its attributes in Sell's snake_case names)",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "action",
+          "task"
+        ],
+        "examples": [
+          {
+            "action": "created",
+            "task": {
+              "id": 881,
+              "creator_id": 501,
+              "owner_id": 501,
+              "resource_type": "deal",
+              "resource_id": 9001,
+              "content": "Send the security questionnaire",
+              "due_date": "2026-12-22T17:00:00Z",
+              "remind_at": null,
+              "completed": false,
+              "overdue": false,
+              "created_at": "2026-12-18T16:46:00Z",
+              "updated_at": "2026-12-18T16:46:00Z"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "logCall",
+      "title": "Log a call",
+      "description": "Records a call made outside Sell with a lead or contact: when, how long, its outcome by name, a summary and the deals it was about.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "phoneNumber": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The number called or calling"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "lead",
+              "contact"
+            ],
+            "description": "Who the call was with (with id)"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "madeAt": {
+            "type": "string",
+            "description": "When the call started, ISO 8601"
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Seconds"
+          },
+          "incoming": {
+            "type": "boolean"
+          },
+          "missed": {
+            "type": "boolean"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The call outcome's name or id (getAccount lists them)",
+            "examples": [
+              "Interested"
+            ]
+          },
+          "dealIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Deals the call was about"
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Who made the call: me, a user id, an email or a name",
+            "examples": [
+              "me",
+              "jo@acme.example"
+            ]
+          },
+          "recordingUrl": {
+            "type": "string"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "The call's id in your phone system"
+          }
+        },
+        "required": [
+          "phoneNumber"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "phoneNumber": "+1 415 555 0100",
+            "type": "contact",
+            "id": 4011,
+            "madeAt": "2026-12-18T15:00:00Z",
+            "duration": 540,
+            "outcome": "Interested",
+            "summary": "Walked through pricing; follow up Monday.",
+            "dealIds": [
+              9001
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "call": {
+            "type": "object",
+            "description": "The record as Sell gives it (its attributes in Sell's snake_case names)",
+            "additionalProperties": true
+          },
+          "outcome": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "call"
+        ],
+        "examples": [
+          {
+            "call": {
+              "id": 661,
+              "user_id": 501,
+              "resource_type": "contact",
+              "resource_id": 4011,
+              "phone_number": "+1 415 555 0100",
+              "incoming": false,
+              "missed": false,
+              "duration": 540,
+              "made_at": "2026-12-18T15:00:00Z",
+              "outcome_id": 3,
+              "summary": "Walked through pricing; follow up Monday.",
+              "associated_deal_ids": [
+                9001
+              ],
+              "updated_at": "2026-12-18T15:10:00Z"
+            },
+            "outcome": {
+              "id": 3,
+              "name": "Interested"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findActivity",
+      "title": "Find notes, tasks or calls",
+      "description": "A page of notes, tasks or calls: of one record, one kind of record or the account, with text search, open, done or overdue tasks and an owner.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "notes",
+              "tasks",
+              "calls"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "lead",
+              "contact",
+              "deal"
+            ],
+            "description": "Only those of this record kind (calls: lead or contact)"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Only those of this record (with type)"
+          },
+          "q": {
+            "type": "string",
+            "description": "Notes and tasks: text their content contains"
+          },
+          "completed": {
+            "type": "boolean",
+            "description": "Tasks: done (true) or open (false)"
+          },
+          "overdue": {
+            "type": "boolean",
+            "description": "Tasks: past due and not done"
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Tasks: whose they are: me, a user id, an email or a name",
+            "examples": [
+              "me",
+              "jo@acme.example"
+            ]
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Notes and tasks: created_at, updated_at, due_date (tasks), completed_at (tasks), :desc for newest first; notes are newest first and tasks soonest due first by default"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "description": "The page, from 1"
+          },
+          "perPage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25,
+            "description": "Records per page, at most 100"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "kind": "tasks",
+            "owner": "me",
+            "overdue": true
+          },
+          {
+            "kind": "notes",
+            "type": "deal",
+            "id": 9001
+          },
+          {
+            "kind": "calls",
+            "type": "contact",
+            "id": 4011
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "page": {
+            "type": "integer"
+          },
+          "more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "items",
+          "page",
+          "more"
+        ],
+        "examples": [
+          {
+            "kind": "tasks",
+            "items": [
+              {
+                "id": 881,
+                "creator_id": 501,
+                "owner_id": 501,
+                "resource_type": "deal",
+                "resource_id": 9001,
+                "content": "Send the security questionnaire",
+                "due_date": "2026-12-15T17:00:00Z",
+                "remind_at": null,
+                "completed": false,
+                "overdue": true,
+                "created_at": "2026-12-18T16:46:00Z",
+                "updated_at": "2026-12-18T16:46:00Z"
+              }
+            ],
+            "page": 1,
+            "more": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
