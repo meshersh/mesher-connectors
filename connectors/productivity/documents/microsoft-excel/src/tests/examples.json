@@ -1,0 +1,1893 @@
+{
+ "findWorkbooks": [
+  {
+   "input": {
+    "query": "budget"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#Collection(microsoft.graph.searchResponse)",
+      "value": [
+       {
+        "searchTerms": [
+         "budget"
+        ],
+        "hitsContainers": [
+         {
+          "hits": [
+           {
+            "hitId": "01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9",
+            "rank": 1,
+            "summary": "<c0>Budget</c0> 2027 Summary Region Plan Actual <ddd/> North 120000 <ddd/> ",
+            "resource": {
+             "@odata.type": "#microsoft.graph.driveItem",
+             "size": 30774,
+             "fileSystemInfo": {
+              "createdDateTime": "2026-01-12T09:15:00Z",
+              "lastModifiedDateTime": "2026-12-17T11:05:44Z"
+             },
+             "id": "01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9",
+             "createdBy": {
+              "user": {
+               "displayName": "Grace Hopper"
+              }
+             },
+             "createdDateTime": "2026-01-12T09:15:00Z",
+             "lastModifiedBy": {
+              "user": {
+               "displayName": "Grace Hopper"
+              }
+             },
+             "lastModifiedDateTime": "2026-12-17T11:05:44Z",
+             "name": "Budget 2027.xlsx",
+             "parentReference": {
+              "siteId": "contoso.sharepoint.com,5724d91f-650c-4810-83cc-61a8818917d6,c3ba25dc-2c9f-48cb-83be-74cdf68ea5a0",
+              "driveId": "b!Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP",
+              "sharepointIds": {
+               "listId": "c61d1892-ca82-4f53-b16f-6bb8a379e2b2",
+               "listItemId": "1027",
+               "listItemUniqueId": "E320AFEB-AD73-46A2-83D7-985FAA4B206D"
+              }
+             },
+             "webUrl": "https://contoso.sharepoint.com/sites/Finance/Shared Documents/Budget 2027.xlsx"
+            }
+           },
+           {
+            "hitId": "01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+            "rank": 2,
+            "summary": "Orders <ddd/> marketing <c0>budget</c0> line <ddd/> ",
+            "resource": {
+             "@odata.type": "#microsoft.graph.driveItem",
+             "size": 48213,
+             "fileSystemInfo": {
+              "createdDateTime": "2026-01-12T09:15:00Z",
+              "lastModifiedDateTime": "2026-12-18T16:42:07Z"
+             },
+             "id": "01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+             "createdBy": {
+              "user": {
+               "displayName": "Ada Lovelace"
+              }
+             },
+             "createdDateTime": "2026-01-12T09:15:00Z",
+             "lastModifiedBy": {
+              "user": {
+               "displayName": "Ada Lovelace"
+              }
+             },
+             "lastModifiedDateTime": "2026-12-18T16:42:07Z",
+             "name": "Sales tracker.xlsx",
+             "parentReference": {
+              "siteId": "contoso.sharepoint.com,5724d91f-650c-4810-83cc-61a8818917d6,c3ba25dc-2c9f-48cb-83be-74cdf68ea5a0",
+              "driveId": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz",
+              "sharepointIds": {
+               "listId": "c61d1892-ca82-4f53-b16f-6bb8a379e2b2",
+               "listItemId": "1027",
+               "listItemUniqueId": "E320AFEB-AD73-46A2-83D7-985FAA4B206D"
+              }
+             },
+             "webUrl": "https://contoso.sharepoint.com/sites/Sales/Shared Documents/Sales tracker.xlsx"
+            }
+           }
+          ],
+          "total": 7,
+          "moreResultsAvailable": true
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST search/query",
+     "body": {
+      "requests": [
+       {
+        "entityTypes": [
+         "driveItem"
+        ],
+        "query": {
+         "queryString": "budget filetype:xlsx"
+        },
+        "from": 0,
+        "size": 25
+       }
+      ]
+     }
+    }
+   ],
+   "output": {
+    "total": 7,
+    "more": true,
+    "nextOffset": 25,
+    "workbooks": [
+     {
+      "workbook": "b!Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP/01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9",
+      "name": "Budget 2027.xlsx",
+      "webUrl": "https://contoso.sharepoint.com/sites/Finance/Shared Documents/Budget 2027.xlsx",
+      "size": 30774,
+      "modifiedAt": "2026-12-17T11:05:44Z",
+      "modifiedBy": "Grace Hopper",
+      "summary": "Budget 2027 Summary Region Plan Actual … North 120000 …"
+     },
+     {
+      "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+      "name": "Sales tracker.xlsx",
+      "webUrl": "https://contoso.sharepoint.com/sites/Sales/Shared Documents/Sales tracker.xlsx",
+      "size": 48213,
+      "modifiedAt": "2026-12-18T16:42:07Z",
+      "modifiedBy": "Ada Lovelace",
+      "summary": "Orders … marketing budget line …"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "query": "author:\"Ada Lovelace\" quarterly",
+    "limit": 10
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#Collection(microsoft.graph.searchResponse)",
+      "value": [
+       {
+        "searchTerms": [
+         "quarterly"
+        ],
+        "hitsContainers": [
+         {
+          "total": 0,
+          "moreResultsAvailable": false
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST search/query",
+     "body": {
+      "requests": [
+       {
+        "entityTypes": [
+         "driveItem"
+        ],
+        "query": {
+         "queryString": "author:\"Ada Lovelace\" quarterly filetype:xlsx"
+        },
+        "from": 0,
+        "size": 10
+       }
+      ]
+     }
+    }
+   ],
+   "output": {
+    "total": 0,
+    "more": false,
+    "workbooks": []
+   }
+  }
+ ],
+ "getWorkbook": [
+  {
+   "input": {
+    "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#drives('b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz')/items/$entity",
+      "id": "01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+      "name": "Sales tracker.xlsx",
+      "webUrl": "https://contoso.sharepoint.com/sites/Sales/Shared%20Documents/Sales%20tracker.xlsx",
+      "size": 48213,
+      "lastModifiedDateTime": "2026-12-18T16:42:07Z",
+      "lastModifiedBy": {
+       "user": {
+        "email": "ada@contoso.com",
+        "id": "5c1e8f3a-7b2d-4e9f-a6c0-1d2e3f4a5b6c",
+        "displayName": "Ada Lovelace"
+       }
+      },
+      "parentReference": {
+       "driveType": "documentLibrary",
+       "driveId": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz",
+       "id": "01BYE5RZ56Y2GOVW7725BZO354PWSELRRZ",
+       "name": "Shared Documents",
+       "path": "/drives/b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/root:",
+       "siteId": "contoso.sharepoint.com,5724d91f-650c-4810-83cc-61a8818917d6,c3ba25dc-2c9f-48cb-83be-74cdf68ea5a0"
+      }
+     }
+    },
+    {
+     "status": 201,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#microsoft.graph.sessionInfo",
+      "id": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1",
+      "persistChanges": false
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookWorksheet",
+      "value": [
+       {
+        "@odata.id": "/drives/x/items/y/workbook/worksheets(%27%7B00000000-0001-0000-0000-000000000000%7D%27)",
+        "name": "Orders",
+        "position": 0,
+        "visibility": "Visible"
+       },
+       {
+        "@odata.id": "/drives/x/items/y/workbook/worksheets(%27%7B00000001-0001-0000-0000-000000000000%7D%27)",
+        "name": "Summary",
+        "position": 1,
+        "visibility": "Visible"
+       },
+       {
+        "@odata.id": "/drives/x/items/y/workbook/worksheets(%27%7B00000002-0001-0000-0000-000000000000%7D%27)",
+        "name": "Lookups",
+        "position": 2,
+        "visibility": "Hidden"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Orders!A1:E43"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Summary!A1:C6"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Lookups!A1:B12"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookTable",
+      "value": [
+       {
+        "@odata.id": "/drives/x/items/y/workbook/tables(%271%27)",
+        "name": "OrdersTable",
+        "showHeaders": true,
+        "showTotals": false
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Orders!A1:E43"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Orders!A1:E1",
+      "values": [
+       [
+        "Order",
+        "Date",
+        "Customer",
+        "Amount",
+        "Status"
+       ]
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookNamedItem",
+      "value": [
+       {
+        "name": "TaxRate",
+        "type": "Range",
+        "value": "Summary!$B$8",
+        "visible": true
+       },
+       {
+        "name": "Regions",
+        "type": "Range",
+        "value": "Lookups!$A$2:$A$5",
+        "visible": false
+       }
+      ]
+     }
+    },
+    {
+     "status": 204,
+     "body": null
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K?$select=id,name,webUrl,size,lastModifiedDateTime,lastModifiedBy,parentReference"
+    },
+    {
+     "request": "POST drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/createSession",
+     "body": {
+      "persistChanges": false
+     }
+    },
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets?$select=name,position,visibility",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/Orders/usedRange(valuesOnly=true)?$select=address",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/Summary/usedRange(valuesOnly=true)?$select=address",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/Lookups/usedRange(valuesOnly=true)?$select=address",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/tables?$select=name,showHeaders,showTotals",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/tables/OrdersTable/range?$select=address",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/tables/OrdersTable/headerRowRange?$select=values",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/names?$select=name,type,value,visible",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "POST drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/closeSession",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    }
+   ],
+   "output": {
+    "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+    "name": "Sales tracker.xlsx",
+    "webUrl": "https://contoso.sharepoint.com/sites/Sales/Shared%20Documents/Sales%20tracker.xlsx",
+    "size": 48213,
+    "modifiedAt": "2026-12-18T16:42:07Z",
+    "modifiedBy": "Ada Lovelace",
+    "worksheets": [
+     {
+      "name": "Orders",
+      "position": 0,
+      "visibility": "Visible",
+      "usedRange": "A1:E43",
+      "rows": 43,
+      "columns": 5
+     },
+     {
+      "name": "Summary",
+      "position": 1,
+      "visibility": "Visible",
+      "usedRange": "A1:C6",
+      "rows": 6,
+      "columns": 3
+     },
+     {
+      "name": "Lookups",
+      "position": 2,
+      "visibility": "Hidden",
+      "usedRange": "A1:B12",
+      "rows": 12,
+      "columns": 2
+     }
+    ],
+    "tables": [
+     {
+      "name": "OrdersTable",
+      "worksheet": "Orders",
+      "address": "A1:E43",
+      "columns": [
+       "Order",
+       "Date",
+       "Customer",
+       "Amount",
+       "Status"
+      ],
+      "rows": 42
+     }
+    ],
+    "names": [
+     {
+      "name": "TaxRate",
+      "type": "Range",
+      "refersTo": "Summary!$B$8"
+     },
+     {
+      "name": "Regions",
+      "type": "Range",
+      "refersTo": "Lookups!$A$2:$A$5",
+      "hidden": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "workbook": "https://contoso.sharepoint.com/:x:/s/Finance/EQxR7mFvZk1Mm4Gq2b3c4d5BqT9w8v7u6t5s4r3q2p1o0A?e=Xy12Ab"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#drives('b!Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP')/items/$entity",
+      "id": "01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9",
+      "name": "Budget 2027.xlsx",
+      "webUrl": "https://contoso.sharepoint.com/sites/Finance/Shared%20Documents/Budget%202027.xlsx",
+      "size": 30774,
+      "lastModifiedDateTime": "2026-12-17T11:05:44Z",
+      "lastModifiedBy": {
+       "user": {
+        "email": "grace@contoso.com",
+        "id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+        "displayName": "Grace Hopper"
+       }
+      },
+      "parentReference": {
+       "driveType": "documentLibrary",
+       "driveId": "b!Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP",
+       "id": "01FINANCEROOT00000000000000000000A",
+       "name": "Shared Documents",
+       "path": "/drives/b!Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP/root:",
+       "siteId": "contoso.sharepoint.com,5724d91f-650c-4810-83cc-61a8818917d6,c3ba25dc-2c9f-48cb-83be-74cdf68ea5a0"
+      }
+     }
+    },
+    {
+     "status": 201,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#microsoft.graph.sessionInfo",
+      "id": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1",
+      "persistChanges": false
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookWorksheet",
+      "value": [
+       {
+        "@odata.id": "/drives/x/items/y/workbook/worksheets(%27%7B00000000-0001-0000-0000-000000000000%7D%27)",
+        "name": "Plan 2027",
+        "position": 0,
+        "visibility": "Visible"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "'Plan 2027'!A1:F25"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookTable",
+      "value": [
+       {
+        "name": "Plan",
+        "showHeaders": true,
+        "showTotals": true
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "'Plan 2027'!A3:F25"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "'Plan 2027'!A3:F3",
+      "values": [
+       [
+        "Department",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Year"
+       ]
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookNamedItem",
+      "value": []
+     }
+    },
+    {
+     "status": 204,
+     "body": null
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET shares/u!aHR0cHM6Ly9jb250b3NvLnNoYXJlcG9pbnQuY29tLzp4Oi9zL0ZpbmFuY2UvRVF4UjdtRnZaazFNbTRHcTJiM2M0ZDVCcVQ5dzh2N3U2dDVzNHIzcTJwMW8wQT9lPVh5MTJBYg/driveItem?$select=id,name,webUrl,size,lastModifiedDateTime,lastModifiedBy,parentReference"
+    },
+    {
+     "request": "POST drives/b%21Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP/items/01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9/workbook/createSession",
+     "body": {
+      "persistChanges": false
+     }
+    },
+    {
+     "request": "GET drives/b%21Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP/items/01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9/workbook/worksheets?$select=name,position,visibility",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "GET drives/b%21Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP/items/01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9/workbook/worksheets/Plan%202027/usedRange(valuesOnly=true)?$select=address",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "GET drives/b%21Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP/items/01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9/workbook/tables?$select=name,showHeaders,showTotals",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "GET drives/b%21Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP/items/01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9/workbook/tables/Plan/range?$select=address",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "GET drives/b%21Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP/items/01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9/workbook/tables/Plan/headerRowRange?$select=values",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "GET drives/b%21Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP/items/01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9/workbook/names?$select=name,type,value,visible",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "POST drives/b%21Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP/items/01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9/workbook/closeSession",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    }
+   ],
+   "output": {
+    "workbook": "b!Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP/01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9",
+    "name": "Budget 2027.xlsx",
+    "webUrl": "https://contoso.sharepoint.com/sites/Finance/Shared%20Documents/Budget%202027.xlsx",
+    "size": 30774,
+    "modifiedAt": "2026-12-17T11:05:44Z",
+    "modifiedBy": "Grace Hopper",
+    "worksheets": [
+     {
+      "name": "Plan 2027",
+      "position": 0,
+      "visibility": "Visible",
+      "usedRange": "A1:F25",
+      "rows": 25,
+      "columns": 6
+     }
+    ],
+    "tables": [
+     {
+      "name": "Plan",
+      "worksheet": "Plan 2027",
+      "address": "A3:F25",
+      "columns": [
+       "Department",
+       "Q1",
+       "Q2",
+       "Q3",
+       "Q4",
+       "Year"
+      ],
+      "rows": 21,
+      "totalsRow": true
+     }
+    ],
+    "names": []
+   }
+  }
+ ],
+ "readRange": [
+  {
+   "input": {
+    "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+    "sheet": "Summary"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Summary!A1:C6"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Summary!A1:C6",
+      "values": [
+       [
+        "Region",
+        "Orders",
+        "Revenue"
+       ],
+       [
+        "North",
+        18,
+        22450.5
+       ],
+       [
+        "South",
+        14,
+        17320
+       ],
+       [
+        "West",
+        11,
+        13980.25
+       ],
+       [
+        "",
+        "",
+        ""
+       ],
+       [
+        "Total",
+        43,
+        53750.75
+       ]
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/Summary/usedRange(valuesOnly=true)?$select=address"
+    },
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/Summary/range(address='A1:C6')?$select=address,values"
+    }
+   ],
+   "output": {
+    "worksheet": "Summary",
+    "address": "A1:C6",
+    "firstRow": 1,
+    "totalRows": 6,
+    "rows": 6,
+    "values": [
+     [
+      "Region",
+      "Orders",
+      "Revenue"
+     ],
+     [
+      "North",
+      18,
+      22450.5
+     ],
+     [
+      "South",
+      14,
+      17320
+     ],
+     [
+      "West",
+      11,
+      13980.25
+     ],
+     [
+      "",
+      "",
+      ""
+     ],
+     [
+      "Total",
+      43,
+      53750.75
+     ]
+    ],
+    "more": false
+   }
+  },
+  {
+   "input": {
+    "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+    "table": "OrdersTable",
+    "maxRows": 2,
+    "valuesAs": "text"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Orders!A1:E1",
+      "values": [
+       [
+        "Order",
+        "Date",
+        "Customer",
+        "Amount",
+        "Status"
+       ]
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Orders!A2:E43"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Orders!A2:E3",
+      "text": [
+       [
+        "1001",
+        "12/1/2026",
+        "Contoso",
+        "$1,250.50",
+        "Paid"
+       ],
+       [
+        "1002",
+        "12/1/2026",
+        "Fabrikam",
+        "$980.00",
+        "Open"
+       ]
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/tables/OrdersTable/headerRowRange?$select=values"
+    },
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/tables/OrdersTable/dataBodyRange?$select=address"
+    },
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/Orders/range(address='A2:E3')?$select=address,text"
+    }
+   ],
+   "output": {
+    "worksheet": "Orders",
+    "address": "A2:E43",
+    "table": "OrdersTable",
+    "headers": [
+     "Order",
+     "Date",
+     "Customer",
+     "Amount",
+     "Status"
+    ],
+    "firstRow": 2,
+    "totalRows": 42,
+    "rows": 2,
+    "values": [
+     [
+      "1001",
+      "12/1/2026",
+      "Contoso",
+      "$1,250.50",
+      "Paid"
+     ],
+     [
+      "1002",
+      "12/1/2026",
+      "Fabrikam",
+      "$980.00",
+      "Open"
+     ]
+    ],
+    "more": true,
+    "nextOffset": 2
+   }
+  },
+  {
+   "input": {
+    "workbook": "/Finance/Budget 2027.xlsx",
+    "address": "'Plan 2027'!B4:C5",
+    "valuesAs": "formulas"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "'Plan 2027'!B4:C5",
+      "formulas": [
+       [
+        120000,
+        95000
+       ],
+       [
+        "=B4*1.05",
+        "=C4*1.05"
+       ]
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET me/drive/root:/Finance/Budget%202027.xlsx:/workbook/worksheets/Plan%202027/range(address='B4:C5')?$select=address,formulas"
+    }
+   ],
+   "output": {
+    "worksheet": "Plan 2027",
+    "address": "B4:C5",
+    "firstRow": 4,
+    "totalRows": 2,
+    "rows": 2,
+    "values": [
+     [
+      120000,
+      95000
+     ],
+     [
+      "=B4*1.05",
+      "=C4*1.05"
+     ]
+    ],
+    "more": false
+   }
+  },
+  {
+   "input": {
+    "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+    "address": "Regions",
+    "offset": 2
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Lookups!A2:A5"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Lookups!A4:A5",
+      "values": [
+       [
+        "West"
+       ],
+       [
+        "East"
+       ]
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/names/Regions/range?$select=address"
+    },
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/Lookups/range(address='A4:A5')?$select=address,values"
+    }
+   ],
+   "output": {
+    "worksheet": "Lookups",
+    "address": "A2:A5",
+    "firstRow": 4,
+    "totalRows": 4,
+    "rows": 2,
+    "values": [
+     [
+      "West"
+     ],
+     [
+      "East"
+     ]
+    ],
+    "more": false
+   }
+  }
+ ],
+ "writeRange": [
+  {
+   "input": {
+    "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+    "sheet": "Orders",
+    "address": "A44",
+    "values": [
+     [
+      1043,
+      "2026-12-19",
+      "Northwind",
+      1520,
+      "Open"
+     ],
+     [
+      1044,
+      "2026-12-19",
+      "Tailspin Toys",
+      310.75,
+      "Paid"
+     ]
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Orders!A44:E45",
+      "values": [
+       [
+        1043,
+        46375,
+        "Northwind",
+        1520,
+        "Open"
+       ],
+       [
+        1044,
+        46375,
+        "Tailspin Toys",
+        310.75,
+        "Paid"
+       ]
+      ],
+      "text": [
+       [
+        "1043",
+        "12/19/2026",
+        "Northwind",
+        "$1,520.00",
+        "Open"
+       ],
+       [
+        "1044",
+        "12/19/2026",
+        "Tailspin Toys",
+        "$310.75",
+        "Paid"
+       ]
+      ],
+      "rowCount": 2,
+      "columnCount": 5
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PATCH drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/Orders/range(address='A44:E45')",
+     "body": {
+      "values": [
+       [
+        1043,
+        "2026-12-19",
+        "Northwind",
+        1520,
+        "Open"
+       ],
+       [
+        1044,
+        "2026-12-19",
+        "Tailspin Toys",
+        310.75,
+        "Paid"
+       ]
+      ]
+     }
+    }
+   ],
+   "output": {
+    "worksheet": "Orders",
+    "address": "A44:E45",
+    "rows": 2,
+    "columns": 5,
+    "values": [
+     [
+      1043,
+      46375,
+      "Northwind",
+      1520,
+      "Open"
+     ],
+     [
+      1044,
+      46375,
+      "Tailspin Toys",
+      310.75,
+      "Paid"
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+    "sheet": "Log",
+    "append": true,
+    "values": [
+     [
+      "2026-12-19 09:30",
+      "Ada",
+      "Approved the Q1 budget"
+     ]
+    ],
+    "numberFormat": "yyyy-mm-dd hh:mm"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Log!A1:C17"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Log!A18:C18",
+      "values": [
+       [
+        46375.395833333336,
+        "Ada",
+        "Approved the Q1 budget"
+       ]
+      ],
+      "rowCount": 1,
+      "columnCount": 3
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/Log/usedRange(valuesOnly=true)?$select=address"
+    },
+    {
+     "request": "PATCH drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/Log/range(address='A18:C18')",
+     "body": {
+      "values": [
+       [
+        "2026-12-19 09:30",
+        "Ada",
+        "Approved the Q1 budget"
+       ]
+      ],
+      "numberFormat": [
+       [
+        "yyyy-mm-dd hh:mm",
+        "yyyy-mm-dd hh:mm",
+        "yyyy-mm-dd hh:mm"
+       ]
+      ]
+     }
+    }
+   ],
+   "output": {
+    "worksheet": "Log",
+    "address": "A18:C18",
+    "rows": 1,
+    "columns": 3,
+    "values": [
+     [
+      46375.395833333336,
+      "Ada",
+      "Approved the Q1 budget"
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+    "address": "Summary!B7:C7",
+    "values": [
+     [
+      "=SUM(B2:B4)",
+      "=SUM(C2:C4)"
+     ]
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Summary!B7:C7",
+      "values": [
+       [
+        43,
+        53750.75
+       ]
+      ],
+      "formulas": [
+       [
+        "=SUM(B2:B4)",
+        "=SUM(C2:C4)"
+       ]
+      ],
+      "rowCount": 1,
+      "columnCount": 2
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PATCH drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/Summary/range(address='B7:C7')",
+     "body": {
+      "values": [
+       [
+        "=SUM(B2:B4)",
+        "=SUM(C2:C4)"
+       ]
+      ]
+     }
+    }
+   ],
+   "output": {
+    "worksheet": "Summary",
+    "address": "B7:C7",
+    "rows": 1,
+    "columns": 2,
+    "values": [
+     [
+      43,
+      53750.75
+     ]
+    ]
+   }
+  }
+ ],
+ "addTableRows": [
+  {
+   "input": {
+    "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+    "table": "OrdersTable",
+    "rows": [
+     [
+      1045,
+      "2026-12-19",
+      "Contoso",
+      2210,
+      "Open"
+     ]
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookTableRow",
+      "index": 44,
+      "values": [
+       [
+        1045,
+        46375,
+        "Contoso",
+        2210,
+        "Open"
+       ]
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/tables/OrdersTable/rows/add",
+     "body": {
+      "values": [
+       [
+        1045,
+        "2026-12-19",
+        "Contoso",
+        2210,
+        "Open"
+       ]
+      ]
+     }
+    }
+   ],
+   "output": {
+    "table": "OrdersTable",
+    "added": 1,
+    "index": 44,
+    "values": [
+     [
+      1045,
+      46375,
+      "Contoso",
+      2210,
+      "Open"
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+    "table": "OrdersTable",
+    "rows": [
+     {
+      "Order": 1046,
+      "customer": "Fabrikam",
+      "Amount": 99.5
+     },
+     {
+      "Order": 1047,
+      "Customer": "Northwind",
+      "Status": "Open"
+     }
+    ],
+    "index": 0
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Orders!A1:E1",
+      "values": [
+       [
+        "Order",
+        "Date",
+        "Customer",
+        "Amount",
+        "Status"
+       ]
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookTableRow",
+      "index": 0,
+      "values": [
+       [
+        1046,
+        "",
+        "Fabrikam",
+        99.5,
+        ""
+       ],
+       [
+        1047,
+        "",
+        "Northwind",
+        "",
+        "Open"
+       ]
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/tables/OrdersTable/headerRowRange?$select=values"
+    },
+    {
+     "request": "POST drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/tables/OrdersTable/rows/add",
+     "body": {
+      "values": [
+       [
+        1046,
+        "",
+        "Fabrikam",
+        99.5,
+        ""
+       ],
+       [
+        1047,
+        "",
+        "Northwind",
+        "",
+        "Open"
+       ]
+      ],
+      "index": 0
+     }
+    }
+   ],
+   "output": {
+    "table": "OrdersTable",
+    "added": 2,
+    "index": 0,
+    "columns": [
+     "Order",
+     "Date",
+     "Customer",
+     "Amount",
+     "Status"
+    ],
+    "values": [
+     [
+      1046,
+      "",
+      "Fabrikam",
+      99.5,
+      ""
+     ],
+     [
+      1047,
+      "",
+      "Northwind",
+      "",
+      "Open"
+     ]
+    ]
+   }
+  }
+ ],
+ "createWorkbook": [
+  {
+   "input": {
+    "name": "Q1 pipeline",
+    "folder": "/Sales/2027",
+    "sheets": [
+     {
+      "name": "Deals",
+      "values": [
+       [
+        "Deal",
+        "Owner",
+        "Stage",
+        "Amount"
+       ],
+       [
+        "Contoso renewal",
+        "Ada",
+        "Proposal",
+        48000
+       ],
+       [
+        "Fabrikam expansion",
+        "Grace",
+        "Negotiation",
+        72500
+       ]
+      ],
+      "table": "Pipeline"
+     },
+     {
+      "name": "Notes"
+     }
+    ]
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('ada%40contoso.com')/drive/root/$entity",
+      "id": "01NEWPIPE7LQ3XKZ5RB2WVYT6MUAH4DOC8",
+      "name": "Q1 pipeline.xlsx",
+      "webUrl": "https://contoso-my.sharepoint.com/personal/ada_contoso_com/Documents/Sales/2027/Q1%20pipeline.xlsx",
+      "size": 8114,
+      "lastModifiedDateTime": "2026-12-19T10:02:31Z",
+      "lastModifiedBy": {
+       "user": {
+        "email": "ada@contoso.com",
+        "id": "5c1e8f3a-7b2d-4e9f-a6c0-1d2e3f4a5b6c",
+        "displayName": "Ada Lovelace"
+       }
+      },
+      "parentReference": {
+       "driveType": "business",
+       "driveId": "b!Xq2nVb7kQ0m3c8LrT5yUo1HfWd9sAeZg4KpJ6iMhN0lO2BvC7xR8tY3uE5wQ1aS",
+       "id": "01NEWPIPEFOLDER2027XXXXXXXXXXXXXA",
+       "name": "2027",
+       "path": "/drive/root:/Sales/2027"
+      }
+     }
+    },
+    {
+     "status": 201,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#microsoft.graph.sessionInfo",
+      "id": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1",
+      "persistChanges": true
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "Deals!A1:D3",
+      "values": [
+       [
+        "Deal",
+        "Owner",
+        "Stage",
+        "Amount"
+       ],
+       [
+        "Contoso renewal",
+        "Ada",
+        "Proposal",
+        48000
+       ],
+       [
+        "Fabrikam expansion",
+        "Grace",
+        "Negotiation",
+        72500
+       ]
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookTable",
+      "@odata.id": "/drives/x/items/y/workbook/tables(%271%27)",
+      "id": "1",
+      "name": "Table1",
+      "highlightFirstColumn": false,
+      "highlightLastColumn": false,
+      "legacyId": "1",
+      "showBandedColumns": false,
+      "showBandedRows": true,
+      "showFilterButton": true,
+      "showHeaders": true,
+      "showTotals": false,
+      "style": "TableStyleMedium2"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookTable",
+      "@odata.id": "/drives/x/items/y/workbook/tables(%271%27)",
+      "id": "1",
+      "name": "Pipeline",
+      "highlightFirstColumn": false,
+      "highlightLastColumn": false,
+      "legacyId": "1",
+      "showBandedColumns": false,
+      "showBandedRows": true,
+      "showFilterButton": true,
+      "showHeaders": true,
+      "showTotals": false,
+      "style": "TableStyleMedium2"
+     }
+    },
+    {
+     "status": 204,
+     "body": null
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT me/drive/root:/Sales/2027/Q1%20pipeline.xlsx:/content?@microsoft.graph.conflictBehavior=fail",
+     "file": true
+    },
+    {
+     "request": "POST drives/b%21Xq2nVb7kQ0m3c8LrT5yUo1HfWd9sAeZg4KpJ6iMhN0lO2BvC7xR8tY3uE5wQ1aS/items/01NEWPIPE7LQ3XKZ5RB2WVYT6MUAH4DOC8/workbook/createSession",
+     "body": {
+      "persistChanges": true
+     }
+    },
+    {
+     "request": "PATCH drives/b%21Xq2nVb7kQ0m3c8LrT5yUo1HfWd9sAeZg4KpJ6iMhN0lO2BvC7xR8tY3uE5wQ1aS/items/01NEWPIPE7LQ3XKZ5RB2WVYT6MUAH4DOC8/workbook/worksheets/Deals/range(address='A1:D3')",
+     "body": {
+      "values": [
+       [
+        "Deal",
+        "Owner",
+        "Stage",
+        "Amount"
+       ],
+       [
+        "Contoso renewal",
+        "Ada",
+        "Proposal",
+        48000
+       ],
+       [
+        "Fabrikam expansion",
+        "Grace",
+        "Negotiation",
+        72500
+       ]
+      ]
+     },
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "POST drives/b%21Xq2nVb7kQ0m3c8LrT5yUo1HfWd9sAeZg4KpJ6iMhN0lO2BvC7xR8tY3uE5wQ1aS/items/01NEWPIPE7LQ3XKZ5RB2WVYT6MUAH4DOC8/workbook/worksheets/Deals/tables/add",
+     "body": {
+      "address": "A1:D3",
+      "hasHeaders": true
+     },
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "PATCH drives/b%21Xq2nVb7kQ0m3c8LrT5yUo1HfWd9sAeZg4KpJ6iMhN0lO2BvC7xR8tY3uE5wQ1aS/items/01NEWPIPE7LQ3XKZ5RB2WVYT6MUAH4DOC8/workbook/tables/1",
+     "body": {
+      "name": "Pipeline"
+     },
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "POST drives/b%21Xq2nVb7kQ0m3c8LrT5yUo1HfWd9sAeZg4KpJ6iMhN0lO2BvC7xR8tY3uE5wQ1aS/items/01NEWPIPE7LQ3XKZ5RB2WVYT6MUAH4DOC8/workbook/closeSession",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    }
+   ],
+   "output": {
+    "workbook": "b!Xq2nVb7kQ0m3c8LrT5yUo1HfWd9sAeZg4KpJ6iMhN0lO2BvC7xR8tY3uE5wQ1aS/01NEWPIPE7LQ3XKZ5RB2WVYT6MUAH4DOC8",
+    "name": "Q1 pipeline.xlsx",
+    "webUrl": "https://contoso-my.sharepoint.com/personal/ada_contoso_com/Documents/Sales/2027/Q1%20pipeline.xlsx",
+    "size": 8114,
+    "modifiedAt": "2026-12-19T10:02:31Z",
+    "modifiedBy": "Ada Lovelace",
+    "worksheets": [
+     "Deals",
+     "Notes"
+    ],
+    "tables": [
+     {
+      "name": "Pipeline",
+      "worksheet": "Deals",
+      "address": "A1:D3",
+      "columns": [
+       "Deal",
+       "Owner",
+       "Stage",
+       "Amount"
+      ],
+      "rows": 2
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "name": "Scratch.xlsx",
+    "conflict": "rename"
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('ada%40contoso.com')/drive/root/$entity",
+      "id": "01SCRATCH2B4D6F8H0J2L4N6P8R0T2V4X",
+      "name": "Scratch 1.xlsx",
+      "webUrl": "https://contoso-my.sharepoint.com/personal/ada_contoso_com/Documents/Scratch%201.xlsx",
+      "size": 2391,
+      "lastModifiedDateTime": "2026-12-19T10:04:12Z",
+      "lastModifiedBy": {
+       "user": {
+        "email": "ada@contoso.com",
+        "id": "5c1e8f3a-7b2d-4e9f-a6c0-1d2e3f4a5b6c",
+        "displayName": "Ada Lovelace"
+       }
+      },
+      "parentReference": {
+       "driveType": "business",
+       "driveId": "b!Xq2nVb7kQ0m3c8LrT5yUo1HfWd9sAeZg4KpJ6iMhN0lO2BvC7xR8tY3uE5wQ1aS",
+       "id": "01ROOTOFADASONEDRIVEXXXXXXXXXXXXA",
+       "name": "root",
+       "path": "/drive/root:"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT me/drive/root:/Scratch.xlsx:/content?@microsoft.graph.conflictBehavior=rename",
+     "file": true
+    }
+   ],
+   "output": {
+    "workbook": "b!Xq2nVb7kQ0m3c8LrT5yUo1HfWd9sAeZg4KpJ6iMhN0lO2BvC7xR8tY3uE5wQ1aS/01SCRATCH2B4D6F8H0J2L4N6P8R0T2V4X",
+    "name": "Scratch 1.xlsx",
+    "webUrl": "https://contoso-my.sharepoint.com/personal/ada_contoso_com/Documents/Scratch%201.xlsx",
+    "size": 2391,
+    "modifiedAt": "2026-12-19T10:04:12Z",
+    "modifiedBy": "Ada Lovelace",
+    "worksheets": [
+     "Sheet1"
+    ]
+   }
+  }
+ ],
+ "manageWorksheet": [
+  {
+   "input": {
+    "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+    "action": "add",
+    "sheet": "December",
+    "values": [
+     [
+      "Day",
+      "Visits"
+     ],
+     [
+      "2026-12-01",
+      1830
+     ],
+     [
+      "2026-12-02",
+      1912
+     ]
+    ],
+    "table": true
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#microsoft.graph.sessionInfo",
+      "id": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1",
+      "persistChanges": true
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookWorksheet",
+      "@odata.id": "/drives/x/items/y/workbook/worksheets(%27%7B4D3C2B1A-0F9E-4D8C-B7A6-958473625140%7D%27)",
+      "id": "{4D3C2B1A-0F9E-4D8C-B7A6-958473625140}",
+      "name": "December",
+      "position": 3,
+      "visibility": "Visible"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookRange",
+      "@odata.type": "#microsoft.graph.workbookRange",
+      "address": "December!A1:B3",
+      "values": [
+       [
+        "Day",
+        "Visits"
+       ],
+       [
+        46357,
+        1830
+       ],
+       [
+        46358,
+        1912
+       ]
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookTable",
+      "@odata.id": "/drives/x/items/y/workbook/tables(%272%27)",
+      "id": "2",
+      "name": "Table2",
+      "highlightFirstColumn": false,
+      "highlightLastColumn": false,
+      "legacyId": "2",
+      "showBandedColumns": false,
+      "showBandedRows": true,
+      "showFilterButton": true,
+      "showHeaders": true,
+      "showTotals": false,
+      "style": "TableStyleMedium2"
+     }
+    },
+    {
+     "status": 204,
+     "body": null
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/createSession",
+     "body": {
+      "persistChanges": true
+     }
+    },
+    {
+     "request": "POST drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/add",
+     "body": {
+      "name": "December"
+     },
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "PATCH drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/December/range(address='A1:B3')",
+     "body": {
+      "values": [
+       [
+        "Day",
+        "Visits"
+       ],
+       [
+        "2026-12-01",
+        1830
+       ],
+       [
+        "2026-12-02",
+        1912
+       ]
+      ]
+     },
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "POST drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/December/tables/add",
+     "body": {
+      "address": "A1:B3",
+      "hasHeaders": true
+     },
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    },
+    {
+     "request": "POST drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/closeSession",
+     "session": "cluster=US5&session=15.BN3PEPF0000A1B2.A82.1.V24.7f3c2a19d4e85b6014.5.en-US5.en-US1.S24.Kq8x3TzYp0WmV9bR2nLc4A==1.X1.E1"
+    }
+   ],
+   "output": {
+    "action": "add",
+    "worksheet": {
+     "name": "December",
+     "position": 3,
+     "visibility": "Visible"
+    },
+    "address": "A1:B3",
+    "table": {
+     "name": "Table2",
+     "worksheet": "December",
+     "address": "A1:B3",
+     "columns": [
+      "Day",
+      "Visits"
+     ],
+     "rows": 2
+    }
+   }
+  },
+  {
+   "input": {
+    "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+    "action": "rename",
+    "sheet": "Sheet2",
+    "newName": "Archive 2025"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#workbookWorksheet",
+      "@odata.id": "/drives/x/items/y/workbook/worksheets(%27%7B00000000-0001-0000-0100-000000000000%7D%27)",
+      "id": "{00000000-0001-0000-0100-000000000000}",
+      "name": "Archive 2025",
+      "position": 1,
+      "visibility": "Visible"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PATCH drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/Sheet2",
+     "body": {
+      "name": "Archive 2025"
+     }
+    }
+   ],
+   "output": {
+    "action": "rename",
+    "worksheet": {
+     "name": "Archive 2025",
+     "position": 1,
+     "visibility": "Visible"
+    },
+    "renamedFrom": "Sheet2"
+   }
+  },
+  {
+   "input": {
+    "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+    "action": "delete",
+    "sheet": "Old data"
+   },
+   "answers": [
+    {
+     "status": 204,
+     "body": null
+    }
+   ],
+   "requests": [
+    {
+     "request": "DELETE drives/b%21pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/items/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K/workbook/worksheets/Old%20data"
+    }
+   ],
+   "output": {
+    "action": "delete",
+    "deleted": "Old data"
+   }
+  }
+ ]
+}
