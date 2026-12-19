@@ -1,0 +1,3578 @@
+{
+ "listChecks": [
+  {
+   "input": {
+    "tags": [
+     "production"
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "checks": [
+       {
+        "id": 85975,
+        "created": 1702400000,
+        "name": "API health",
+        "hostname": "api.example.com",
+        "resolution": 1,
+        "type": "http",
+        "ipv6": false,
+        "verify_certificate": true,
+        "lasterrortime": 1797660000,
+        "lasttesttime": 1797667140,
+        "lastresponsetime": 212,
+        "lastdownstart": 1797659820,
+        "lastdownend": 1797660300,
+        "status": "up",
+        "severity_level": "high",
+        "tags": [
+         {
+          "name": "production",
+          "type": "u",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "id": 85976,
+        "created": 1702400100,
+        "name": "Checkout",
+        "hostname": "shop.example.com",
+        "resolution": 5,
+        "type": "http",
+        "ipv6": false,
+        "lasterrortime": 1797667020,
+        "lasttesttime": 1797667020,
+        "lastresponsetime": 0,
+        "lastdownstart": 1797666720,
+        "lastdownend": 1797667020,
+        "status": "down",
+        "severity_level": "high",
+        "tags": [
+         {
+          "name": "production",
+          "type": "u",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "id": 85977,
+        "created": 1702400200,
+        "name": "Mail relay",
+        "hostname": "mx.example.com",
+        "resolution": 15,
+        "type": "smtp",
+        "ipv6": false,
+        "lasttesttime": 1797666300,
+        "lastresponsetime": 48,
+        "status": "paused",
+        "severity_level": "low",
+        "tags": [
+         {
+          "name": "production",
+          "type": "u",
+          "count": 3
+         }
+        ]
+       }
+      ],
+      "counts": {
+       "total": 3,
+       "limited": 3,
+       "filtered": 3
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "checks": [
+       {
+        "id": 3,
+        "name": "Login flow",
+        "type": "script",
+        "active": true,
+        "status": "successful",
+        "interval": 10,
+        "region": "eu",
+        "created_at": 1765000000,
+        "modified_at": 1796000000,
+        "last_downtime_start": 1797000000,
+        "last_downtime_end": 1797000600,
+        "tags": [
+         "production"
+        ]
+       }
+      ],
+      "limit": 1000,
+      "offset": 0
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET checks?include_tags=true&include_severity=true&tags=production"
+    },
+    {
+     "request": "GET tms/check?limit=1000&tags=production"
+    }
+   ],
+   "output": {
+    "count": 4,
+    "byStatus": {
+     "up": 2,
+     "down": 1,
+     "paused": 1
+    },
+    "truncated": false,
+    "checks": [
+     {
+      "id": 85975,
+      "kind": "uptime",
+      "name": "API health",
+      "type": "http",
+      "host": "api.example.com",
+      "status": "up",
+      "paused": false,
+      "intervalMinutes": 1,
+      "tags": [
+       "production"
+      ],
+      "severity": "high",
+      "ipv6": false,
+      "createdAt": "2023-12-12T16:53:20Z",
+      "lastTestAt": "2026-12-19T07:59:00Z",
+      "lastResponseMs": 212,
+      "lastErrorAt": "2026-12-19T06:00:00Z",
+      "lastDownStart": "2026-12-19T05:57:00Z",
+      "lastDownEnd": "2026-12-19T06:05:00Z"
+     },
+     {
+      "id": 85976,
+      "kind": "uptime",
+      "name": "Checkout",
+      "type": "http",
+      "host": "shop.example.com",
+      "status": "down",
+      "paused": false,
+      "intervalMinutes": 5,
+      "tags": [
+       "production"
+      ],
+      "severity": "high",
+      "ipv6": false,
+      "createdAt": "2023-12-12T16:55:00Z",
+      "lastTestAt": "2026-12-19T07:57:00Z",
+      "lastResponseMs": 0,
+      "lastErrorAt": "2026-12-19T07:57:00Z",
+      "lastDownStart": "2026-12-19T07:52:00Z",
+      "lastDownEnd": "2026-12-19T07:57:00Z"
+     },
+     {
+      "id": 85977,
+      "kind": "uptime",
+      "name": "Mail relay",
+      "type": "smtp",
+      "host": "mx.example.com",
+      "status": "paused",
+      "paused": true,
+      "intervalMinutes": 15,
+      "tags": [
+       "production"
+      ],
+      "severity": "low",
+      "ipv6": false,
+      "createdAt": "2023-12-12T16:56:40Z",
+      "lastTestAt": "2026-12-19T07:45:00Z",
+      "lastResponseMs": 48
+     },
+     {
+      "id": 3,
+      "kind": "transaction",
+      "name": "Login flow",
+      "type": "script",
+      "status": "up",
+      "paused": false,
+      "intervalMinutes": 10,
+      "region": "eu",
+      "tags": [
+       "production"
+      ],
+      "createdAt": "2025-12-06T05:46:40Z",
+      "modifiedAt": "2026-11-30T00:53:20Z",
+      "lastDownStart": "2026-12-11T14:40:00Z",
+      "lastDownEnd": "2026-12-11T14:50:00Z"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "status": [
+     "down",
+     "unconfirmed_down"
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "checks": [
+       {
+        "id": 85975,
+        "created": 1702400000,
+        "name": "API health",
+        "hostname": "api.example.com",
+        "resolution": 1,
+        "type": "http",
+        "ipv6": false,
+        "verify_certificate": true,
+        "lasterrortime": 1797660000,
+        "lasttesttime": 1797667140,
+        "lastresponsetime": 212,
+        "lastdownstart": 1797659820,
+        "lastdownend": 1797660300,
+        "status": "up",
+        "severity_level": "high",
+        "tags": [
+         {
+          "name": "production",
+          "type": "u",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "id": 85976,
+        "created": 1702400100,
+        "name": "Checkout",
+        "hostname": "shop.example.com",
+        "resolution": 5,
+        "type": "http",
+        "ipv6": false,
+        "lasterrortime": 1797667020,
+        "lasttesttime": 1797667020,
+        "lastresponsetime": 0,
+        "lastdownstart": 1797666720,
+        "lastdownend": 1797667020,
+        "status": "down",
+        "severity_level": "high",
+        "tags": [
+         {
+          "name": "production",
+          "type": "u",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "id": 85977,
+        "created": 1702400200,
+        "name": "Mail relay",
+        "hostname": "mx.example.com",
+        "resolution": 15,
+        "type": "smtp",
+        "ipv6": false,
+        "lasttesttime": 1797666300,
+        "lastresponsetime": 48,
+        "status": "paused",
+        "severity_level": "low",
+        "tags": [
+         {
+          "name": "production",
+          "type": "u",
+          "count": 3
+         }
+        ]
+       }
+      ],
+      "counts": {
+       "total": 3,
+       "limited": 3,
+       "filtered": 3
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "checks": [
+       {
+        "id": 3,
+        "name": "Login flow",
+        "type": "script",
+        "active": true,
+        "status": "successful",
+        "interval": 10,
+        "region": "eu",
+        "created_at": 1765000000,
+        "modified_at": 1796000000,
+        "last_downtime_start": 1797000000,
+        "last_downtime_end": 1797000600,
+        "tags": [
+         "production"
+        ]
+       }
+      ],
+      "limit": 1000,
+      "offset": 0
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET checks?include_tags=true&include_severity=true"
+    },
+    {
+     "request": "GET tms/check?limit=1000"
+    }
+   ],
+   "output": {
+    "count": 1,
+    "byStatus": {
+     "down": 1
+    },
+    "truncated": false,
+    "checks": [
+     {
+      "id": 85976,
+      "kind": "uptime",
+      "name": "Checkout",
+      "type": "http",
+      "host": "shop.example.com",
+      "status": "down",
+      "paused": false,
+      "intervalMinutes": 5,
+      "tags": [
+       "production"
+      ],
+      "severity": "high",
+      "ipv6": false,
+      "createdAt": "2023-12-12T16:55:00Z",
+      "lastTestAt": "2026-12-19T07:57:00Z",
+      "lastResponseMs": 0,
+      "lastErrorAt": "2026-12-19T07:57:00Z",
+      "lastDownStart": "2026-12-19T07:52:00Z",
+      "lastDownEnd": "2026-12-19T07:57:00Z"
+     }
+    ]
+   }
+  }
+ ],
+ "getCheck": [
+  {
+   "input": {
+    "checkId": 85975
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "check": {
+       "id": 85975,
+       "name": "API health",
+       "resolution": 1,
+       "sendnotificationwhendown": 2,
+       "notifyagainevery": 0,
+       "notifywhenbackup": true,
+       "created": 1702400000,
+       "hostname": "api.example.com",
+       "status": "up",
+       "lasterrortime": 1797660000,
+       "lasttesttime": 1797667140,
+       "lastresponsetime": 212,
+       "lastdownstart": 1797659820,
+       "lastdownend": 1797660300,
+       "ipv6": false,
+       "responsetime_threshold": 30000,
+       "custom_message": "Page the on-call engineer",
+       "integrationids": [],
+       "probe_filters": [
+        "region: EU",
+        "region: NA"
+       ],
+       "userids": [
+        111250
+       ],
+       "teams": [
+        {
+         "id": 123456,
+         "name": "On-call"
+        }
+       ],
+       "tags": [
+        {
+         "name": "production",
+         "type": "u",
+         "count": 3
+        }
+       ],
+       "type": {
+        "http": {
+         "url": "/health",
+         "encryption": true,
+         "port": 443,
+         "shouldcontain": "ok",
+         "requestheaders": {
+          "User-Agent": "Pingdom.com_bot_version_1.4_(http://www.pingdom.com/)"
+         },
+         "verify_certificate": true,
+         "ssl_down_days_before": 7
+        }
+       }
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET checks/85975?include_teams=true"
+    }
+   ],
+   "output": {
+    "check": {
+     "id": 85975,
+     "kind": "uptime",
+     "name": "API health",
+     "type": "http",
+     "host": "api.example.com",
+     "status": "up",
+     "paused": false,
+     "intervalMinutes": 1,
+     "tags": [
+      "production"
+     ],
+     "regions": [
+      "EU",
+      "NA"
+     ],
+     "ipv6": false,
+     "contactIds": [
+      111250
+     ],
+     "teamIds": [
+      123456
+     ],
+     "teams": [
+      {
+       "id": 123456,
+       "name": "On-call"
+      }
+     ],
+     "integrationIds": [],
+     "notifyAfterFailures": 2,
+     "notifyAgainEvery": 0,
+     "notifyWhenBackUp": true,
+     "responseTimeThresholdMs": 30000,
+     "customMessage": "Page the on-call engineer",
+     "url": "/health",
+     "encryption": true,
+     "port": 443,
+     "shouldContain": "ok",
+     "requestHeaders": {
+      "User-Agent": "Pingdom.com_bot_version_1.4_(http://www.pingdom.com/)"
+     },
+     "verifyCertificate": true,
+     "sslDownDaysBefore": 7,
+     "createdAt": "2023-12-12T16:53:20Z",
+     "lastTestAt": "2026-12-19T07:59:00Z",
+     "lastResponseMs": 212,
+     "lastErrorAt": "2026-12-19T06:00:00Z",
+     "lastDownStart": "2026-12-19T05:57:00Z",
+     "lastDownEnd": "2026-12-19T06:05:00Z"
+    }
+   }
+  },
+  {
+   "input": {
+    "checkId": 3,
+    "kind": "transaction"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "name": "Login flow",
+      "type": "script",
+      "active": true,
+      "status": "successful",
+      "interval": 10,
+      "region": "eu",
+      "contact_ids": [
+       111250
+      ],
+      "team_ids": [
+       123456
+      ],
+      "integration_ids": [],
+      "send_notification_when_down": 1,
+      "severity_level": "high",
+      "custom_message": "Login is broken",
+      "created_at": 1765000000,
+      "modified_at": 1796000000,
+      "last_downtime_start": 1797000000,
+      "last_downtime_end": 1797000600,
+      "tags": [
+       "production"
+      ],
+      "steps": [
+       {
+        "fn": "go_to",
+        "args": {
+         "url": "https://app.example.com/login"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#email",
+         "value": "monitor@example.com"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#password",
+         "value": "s3cret"
+        }
+       },
+       {
+        "fn": "basic_auth",
+        "args": {
+         "username": "staging",
+         "password": "hunter2"
+        }
+       },
+       {
+        "fn": "click",
+        "args": {
+         "element": "Sign in"
+        }
+       },
+       {
+        "fn": "url",
+        "args": {
+         "url": "https://app.example.com/dashboard"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET tms/check/3"
+    }
+   ],
+   "output": {
+    "check": {
+     "id": 3,
+     "kind": "transaction",
+     "name": "Login flow",
+     "type": "script",
+     "status": "up",
+     "paused": false,
+     "intervalMinutes": 10,
+     "region": "eu",
+     "tags": [
+      "production"
+     ],
+     "severity": "high",
+     "contactIds": [
+      111250
+     ],
+     "teamIds": [
+      123456
+     ],
+     "integrationIds": [],
+     "notifyAfterFailures": 1,
+     "customMessage": "Login is broken",
+     "steps": [
+      {
+       "fn": "go_to",
+       "args": {
+        "url": "https://app.example.com/login"
+       }
+      },
+      {
+       "fn": "fill",
+       "args": {
+        "input": "#email",
+        "value": "monitor@example.com"
+       }
+      },
+      {
+       "fn": "fill",
+       "args": {
+        "input": "#password",
+        "value": "********"
+       }
+      },
+      {
+       "fn": "basic_auth",
+       "args": {
+        "username": "staging",
+        "password": "********"
+       }
+      },
+      {
+       "fn": "click",
+       "args": {
+        "element": "Sign in"
+       }
+      },
+      {
+       "fn": "url",
+       "args": {
+        "url": "https://app.example.com/dashboard"
+       }
+      }
+     ],
+     "createdAt": "2025-12-06T05:46:40Z",
+     "modifiedAt": "2026-11-30T00:53:20Z",
+     "lastDownStart": "2026-12-11T14:40:00Z",
+     "lastDownEnd": "2026-12-11T14:50:00Z"
+    }
+   }
+  }
+ ],
+ "createCheck": [
+  {
+   "input": {
+    "type": "http",
+    "name": "API health (EU)",
+    "url": "https://api.example.com/health",
+    "shouldContain": "ok",
+    "intervalMinutes": 1,
+    "tags": [
+     "production"
+    ],
+    "regions": [
+     "EU"
+    ],
+    "teamIds": [
+     123456
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "check": {
+       "id": 138631,
+       "name": "API health (EU)"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "check": {
+       "id": 138631,
+       "name": "API health (EU)",
+       "resolution": 1,
+       "sendnotificationwhendown": 2,
+       "notifyagainevery": 0,
+       "notifywhenbackup": true,
+       "created": 1797667200,
+       "hostname": "api.example.com",
+       "status": "unknown",
+       "ipv6": false,
+       "responsetime_threshold": 30000,
+       "integrationids": [],
+       "probe_filters": [
+        "region: EU"
+       ],
+       "userids": [],
+       "teams": [
+        {
+         "id": 123456,
+         "name": "On-call"
+        }
+       ],
+       "tags": [
+        {
+         "name": "production",
+         "type": "u",
+         "count": 4
+        }
+       ],
+       "type": {
+        "http": {
+         "url": "/health",
+         "encryption": true,
+         "port": 443,
+         "shouldcontain": "ok",
+         "requestheaders": {},
+         "verify_certificate": true,
+         "ssl_down_days_before": 0
+        }
+       }
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST checks",
+     "body": {
+      "name": "API health (EU)",
+      "host": "api.example.com",
+      "resolution": 1,
+      "tags": [
+       "production"
+      ],
+      "probe_filters": [
+       "region: EU"
+      ],
+      "teamids": "123456",
+      "url": "/health",
+      "encryption": true,
+      "shouldcontain": "ok",
+      "type": "http"
+     }
+    },
+    {
+     "request": "GET checks/138631?include_teams=true"
+    }
+   ],
+   "output": {
+    "check": {
+     "id": 138631,
+     "kind": "uptime",
+     "name": "API health (EU)",
+     "type": "http",
+     "host": "api.example.com",
+     "status": "unknown",
+     "paused": false,
+     "intervalMinutes": 1,
+     "tags": [
+      "production"
+     ],
+     "regions": [
+      "EU"
+     ],
+     "ipv6": false,
+     "contactIds": [],
+     "teamIds": [
+      123456
+     ],
+     "teams": [
+      {
+       "id": 123456,
+       "name": "On-call"
+      }
+     ],
+     "integrationIds": [],
+     "notifyAfterFailures": 2,
+     "notifyAgainEvery": 0,
+     "notifyWhenBackUp": true,
+     "responseTimeThresholdMs": 30000,
+     "url": "/health",
+     "encryption": true,
+     "port": 443,
+     "shouldContain": "ok",
+     "requestHeaders": {},
+     "verifyCertificate": true,
+     "sslDownDaysBefore": 0,
+     "createdAt": "2026-12-19T08:00:00Z"
+    }
+   }
+  },
+  {
+   "input": {
+    "type": "transaction",
+    "name": "Checkout flow",
+    "steps": [
+     {
+      "fn": "go_to",
+      "args": {
+       "url": "https://shop.example.com/"
+      }
+     },
+     {
+      "fn": "click",
+      "args": {
+       "element": "Add to cart"
+      }
+     },
+     {
+      "fn": "exists",
+      "args": {
+       "element": "#cart-count"
+      }
+     }
+    ],
+    "intervalMinutes": 20,
+    "region": "us-east",
+    "contactIds": [
+     111250
+    ],
+    "tags": [
+     "production"
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 4,
+      "name": "Checkout flow"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 4,
+      "name": "Checkout flow",
+      "type": "script",
+      "active": true,
+      "status": "unknown",
+      "interval": 20,
+      "region": "us-east",
+      "contact_ids": [
+       111250
+      ],
+      "team_ids": [],
+      "integration_ids": [],
+      "send_notification_when_down": 1,
+      "severity_level": "high",
+      "custom_message": "",
+      "created_at": 1797667200,
+      "modified_at": 1797667200,
+      "tags": [
+       "production"
+      ],
+      "steps": [
+       {
+        "fn": "go_to",
+        "args": {
+         "url": "https://shop.example.com/"
+        }
+       },
+       {
+        "fn": "click",
+        "args": {
+         "element": "Add to cart"
+        }
+       },
+       {
+        "fn": "exists",
+        "args": {
+         "element": "#cart-count"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST tms/check",
+     "body": {
+      "name": "Checkout flow",
+      "interval": 20,
+      "tags": [
+       "production"
+      ],
+      "contact_ids": [
+       111250
+      ],
+      "steps": [
+       {
+        "fn": "go_to",
+        "args": {
+         "url": "https://shop.example.com/"
+        }
+       },
+       {
+        "fn": "click",
+        "args": {
+         "element": "Add to cart"
+        }
+       },
+       {
+        "fn": "exists",
+        "args": {
+         "element": "#cart-count"
+        }
+       }
+      ],
+      "region": "us-east"
+     }
+    },
+    {
+     "request": "GET tms/check/4"
+    }
+   ],
+   "output": {
+    "check": {
+     "id": 4,
+     "kind": "transaction",
+     "name": "Checkout flow",
+     "type": "script",
+     "status": "unknown",
+     "paused": false,
+     "intervalMinutes": 20,
+     "region": "us-east",
+     "tags": [
+      "production"
+     ],
+     "severity": "high",
+     "contactIds": [
+      111250
+     ],
+     "teamIds": [],
+     "integrationIds": [],
+     "notifyAfterFailures": 1,
+     "customMessage": "",
+     "steps": [
+      {
+       "fn": "go_to",
+       "args": {
+        "url": "https://shop.example.com/"
+       }
+      },
+      {
+       "fn": "click",
+       "args": {
+        "element": "Add to cart"
+       }
+      },
+      {
+       "fn": "exists",
+       "args": {
+        "element": "#cart-count"
+       }
+      }
+     ],
+     "createdAt": "2026-12-19T08:00:00Z",
+     "modifiedAt": "2026-12-19T08:00:00Z"
+    }
+   }
+  }
+ ],
+ "updateCheck": [
+  {
+   "input": {
+    "checkId": 85975,
+    "intervalMinutes": 5,
+    "addTags": [
+     "critical"
+    ],
+    "requestHeaders": {
+     "X-Health-Probe": "pingdom"
+    }
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "message": "Modification of check was successful!"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "check": {
+       "id": 85975,
+       "name": "API health",
+       "resolution": 5,
+       "sendnotificationwhendown": 2,
+       "notifyagainevery": 0,
+       "notifywhenbackup": true,
+       "created": 1702400000,
+       "hostname": "api.example.com",
+       "status": "up",
+       "lasterrortime": 1797660000,
+       "lasttesttime": 1797667140,
+       "lastresponsetime": 212,
+       "lastdownstart": 1797659820,
+       "lastdownend": 1797660300,
+       "ipv6": false,
+       "responsetime_threshold": 30000,
+       "custom_message": "Page the on-call engineer",
+       "integrationids": [],
+       "probe_filters": [
+        "region: EU",
+        "region: NA"
+       ],
+       "userids": [
+        111250
+       ],
+       "teams": [
+        {
+         "id": 123456,
+         "name": "On-call"
+        }
+       ],
+       "tags": [
+        {
+         "name": "production",
+         "type": "u",
+         "count": 3
+        },
+        {
+         "name": "critical",
+         "type": "u",
+         "count": 1
+        }
+       ],
+       "type": {
+        "http": {
+         "url": "/health",
+         "encryption": true,
+         "port": 443,
+         "shouldcontain": "ok",
+         "requestheaders": {
+          "X-Health-Probe": "pingdom"
+         },
+         "verify_certificate": true,
+         "ssl_down_days_before": 7
+        }
+       }
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT checks/85975",
+     "body": {
+      "resolution": 5,
+      "addtags": [
+       "critical"
+      ],
+      "requestheader0": "X-Health-Probe:pingdom"
+     }
+    },
+    {
+     "request": "GET checks/85975?include_teams=true"
+    }
+   ],
+   "output": {
+    "check": {
+     "id": 85975,
+     "kind": "uptime",
+     "name": "API health",
+     "type": "http",
+     "host": "api.example.com",
+     "status": "up",
+     "paused": false,
+     "intervalMinutes": 5,
+     "tags": [
+      "production",
+      "critical"
+     ],
+     "regions": [
+      "EU",
+      "NA"
+     ],
+     "ipv6": false,
+     "contactIds": [
+      111250
+     ],
+     "teamIds": [
+      123456
+     ],
+     "teams": [
+      {
+       "id": 123456,
+       "name": "On-call"
+      }
+     ],
+     "integrationIds": [],
+     "notifyAfterFailures": 2,
+     "notifyAgainEvery": 0,
+     "notifyWhenBackUp": true,
+     "responseTimeThresholdMs": 30000,
+     "customMessage": "Page the on-call engineer",
+     "url": "/health",
+     "encryption": true,
+     "port": 443,
+     "shouldContain": "ok",
+     "requestHeaders": {
+      "X-Health-Probe": "pingdom"
+     },
+     "verifyCertificate": true,
+     "sslDownDaysBefore": 7,
+     "createdAt": "2023-12-12T16:53:20Z",
+     "lastTestAt": "2026-12-19T07:59:00Z",
+     "lastResponseMs": 212,
+     "lastErrorAt": "2026-12-19T06:00:00Z",
+     "lastDownStart": "2026-12-19T05:57:00Z",
+     "lastDownEnd": "2026-12-19T06:05:00Z"
+    }
+   }
+  },
+  {
+   "input": {
+    "checkId": 3,
+    "kind": "transaction",
+    "intervalMinutes": 20
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "name": "Login flow",
+      "type": "script",
+      "active": true,
+      "status": "successful",
+      "interval": 10,
+      "region": "eu",
+      "contact_ids": [
+       111250
+      ],
+      "team_ids": [
+       123456
+      ],
+      "integration_ids": [],
+      "send_notification_when_down": 1,
+      "severity_level": "high",
+      "custom_message": "Login is broken",
+      "created_at": 1765000000,
+      "modified_at": 1796000000,
+      "last_downtime_start": 1797000000,
+      "last_downtime_end": 1797000600,
+      "tags": [
+       "production"
+      ],
+      "steps": [
+       {
+        "fn": "go_to",
+        "args": {
+         "url": "https://app.example.com/login"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#email",
+         "value": "monitor@example.com"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#password",
+         "value": "s3cret"
+        }
+       },
+       {
+        "fn": "basic_auth",
+        "args": {
+         "username": "staging",
+         "password": "hunter2"
+        }
+       },
+       {
+        "fn": "click",
+        "args": {
+         "element": "Sign in"
+        }
+       },
+       {
+        "fn": "url",
+        "args": {
+         "url": "https://app.example.com/dashboard"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "name": "Login flow",
+      "type": "script",
+      "active": true,
+      "status": "successful",
+      "interval": 20,
+      "region": "eu",
+      "contact_ids": [
+       111250
+      ],
+      "team_ids": [
+       123456
+      ],
+      "integration_ids": [],
+      "send_notification_when_down": 1,
+      "severity_level": "high",
+      "custom_message": "Login is broken",
+      "created_at": 1765000000,
+      "modified_at": 1797667200,
+      "last_downtime_start": 1797000000,
+      "last_downtime_end": 1797000600,
+      "tags": [
+       "production"
+      ],
+      "steps": [
+       {
+        "fn": "go_to",
+        "args": {
+         "url": "https://app.example.com/login"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#email",
+         "value": "monitor@example.com"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#password",
+         "value": "s3cret"
+        }
+       },
+       {
+        "fn": "basic_auth",
+        "args": {
+         "username": "staging",
+         "password": "hunter2"
+        }
+       },
+       {
+        "fn": "click",
+        "args": {
+         "element": "Sign in"
+        }
+       },
+       {
+        "fn": "url",
+        "args": {
+         "url": "https://app.example.com/dashboard"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET tms/check/3"
+    },
+    {
+     "request": "PUT tms/check/3",
+     "body": {
+      "name": "Login flow",
+      "active": true,
+      "interval": 20,
+      "region": "eu",
+      "steps": [
+       {
+        "fn": "go_to",
+        "args": {
+         "url": "https://app.example.com/login"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#email",
+         "value": "monitor@example.com"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#password",
+         "value": "s3cret"
+        }
+       },
+       {
+        "fn": "basic_auth",
+        "args": {
+         "username": "staging",
+         "password": "hunter2"
+        }
+       },
+       {
+        "fn": "click",
+        "args": {
+         "element": "Sign in"
+        }
+       },
+       {
+        "fn": "url",
+        "args": {
+         "url": "https://app.example.com/dashboard"
+        }
+       }
+      ],
+      "contact_ids": [
+       111250
+      ],
+      "team_ids": [
+       123456
+      ],
+      "integration_ids": [],
+      "send_notification_when_down": 1,
+      "severity_level": "high",
+      "custom_message": "Login is broken",
+      "tags": [
+       "production"
+      ]
+     }
+    }
+   ],
+   "output": {
+    "check": {
+     "id": 3,
+     "kind": "transaction",
+     "name": "Login flow",
+     "type": "script",
+     "status": "up",
+     "paused": false,
+     "intervalMinutes": 20,
+     "region": "eu",
+     "tags": [
+      "production"
+     ],
+     "severity": "high",
+     "contactIds": [
+      111250
+     ],
+     "teamIds": [
+      123456
+     ],
+     "integrationIds": [],
+     "notifyAfterFailures": 1,
+     "customMessage": "Login is broken",
+     "steps": [
+      {
+       "fn": "go_to",
+       "args": {
+        "url": "https://app.example.com/login"
+       }
+      },
+      {
+       "fn": "fill",
+       "args": {
+        "input": "#email",
+        "value": "monitor@example.com"
+       }
+      },
+      {
+       "fn": "fill",
+       "args": {
+        "input": "#password",
+        "value": "********"
+       }
+      },
+      {
+       "fn": "basic_auth",
+       "args": {
+        "username": "staging",
+        "password": "********"
+       }
+      },
+      {
+       "fn": "click",
+       "args": {
+        "element": "Sign in"
+       }
+      },
+      {
+       "fn": "url",
+       "args": {
+        "url": "https://app.example.com/dashboard"
+       }
+      }
+     ],
+     "createdAt": "2025-12-06T05:46:40Z",
+     "modifiedAt": "2026-12-19T08:00:00Z",
+     "lastDownStart": "2026-12-11T14:40:00Z",
+     "lastDownEnd": "2026-12-11T14:50:00Z"
+    }
+   }
+  }
+ ],
+ "pauseChecks": [
+  {
+   "input": {
+    "paused": true,
+    "tags": [
+     "deploy"
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "checks": [
+       {
+        "id": 85975,
+        "created": 1702400000,
+        "name": "API health",
+        "hostname": "api.example.com",
+        "resolution": 1,
+        "type": "http",
+        "ipv6": false,
+        "verify_certificate": true,
+        "lasterrortime": 1797660000,
+        "lasttesttime": 1797667140,
+        "lastresponsetime": 212,
+        "lastdownstart": 1797659820,
+        "lastdownend": 1797660300,
+        "status": "up",
+        "severity_level": "high",
+        "tags": [
+         {
+          "name": "production",
+          "type": "u",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "id": 85976,
+        "created": 1702400100,
+        "name": "Checkout",
+        "hostname": "shop.example.com",
+        "resolution": 5,
+        "type": "http",
+        "ipv6": false,
+        "lasterrortime": 1797667020,
+        "lasttesttime": 1797667020,
+        "lastresponsetime": 0,
+        "lastdownstart": 1797666720,
+        "lastdownend": 1797667020,
+        "status": "down",
+        "severity_level": "high",
+        "tags": [
+         {
+          "name": "production",
+          "type": "u",
+          "count": 3
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "checks": [
+       {
+        "id": 3,
+        "name": "Login flow",
+        "type": "script",
+        "active": true,
+        "status": "successful",
+        "interval": 10,
+        "region": "eu",
+        "created_at": 1765000000,
+        "modified_at": 1796000000,
+        "last_downtime_start": 1797000000,
+        "last_downtime_end": 1797000600,
+        "tags": [
+         "production"
+        ]
+       }
+      ],
+      "limit": 1000,
+      "offset": 0
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "message": "Modification of 2 checks was successful!"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "name": "Login flow",
+      "type": "script",
+      "active": true,
+      "status": "successful",
+      "interval": 10,
+      "region": "eu",
+      "contact_ids": [
+       111250
+      ],
+      "team_ids": [
+       123456
+      ],
+      "integration_ids": [],
+      "send_notification_when_down": 1,
+      "severity_level": "high",
+      "custom_message": "Login is broken",
+      "created_at": 1765000000,
+      "modified_at": 1796000000,
+      "last_downtime_start": 1797000000,
+      "last_downtime_end": 1797000600,
+      "tags": [
+       "production"
+      ],
+      "steps": [
+       {
+        "fn": "go_to",
+        "args": {
+         "url": "https://app.example.com/login"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#email",
+         "value": "monitor@example.com"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#password",
+         "value": "s3cret"
+        }
+       },
+       {
+        "fn": "basic_auth",
+        "args": {
+         "username": "staging",
+         "password": "hunter2"
+        }
+       },
+       {
+        "fn": "click",
+        "args": {
+         "element": "Sign in"
+        }
+       },
+       {
+        "fn": "url",
+        "args": {
+         "url": "https://app.example.com/dashboard"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "name": "Login flow",
+      "type": "script",
+      "active": false,
+      "status": "successful",
+      "interval": 10,
+      "region": "eu",
+      "contact_ids": [
+       111250
+      ],
+      "team_ids": [
+       123456
+      ],
+      "integration_ids": [],
+      "send_notification_when_down": 1,
+      "severity_level": "high",
+      "custom_message": "Login is broken",
+      "created_at": 1765000000,
+      "modified_at": 1796000000,
+      "last_downtime_start": 1797000000,
+      "last_downtime_end": 1797000600,
+      "tags": [
+       "production"
+      ],
+      "steps": [
+       {
+        "fn": "go_to",
+        "args": {
+         "url": "https://app.example.com/login"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#email",
+         "value": "monitor@example.com"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#password",
+         "value": "s3cret"
+        }
+       },
+       {
+        "fn": "basic_auth",
+        "args": {
+         "username": "staging",
+         "password": "hunter2"
+        }
+       },
+       {
+        "fn": "click",
+        "args": {
+         "element": "Sign in"
+        }
+       },
+       {
+        "fn": "url",
+        "args": {
+         "url": "https://app.example.com/dashboard"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET checks?include_tags=true&include_severity=true&tags=deploy"
+    },
+    {
+     "request": "GET tms/check?limit=1000&tags=deploy"
+    },
+    {
+     "request": "PUT checks",
+     "body": {
+      "paused": true,
+      "checkids": "85975,85976"
+     }
+    },
+    {
+     "request": "GET tms/check/3"
+    },
+    {
+     "request": "PUT tms/check/3",
+     "body": {
+      "name": "Login flow",
+      "active": false,
+      "interval": 10,
+      "region": "eu",
+      "steps": [
+       {
+        "fn": "go_to",
+        "args": {
+         "url": "https://app.example.com/login"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#email",
+         "value": "monitor@example.com"
+        }
+       },
+       {
+        "fn": "fill",
+        "args": {
+         "input": "#password",
+         "value": "s3cret"
+        }
+       },
+       {
+        "fn": "basic_auth",
+        "args": {
+         "username": "staging",
+         "password": "hunter2"
+        }
+       },
+       {
+        "fn": "click",
+        "args": {
+         "element": "Sign in"
+        }
+       },
+       {
+        "fn": "url",
+        "args": {
+         "url": "https://app.example.com/dashboard"
+        }
+       }
+      ],
+      "contact_ids": [
+       111250
+      ],
+      "team_ids": [
+       123456
+      ],
+      "integration_ids": [],
+      "send_notification_when_down": 1,
+      "severity_level": "high",
+      "custom_message": "Login is broken",
+      "tags": [
+       "production"
+      ]
+     }
+    }
+   ],
+   "output": {
+    "paused": true,
+    "results": [
+     {
+      "id": 85975,
+      "kind": "uptime",
+      "paused": true
+     },
+     {
+      "id": 85976,
+      "kind": "uptime",
+      "paused": true
+     },
+     {
+      "id": 3,
+      "kind": "transaction",
+      "paused": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "paused": false,
+    "checkIds": [
+     85976
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "message": "Modification of 1 checks was successful!"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT checks",
+     "body": {
+      "paused": false,
+      "checkids": "85976"
+     }
+    }
+   ],
+   "output": {
+    "paused": false,
+    "results": [
+     {
+      "id": 85976,
+      "kind": "uptime",
+      "paused": false
+     }
+    ]
+   }
+  }
+ ],
+ "deleteChecks": [
+  {
+   "input": {
+    "checkIds": [
+     85976,
+     85977
+    ],
+    "transactionCheckIds": [
+     9
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "message": "Deletion of checks was successful!"
+     }
+    },
+    {
+     "status": 404,
+     "body": {
+      "error": {
+       "statuscode": 404,
+       "statusdesc": "Not Found",
+       "errormessage": "Check not found"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "DELETE checks?delcheckids=85976%2C85977"
+    },
+    {
+     "request": "DELETE tms/check/9"
+    }
+   ],
+   "output": {
+    "deleted": 2,
+    "results": [
+     {
+      "id": 85976,
+      "kind": "uptime",
+      "deleted": true
+     },
+     {
+      "id": 85977,
+      "kind": "uptime",
+      "deleted": true
+     },
+     {
+      "id": 9,
+      "kind": "transaction",
+      "error": "Pingdom answered 404: Check not found"
+     }
+    ]
+   }
+  }
+ ],
+ "getCheckReport": [
+  {
+   "input": {
+    "checkId": 85975,
+    "from": "7daysAgo"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "summary": {
+       "responsetime": {
+        "from": 1797033600,
+        "to": 1797667200,
+        "avgresponse": 231
+       },
+       "status": {
+        "totalup": 633120,
+        "totaldown": 480,
+        "totalunknown": 0
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "summary": {
+       "states": [
+        {
+         "status": "up",
+         "timefrom": 1797033600,
+         "timeto": 1797659820
+        },
+        {
+         "status": "down",
+         "timefrom": 1797659820,
+         "timeto": 1797660300
+        },
+        {
+         "status": "up",
+         "timefrom": 1797660300,
+         "timeto": 1797667200
+        }
+       ]
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "summary": {
+       "days": [
+        {
+         "starttime": 1797033600,
+         "avgresponse": 225,
+         "uptime": 86400,
+         "downtime": 0,
+         "unmonitored": 0
+        },
+        {
+         "starttime": 1797120000,
+         "avgresponse": 227,
+         "uptime": 86400,
+         "downtime": 0,
+         "unmonitored": 0
+        },
+        {
+         "starttime": 1797206400,
+         "avgresponse": 229,
+         "uptime": 86400,
+         "downtime": 0,
+         "unmonitored": 0
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET summary.average/85975?from=1797033600&to=1797667200&includeuptime=true"
+    },
+    {
+     "request": "GET summary.outage/85975?from=1797033600&to=1797667200"
+    },
+    {
+     "request": "GET summary.performance/85975?from=1797033600&to=1797667200&resolution=day&includeuptime=true"
+    }
+   ],
+   "output": {
+    "checkId": 85975,
+    "kind": "uptime",
+    "from": "2026-12-12T00:00:00Z",
+    "to": "2026-12-19T08:00:00Z",
+    "resolution": "day",
+    "uptimePercent": 99.924,
+    "upSeconds": 633120,
+    "downSeconds": 480,
+    "unknownSeconds": 0,
+    "averageResponseMs": 231,
+    "outageCount": 1,
+    "outages": [
+     {
+      "from": "2026-12-19T05:57:00Z",
+      "to": "2026-12-19T06:05:00Z",
+      "durationSeconds": 480
+     }
+    ],
+    "intervals": [
+     {
+      "start": "2026-12-12T00:00:00Z",
+      "averageResponseMs": 225,
+      "upSeconds": 86400,
+      "downSeconds": 0,
+      "unmonitoredSeconds": 0
+     },
+     {
+      "start": "2026-12-13T00:00:00Z",
+      "averageResponseMs": 227,
+      "upSeconds": 86400,
+      "downSeconds": 0,
+      "unmonitoredSeconds": 0
+     },
+     {
+      "start": "2026-12-14T00:00:00Z",
+      "averageResponseMs": 229,
+      "upSeconds": 86400,
+      "downSeconds": 0,
+      "unmonitoredSeconds": 0
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "checkId": 3,
+    "kind": "transaction",
+    "from": "24hoursAgo"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "report": {
+       "check_id": 3,
+       "name": "Login flow",
+       "states": [
+        {
+         "status": "up",
+         "from": "2026-12-18T08:00:00.000Z",
+         "to": "2026-12-18T21:10:00.000Z"
+        },
+        {
+         "status": "down",
+         "from": "2026-12-18T21:10:00.000Z",
+         "to": "2026-12-18T21:40:00.000Z",
+         "error_in_step": 5,
+         "message": "URL should be 'https://app.example.com/dashboard' but is 'https://app.example.com/login?error=1'"
+        },
+        {
+         "status": "up",
+         "from": "2026-12-18T21:40:00.000Z",
+         "to": "2026-12-19T08:00:00.000Z"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "report": {
+       "check_id": 3,
+       "name": "Login flow",
+       "resolution": "hour",
+       "intervals": [
+        {
+         "from": "2026-12-18T20:00:00.000Z",
+         "average_response": 1840,
+         "uptime": 3600,
+         "downtime": 0,
+         "unmonitored": 0,
+         "steps": []
+        },
+        {
+         "from": "2026-12-18T21:00:00.000Z",
+         "average_response": 2210,
+         "uptime": 1800,
+         "downtime": 1800,
+         "unmonitored": 0,
+         "steps": []
+        },
+        {
+         "from": "2026-12-18T22:00:00.000Z",
+         "average_response": 1790,
+         "uptime": 3600,
+         "downtime": 0,
+         "unmonitored": 0,
+         "steps": []
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET tms/check/3/report/status?from=2026-12-18T08%3A00%3A00Z&to=2026-12-19T08%3A00%3A00Z"
+    },
+    {
+     "request": "GET tms/check/3/report/performance?from=2026-12-18T08%3A00%3A00Z&to=2026-12-19T08%3A00%3A00Z&resolution=hour&include_uptime=true"
+    }
+   ],
+   "output": {
+    "checkId": 3,
+    "kind": "transaction",
+    "from": "2026-12-18T08:00:00Z",
+    "to": "2026-12-19T08:00:00Z",
+    "resolution": "hour",
+    "name": "Login flow",
+    "uptimePercent": 97.917,
+    "upSeconds": 84600,
+    "downSeconds": 1800,
+    "unknownSeconds": 0,
+    "averageResponseMs": 1946,
+    "outageCount": 1,
+    "outages": [
+     {
+      "from": "2026-12-18T21:10:00Z",
+      "to": "2026-12-18T21:40:00Z",
+      "durationSeconds": 1800,
+      "errorInStep": 5,
+      "message": "URL should be 'https://app.example.com/dashboard' but is 'https://app.example.com/login?error=1'"
+     }
+    ],
+    "intervals": [
+     {
+      "start": "2026-12-18T20:00:00Z",
+      "averageResponseMs": 1840,
+      "upSeconds": 3600,
+      "downSeconds": 0,
+      "unmonitoredSeconds": 0
+     },
+     {
+      "start": "2026-12-18T21:00:00Z",
+      "averageResponseMs": 2210,
+      "upSeconds": 1800,
+      "downSeconds": 1800,
+      "unmonitoredSeconds": 0
+     },
+     {
+      "start": "2026-12-18T22:00:00Z",
+      "averageResponseMs": 1790,
+      "upSeconds": 3600,
+      "downSeconds": 0,
+      "unmonitoredSeconds": 0
+     }
+    ]
+   }
+  }
+ ],
+ "getCheckResults": [
+  {
+   "input": {
+    "checkId": 85975,
+    "from": "2026-12-19T05:50:00Z",
+    "to": "2026-12-19T06:10:00Z",
+    "status": [
+     "down"
+    ],
+    "limit": 2
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "results": [
+       {
+        "probeid": 33,
+        "time": 1797660240,
+        "status": "down",
+        "responsetime": 0,
+        "statusdesc": "Timeout (> 30s)",
+        "statusdesclong": "Timeout (> 30000 ms)"
+       },
+       {
+        "probeid": 64,
+        "time": 1797660180,
+        "status": "down",
+        "responsetime": 0,
+        "statusdesc": "HTTP Server Error 503",
+        "statusdesclong": "HTTP/1.1 503 Service Unavailable"
+       }
+      ],
+      "activeprobes": [
+       33,
+       64
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "probes": [
+       {
+        "id": 33,
+        "country": "Sweden",
+        "city": "Stockholm",
+        "name": "Stockholm, Sweden",
+        "active": true,
+        "hostname": "s433.pingdom.com",
+        "ip": "185.39.146.215",
+        "ipv6": "2a02:6ea0:c305::4041",
+        "countryiso": "SE",
+        "region": "EU"
+       },
+       {
+        "id": 64,
+        "country": "United States",
+        "city": "Dallas",
+        "name": "Dallas 4, TX",
+        "active": true,
+        "hostname": "s463.pingdom.com",
+        "ip": "199.87.228.66",
+        "ipv6": "",
+        "countryiso": "US",
+        "region": "NA"
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET results/85975?from=1797659400&to=1797660600&limit=2&offset=0&status=down"
+    },
+    {
+     "request": "GET probes"
+    }
+   ],
+   "output": {
+    "checkId": 85975,
+    "from": "2026-12-19T05:50:00Z",
+    "to": "2026-12-19T06:10:00Z",
+    "count": 2,
+    "results": [
+     {
+      "time": "2026-12-19T06:04:00Z",
+      "status": "down",
+      "responseMs": 0,
+      "probeId": 33,
+      "probe": "Stockholm, Sweden",
+      "statusDesc": "Timeout (> 30s)",
+      "statusDescLong": "Timeout (> 30000 ms)"
+     },
+     {
+      "time": "2026-12-19T06:03:00Z",
+      "status": "down",
+      "responseMs": 0,
+      "probeId": 64,
+      "probe": "Dallas 4, TX",
+      "statusDesc": "HTTP Server Error 503",
+      "statusDescLong": "HTTP/1.1 503 Service Unavailable"
+     }
+    ],
+    "nextOffset": 2
+   }
+  }
+ ],
+ "listAlerts": [
+  {
+   "input": {
+    "from": "yesterday",
+    "checkIds": [
+     85975
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "actions": {
+       "alerts": [
+        {
+         "username": "Jane Ops",
+         "userid": "111250",
+         "checkid": "85975",
+         "time": "1797660300",
+         "via": "email",
+         "status": "delivered",
+         "messageshort": "up",
+         "messagefull": "PingdomAlert UP: API health (api.example.com) is UP again at 2026-12-19 06:05:00 UTC, after 8m of downtime.",
+         "sentto": "jane@example.com",
+         "charged": "false"
+        },
+        {
+         "username": "Jane Ops",
+         "userid": "111250",
+         "checkid": "85975",
+         "time": "1797659940",
+         "via": "sms",
+         "status": "delivered",
+         "messageshort": "down",
+         "messagefull": "PingdomAlert DOWN: API health (api.example.com) is down since 2026-12-19 05:57:00 UTC.",
+         "sentto": "46-701234567",
+         "charged": "true"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "checks": [
+       {
+        "id": 85975,
+        "created": 1702400000,
+        "name": "API health",
+        "hostname": "api.example.com",
+        "resolution": 1,
+        "type": "http",
+        "ipv6": false,
+        "verify_certificate": true,
+        "lasterrortime": 1797660000,
+        "lasttesttime": 1797667140,
+        "lastresponsetime": 212,
+        "lastdownstart": 1797659820,
+        "lastdownend": 1797660300,
+        "status": "up",
+        "severity_level": "high",
+        "tags": [
+         {
+          "name": "production",
+          "type": "u",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "id": 85976,
+        "created": 1702400100,
+        "name": "Checkout",
+        "hostname": "shop.example.com",
+        "resolution": 5,
+        "type": "http",
+        "ipv6": false,
+        "lasterrortime": 1797667020,
+        "lasttesttime": 1797667020,
+        "lastresponsetime": 0,
+        "lastdownstart": 1797666720,
+        "lastdownend": 1797667020,
+        "status": "down",
+        "severity_level": "high",
+        "tags": [
+         {
+          "name": "production",
+          "type": "u",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "id": 85977,
+        "created": 1702400200,
+        "name": "Mail relay",
+        "hostname": "mx.example.com",
+        "resolution": 15,
+        "type": "smtp",
+        "ipv6": false,
+        "lasttesttime": 1797666300,
+        "lastresponsetime": 48,
+        "status": "paused",
+        "severity_level": "low",
+        "tags": [
+         {
+          "name": "production",
+          "type": "u",
+          "count": 3
+         }
+        ]
+       }
+      ],
+      "counts": {
+       "total": 3,
+       "limited": 3,
+       "filtered": 3
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET actions?from=1797552000&to=1797667200&limit=100&offset=0&checkids=85975"
+    },
+    {
+     "request": "GET checks"
+    }
+   ],
+   "output": {
+    "from": "2026-12-18T00:00:00Z",
+    "to": "2026-12-19T08:00:00Z",
+    "count": 2,
+    "alerts": [
+     {
+      "time": "2026-12-19T06:05:00Z",
+      "checkId": 85975,
+      "check": "API health",
+      "user": "Jane Ops",
+      "userId": 111250,
+      "via": "email",
+      "status": "delivered",
+      "message": "up",
+      "messageFull": "PingdomAlert UP: API health (api.example.com) is UP again at 2026-12-19 06:05:00 UTC, after 8m of downtime.",
+      "sentTo": "jane@example.com",
+      "charged": false
+     },
+     {
+      "time": "2026-12-19T05:59:00Z",
+      "checkId": 85975,
+      "check": "API health",
+      "user": "Jane Ops",
+      "userId": 111250,
+      "via": "sms",
+      "status": "delivered",
+      "message": "down",
+      "messageFull": "PingdomAlert DOWN: API health (api.example.com) is down since 2026-12-19 05:57:00 UTC.",
+      "sentTo": "46-701234567",
+      "charged": true
+     }
+    ]
+   }
+  }
+ ],
+ "listMaintenance": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "maintenance": [
+       {
+        "id": 777,
+        "description": "Database upgrade",
+        "from": 1797804000,
+        "to": 1797809400,
+        "recurrencetype": "none",
+        "repeatevery": 0,
+        "effectiveto": 1797809400,
+        "checks": {
+         "uptime": [
+          85975,
+          85976
+         ],
+         "tms": [
+          3
+         ]
+        }
+       },
+       {
+        "id": 778,
+        "description": "Weekly patching",
+        "from": 1797904800,
+        "to": 1797908400,
+        "recurrencetype": "week",
+        "repeatevery": 1,
+        "effectiveto": 1814313600,
+        "checks": {
+         "uptime": [
+          85977
+         ],
+         "tms": []
+        }
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "occurrences": [
+       {
+        "id": 455,
+        "maintenanceid": 777,
+        "from": 1797804000,
+        "to": 1797809400
+       },
+       {
+        "id": 456,
+        "maintenanceid": 778,
+        "from": 1797904800,
+        "to": 1797908400
+       },
+       {
+        "id": 457,
+        "maintenanceid": 778,
+        "from": 1798509600,
+        "to": 1798513200
+       },
+       {
+        "id": 458,
+        "maintenanceid": 778,
+        "from": 1799114400,
+        "to": 1799118000
+       },
+       {
+        "id": 459,
+        "maintenanceid": 778,
+        "from": 1799719200,
+        "to": 1799722800
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET maintenance?orderby=from&order=asc"
+    },
+    {
+     "request": "GET maintenance.occurrences?from=1797667200&to=1800259200"
+    }
+   ],
+   "output": {
+    "from": "2026-12-19T08:00:00Z",
+    "to": "2027-01-18T08:00:00Z",
+    "count": 2,
+    "windows": [
+     {
+      "id": 777,
+      "description": "Database upgrade",
+      "from": "2026-12-20T22:00:00Z",
+      "to": "2026-12-20T23:30:00Z",
+      "recurrence": "none",
+      "repeatEvery": 0,
+      "effectiveTo": "2026-12-20T23:30:00Z",
+      "checkIds": [
+       85975,
+       85976
+      ],
+      "transactionCheckIds": [
+       3
+      ],
+      "occurrences": [
+       {
+        "id": 455,
+        "from": "2026-12-20T22:00:00Z",
+        "to": "2026-12-20T23:30:00Z"
+       }
+      ]
+     },
+     {
+      "id": 778,
+      "description": "Weekly patching",
+      "from": "2026-12-22T02:00:00Z",
+      "to": "2026-12-22T03:00:00Z",
+      "recurrence": "week",
+      "repeatEvery": 1,
+      "effectiveTo": "2027-06-30T00:00:00Z",
+      "checkIds": [
+       85977
+      ],
+      "transactionCheckIds": [],
+      "occurrences": [
+       {
+        "id": 456,
+        "from": "2026-12-22T02:00:00Z",
+        "to": "2026-12-22T03:00:00Z"
+       },
+       {
+        "id": 457,
+        "from": "2026-12-29T02:00:00Z",
+        "to": "2026-12-29T03:00:00Z"
+       },
+       {
+        "id": 458,
+        "from": "2027-01-05T02:00:00Z",
+        "to": "2027-01-05T03:00:00Z"
+       },
+       {
+        "id": 459,
+        "from": "2027-01-12T02:00:00Z",
+        "to": "2027-01-12T03:00:00Z"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "windowId": 777
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "maintenance": {
+       "id": 777,
+       "description": "Database upgrade",
+       "from": 1797804000,
+       "to": 1797809400,
+       "recurrencetype": "none",
+       "repeatevery": 0,
+       "effectiveto": 1797809400,
+       "checks": {
+        "uptime": [
+         85975,
+         85976
+        ],
+        "tms": [
+         3
+        ]
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "occurrences": [
+       {
+        "id": 455,
+        "maintenanceid": 777,
+        "from": 1797804000,
+        "to": 1797809400
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET maintenance/777"
+    },
+    {
+     "request": "GET maintenance.occurrences?maintenanceid=777&from=1797667200&to=1800259200"
+    }
+   ],
+   "output": {
+    "from": "2026-12-19T08:00:00Z",
+    "to": "2027-01-18T08:00:00Z",
+    "count": 1,
+    "windows": [
+     {
+      "id": 777,
+      "description": "Database upgrade",
+      "from": "2026-12-20T22:00:00Z",
+      "to": "2026-12-20T23:30:00Z",
+      "recurrence": "none",
+      "repeatEvery": 0,
+      "effectiveTo": "2026-12-20T23:30:00Z",
+      "checkIds": [
+       85975,
+       85976
+      ],
+      "transactionCheckIds": [
+       3
+      ],
+      "occurrences": [
+       {
+        "id": 455,
+        "from": "2026-12-20T22:00:00Z",
+        "to": "2026-12-20T23:30:00Z"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "scheduleMaintenance": [
+  {
+   "input": {
+    "description": "Database upgrade",
+    "from": "2026-12-20T22:00:00Z",
+    "to": "2026-12-20T23:30:00Z",
+    "checkIds": [
+     85975,
+     85976
+    ],
+    "transactionCheckIds": [
+     3
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "maintenance": {
+       "id": 777
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST maintenance",
+     "body": {
+      "description": "Database upgrade",
+      "from": 1797804000,
+      "to": 1797809400,
+      "uptimeids": [
+       85975,
+       85976
+      ],
+      "tmsids": [
+       3
+      ]
+     }
+    }
+   ],
+   "output": {
+    "window": {
+     "id": 777,
+     "description": "Database upgrade",
+     "from": "2026-12-20T22:00:00Z",
+     "to": "2026-12-20T23:30:00Z",
+     "recurrence": "none",
+     "checkIds": [
+      85975,
+      85976
+     ],
+     "transactionCheckIds": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "input": {
+    "description": "Weekly patching",
+    "from": "2026-12-22T02:00:00Z",
+    "to": "2026-12-22T03:00:00Z",
+    "recurrence": "week",
+    "repeatEvery": 1,
+    "effectiveTo": "2027-06-30",
+    "checkIds": [
+     85977
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "maintenance": {
+       "id": 778
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST maintenance",
+     "body": {
+      "description": "Weekly patching",
+      "from": 1797904800,
+      "to": 1797908400,
+      "effectiveto": 1814313600,
+      "recurrencetype": "week",
+      "repeatevery": 1,
+      "uptimeids": [
+       85977
+      ]
+     }
+    }
+   ],
+   "output": {
+    "window": {
+     "id": 778,
+     "description": "Weekly patching",
+     "from": "2026-12-22T02:00:00Z",
+     "to": "2026-12-22T03:00:00Z",
+     "effectiveTo": "2027-06-30T00:00:00Z",
+     "recurrence": "week",
+     "repeatEvery": 1,
+     "checkIds": [
+      85977
+     ],
+     "transactionCheckIds": []
+    }
+   }
+  }
+ ],
+ "updateMaintenance": [
+  {
+   "input": {
+    "windowId": 777,
+    "to": "2026-12-21T00:30:00Z"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "message": "Maintenance window successfully modified!"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT maintenance/777",
+     "body": {
+      "to": 1797813000
+     }
+    }
+   ],
+   "output": {
+    "windowId": 777,
+    "changed": [
+     "to"
+    ],
+    "message": "Maintenance window successfully modified!"
+   }
+  },
+  {
+   "input": {
+    "occurrenceId": 456,
+    "from": "now",
+    "to": "2026-12-19T10:00:00Z"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "message": "Occurrence successfully modified!"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT maintenance.occurrences/456",
+     "body": {
+      "from": 1,
+      "to": 1797674400
+     }
+    }
+   ],
+   "output": {
+    "occurrenceId": 456,
+    "changed": [
+     "from",
+     "to"
+    ],
+    "message": "Occurrence successfully modified!"
+   }
+  }
+ ],
+ "deleteMaintenance": [
+  {
+   "input": {
+    "windowIds": [
+     777
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "message": "1 maintenance windows successfully deleted."
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "DELETE maintenance?maintenanceids=777"
+    }
+   ],
+   "output": {
+    "results": [
+     {
+      "windowIds": [
+       777
+      ],
+      "deleted": true,
+      "message": "1 maintenance windows successfully deleted."
+     }
+    ]
+   }
+  }
+ ],
+ "listContacts": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "contacts": [
+       {
+        "id": 111250,
+        "name": "Jane Ops",
+        "paused": false,
+        "type": "user",
+        "owner": true,
+        "notification_targets": {
+         "email": [
+          {
+           "severity": "HIGH",
+           "address": "jane@example.com"
+          },
+          {
+           "severity": "LOW",
+           "address": "jane@example.com"
+          }
+         ],
+         "sms": [
+          {
+           "severity": "HIGH",
+           "country_code": "46",
+           "number": "701234567",
+           "provider": "nexmo"
+          }
+         ]
+        },
+        "teams": [
+         {
+          "id": 123456,
+          "name": "On-call"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "teams": [
+       {
+        "id": 123456,
+        "name": "On-call",
+        "members": [
+         {
+          "id": 111250,
+          "name": "Jane Ops",
+          "type": "user"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET alerting/contacts"
+    },
+    {
+     "request": "GET alerting/teams"
+    }
+   ],
+   "output": {
+    "contacts": [
+     {
+      "id": 111250,
+      "name": "Jane Ops",
+      "type": "user",
+      "owner": true,
+      "paused": false,
+      "emails": [
+       {
+        "address": "jane@example.com",
+        "severity": "high"
+       },
+       {
+        "address": "jane@example.com",
+        "severity": "low"
+       }
+      ],
+      "phones": [
+       {
+        "countryCode": "46",
+        "number": "701234567",
+        "provider": "nexmo",
+        "severity": "high"
+       }
+      ],
+      "devices": [],
+      "teams": [
+       {
+        "id": 123456,
+        "name": "On-call"
+       }
+      ]
+     }
+    ],
+    "teams": [
+     {
+      "id": 123456,
+      "name": "On-call",
+      "members": [
+       {
+        "id": 111250,
+        "name": "Jane Ops",
+        "type": "user"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "saveContact": [
+  {
+   "input": {
+    "name": "Sam Night",
+    "emails": [
+     {
+      "address": "sam@example.com"
+     }
+    ],
+    "phones": [
+     {
+      "countryCode": "+1",
+      "number": "555-123-4567",
+      "severity": "high"
+     }
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "contact": {
+       "id": "12345678"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "contact": {
+       "id": 12345678,
+       "name": "Sam Night",
+       "paused": false,
+       "type": "contact",
+       "owner": false,
+       "notification_targets": {
+        "email": [
+         {
+          "severity": "HIGH",
+          "address": "sam@example.com"
+         },
+         {
+          "severity": "LOW",
+          "address": "sam@example.com"
+         }
+        ],
+        "sms": [
+         {
+          "severity": "HIGH",
+          "country_code": "1",
+          "number": "5551234567",
+          "provider": "nexmo"
+         }
+        ]
+       },
+       "teams": []
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST alerting/contacts",
+     "body": {
+      "name": "Sam Night",
+      "paused": false,
+      "notification_targets": {
+       "email": [
+        {
+         "severity": "HIGH",
+         "address": "sam@example.com"
+        },
+        {
+         "severity": "LOW",
+         "address": "sam@example.com"
+        }
+       ],
+       "sms": [
+        {
+         "severity": "HIGH",
+         "country_code": "1",
+         "number": "5551234567",
+         "provider": "nexmo"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "request": "GET alerting/contacts/12345678"
+    }
+   ],
+   "output": {
+    "contact": {
+     "id": 12345678,
+     "name": "Sam Night",
+     "type": "contact",
+     "owner": false,
+     "paused": false,
+     "emails": [
+      {
+       "address": "sam@example.com",
+       "severity": "high"
+      },
+      {
+       "address": "sam@example.com",
+       "severity": "low"
+      }
+     ],
+     "phones": [
+      {
+       "countryCode": "1",
+       "number": "5551234567",
+       "provider": "nexmo",
+       "severity": "high"
+      }
+     ],
+     "devices": [],
+     "teams": []
+    }
+   }
+  },
+  {
+   "input": {
+    "contactId": 12345678,
+    "paused": true
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "contact": {
+       "id": 12345678,
+       "name": "Sam Night",
+       "paused": false,
+       "type": "contact",
+       "owner": false,
+       "notification_targets": {
+        "email": [
+         {
+          "severity": "HIGH",
+          "address": "sam@example.com"
+         },
+         {
+          "severity": "LOW",
+          "address": "sam@example.com"
+         }
+        ],
+        "sms": [
+         {
+          "severity": "HIGH",
+          "country_code": "1",
+          "number": "5551234567",
+          "provider": "nexmo"
+         }
+        ]
+       },
+       "teams": []
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "contact": {
+       "id": 12345678,
+       "name": "Sam Night",
+       "paused": true,
+       "type": "contact",
+       "owner": false,
+       "notification_targets": {
+        "email": [
+         {
+          "severity": "HIGH",
+          "address": "sam@example.com"
+         },
+         {
+          "severity": "LOW",
+          "address": "sam@example.com"
+         }
+        ],
+        "sms": [
+         {
+          "severity": "HIGH",
+          "country_code": "1",
+          "number": "5551234567",
+          "provider": "nexmo"
+         }
+        ]
+       },
+       "teams": []
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET alerting/contacts/12345678"
+    },
+    {
+     "request": "PUT alerting/contacts/12345678",
+     "body": {
+      "name": "Sam Night",
+      "paused": true,
+      "notification_targets": {
+       "email": [
+        {
+         "severity": "HIGH",
+         "address": "sam@example.com"
+        },
+        {
+         "severity": "LOW",
+         "address": "sam@example.com"
+        }
+       ],
+       "sms": [
+        {
+         "severity": "HIGH",
+         "country_code": "1",
+         "number": "5551234567",
+         "provider": "nexmo"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "output": {
+    "contact": {
+     "id": 12345678,
+     "name": "Sam Night",
+     "type": "contact",
+     "owner": false,
+     "paused": true,
+     "emails": [
+      {
+       "address": "sam@example.com",
+       "severity": "high"
+      },
+      {
+       "address": "sam@example.com",
+       "severity": "low"
+      }
+     ],
+     "phones": [
+      {
+       "countryCode": "1",
+       "number": "5551234567",
+       "provider": "nexmo",
+       "severity": "high"
+      }
+     ],
+     "devices": [],
+     "teams": []
+    }
+   }
+  }
+ ],
+ "saveTeam": [
+  {
+   "input": {
+    "name": "Database",
+    "memberIds": [
+     111250,
+     12345678
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "team": {
+       "id": "7654321"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "team": {
+       "id": 7654321,
+       "name": "Database",
+       "members": [
+        {
+         "id": 111250,
+         "name": "Jane Ops",
+         "type": "user"
+        },
+        {
+         "id": 12345678,
+         "name": "Sam Night",
+         "type": "contact"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST alerting/teams",
+     "body": {
+      "name": "Database",
+      "member_ids": [
+       111250,
+       12345678
+      ]
+     }
+    },
+    {
+     "request": "GET alerting/teams/7654321"
+    }
+   ],
+   "output": {
+    "team": {
+     "id": 7654321,
+     "name": "Database",
+     "members": [
+      {
+       "id": 111250,
+       "name": "Jane Ops",
+       "type": "user"
+      },
+      {
+       "id": 12345678,
+       "name": "Sam Night",
+       "type": "contact"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": {
+    "teamId": 123456,
+    "addMemberIds": [
+     12345678
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "team": {
+       "id": 123456,
+       "name": "On-call",
+       "members": [
+        {
+         "id": 111250,
+         "name": "Jane Ops",
+         "type": "user"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "team": {
+       "id": 123456,
+       "name": "On-call",
+       "members": [
+        {
+         "id": 111250,
+         "name": "Jane Ops",
+         "type": "user"
+        },
+        {
+         "id": 12345678,
+         "name": "Sam Night",
+         "type": "contact"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET alerting/teams/123456"
+    },
+    {
+     "request": "PUT alerting/teams/123456",
+     "body": {
+      "name": "On-call",
+      "member_ids": [
+       111250,
+       12345678
+      ]
+     }
+    }
+   ],
+   "output": {
+    "team": {
+     "id": 123456,
+     "name": "On-call",
+     "members": [
+      {
+       "id": 111250,
+       "name": "Jane Ops",
+       "type": "user"
+      },
+      {
+       "id": 12345678,
+       "name": "Sam Night",
+       "type": "contact"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "deleteContacts": [
+  {
+   "input": {
+    "contactIds": [
+     12345678
+    ],
+    "teamIds": [
+     7654321
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "message": "Deletion of contact 12345678 was successful"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "message": "Deletion of team 7654321 was successful."
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "DELETE alerting/contacts/12345678"
+    },
+    {
+     "request": "DELETE alerting/teams/7654321"
+    }
+   ],
+   "output": {
+    "deleted": 2,
+    "results": [
+     {
+      "id": 12345678,
+      "kind": "contact",
+      "deleted": true
+     },
+     {
+      "id": 7654321,
+      "kind": "team",
+      "deleted": true
+     }
+    ]
+   }
+  }
+ ],
+ "runTest": [
+  {
+   "input": {
+    "target": "https://www.example.com/health",
+    "region": "EU",
+    "shouldContain": "ok"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "result": {
+       "status": "up",
+       "responsetime": 73,
+       "statusdesc": "OK",
+       "statusdesclong": "OK",
+       "probeid": 33,
+       "probedesc": "Stockholm, Sweden"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET single?host=www.example.com&type=http&probe_filters=region%3A%20EU&url=%2Fhealth&encryption=true&shouldcontain=ok"
+    }
+   ],
+   "output": {
+    "target": "https://www.example.com/health",
+    "type": "http",
+    "status": "up",
+    "responseMs": 73,
+    "statusDesc": "OK",
+    "statusDescLong": "OK",
+    "probeId": 33,
+    "probe": "Stockholm, Sweden"
+   }
+  },
+  {
+   "input": {
+    "target": "example.com",
+    "type": "traceroute",
+    "probeId": 64
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "traceroute": {
+       "result": "traceroute to example.com (93.184.215.14), 30 hops max, 40 byte packets\n 1  10.0.0.1  0.412 ms\n 2  93.184.215.14  31.880 ms",
+       "probeid": 64,
+       "probedescription": "Dallas 4, TX"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET traceroute?host=example.com&probeid=64"
+    }
+   ],
+   "output": {
+    "target": "example.com",
+    "type": "traceroute",
+    "probeId": 64,
+    "probe": "Dallas 4, TX",
+    "traceroute": "traceroute to example.com (93.184.215.14), 30 hops max, 40 byte packets\n 1  10.0.0.1  0.412 ms\n 2  93.184.215.14  31.880 ms"
+   }
+  }
+ ],
+ "getAccount": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "credits": {
+       "checklimit": 50,
+       "availablechecks": 12,
+       "useddefault": 36,
+       "usedtransaction": 2,
+       "availablesms": 180,
+       "availablesmstests": 7,
+       "autofillsms": false,
+       "autofillsms_amount": 0,
+       "autofillsms_when_left": 0,
+       "max_sms_overage": 0,
+       "availablerumsites": 4,
+       "usedrumsites": 1,
+       "maxrumfilters": 10,
+       "maxrumpageviews": 100000
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "probes": [
+       {
+        "id": 33,
+        "country": "Sweden",
+        "city": "Stockholm",
+        "name": "Stockholm, Sweden",
+        "active": true,
+        "hostname": "s433.pingdom.com",
+        "ip": "185.39.146.215",
+        "ipv6": "2a02:6ea0:c305::4041",
+        "countryiso": "SE",
+        "region": "EU"
+       },
+       {
+        "id": 64,
+        "country": "United States",
+        "city": "Dallas",
+        "name": "Dallas 4, TX",
+        "active": true,
+        "hostname": "s463.pingdom.com",
+        "ip": "199.87.228.66",
+        "ipv6": "",
+        "countryiso": "US",
+        "region": "NA"
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET credits"
+    },
+    {
+     "request": "GET probes?onlyactive=true"
+    }
+   ],
+   "output": {
+    "credits": {
+     "checkLimit": 50,
+     "availableChecks": 12,
+     "usedUptimeChecks": 36,
+     "usedTransactionChecks": 2,
+     "availableSms": 180,
+     "availableSmsTests": 7,
+     "autoFillSms": false,
+     "autoFillSmsAmount": 0,
+     "autoFillSmsWhenLeft": 0,
+     "maxSmsOverage": 0,
+     "availableRumSites": 4,
+     "usedRumSites": 1
+    },
+    "probeCount": 2,
+    "probes": [
+     {
+      "id": 33,
+      "name": "Stockholm, Sweden",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "countryIso": "SE",
+      "region": "EU",
+      "active": true,
+      "ip": "185.39.146.215",
+      "ipv6": "2a02:6ea0:c305::4041",
+      "hostname": "s433.pingdom.com"
+     },
+     {
+      "id": 64,
+      "name": "Dallas 4, TX",
+      "city": "Dallas",
+      "country": "United States",
+      "countryIso": "US",
+      "region": "NA",
+      "active": true,
+      "ip": "199.87.228.66",
+      "ipv6": "",
+      "hostname": "s463.pingdom.com"
+     }
+    ]
+   }
+  }
+ ]
+}

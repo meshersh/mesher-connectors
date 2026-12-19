@@ -1,0 +1,24 @@
+[package]
+name = "pingdom"
+version = "0.1.0"
+description = "Pingdom for mesher.sh: uptime and transaction checks (list, open, create, edit, pause, delete), uptime reports with outages and response times, raw test results, alerts sent, maintenance windows, alert contacts and teams, live tests and traceroutes"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"] # cdylib for the component, rlib for host tests
+
+[dependencies]
+mesher-connectors-kit.workspace = true
+mesher-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mesher-connectors-kit = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

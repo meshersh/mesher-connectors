@@ -1,0 +1,3746 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "pingdom",
+  "group": "software",
+  "category": "developer-tools",
+  "title": "Pingdom",
+  "version": "0.1.0",
+  "description": "Pingdom through an API token: uptime and transaction checks (list what is down, open, create, edit, pause, delete), uptime reports with outages and response times, raw test results, alerts sent, maintenance windows, alert contacts and teams, and live tests and traceroutes.",
+  "instructions": "Pingdom (SolarWinds) uptime and transaction monitoring through its REST API 3.1. Setup: in My Pingdom open Settings > Pingdom API (https://my.pingdom.com/app/api-tokens), add an API token with Read/Write access (Read access is enough for the reading tools) and copy it; mesher pingdom auth login takes it, and mesher sends it as a Bearer token. Start with listChecks: every uptime check (http, httpcustom, tcp, ping, dns, udp, smtp, pop3, imap) and transaction check (a scripted browser flow) with its status, so status down shows what is failing now. getCheck opens one with every setting; createCheck, updateCheck (changes only what you give), pauseChecks (by id or tag, before a deploy) and deleteChecks (cannot be undone: confirm first) manage them; a check id belongs to one kind, so pass kind transaction for transaction checks. getCheckReport gives a period's uptime percent, outages and response times; getCheckResults the raw tests behind them (which probe, why); listAlerts the alerts sent; runTest tests a URL from a probe now or runs a traceroute. listMaintenance, scheduleMaintenance, updateMaintenance and deleteMaintenance manage maintenance windows, which mute alerts. listContacts, saveContact, saveTeam and deleteContacts manage who gets alerts. getAccount shows free check slots, SMS credits and probes. Times are now, Unix seconds, ISO 8601, today, yesterday, NdaysAgo or NhoursAgo; answers give ISO 8601 UTC. Pingdom limits requests per hour and per month (Req-Limit-Short, Req-Limit-Long); test results are kept for about a month. Errors quote Pingdom. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://pingdom/pingdom/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export pingdom); read it before the first call.",
+  "websiteUrl": "https://docs.pingdom.com/api/",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48dGl0bGU+UGluZ2RvbTwvdGl0bGU+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSIyNCIgZmlsbD0iIzFBMUExQSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwIDMwKSBzY2FsZSg1LjUpIj48cGF0aCBmaWxsPSIjRkZGMDAwIiBkPSJNMTEuOTYgMTcuODA0bDcuOTU5LTMuMzk2LTcuMDQ5IDcuMjQxYy0uMTI0LTEuMzE1LS40MzItMi42MS0uOTEtMy44NDR2LS4wMDF6TTI0IDExLjExOGMtNS4xMDEtLjIzNi0xMC4yMDguNDE0LTE1LjA4NyAxLjkyIDEuMDI0IDEuMDczIDEuODgxIDIuMjkyIDIuNTM1IDMuNjIxIDQuMDQyLTIuMjUgOS42NDYtNS4xMjMgMTIuNTUyLTUuNTMxdi0uMDE1LjAwNXptLTEyLjU3NC4yNzVsLjIwNy0uMDZjMS41MzgtLjQ1OSAzLjA0OS0xLjAxNSA0LjUyMy0xLjY1NiAxLjQ5Mi0uNTg1IDIuODk2LTEuMzggNC4xNTktMi4zNjcgMS4zNDUtMS4wNjkgMi4zNTUtMi40OTkgMi45MTUtNC4xMjIuMTItLjI2Ny4yMTEtLjU0OS4yNjctLjgzNy0yLjAyNCAyLjc2LTEwLjA0MSAzLjA0OC0xMC4wNDEgMy4wNDhsMS44OS0xLjczNEM5Ljg0IDMuNjg0IDQuNDcgNS40MjQgMCA4LjY0NWMzLjAzLjMyMiA1Ljg3NyAxLjU5NiA4LjEzOSAzLjYzNCAxLjA4Ni0uMzM2IDIuMTk2LS41NzYgMy4yODYtLjg3OXYtLjAwNmwuMDAxLS4wMDF6Ii8+PC9nPjwvc3ZnPg==",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "bearer"
+      }
+    ],
+    "keyUrl": "https://my.pingdom.com/app/api-tokens"
+  },
+  "inputs": [
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the Pingdom API is; it must be allowed below",
+      "type": "string",
+      "default": "https://api.pingdom.com/api/3.1"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://api.pingdom.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 60000,
+    "cli": {
+      "timeoutMs": 60000
+    }
+  },
+  "tools": [
+    {
+      "name": "listChecks",
+      "title": "List checks",
+      "description": "Every uptime and transaction check with its status (what is down now), filtered by status, tag or text and counted by status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "all",
+              "uptime",
+              "transaction"
+            ],
+            "default": "all",
+            "description": "Which checks: both kinds, or one"
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "up",
+                "down",
+                "unconfirmed_down",
+                "unknown",
+                "paused"
+              ]
+            },
+            "description": "Only checks in these statuses (a transaction check that passes is up, one that fails is down)"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only checks with any of these tags",
+            "examples": [
+              [
+                "production"
+              ]
+            ]
+          },
+          "search": {
+            "type": "string",
+            "description": "Only checks whose name or host contains this text (any case)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 100,
+            "description": "Most checks listed; count and byStatus cover every match"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "tags": [
+              "production"
+            ]
+          },
+          {
+            "status": [
+              "down",
+              "unconfirmed_down"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "Checks that match"
+          },
+          "byStatus": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Matching checks by status"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Whether more checks match than are listed"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "The check: id, kind, name, type, host, status (up, down, unconfirmed_down, unknown, paused), its settings in the names createCheck takes, its alert recipients and its last test and outage times",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "host": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "paused": {
+                  "type": "boolean"
+                },
+                "intervalMinutes": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "count",
+          "byStatus",
+          "truncated",
+          "checks"
+        ],
+        "examples": [
+          {
+            "count": 4,
+            "byStatus": {
+              "up": 2,
+              "down": 1,
+              "paused": 1
+            },
+            "truncated": false,
+            "checks": [
+              {
+                "id": 85975,
+                "kind": "uptime",
+                "name": "API health",
+                "type": "http",
+                "host": "api.example.com",
+                "status": "up",
+                "paused": false,
+                "intervalMinutes": 1,
+                "tags": [
+                  "production"
+                ],
+                "severity": "high",
+                "ipv6": false,
+                "createdAt": "2023-12-12T16:53:20Z",
+                "lastTestAt": "2026-12-19T07:59:00Z",
+                "lastResponseMs": 212,
+                "lastErrorAt": "2026-12-19T06:00:00Z",
+                "lastDownStart": "2026-12-19T05:57:00Z",
+                "lastDownEnd": "2026-12-19T06:05:00Z"
+              },
+              {
+                "id": 85976,
+                "kind": "uptime",
+                "name": "Checkout",
+                "type": "http",
+                "host": "shop.example.com",
+                "status": "down",
+                "paused": false,
+                "intervalMinutes": 5,
+                "tags": [
+                  "production"
+                ],
+                "severity": "high",
+                "ipv6": false,
+                "createdAt": "2023-12-12T16:55:00Z",
+                "lastTestAt": "2026-12-19T07:57:00Z",
+                "lastResponseMs": 0,
+                "lastErrorAt": "2026-12-19T07:57:00Z",
+                "lastDownStart": "2026-12-19T07:52:00Z",
+                "lastDownEnd": "2026-12-19T07:57:00Z"
+              },
+              {
+                "id": 85977,
+                "kind": "uptime",
+                "name": "Mail relay",
+                "type": "smtp",
+                "host": "mx.example.com",
+                "status": "paused",
+                "paused": true,
+                "intervalMinutes": 15,
+                "tags": [
+                  "production"
+                ],
+                "severity": "low",
+                "ipv6": false,
+                "createdAt": "2023-12-12T16:56:40Z",
+                "lastTestAt": "2026-12-19T07:45:00Z",
+                "lastResponseMs": 48
+              },
+              {
+                "id": 3,
+                "kind": "transaction",
+                "name": "Login flow",
+                "type": "script",
+                "status": "up",
+                "paused": false,
+                "intervalMinutes": 10,
+                "region": "eu",
+                "tags": [
+                  "production"
+                ],
+                "createdAt": "2025-12-06T05:46:40Z",
+                "modifiedAt": "2026-11-30T00:53:20Z",
+                "lastDownStart": "2026-12-11T14:40:00Z",
+                "lastDownEnd": "2026-12-11T14:50:00Z"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "byStatus": {
+              "down": 1
+            },
+            "truncated": false,
+            "checks": [
+              {
+                "id": 85976,
+                "kind": "uptime",
+                "name": "Checkout",
+                "type": "http",
+                "host": "shop.example.com",
+                "status": "down",
+                "paused": false,
+                "intervalMinutes": 5,
+                "tags": [
+                  "production"
+                ],
+                "severity": "high",
+                "ipv6": false,
+                "createdAt": "2023-12-12T16:55:00Z",
+                "lastTestAt": "2026-12-19T07:57:00Z",
+                "lastResponseMs": 0,
+                "lastErrorAt": "2026-12-19T07:57:00Z",
+                "lastDownStart": "2026-12-19T07:52:00Z",
+                "lastDownEnd": "2026-12-19T07:57:00Z"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getCheck",
+      "title": "Get a check",
+      "description": "One uptime or transaction check with every setting, its alert recipients and its last test, error and outage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "checkId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The check's id (listChecks lists them)",
+            "examples": [
+              85975
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "uptime",
+              "transaction"
+            ],
+            "default": "uptime",
+            "description": "uptime (an HTTP, TCP, ping, DNS, UDP, SMTP, POP3 or IMAP check) or transaction (a browser flow, TMS)"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "checkId"
+        ],
+        "examples": [
+          {
+            "checkId": 85975
+          },
+          {
+            "checkId": 3,
+            "kind": "transaction"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "type": "object",
+            "description": "The check: id, kind, name, type, host, status (up, down, unconfirmed_down, unknown, paused), its settings in the names createCheck takes, its alert recipients and its last test and outage times",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "host": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "paused": {
+                "type": "boolean"
+              },
+              "intervalMinutes": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "check"
+        ],
+        "examples": [
+          {
+            "check": {
+              "id": 85975,
+              "kind": "uptime",
+              "name": "API health",
+              "type": "http",
+              "host": "api.example.com",
+              "status": "up",
+              "paused": false,
+              "intervalMinutes": 1,
+              "tags": [
+                "production"
+              ],
+              "regions": [
+                "EU",
+                "NA"
+              ],
+              "ipv6": false,
+              "contactIds": [
+                111250
+              ],
+              "teamIds": [
+                123456
+              ],
+              "teams": [
+                {
+                  "id": 123456,
+                  "name": "On-call"
+                }
+              ],
+              "integrationIds": [],
+              "notifyAfterFailures": 2,
+              "notifyAgainEvery": 0,
+              "notifyWhenBackUp": true,
+              "responseTimeThresholdMs": 30000,
+              "customMessage": "Page the on-call engineer",
+              "url": "/health",
+              "encryption": true,
+              "port": 443,
+              "shouldContain": "ok",
+              "requestHeaders": {
+                "User-Agent": "Pingdom.com_bot_version_1.4_(http://www.pingdom.com/)"
+              },
+              "verifyCertificate": true,
+              "sslDownDaysBefore": 7,
+              "createdAt": "2023-12-12T16:53:20Z",
+              "lastTestAt": "2026-12-19T07:59:00Z",
+              "lastResponseMs": 212,
+              "lastErrorAt": "2026-12-19T06:00:00Z",
+              "lastDownStart": "2026-12-19T05:57:00Z",
+              "lastDownEnd": "2026-12-19T06:05:00Z"
+            }
+          },
+          {
+            "check": {
+              "id": 3,
+              "kind": "transaction",
+              "name": "Login flow",
+              "type": "script",
+              "status": "up",
+              "paused": false,
+              "intervalMinutes": 10,
+              "region": "eu",
+              "tags": [
+                "production"
+              ],
+              "severity": "high",
+              "contactIds": [
+                111250
+              ],
+              "teamIds": [
+                123456
+              ],
+              "integrationIds": [],
+              "notifyAfterFailures": 1,
+              "customMessage": "Login is broken",
+              "steps": [
+                {
+                  "fn": "go_to",
+                  "args": {
+                    "url": "https://app.example.com/login"
+                  }
+                },
+                {
+                  "fn": "fill",
+                  "args": {
+                    "input": "#email",
+                    "value": "monitor@example.com"
+                  }
+                },
+                {
+                  "fn": "fill",
+                  "args": {
+                    "input": "#password",
+                    "value": "********"
+                  }
+                },
+                {
+                  "fn": "basic_auth",
+                  "args": {
+                    "username": "staging",
+                    "password": "********"
+                  }
+                },
+                {
+                  "fn": "click",
+                  "args": {
+                    "element": "Sign in"
+                  }
+                },
+                {
+                  "fn": "url",
+                  "args": {
+                    "url": "https://app.example.com/dashboard"
+                  }
+                }
+              ],
+              "createdAt": "2025-12-06T05:46:40Z",
+              "modifiedAt": "2026-11-30T00:53:20Z",
+              "lastDownStart": "2026-12-11T14:40:00Z",
+              "lastDownEnd": "2026-12-11T14:50:00Z"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createCheck",
+      "title": "Create a check",
+      "description": "A new uptime check (http, httpcustom, tcp, ping, dns, udp, smtp, pop3, imap) or transaction check, answered as getCheck shows it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "http",
+              "httpcustom",
+              "tcp",
+              "ping",
+              "dns",
+              "udp",
+              "smtp",
+              "pop3",
+              "imap",
+              "transaction"
+            ],
+            "description": "What it tests: a web page (http), a custom XML status page (httpcustom), a port (tcp, udp), ping, a DNS answer (dns), a mail server (smtp, pop3, imap), or a browser flow (transaction)"
+          },
+          "name": {
+            "type": "string",
+            "description": "The check's name"
+          },
+          "host": {
+            "type": "string",
+            "description": "Uptime: the target host (www.example.com); a full url sets it"
+          },
+          "paused": {
+            "type": "boolean",
+            "description": "Whether the check is paused (an inactive transaction check)"
+          },
+          "intervalMinutes": {
+            "type": "integer",
+            "description": "How often it runs: uptime 1, 5, 15, 30 or 60 (default 5); transaction 5, 10, 20, 60, 720 or 1440 (default 10; plans may limit it)"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "description": "The check's tags (replacing its tags on an update)"
+          },
+          "addTags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "description": "updateCheck: tags to add to those the check has"
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "EU",
+                "NA",
+                "APAC",
+                "LATAM"
+              ]
+            },
+            "description": "Uptime: test only from probes in these regions"
+          },
+          "ipv6": {
+            "type": "boolean",
+            "description": "Uptime: test over IPv6"
+          },
+          "contactIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Contacts to alert (listContacts lists them)"
+          },
+          "teamIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Teams to alert (listContacts lists them)"
+          },
+          "integrationIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Integrations (webhooks and the like, set up in My Pingdom) to alert"
+          },
+          "notifyAfterFailures": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Alert after this many failed tests in a row (uptime default 2, transaction 1)"
+          },
+          "notifyAgainEvery": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Uptime: alert again every N failed tests (0: once)"
+          },
+          "notifyWhenBackUp": {
+            "type": "boolean",
+            "description": "Uptime: alert when it is up again (default true)"
+          },
+          "responseTimeThresholdMs": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Uptime: count as down when slower than this (default 30000; not on Starter and Free plans)"
+          },
+          "customMessage": {
+            "type": "string",
+            "description": "Text added to email and webhook alerts"
+          },
+          "url": {
+            "type": "string",
+            "description": "http, httpcustom: a full URL (https://api.example.com/health sets host, path, port and encryption) or the path on the host",
+            "examples": [
+              "https://api.example.com/health"
+            ]
+          },
+          "encryption": {
+            "type": "boolean",
+            "description": "http, httpcustom, smtp: use TLS"
+          },
+          "port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "http, httpcustom, tcp, udp, smtp, pop3, imap: the target port (tcp and udp need it)"
+          },
+          "shouldContain": {
+            "type": "string",
+            "description": "http: down unless the page contains this text"
+          },
+          "shouldNotContain": {
+            "type": "string",
+            "description": "http: down if the page contains this text (not with shouldContain)"
+          },
+          "postData": {
+            "type": "string",
+            "description": "http: data to POST, form-encoded as a browser sends it"
+          },
+          "requestHeaders": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "http: headers to send, as {\"Name\": \"value\"}"
+          },
+          "username": {
+            "type": "string",
+            "description": "http, smtp: user for the target's authentication (with password)"
+          },
+          "password": {
+            "type": "string",
+            "description": "http, smtp: password for the target's authentication (with username)"
+          },
+          "verifyCertificate": {
+            "type": "boolean",
+            "description": "http, httpcustom: down on an invalid certificate (default true)"
+          },
+          "sslDownDaysBefore": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "http, httpcustom: down when the certificate expires within this many days (default 0)"
+          },
+          "additionalUrls": {
+            "type": "string",
+            "description": "httpcustom: full URL of an additional XML file"
+          },
+          "stringToSend": {
+            "type": "string",
+            "description": "tcp, udp: text to send (udp needs it)"
+          },
+          "stringToExpect": {
+            "type": "string",
+            "description": "tcp, udp, smtp, pop3, imap: text the answer must contain (udp needs it)"
+          },
+          "nameserver": {
+            "type": "string",
+            "description": "dns: the DNS server to ask (needed)"
+          },
+          "expectedIp": {
+            "type": "string",
+            "description": "dns: the IP the host must resolve to (needed)"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fn": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "fn"
+              ]
+            },
+            "description": "transaction: the flow, as {fn, args} steps: exactly one go_to {url}, then click {element}, fill {input, value}, check/uncheck {checkbox}, select {select, option}, select_radio {radio}, submit {form}, sleep {seconds}, basic_auth {username, password}, wait_for_element {element}, wait_for_contains {element, value}, and validations url {url}, exists/not_exists {element}, contains/not_contains {element, value}, field_contains/field_not_contains {input, value}, is_checked/is_not_checked {checkbox}, radio_selected {radio}, dropdown_selected/dropdown_not_selected {select, option}",
+            "examples": [
+              [
+                {
+                  "fn": "go_to",
+                  "args": {
+                    "url": "https://shop.example.com/"
+                  }
+                },
+                {
+                  "fn": "click",
+                  "args": {
+                    "element": "Add to cart"
+                  }
+                },
+                {
+                  "fn": "exists",
+                  "args": {
+                    "element": "#cart-count"
+                  }
+                }
+              ]
+            ]
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "us-east",
+              "us-west",
+              "eu",
+              "au"
+            ],
+            "description": "transaction: where it runs (default us-east)"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "high",
+              "low"
+            ],
+            "description": "transaction: how urgent its alerts are (default high)"
+          },
+          "metadata": {
+            "type": "object",
+            "description": "transaction, recordings only: the recorder's browser settings (width, height, disableWebSecurity, authentications)"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "name"
+        ],
+        "examples": [
+          {
+            "type": "http",
+            "name": "API health (EU)",
+            "url": "https://api.example.com/health",
+            "shouldContain": "ok",
+            "intervalMinutes": 1,
+            "tags": [
+              "production"
+            ],
+            "regions": [
+              "EU"
+            ],
+            "teamIds": [
+              123456
+            ]
+          },
+          {
+            "type": "transaction",
+            "name": "Checkout flow",
+            "steps": [
+              {
+                "fn": "go_to",
+                "args": {
+                  "url": "https://shop.example.com/"
+                }
+              },
+              {
+                "fn": "click",
+                "args": {
+                  "element": "Add to cart"
+                }
+              },
+              {
+                "fn": "exists",
+                "args": {
+                  "element": "#cart-count"
+                }
+              }
+            ],
+            "intervalMinutes": 20,
+            "region": "us-east",
+            "contactIds": [
+              111250
+            ],
+            "tags": [
+              "production"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "type": "object",
+            "description": "The check: id, kind, name, type, host, status (up, down, unconfirmed_down, unknown, paused), its settings in the names createCheck takes, its alert recipients and its last test and outage times",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "host": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "paused": {
+                "type": "boolean"
+              },
+              "intervalMinutes": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "check"
+        ],
+        "examples": [
+          {
+            "check": {
+              "id": 138631,
+              "kind": "uptime",
+              "name": "API health (EU)",
+              "type": "http",
+              "host": "api.example.com",
+              "status": "unknown",
+              "paused": false,
+              "intervalMinutes": 1,
+              "tags": [
+                "production"
+              ],
+              "regions": [
+                "EU"
+              ],
+              "ipv6": false,
+              "contactIds": [],
+              "teamIds": [
+                123456
+              ],
+              "teams": [
+                {
+                  "id": 123456,
+                  "name": "On-call"
+                }
+              ],
+              "integrationIds": [],
+              "notifyAfterFailures": 2,
+              "notifyAgainEvery": 0,
+              "notifyWhenBackUp": true,
+              "responseTimeThresholdMs": 30000,
+              "url": "/health",
+              "encryption": true,
+              "port": 443,
+              "shouldContain": "ok",
+              "requestHeaders": {},
+              "verifyCertificate": true,
+              "sslDownDaysBefore": 0,
+              "createdAt": "2026-12-19T08:00:00Z"
+            }
+          },
+          {
+            "check": {
+              "id": 4,
+              "kind": "transaction",
+              "name": "Checkout flow",
+              "type": "script",
+              "status": "unknown",
+              "paused": false,
+              "intervalMinutes": 20,
+              "region": "us-east",
+              "tags": [
+                "production"
+              ],
+              "severity": "high",
+              "contactIds": [
+                111250
+              ],
+              "teamIds": [],
+              "integrationIds": [],
+              "notifyAfterFailures": 1,
+              "customMessage": "",
+              "steps": [
+                {
+                  "fn": "go_to",
+                  "args": {
+                    "url": "https://shop.example.com/"
+                  }
+                },
+                {
+                  "fn": "click",
+                  "args": {
+                    "element": "Add to cart"
+                  }
+                },
+                {
+                  "fn": "exists",
+                  "args": {
+                    "element": "#cart-count"
+                  }
+                }
+              ],
+              "createdAt": "2026-12-19T08:00:00Z",
+              "modifiedAt": "2026-12-19T08:00:00Z"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "updateCheck",
+      "title": "Update a check",
+      "description": "Changes the settings given of an uptime or transaction check, keeping the rest, and answers the check as it is now.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "checkId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The check's id (listChecks lists them)",
+            "examples": [
+              85975
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "uptime",
+              "transaction"
+            ],
+            "default": "uptime",
+            "description": "uptime (an HTTP, TCP, ping, DNS, UDP, SMTP, POP3 or IMAP check) or transaction (a browser flow, TMS)"
+          },
+          "name": {
+            "type": "string",
+            "description": "The check's name"
+          },
+          "host": {
+            "type": "string",
+            "description": "Uptime: the target host (www.example.com); a full url sets it"
+          },
+          "paused": {
+            "type": "boolean",
+            "description": "Whether the check is paused (an inactive transaction check)"
+          },
+          "intervalMinutes": {
+            "type": "integer",
+            "description": "How often it runs: uptime 1, 5, 15, 30 or 60 (default 5); transaction 5, 10, 20, 60, 720 or 1440 (default 10; plans may limit it)"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "description": "The check's tags (replacing its tags on an update)"
+          },
+          "addTags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "description": "updateCheck: tags to add to those the check has"
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "EU",
+                "NA",
+                "APAC",
+                "LATAM"
+              ]
+            },
+            "description": "Uptime: test only from probes in these regions"
+          },
+          "ipv6": {
+            "type": "boolean",
+            "description": "Uptime: test over IPv6"
+          },
+          "contactIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Contacts to alert (listContacts lists them)"
+          },
+          "teamIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Teams to alert (listContacts lists them)"
+          },
+          "integrationIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Integrations (webhooks and the like, set up in My Pingdom) to alert"
+          },
+          "notifyAfterFailures": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Alert after this many failed tests in a row (uptime default 2, transaction 1)"
+          },
+          "notifyAgainEvery": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Uptime: alert again every N failed tests (0: once)"
+          },
+          "notifyWhenBackUp": {
+            "type": "boolean",
+            "description": "Uptime: alert when it is up again (default true)"
+          },
+          "responseTimeThresholdMs": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Uptime: count as down when slower than this (default 30000; not on Starter and Free plans)"
+          },
+          "customMessage": {
+            "type": "string",
+            "description": "Text added to email and webhook alerts"
+          },
+          "url": {
+            "type": "string",
+            "description": "http, httpcustom: a full URL (https://api.example.com/health sets host, path, port and encryption) or the path on the host",
+            "examples": [
+              "https://api.example.com/health"
+            ]
+          },
+          "encryption": {
+            "type": "boolean",
+            "description": "http, httpcustom, smtp: use TLS"
+          },
+          "port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "http, httpcustom, tcp, udp, smtp, pop3, imap: the target port (tcp and udp need it)"
+          },
+          "shouldContain": {
+            "type": "string",
+            "description": "http: down unless the page contains this text"
+          },
+          "shouldNotContain": {
+            "type": "string",
+            "description": "http: down if the page contains this text (not with shouldContain)"
+          },
+          "postData": {
+            "type": "string",
+            "description": "http: data to POST, form-encoded as a browser sends it"
+          },
+          "requestHeaders": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "http: headers to send, as {\"Name\": \"value\"}"
+          },
+          "username": {
+            "type": "string",
+            "description": "http, smtp: user for the target's authentication (with password)"
+          },
+          "password": {
+            "type": "string",
+            "description": "http, smtp: password for the target's authentication (with username)"
+          },
+          "verifyCertificate": {
+            "type": "boolean",
+            "description": "http, httpcustom: down on an invalid certificate (default true)"
+          },
+          "sslDownDaysBefore": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "http, httpcustom: down when the certificate expires within this many days (default 0)"
+          },
+          "additionalUrls": {
+            "type": "string",
+            "description": "httpcustom: full URL of an additional XML file"
+          },
+          "stringToSend": {
+            "type": "string",
+            "description": "tcp, udp: text to send (udp needs it)"
+          },
+          "stringToExpect": {
+            "type": "string",
+            "description": "tcp, udp, smtp, pop3, imap: text the answer must contain (udp needs it)"
+          },
+          "nameserver": {
+            "type": "string",
+            "description": "dns: the DNS server to ask (needed)"
+          },
+          "expectedIp": {
+            "type": "string",
+            "description": "dns: the IP the host must resolve to (needed)"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fn": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "fn"
+              ]
+            },
+            "description": "transaction: the flow, as {fn, args} steps: exactly one go_to {url}, then click {element}, fill {input, value}, check/uncheck {checkbox}, select {select, option}, select_radio {radio}, submit {form}, sleep {seconds}, basic_auth {username, password}, wait_for_element {element}, wait_for_contains {element, value}, and validations url {url}, exists/not_exists {element}, contains/not_contains {element, value}, field_contains/field_not_contains {input, value}, is_checked/is_not_checked {checkbox}, radio_selected {radio}, dropdown_selected/dropdown_not_selected {select, option}",
+            "examples": [
+              [
+                {
+                  "fn": "go_to",
+                  "args": {
+                    "url": "https://shop.example.com/"
+                  }
+                },
+                {
+                  "fn": "click",
+                  "args": {
+                    "element": "Add to cart"
+                  }
+                },
+                {
+                  "fn": "exists",
+                  "args": {
+                    "element": "#cart-count"
+                  }
+                }
+              ]
+            ]
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "us-east",
+              "us-west",
+              "eu",
+              "au"
+            ],
+            "description": "transaction: where it runs (default us-east)"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "high",
+              "low"
+            ],
+            "description": "transaction: how urgent its alerts are (default high)"
+          },
+          "metadata": {
+            "type": "object",
+            "description": "transaction, recordings only: the recorder's browser settings (width, height, disableWebSecurity, authentications)"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "checkId"
+        ],
+        "examples": [
+          {
+            "checkId": 85975,
+            "intervalMinutes": 5,
+            "addTags": [
+              "critical"
+            ],
+            "requestHeaders": {
+              "X-Health-Probe": "pingdom"
+            }
+          },
+          {
+            "checkId": 3,
+            "kind": "transaction",
+            "intervalMinutes": 20
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "type": "object",
+            "description": "The check: id, kind, name, type, host, status (up, down, unconfirmed_down, unknown, paused), its settings in the names createCheck takes, its alert recipients and its last test and outage times",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "host": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "paused": {
+                "type": "boolean"
+              },
+              "intervalMinutes": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "check"
+        ],
+        "examples": [
+          {
+            "check": {
+              "id": 85975,
+              "kind": "uptime",
+              "name": "API health",
+              "type": "http",
+              "host": "api.example.com",
+              "status": "up",
+              "paused": false,
+              "intervalMinutes": 5,
+              "tags": [
+                "production",
+                "critical"
+              ],
+              "regions": [
+                "EU",
+                "NA"
+              ],
+              "ipv6": false,
+              "contactIds": [
+                111250
+              ],
+              "teamIds": [
+                123456
+              ],
+              "teams": [
+                {
+                  "id": 123456,
+                  "name": "On-call"
+                }
+              ],
+              "integrationIds": [],
+              "notifyAfterFailures": 2,
+              "notifyAgainEvery": 0,
+              "notifyWhenBackUp": true,
+              "responseTimeThresholdMs": 30000,
+              "customMessage": "Page the on-call engineer",
+              "url": "/health",
+              "encryption": true,
+              "port": 443,
+              "shouldContain": "ok",
+              "requestHeaders": {
+                "X-Health-Probe": "pingdom"
+              },
+              "verifyCertificate": true,
+              "sslDownDaysBefore": 7,
+              "createdAt": "2023-12-12T16:53:20Z",
+              "lastTestAt": "2026-12-19T07:59:00Z",
+              "lastResponseMs": 212,
+              "lastErrorAt": "2026-12-19T06:00:00Z",
+              "lastDownStart": "2026-12-19T05:57:00Z",
+              "lastDownEnd": "2026-12-19T06:05:00Z"
+            }
+          },
+          {
+            "check": {
+              "id": 3,
+              "kind": "transaction",
+              "name": "Login flow",
+              "type": "script",
+              "status": "up",
+              "paused": false,
+              "intervalMinutes": 20,
+              "region": "eu",
+              "tags": [
+                "production"
+              ],
+              "severity": "high",
+              "contactIds": [
+                111250
+              ],
+              "teamIds": [
+                123456
+              ],
+              "integrationIds": [],
+              "notifyAfterFailures": 1,
+              "customMessage": "Login is broken",
+              "steps": [
+                {
+                  "fn": "go_to",
+                  "args": {
+                    "url": "https://app.example.com/login"
+                  }
+                },
+                {
+                  "fn": "fill",
+                  "args": {
+                    "input": "#email",
+                    "value": "monitor@example.com"
+                  }
+                },
+                {
+                  "fn": "fill",
+                  "args": {
+                    "input": "#password",
+                    "value": "********"
+                  }
+                },
+                {
+                  "fn": "basic_auth",
+                  "args": {
+                    "username": "staging",
+                    "password": "********"
+                  }
+                },
+                {
+                  "fn": "click",
+                  "args": {
+                    "element": "Sign in"
+                  }
+                },
+                {
+                  "fn": "url",
+                  "args": {
+                    "url": "https://app.example.com/dashboard"
+                  }
+                }
+              ],
+              "createdAt": "2025-12-06T05:46:40Z",
+              "modifiedAt": "2026-12-19T08:00:00Z",
+              "lastDownStart": "2026-12-11T14:40:00Z",
+              "lastDownEnd": "2026-12-11T14:50:00Z"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "pauseChecks",
+      "title": "Pause or resume checks",
+      "description": "Pauses (or resumes) uptime and transaction checks by id or tag, as before a deploy, saying for each whether it worked.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paused": {
+            "type": "boolean",
+            "description": "true pauses, false resumes"
+          },
+          "checkIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Uptime checks"
+          },
+          "transactionCheckIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Transaction checks"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Also every check (of both kinds) with any of these tags"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "paused"
+        ],
+        "examples": [
+          {
+            "paused": true,
+            "tags": [
+              "deploy"
+            ]
+          },
+          {
+            "paused": false,
+            "checkIds": [
+              85976
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paused": {
+            "type": "boolean"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "error": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "One per check: paused, or the error Pingdom gave"
+          }
+        },
+        "required": [
+          "paused",
+          "results"
+        ],
+        "examples": [
+          {
+            "paused": true,
+            "results": [
+              {
+                "id": 85975,
+                "kind": "uptime",
+                "paused": true
+              },
+              {
+                "id": 85976,
+                "kind": "uptime",
+                "paused": true
+              },
+              {
+                "id": 3,
+                "kind": "transaction",
+                "paused": true
+              }
+            ]
+          },
+          {
+            "paused": false,
+            "results": [
+              {
+                "id": 85976,
+                "kind": "uptime",
+                "paused": false
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "deleteChecks",
+      "title": "Delete checks",
+      "description": "Deletes uptime and transaction checks with all their results (cannot be undone), saying for each whether it worked.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "checkIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Uptime checks to delete"
+          },
+          "transactionCheckIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Transaction checks to delete"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "checkIds": [
+              85976,
+              85977
+            ],
+            "transactionCheckIds": [
+              9
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "integer",
+            "description": "Checks deleted"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "error": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "deleted",
+          "results"
+        ],
+        "examples": [
+          {
+            "deleted": 2,
+            "results": [
+              {
+                "id": 85976,
+                "kind": "uptime",
+                "deleted": true
+              },
+              {
+                "id": 85977,
+                "kind": "uptime",
+                "deleted": true
+              },
+              {
+                "id": 9,
+                "kind": "transaction",
+                "error": "Pingdom answered 404: Check not found"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getCheckReport",
+      "title": "Get a check's uptime report",
+      "description": "A period's uptime percentage, downtime, outages and average response time for one check of either kind, with a series by hour, day or week.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "checkId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The check's id (listChecks lists them)",
+            "examples": [
+              85975
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "uptime",
+              "transaction"
+            ],
+            "default": "uptime",
+            "description": "uptime (an HTTP, TCP, ping, DNS, UDP, SMTP, POP3 or IMAP check) or transaction (a browser flow, TMS)"
+          },
+          "from": {
+            "type": "string",
+            "description": "Start of the period: now, Unix seconds, an ISO 8601 date or date-time (2026-12-01T09:00:00Z), today, yesterday, NdaysAgo or NhoursAgo; default 7 days before to",
+            "examples": [
+              "7daysAgo"
+            ]
+          },
+          "to": {
+            "type": "string",
+            "description": "End of the period (same forms); default now"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "hour",
+              "day",
+              "week"
+            ],
+            "description": "Interval size of the series; default hour up to 2 days, day up to 60 days, else week (transaction checks allow an hour series over 8 days at most and a day series over 6 months)"
+          },
+          "includeIntervals": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether to list the series"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "checkId"
+        ],
+        "examples": [
+          {
+            "checkId": 85975,
+            "from": "7daysAgo"
+          },
+          {
+            "checkId": 3,
+            "kind": "transaction",
+            "from": "24hoursAgo"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "checkId": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "transaction checks"
+          },
+          "uptimePercent": {
+            "type": "number",
+            "description": "Up time over the time known, in percent"
+          },
+          "upSeconds": {
+            "type": "integer"
+          },
+          "downSeconds": {
+            "type": "integer"
+          },
+          "unknownSeconds": {
+            "type": "integer",
+            "description": "Paused, unmonitored or before the check existed"
+          },
+          "averageResponseMs": {
+            "type": "integer"
+          },
+          "outageCount": {
+            "type": "integer"
+          },
+          "outages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "durationSeconds": {
+                  "type": "integer"
+                },
+                "errorInStep": {
+                  "type": "integer"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "intervals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "string"
+                },
+                "averageResponseMs": {
+                  "type": "integer"
+                },
+                "upSeconds": {
+                  "type": "integer"
+                },
+                "downSeconds": {
+                  "type": "integer"
+                },
+                "unmonitoredSeconds": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "checkId",
+          "kind",
+          "from",
+          "to",
+          "resolution",
+          "upSeconds",
+          "downSeconds",
+          "unknownSeconds",
+          "outageCount",
+          "outages"
+        ],
+        "examples": [
+          {
+            "checkId": 85975,
+            "kind": "uptime",
+            "from": "2026-12-12T00:00:00Z",
+            "to": "2026-12-19T08:00:00Z",
+            "resolution": "day",
+            "uptimePercent": 99.924,
+            "upSeconds": 633120,
+            "downSeconds": 480,
+            "unknownSeconds": 0,
+            "averageResponseMs": 231,
+            "outageCount": 1,
+            "outages": [
+              {
+                "from": "2026-12-19T05:57:00Z",
+                "to": "2026-12-19T06:05:00Z",
+                "durationSeconds": 480
+              }
+            ],
+            "intervals": [
+              {
+                "start": "2026-12-12T00:00:00Z",
+                "averageResponseMs": 225,
+                "upSeconds": 86400,
+                "downSeconds": 0,
+                "unmonitoredSeconds": 0
+              },
+              {
+                "start": "2026-12-13T00:00:00Z",
+                "averageResponseMs": 227,
+                "upSeconds": 86400,
+                "downSeconds": 0,
+                "unmonitoredSeconds": 0
+              },
+              {
+                "start": "2026-12-14T00:00:00Z",
+                "averageResponseMs": 229,
+                "upSeconds": 86400,
+                "downSeconds": 0,
+                "unmonitoredSeconds": 0
+              }
+            ]
+          },
+          {
+            "checkId": 3,
+            "kind": "transaction",
+            "from": "2026-12-18T08:00:00Z",
+            "to": "2026-12-19T08:00:00Z",
+            "resolution": "hour",
+            "name": "Login flow",
+            "uptimePercent": 97.917,
+            "upSeconds": 84600,
+            "downSeconds": 1800,
+            "unknownSeconds": 0,
+            "averageResponseMs": 1946,
+            "outageCount": 1,
+            "outages": [
+              {
+                "from": "2026-12-18T21:10:00Z",
+                "to": "2026-12-18T21:40:00Z",
+                "durationSeconds": 1800,
+                "errorInStep": 5,
+                "message": "URL should be 'https://app.example.com/dashboard' but is 'https://app.example.com/login?error=1'"
+              }
+            ],
+            "intervals": [
+              {
+                "start": "2026-12-18T20:00:00Z",
+                "averageResponseMs": 1840,
+                "upSeconds": 3600,
+                "downSeconds": 0,
+                "unmonitoredSeconds": 0
+              },
+              {
+                "start": "2026-12-18T21:00:00Z",
+                "averageResponseMs": 2210,
+                "upSeconds": 1800,
+                "downSeconds": 1800,
+                "unmonitoredSeconds": 0
+              },
+              {
+                "start": "2026-12-18T22:00:00Z",
+                "averageResponseMs": 1790,
+                "upSeconds": 3600,
+                "downSeconds": 0,
+                "unmonitoredSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getCheckResults",
+      "title": "Get a check's test results",
+      "description": "An uptime check's raw test results (newest first): when, from which probe, up or down, how fast and Pingdom's reason.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "checkId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The check's id (listChecks lists them)",
+            "examples": [
+              85975
+            ]
+          },
+          "from": {
+            "type": "string",
+            "description": "Start: now, Unix seconds, an ISO 8601 date or date-time (2026-12-01T09:00:00Z), today, yesterday, NdaysAgo or NhoursAgo; default a day before to"
+          },
+          "to": {
+            "type": "string",
+            "description": "End (same forms); default now"
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "up",
+                "down",
+                "unconfirmed",
+                "unknown"
+              ]
+            },
+            "description": "Only results with these statuses"
+          },
+          "probeIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Only results from these probes (getAccount lists them)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 100,
+            "description": "Results per page"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 43200,
+            "default": 0,
+            "description": "Results to skip (nextOffset)"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "checkId"
+        ],
+        "examples": [
+          {
+            "checkId": 85975,
+            "from": "2026-12-19T05:50:00Z",
+            "to": "2026-12-19T06:10:00Z",
+            "status": [
+              "down"
+            ],
+            "limit": 2
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "checkId": {
+            "type": "integer"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "responseMs": {
+                  "type": "integer"
+                },
+                "probeId": {
+                  "type": "integer"
+                },
+                "probe": {
+                  "type": "string"
+                },
+                "statusDesc": {
+                  "type": "string"
+                },
+                "statusDescLong": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "nextOffset": {
+            "type": "integer",
+            "description": "Pass as offset for the next page (only when the page was full)"
+          }
+        },
+        "required": [
+          "checkId",
+          "from",
+          "to",
+          "count",
+          "results"
+        ],
+        "examples": [
+          {
+            "checkId": 85975,
+            "from": "2026-12-19T05:50:00Z",
+            "to": "2026-12-19T06:10:00Z",
+            "count": 2,
+            "results": [
+              {
+                "time": "2026-12-19T06:04:00Z",
+                "status": "down",
+                "responseMs": 0,
+                "probeId": 33,
+                "probe": "Stockholm, Sweden",
+                "statusDesc": "Timeout (> 30s)",
+                "statusDescLong": "Timeout (> 30000 ms)"
+              },
+              {
+                "time": "2026-12-19T06:03:00Z",
+                "status": "down",
+                "responseMs": 0,
+                "probeId": 64,
+                "probe": "Dallas 4, TX",
+                "statusDesc": "HTTP Server Error 503",
+                "statusDescLong": "HTTP/1.1 503 Service Unavailable"
+              }
+            ],
+            "nextOffset": 2
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listAlerts",
+      "title": "List alerts sent",
+      "description": "The alerts Pingdom sent in a period (newest first): which check, to whom, how (email, SMS, app) and whether they arrived.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Start: now, Unix seconds, an ISO 8601 date or date-time (2026-12-01T09:00:00Z), today, yesterday, NdaysAgo or NhoursAgo; default 7 days before to"
+          },
+          "to": {
+            "type": "string",
+            "description": "End (same forms); default now"
+          },
+          "checkIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Only alerts of these uptime checks"
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "sent",
+                "delivered",
+                "error",
+                "notdelivered",
+                "nocredits"
+              ]
+            },
+            "description": "Only alerts in these states"
+          },
+          "via": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "sms",
+                "twitter",
+                "apns",
+                "agcm"
+              ]
+            },
+            "description": "Only alerts sent this way (apns: iPhone app, agcm: Android app)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 100,
+            "description": "Alerts per page"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Alerts to skip (nextOffset)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "from": "yesterday",
+            "checkIds": [
+              85975
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "alerts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "string"
+                },
+                "checkId": {
+                  "type": "integer"
+                },
+                "check": {
+                  "type": "string"
+                },
+                "user": {
+                  "type": "string"
+                },
+                "userId": {
+                  "type": "integer"
+                },
+                "via": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "messageFull": {
+                  "type": "string"
+                },
+                "sentTo": {
+                  "type": "string"
+                },
+                "charged": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "nextOffset": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "count",
+          "alerts"
+        ],
+        "examples": [
+          {
+            "from": "2026-12-18T00:00:00Z",
+            "to": "2026-12-19T08:00:00Z",
+            "count": 2,
+            "alerts": [
+              {
+                "time": "2026-12-19T06:05:00Z",
+                "checkId": 85975,
+                "check": "API health",
+                "user": "Jane Ops",
+                "userId": 111250,
+                "via": "email",
+                "status": "delivered",
+                "message": "up",
+                "messageFull": "PingdomAlert UP: API health (api.example.com) is UP again at 2026-12-19 06:05:00 UTC, after 8m of downtime.",
+                "sentTo": "jane@example.com",
+                "charged": false
+              },
+              {
+                "time": "2026-12-19T05:59:00Z",
+                "checkId": 85975,
+                "check": "API health",
+                "user": "Jane Ops",
+                "userId": 111250,
+                "via": "sms",
+                "status": "delivered",
+                "message": "down",
+                "messageFull": "PingdomAlert DOWN: API health (api.example.com) is down since 2026-12-19 05:57:00 UTC.",
+                "sentTo": "46-701234567",
+                "charged": true
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listMaintenance",
+      "title": "List maintenance windows",
+      "description": "The maintenance windows (when alerts are muted), each with its checks and the occurrences due in a period.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "windowId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Only this window"
+          },
+          "from": {
+            "type": "string",
+            "description": "Occurrences from: now, Unix seconds, an ISO 8601 date or date-time (2026-12-01T09:00:00Z), today, yesterday, NdaysAgo or NhoursAgo; default now"
+          },
+          "to": {
+            "type": "string",
+            "description": "Occurrences until (same forms); default 30 days after from"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "windowId": 777
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "windows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "recurrence": {
+                  "type": "string"
+                },
+                "repeatEvery": {
+                  "type": "integer"
+                },
+                "effectiveTo": {
+                  "type": "string"
+                },
+                "checkIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "transactionCheckIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "occurrences": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "from": {
+                        "type": "string"
+                      },
+                      "to": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "count",
+          "windows"
+        ],
+        "examples": [
+          {
+            "from": "2026-12-19T08:00:00Z",
+            "to": "2027-01-18T08:00:00Z",
+            "count": 2,
+            "windows": [
+              {
+                "id": 777,
+                "description": "Database upgrade",
+                "from": "2026-12-20T22:00:00Z",
+                "to": "2026-12-20T23:30:00Z",
+                "recurrence": "none",
+                "repeatEvery": 0,
+                "effectiveTo": "2026-12-20T23:30:00Z",
+                "checkIds": [
+                  85975,
+                  85976
+                ],
+                "transactionCheckIds": [
+                  3
+                ],
+                "occurrences": [
+                  {
+                    "id": 455,
+                    "from": "2026-12-20T22:00:00Z",
+                    "to": "2026-12-20T23:30:00Z"
+                  }
+                ]
+              },
+              {
+                "id": 778,
+                "description": "Weekly patching",
+                "from": "2026-12-22T02:00:00Z",
+                "to": "2026-12-22T03:00:00Z",
+                "recurrence": "week",
+                "repeatEvery": 1,
+                "effectiveTo": "2027-06-30T00:00:00Z",
+                "checkIds": [
+                  85977
+                ],
+                "transactionCheckIds": [],
+                "occurrences": [
+                  {
+                    "id": 456,
+                    "from": "2026-12-22T02:00:00Z",
+                    "to": "2026-12-22T03:00:00Z"
+                  },
+                  {
+                    "id": 457,
+                    "from": "2026-12-29T02:00:00Z",
+                    "to": "2026-12-29T03:00:00Z"
+                  },
+                  {
+                    "id": 458,
+                    "from": "2027-01-05T02:00:00Z",
+                    "to": "2027-01-05T03:00:00Z"
+                  },
+                  {
+                    "id": 459,
+                    "from": "2027-01-12T02:00:00Z",
+                    "to": "2027-01-12T03:00:00Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "from": "2026-12-19T08:00:00Z",
+            "to": "2027-01-18T08:00:00Z",
+            "count": 1,
+            "windows": [
+              {
+                "id": 777,
+                "description": "Database upgrade",
+                "from": "2026-12-20T22:00:00Z",
+                "to": "2026-12-20T23:30:00Z",
+                "recurrence": "none",
+                "repeatEvery": 0,
+                "effectiveTo": "2026-12-20T23:30:00Z",
+                "checkIds": [
+                  85975,
+                  85976
+                ],
+                "transactionCheckIds": [
+                  3
+                ],
+                "occurrences": [
+                  {
+                    "id": 455,
+                    "from": "2026-12-20T22:00:00Z",
+                    "to": "2026-12-20T23:30:00Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "scheduleMaintenance",
+      "title": "Schedule maintenance",
+      "description": "A new maintenance window, once or recurring, during which the checks given raise no alerts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "What the window is for"
+          },
+          "from": {
+            "type": "string",
+            "description": "Start: now, or a future time (Unix seconds, an ISO 8601 date or date-time (2026-12-01T09:00:00Z), today, yesterday, NdaysAgo or NhoursAgo)",
+            "examples": [
+              "2026-12-20T22:00:00Z"
+            ]
+          },
+          "to": {
+            "type": "string",
+            "description": "End (same forms, after from)"
+          },
+          "recurrence": {
+            "type": "string",
+            "enum": [
+              "none",
+              "day",
+              "week",
+              "month"
+            ],
+            "description": "How it repeats (default none)"
+          },
+          "repeatEvery": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Repeat every N days, weeks or months"
+          },
+          "effectiveTo": {
+            "type": "string",
+            "description": "When repeating stops (same forms); default the first to"
+          },
+          "checkIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Uptime checks it mutes (replacing them on an update)"
+          },
+          "transactionCheckIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Transaction checks it mutes (replacing them on an update)"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "from",
+          "to"
+        ],
+        "examples": [
+          {
+            "description": "Database upgrade",
+            "from": "2026-12-20T22:00:00Z",
+            "to": "2026-12-20T23:30:00Z",
+            "checkIds": [
+              85975,
+              85976
+            ],
+            "transactionCheckIds": [
+              3
+            ]
+          },
+          {
+            "description": "Weekly patching",
+            "from": "2026-12-22T02:00:00Z",
+            "to": "2026-12-22T03:00:00Z",
+            "recurrence": "week",
+            "repeatEvery": 1,
+            "effectiveTo": "2027-06-30",
+            "checkIds": [
+              85977
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "window": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "description": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "recurrence": {
+                "type": "string"
+              },
+              "repeatEvery": {
+                "type": "integer"
+              },
+              "effectiveTo": {
+                "type": "string"
+              },
+              "checkIds": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "transactionCheckIds": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "occurrences": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "from": {
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "window"
+        ],
+        "examples": [
+          {
+            "window": {
+              "id": 777,
+              "description": "Database upgrade",
+              "from": "2026-12-20T22:00:00Z",
+              "to": "2026-12-20T23:30:00Z",
+              "recurrence": "none",
+              "checkIds": [
+                85975,
+                85976
+              ],
+              "transactionCheckIds": [
+                3
+              ]
+            }
+          },
+          {
+            "window": {
+              "id": 778,
+              "description": "Weekly patching",
+              "from": "2026-12-22T02:00:00Z",
+              "to": "2026-12-22T03:00:00Z",
+              "effectiveTo": "2027-06-30T00:00:00Z",
+              "recurrence": "week",
+              "repeatEvery": 1,
+              "checkIds": [
+                85977
+              ],
+              "transactionCheckIds": []
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "updateMaintenance",
+      "title": "Update maintenance",
+      "description": "Changes a maintenance window's settings (those given), or moves one occurrence of it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "windowId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The window to change (listMaintenance lists them)"
+          },
+          "occurrenceId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Or one occurrence to move (from and to only)"
+          },
+          "description": {
+            "type": "string",
+            "description": "What the window is for"
+          },
+          "from": {
+            "type": "string",
+            "description": "Start: now, or a future time (Unix seconds, an ISO 8601 date or date-time (2026-12-01T09:00:00Z), today, yesterday, NdaysAgo or NhoursAgo)",
+            "examples": [
+              "2026-12-20T22:00:00Z"
+            ]
+          },
+          "to": {
+            "type": "string",
+            "description": "End (same forms, after from)"
+          },
+          "recurrence": {
+            "type": "string",
+            "enum": [
+              "none",
+              "day",
+              "week",
+              "month"
+            ],
+            "description": "How it repeats (default none)"
+          },
+          "repeatEvery": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Repeat every N days, weeks or months"
+          },
+          "effectiveTo": {
+            "type": "string",
+            "description": "When repeating stops (same forms); default the first to"
+          },
+          "checkIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Uptime checks it mutes (replacing them on an update)"
+          },
+          "transactionCheckIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Transaction checks it mutes (replacing them on an update)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "windowId": 777,
+            "to": "2026-12-21T00:30:00Z"
+          },
+          {
+            "occurrenceId": 456,
+            "from": "now",
+            "to": "2026-12-19T10:00:00Z"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "windowId": {
+            "type": "integer"
+          },
+          "occurrenceId": {
+            "type": "integer"
+          },
+          "changed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "changed"
+        ],
+        "examples": [
+          {
+            "windowId": 777,
+            "changed": [
+              "to"
+            ],
+            "message": "Maintenance window successfully modified!"
+          },
+          {
+            "occurrenceId": 456,
+            "changed": [
+              "from",
+              "to"
+            ],
+            "message": "Occurrence successfully modified!"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "deleteMaintenance",
+      "title": "Delete maintenance",
+      "description": "Deletes future maintenance windows or single occurrences of them (past ones stay), saying what Pingdom answered.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "windowIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Windows to delete"
+          },
+          "occurrenceIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Occurrences to delete"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "windowIds": [
+              777
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "windowIds": {
+                  "type": "array"
+                },
+                "occurrenceIds": {
+                  "type": "array"
+                },
+                "deleted": {
+                  "type": "boolean"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "error": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "examples": [
+          {
+            "results": [
+              {
+                "windowIds": [
+                  777
+                ],
+                "deleted": true,
+                "message": "1 maintenance windows successfully deleted."
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listContacts",
+      "title": "List contacts and teams",
+      "description": "Everyone who can get alerts, with their email, SMS and app targets and teams, and every team with its members.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "examples": [
+          {}
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "contacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "owner": {
+                  "type": "boolean"
+                },
+                "paused": {
+                  "type": "boolean"
+                },
+                "emails": {
+                  "type": "array"
+                },
+                "phones": {
+                  "type": "array"
+                },
+                "devices": {
+                  "type": "array"
+                },
+                "teams": {
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "teams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "contacts",
+          "teams"
+        ],
+        "examples": [
+          {
+            "contacts": [
+              {
+                "id": 111250,
+                "name": "Jane Ops",
+                "type": "user",
+                "owner": true,
+                "paused": false,
+                "emails": [
+                  {
+                    "address": "jane@example.com",
+                    "severity": "high"
+                  },
+                  {
+                    "address": "jane@example.com",
+                    "severity": "low"
+                  }
+                ],
+                "phones": [
+                  {
+                    "countryCode": "46",
+                    "number": "701234567",
+                    "provider": "nexmo",
+                    "severity": "high"
+                  }
+                ],
+                "devices": [],
+                "teams": [
+                  {
+                    "id": 123456,
+                    "name": "On-call"
+                  }
+                ]
+              }
+            ],
+            "teams": [
+              {
+                "id": 123456,
+                "name": "On-call",
+                "members": [
+                  {
+                    "id": 111250,
+                    "name": "Jane Ops",
+                    "type": "user"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveContact",
+      "title": "Create or update a contact",
+      "description": "A new alert contact with email and SMS targets, or changes to one (targets given replace those of that medium), answered as listContacts shows it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contactId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The contact to change; leave out to create one"
+          },
+          "name": {
+            "type": "string",
+            "description": "The contact's name (needed for a new one)"
+          },
+          "paused": {
+            "type": "boolean",
+            "description": "Pause the contact's alerts"
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string"
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "high",
+                    "low",
+                    "both"
+                  ],
+                  "default": "both",
+                  "description": "Which alerts reach it: high (urgent), low, or both"
+                }
+              },
+              "required": [
+                "address"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Email targets"
+          },
+          "phones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "type": "string"
+                },
+                "countryCode": {
+                  "type": "string",
+                  "description": "Calling code: 46, 1"
+                },
+                "provider": {
+                  "type": "string",
+                  "enum": [
+                    "nexmo",
+                    "bulksms",
+                    "esendex",
+                    "cellsynt"
+                  ],
+                  "default": "nexmo"
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "high",
+                    "low",
+                    "both"
+                  ],
+                  "default": "both",
+                  "description": "Which alerts reach it: high (urgent), low, or both"
+                }
+              },
+              "required": [
+                "number",
+                "countryCode"
+              ],
+              "additionalProperties": false
+            },
+            "description": "SMS targets"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "Sam Night",
+            "emails": [
+              {
+                "address": "sam@example.com"
+              }
+            ],
+            "phones": [
+              {
+                "countryCode": "+1",
+                "number": "555-123-4567",
+                "severity": "high"
+              }
+            ]
+          },
+          {
+            "contactId": 12345678,
+            "paused": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "contact": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "owner": {
+                "type": "boolean"
+              },
+              "paused": {
+                "type": "boolean"
+              },
+              "emails": {
+                "type": "array"
+              },
+              "phones": {
+                "type": "array"
+              },
+              "devices": {
+                "type": "array"
+              },
+              "teams": {
+                "type": "array"
+              }
+            }
+          }
+        },
+        "required": [
+          "contact"
+        ],
+        "examples": [
+          {
+            "contact": {
+              "id": 12345678,
+              "name": "Sam Night",
+              "type": "contact",
+              "owner": false,
+              "paused": false,
+              "emails": [
+                {
+                  "address": "sam@example.com",
+                  "severity": "high"
+                },
+                {
+                  "address": "sam@example.com",
+                  "severity": "low"
+                }
+              ],
+              "phones": [
+                {
+                  "countryCode": "1",
+                  "number": "5551234567",
+                  "provider": "nexmo",
+                  "severity": "high"
+                }
+              ],
+              "devices": [],
+              "teams": []
+            }
+          },
+          {
+            "contact": {
+              "id": 12345678,
+              "name": "Sam Night",
+              "type": "contact",
+              "owner": false,
+              "paused": true,
+              "emails": [
+                {
+                  "address": "sam@example.com",
+                  "severity": "high"
+                },
+                {
+                  "address": "sam@example.com",
+                  "severity": "low"
+                }
+              ],
+              "phones": [
+                {
+                  "countryCode": "1",
+                  "number": "5551234567",
+                  "provider": "nexmo",
+                  "severity": "high"
+                }
+              ],
+              "devices": [],
+              "teams": []
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveTeam",
+      "title": "Create or update a team",
+      "description": "A new alert team, or changes to one (its name, its members, or members added and removed), answered as listContacts shows it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "teamId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The team to change; leave out to create one"
+          },
+          "name": {
+            "type": "string",
+            "description": "The team's name (needed for a new one)"
+          },
+          "memberIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Every member (contact ids), replacing the members"
+          },
+          "addMemberIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Contacts to add"
+          },
+          "removeMemberIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Contacts to remove"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "Database",
+            "memberIds": [
+              111250,
+              12345678
+            ]
+          },
+          {
+            "teamId": 123456,
+            "addMemberIds": [
+              12345678
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "team": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "members": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "team"
+        ],
+        "examples": [
+          {
+            "team": {
+              "id": 7654321,
+              "name": "Database",
+              "members": [
+                {
+                  "id": 111250,
+                  "name": "Jane Ops",
+                  "type": "user"
+                },
+                {
+                  "id": 12345678,
+                  "name": "Sam Night",
+                  "type": "contact"
+                }
+              ]
+            }
+          },
+          {
+            "team": {
+              "id": 123456,
+              "name": "On-call",
+              "members": [
+                {
+                  "id": 111250,
+                  "name": "Jane Ops",
+                  "type": "user"
+                },
+                {
+                  "id": 12345678,
+                  "name": "Sam Night",
+                  "type": "contact"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "deleteContacts",
+      "title": "Delete contacts or teams",
+      "description": "Deletes alert contacts and teams (cannot be undone), saying for each whether it worked.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contactIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Contacts to delete"
+          },
+          "teamIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Teams to delete"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "contactIds": [
+              12345678
+            ],
+            "teamIds": [
+              7654321
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "integer"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "error": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "deleted",
+          "results"
+        ],
+        "examples": [
+          {
+            "deleted": 2,
+            "results": [
+              {
+                "id": 12345678,
+                "kind": "contact",
+                "deleted": true
+              },
+              {
+                "id": 7654321,
+                "kind": "team",
+                "deleted": true
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "runTest",
+      "title": "Run a test now",
+      "description": "Tests a URL or host once now from one Pingdom probe (or a region's), or runs a traceroute to it: is it down for everyone?",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "A URL (https://www.example.com/health) or a host (example.com)",
+            "examples": [
+              "https://www.example.com/health"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "http",
+              "httpcustom",
+              "tcp",
+              "ping",
+              "dns",
+              "udp",
+              "smtp",
+              "pop3",
+              "imap",
+              "traceroute"
+            ],
+            "description": "What to run; default http for a URL, ping for a host"
+          },
+          "probeId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The probe to run from (getAccount lists them); default any"
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "EU",
+              "NA",
+              "APAC",
+              "LATAM"
+            ],
+            "description": "Or a region to pick the probe from (not for traceroute)"
+          },
+          "port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "The port; default the URL's, or the type's"
+          },
+          "shouldContain": {
+            "type": "string",
+            "description": "http: down unless the page contains this text"
+          },
+          "shouldNotContain": {
+            "type": "string",
+            "description": "http: down if the page contains this text"
+          },
+          "stringToSend": {
+            "type": "string",
+            "description": "tcp, udp: text to send"
+          },
+          "stringToExpect": {
+            "type": "string",
+            "description": "tcp, udp, smtp, pop3, imap: text to expect"
+          },
+          "nameserver": {
+            "type": "string",
+            "description": "dns: the server to ask"
+          },
+          "expectedIp": {
+            "type": "string",
+            "description": "dns: the IP expected"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "target"
+        ],
+        "examples": [
+          {
+            "target": "https://www.example.com/health",
+            "region": "EU",
+            "shouldContain": "ok"
+          },
+          {
+            "target": "example.com",
+            "type": "traceroute",
+            "probeId": 64
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "up or down"
+          },
+          "responseMs": {
+            "type": "integer"
+          },
+          "statusDesc": {
+            "type": "string"
+          },
+          "statusDescLong": {
+            "type": "string"
+          },
+          "probeId": {
+            "type": "integer"
+          },
+          "probe": {
+            "type": "string"
+          },
+          "traceroute": {
+            "type": "string",
+            "description": "The traceroute's output"
+          }
+        },
+        "required": [
+          "target",
+          "type"
+        ],
+        "examples": [
+          {
+            "target": "https://www.example.com/health",
+            "type": "http",
+            "status": "up",
+            "responseMs": 73,
+            "statusDesc": "OK",
+            "statusDescLong": "OK",
+            "probeId": 33,
+            "probe": "Stockholm, Sweden"
+          },
+          {
+            "target": "example.com",
+            "type": "traceroute",
+            "probeId": 64,
+            "probe": "Dallas 4, TX",
+            "traceroute": "traceroute to example.com (93.184.215.14), 30 hops max, 40 byte packets\n 1  10.0.0.1  0.412 ms\n 2  93.184.215.14  31.880 ms"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getAccount",
+      "title": "Get the account",
+      "description": "The account's check slots (used and free) and SMS credits, and Pingdom's probe servers with their region and IP addresses.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeInactiveProbes": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also list probes not in use now"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {}
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "credits": {
+            "type": "object",
+            "properties": {
+              "checkLimit": {
+                "type": "integer"
+              },
+              "availableChecks": {
+                "type": "integer"
+              },
+              "usedUptimeChecks": {
+                "type": "integer"
+              },
+              "usedTransactionChecks": {
+                "type": "integer"
+              },
+              "availableSms": {
+                "type": "integer"
+              }
+            }
+          },
+          "probeCount": {
+            "type": "integer"
+          },
+          "probes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "region": {
+                  "type": "string"
+                },
+                "countryIso": {
+                  "type": "string"
+                },
+                "ip": {
+                  "type": "string"
+                },
+                "ipv6": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "credits",
+          "probeCount",
+          "probes"
+        ],
+        "examples": [
+          {
+            "credits": {
+              "checkLimit": 50,
+              "availableChecks": 12,
+              "usedUptimeChecks": 36,
+              "usedTransactionChecks": 2,
+              "availableSms": 180,
+              "availableSmsTests": 7,
+              "autoFillSms": false,
+              "autoFillSmsAmount": 0,
+              "autoFillSmsWhenLeft": 0,
+              "maxSmsOverage": 0,
+              "availableRumSites": 4,
+              "usedRumSites": 1
+            },
+            "probeCount": 2,
+            "probes": [
+              {
+                "id": 33,
+                "name": "Stockholm, Sweden",
+                "city": "Stockholm",
+                "country": "Sweden",
+                "countryIso": "SE",
+                "region": "EU",
+                "active": true,
+                "ip": "185.39.146.215",
+                "ipv6": "2a02:6ea0:c305::4041",
+                "hostname": "s433.pingdom.com"
+              },
+              {
+                "id": 64,
+                "name": "Dallas 4, TX",
+                "city": "Dallas",
+                "country": "United States",
+                "countryIso": "US",
+                "region": "NA",
+                "active": true,
+                "ip": "199.87.228.66",
+                "ipv6": "",
+                "hostname": "s463.pingdom.com"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
