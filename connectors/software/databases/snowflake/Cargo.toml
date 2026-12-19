@@ -1,0 +1,25 @@
+[package]
+name = "snowflake"
+version = "0.1.0"
+description = "Snowflake for mesher.sh: run SQL and get typed rows in one call (waiting for long statements and reading every partition), run several statements as a transaction, cancel a statement, list databases, warehouses, schemas, tables and views, and describe a table"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"] # cdylib for the component, rlib for host tests
+
+[dependencies]
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] } # result partitions after the first come gzipped
+mesher-connectors-kit.workspace = true
+mesher-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mesher-connectors-kit = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

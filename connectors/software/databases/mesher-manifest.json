@@ -4,7 +4,8 @@
   "group": "software",
   "category": "databases",
   "connectors": [
-    { "manifest": "connectors/software/databases/redash/manifest.json" }
+    { "manifest": "connectors/software/databases/redash/manifest.json" },
+    { "manifest": "connectors/software/databases/snowflake/manifest.json" }
   ],
   "remotes": [
     { "file": "remote-connectors/software/databases/airtable/remote-connector.json" },

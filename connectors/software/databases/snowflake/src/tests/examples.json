@@ -1,0 +1,3783 @@
+{
+ "runQuery": [
+  {
+   "input": {
+    "sql": "select region, count(*) as orders, sum(amount) as revenue, max(ordered_at) as last_order from orders where ordered_at >= ? group by region order by revenue desc",
+    "bindings": [
+     "2026-12-01"
+    ],
+    "database": "analytics",
+    "schema": "sales",
+    "warehouse": "reporting_wh"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 3,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 3,
+         "uncompressedSize": 400
+        }
+       ],
+       "rowType": [
+        {
+         "name": "REGION",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 10,
+         "byteLength": 40,
+         "collation": null
+        },
+        {
+         "name": "ORDERS",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": false,
+         "type": "fixed",
+         "precision": 18,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "REVENUE",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 38,
+         "scale": 2,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "LAST_ORDER",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "timestamp_ltz",
+         "precision": 0,
+         "scale": 9,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "EMEA",
+        "412",
+        "98231.50",
+        "1797615731.120000000"
+       ],
+       [
+        "AMER",
+        "388",
+        "87410.00",
+        "1797638282.000000000"
+       ],
+       [
+        "APAC",
+        "104",
+        "20112.75",
+        null
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2b3-0000-7d2e-0000-00a1b2c3d401?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2b3-0000-7d2e-0000-00a1b2c3d401",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/v2/statements",
+     "body": {
+      "statement": "select region, count(*) as orders, sum(amount) as revenue, max(ordered_at) as last_order from orders where ordered_at >= ? group by region order by revenue desc",
+      "database": "ANALYTICS",
+      "schema": "SALES",
+      "warehouse": "REPORTING_WH",
+      "bindings": {
+       "1": {
+        "type": "TEXT",
+        "value": "2026-12-01"
+       }
+      }
+     }
+    }
+   ],
+   "output": {
+    "status": "done",
+    "statementHandle": "01c1a2b3-0000-7d2e-0000-00a1b2c3d401",
+    "columns": [
+     {
+      "name": "REGION",
+      "type": "VARCHAR",
+      "nullable": true
+     },
+     {
+      "name": "ORDERS",
+      "type": "NUMBER(18,0)",
+      "nullable": false
+     },
+     {
+      "name": "REVENUE",
+      "type": "NUMBER(38,2)",
+      "nullable": true
+     },
+     {
+      "name": "LAST_ORDER",
+      "type": "TIMESTAMP_LTZ",
+      "nullable": true
+     }
+    ],
+    "rows": [
+     {
+      "REGION": "EMEA",
+      "ORDERS": 412,
+      "REVENUE": 98231.5,
+      "LAST_ORDER": "2026-12-18T17:42:11.12Z"
+     },
+     {
+      "REGION": "AMER",
+      "ORDERS": 388,
+      "REVENUE": 87410.0,
+      "LAST_ORDER": "2026-12-18T23:58:02Z"
+     },
+     {
+      "REGION": "APAC",
+      "ORDERS": 104,
+      "REVENUE": 20112.75,
+      "LAST_ORDER": null
+     }
+    ],
+    "rowCount": 3,
+    "truncated": false
+   }
+  },
+  {
+   "input": {
+    "sql": "select event_id, user_id, event, properties, at from analytics.web.events where at >= dateadd(day, -1, current_timestamp()) order by at",
+    "maxRows": 3
+   },
+   "answers": [
+    {
+     "status": 202,
+     "body": {
+      "code": "333334",
+      "message": "Asynchronous execution in progress. Use provided query id to perform query monitoring and management.",
+      "statementHandle": "01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2",
+      "statementStatusUrl": "/api/v2/statements/01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2"
+     }
+    },
+    {
+     "status": 202,
+     "body": {
+      "code": "333334",
+      "message": "Asynchronous execution in progress. Use provided query id to perform query monitoring and management.",
+      "statementHandle": "01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2",
+      "statementStatusUrl": "/api/v2/statements/01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 5,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 2,
+         "uncompressedSize": 280
+        },
+        {
+         "rowCount": 2,
+         "uncompressedSize": 280
+        },
+        {
+         "rowCount": 1,
+         "uncompressedSize": 160
+        }
+       ],
+       "rowType": [
+        {
+         "name": "EVENT_ID",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": false,
+         "type": "fixed",
+         "precision": 38,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "USER_ID",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 64,
+         "byteLength": 256,
+         "collation": null
+        },
+        {
+         "name": "EVENT",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": false,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 32,
+         "byteLength": 128,
+         "collation": null
+        },
+        {
+         "name": "PROPERTIES",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "variant",
+         "precision": null,
+         "scale": null,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "AT",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": false,
+         "type": "timestamp_ntz",
+         "precision": 0,
+         "scale": 9,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "90001",
+        "u_1842",
+        "signup",
+        "{\n  \"plan\": \"trial\",\n  \"source\": \"ads\"\n}",
+        "1797584403.250000000"
+       ],
+       [
+        "90002",
+        "u_1842",
+        "checkout",
+        "{\n  \"amount\": 49,\n  \"currency\": \"EUR\"\n}",
+        "1797585280.000000000"
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       [
+        "90003",
+        null,
+        "pageview",
+        null,
+        "1797585301.000000000"
+       ],
+       [
+        "90004",
+        "u_2210",
+        "signup",
+        "{\n  \"plan\": \"team\"\n}",
+        "1797585659.500000000"
+       ]
+      ]
+     },
+     "gzip": true
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/v2/statements",
+     "body": {
+      "statement": "select event_id, user_id, event, properties, at from analytics.web.events where at >= dateadd(day, -1, current_timestamp()) order by at"
+     }
+    },
+    {
+     "request": "GET api/v2/statements/01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2"
+    },
+    {
+     "request": "GET api/v2/statements/01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2"
+    },
+    {
+     "request": "GET api/v2/statements/01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2?partition=1"
+    }
+   ],
+   "output": {
+    "status": "done",
+    "statementHandle": "01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2",
+    "columns": [
+     {
+      "name": "EVENT_ID",
+      "type": "NUMBER(38,0)",
+      "nullable": false
+     },
+     {
+      "name": "USER_ID",
+      "type": "VARCHAR",
+      "nullable": true
+     },
+     {
+      "name": "EVENT",
+      "type": "VARCHAR",
+      "nullable": false
+     },
+     {
+      "name": "PROPERTIES",
+      "type": "VARIANT",
+      "nullable": true
+     },
+     {
+      "name": "AT",
+      "type": "TIMESTAMP_NTZ",
+      "nullable": false
+     }
+    ],
+    "rows": [
+     {
+      "EVENT_ID": 90001,
+      "USER_ID": "u_1842",
+      "EVENT": "signup",
+      "PROPERTIES": {
+       "plan": "trial",
+       "source": "ads"
+      },
+      "AT": "2026-12-18T09:00:03.25"
+     },
+     {
+      "EVENT_ID": 90002,
+      "USER_ID": "u_1842",
+      "EVENT": "checkout",
+      "PROPERTIES": {
+       "amount": 49,
+       "currency": "EUR"
+      },
+      "AT": "2026-12-18T09:14:40"
+     },
+     {
+      "EVENT_ID": 90003,
+      "USER_ID": null,
+      "EVENT": "pageview",
+      "PROPERTIES": null,
+      "AT": "2026-12-18T09:15:01"
+     }
+    ],
+    "rowCount": 5,
+    "truncated": true,
+    "nextOffset": 3
+   }
+  },
+  {
+   "input": {
+    "sql": "create or replace table analytics.sales.orders_2026 as select * from analytics.sales.orders where year(ordered_at) = 2026",
+    "warehouse": "transform_wh",
+    "timeoutSeconds": 3600,
+    "queryTag": "mesher-backfill",
+    "waitSeconds": 0
+   },
+   "answers": [
+    {
+     "status": 202,
+     "body": {
+      "code": "333334",
+      "message": "Asynchronous execution in progress. Use provided query id to perform query monitoring and management.",
+      "statementHandle": "01c1a2b4-0000-7d2e-0000-00a1b2c3d513",
+      "statementStatusUrl": "/api/v2/statements/01c1a2b4-0000-7d2e-0000-00a1b2c3d513"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/v2/statements?async=true",
+     "body": {
+      "statement": "create or replace table analytics.sales.orders_2026 as select * from analytics.sales.orders where year(ordered_at) = 2026",
+      "timeout": 3600,
+      "warehouse": "TRANSFORM_WH",
+      "parameters": {
+       "QUERY_TAG": "mesher-backfill"
+      }
+     }
+    }
+   ],
+   "output": {
+    "status": "running",
+    "statementHandle": "01c1a2b4-0000-7d2e-0000-00a1b2c3d513",
+    "waitedSeconds": 0
+   }
+  },
+  {
+   "input": {
+    "statementHandle": "01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2",
+    "offset": 3
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 5,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 2,
+         "uncompressedSize": 280
+        },
+        {
+         "rowCount": 2,
+         "uncompressedSize": 280
+        },
+        {
+         "rowCount": 1,
+         "uncompressedSize": 160
+        }
+       ],
+       "rowType": [
+        {
+         "name": "EVENT_ID",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": false,
+         "type": "fixed",
+         "precision": 38,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "USER_ID",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 64,
+         "byteLength": 256,
+         "collation": null
+        },
+        {
+         "name": "EVENT",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": false,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 32,
+         "byteLength": 128,
+         "collation": null
+        },
+        {
+         "name": "PROPERTIES",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "variant",
+         "precision": null,
+         "scale": null,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "AT",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": false,
+         "type": "timestamp_ntz",
+         "precision": 0,
+         "scale": 9,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "90001",
+        "u_1842",
+        "signup",
+        "{\n  \"plan\": \"trial\",\n  \"source\": \"ads\"\n}",
+        "1797584403.250000000"
+       ],
+       [
+        "90002",
+        "u_1842",
+        "checkout",
+        "{\n  \"amount\": 49,\n  \"currency\": \"EUR\"\n}",
+        "1797585280.000000000"
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       [
+        "90003",
+        null,
+        "pageview",
+        null,
+        "1797585301.000000000"
+       ],
+       [
+        "90004",
+        "u_2210",
+        "signup",
+        "{\n  \"plan\": \"team\"\n}",
+        "1797585659.500000000"
+       ]
+      ]
+     },
+     "gzip": true
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       [
+        "90005",
+        "u_2210",
+        "invite",
+        "{\n  \"invited\": 3\n}",
+        "1797586272.000000000"
+       ]
+      ]
+     },
+     "gzip": true
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/v2/statements/01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2"
+    },
+    {
+     "request": "GET api/v2/statements/01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2?partition=1"
+    },
+    {
+     "request": "GET api/v2/statements/01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2?partition=2"
+    }
+   ],
+   "output": {
+    "status": "done",
+    "statementHandle": "01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2",
+    "columns": [
+     {
+      "name": "EVENT_ID",
+      "type": "NUMBER(38,0)",
+      "nullable": false
+     },
+     {
+      "name": "USER_ID",
+      "type": "VARCHAR",
+      "nullable": true
+     },
+     {
+      "name": "EVENT",
+      "type": "VARCHAR",
+      "nullable": false
+     },
+     {
+      "name": "PROPERTIES",
+      "type": "VARIANT",
+      "nullable": true
+     },
+     {
+      "name": "AT",
+      "type": "TIMESTAMP_NTZ",
+      "nullable": false
+     }
+    ],
+    "rows": [
+     {
+      "EVENT_ID": 90004,
+      "USER_ID": "u_2210",
+      "EVENT": "signup",
+      "PROPERTIES": {
+       "plan": "team"
+      },
+      "AT": "2026-12-18T09:20:59.5"
+     },
+     {
+      "EVENT_ID": 90005,
+      "USER_ID": "u_2210",
+      "EVENT": "invite",
+      "PROPERTIES": {
+       "invited": 3
+      },
+      "AT": "2026-12-18T09:31:12"
+     }
+    ],
+    "rowCount": 5,
+    "offset": 3,
+    "truncated": false
+   }
+  },
+  {
+   "input": {
+    "sql": [
+     "begin",
+     "update analytics.sales.orders set status = 'shipped' where order_id = 1042",
+     "insert into analytics.sales.order_events (order_id, event) values (1042, 'shipped')",
+     "commit"
+    ],
+    "warehouse": "reporting_wh"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 1,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 1,
+         "uncompressedSize": 160
+        }
+       ],
+       "rowType": [
+        {
+         "name": "multiple statement execution",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "Multiple statements executed successfully."
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2b5-0000-7d2e-0000-00a1b2c3d520?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d520",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318,
+      "statementHandles": [
+       "01c1a2b5-0000-7d2e-0000-00a1b2c3d521",
+       "01c1a2b5-0000-7d2e-0000-00a1b2c3d522",
+       "01c1a2b5-0000-7d2e-0000-00a1b2c3d523",
+       "01c1a2b5-0000-7d2e-0000-00a1b2c3d524"
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 1,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 1,
+         "uncompressedSize": 160
+        }
+       ],
+       "rowType": [
+        {
+         "name": "status",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "Statement executed successfully."
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2b5-0000-7d2e-0000-00a1b2c3d521?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d521",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 1,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 1,
+         "uncompressedSize": 160
+        }
+       ],
+       "rowType": [
+        {
+         "name": "number of rows updated",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": false,
+         "type": "fixed",
+         "precision": 19,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "number of multi-joined rows updated",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": false,
+         "type": "fixed",
+         "precision": 19,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "1",
+        "0"
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2b5-0000-7d2e-0000-00a1b2c3d522?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d522",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318,
+      "stats": {
+       "numRowsUpdated": 1
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 1,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 1,
+         "uncompressedSize": 160
+        }
+       ],
+       "rowType": [
+        {
+         "name": "number of rows inserted",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": false,
+         "type": "fixed",
+         "precision": 19,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "1"
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2b5-0000-7d2e-0000-00a1b2c3d523?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d523",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318,
+      "stats": {
+       "numRowsInserted": 1
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 1,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 1,
+         "uncompressedSize": 160
+        }
+       ],
+       "rowType": [
+        {
+         "name": "status",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "Statement executed successfully."
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2b5-0000-7d2e-0000-00a1b2c3d524?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d524",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/v2/statements",
+     "body": {
+      "statement": "begin;\nupdate analytics.sales.orders set status = 'shipped' where order_id = 1042;\ninsert into analytics.sales.order_events (order_id, event) values (1042, 'shipped');\ncommit",
+      "warehouse": "REPORTING_WH",
+      "parameters": {
+       "MULTI_STATEMENT_COUNT": "4"
+      }
+     }
+    },
+    {
+     "request": "GET api/v2/statements/01c1a2b5-0000-7d2e-0000-00a1b2c3d521"
+    },
+    {
+     "request": "GET api/v2/statements/01c1a2b5-0000-7d2e-0000-00a1b2c3d522"
+    },
+    {
+     "request": "GET api/v2/statements/01c1a2b5-0000-7d2e-0000-00a1b2c3d523"
+    },
+    {
+     "request": "GET api/v2/statements/01c1a2b5-0000-7d2e-0000-00a1b2c3d524"
+    }
+   ],
+   "output": {
+    "status": "done",
+    "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d520",
+    "statements": [
+     {
+      "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d521",
+      "columns": [
+       {
+        "name": "status",
+        "type": "VARCHAR",
+        "nullable": true
+       }
+      ],
+      "rows": [
+       {
+        "status": "Statement executed successfully."
+       }
+      ],
+      "rowCount": 1,
+      "truncated": false
+     },
+     {
+      "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d522",
+      "columns": [
+       {
+        "name": "number of rows updated",
+        "type": "NUMBER(19,0)",
+        "nullable": false
+       },
+       {
+        "name": "number of multi-joined rows updated",
+        "type": "NUMBER(19,0)",
+        "nullable": false
+       }
+      ],
+      "rows": [
+       {
+        "number of rows updated": 1,
+        "number of multi-joined rows updated": 0
+       }
+      ],
+      "rowCount": 1,
+      "truncated": false,
+      "stats": {
+       "numRowsUpdated": 1
+      }
+     },
+     {
+      "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d523",
+      "columns": [
+       {
+        "name": "number of rows inserted",
+        "type": "NUMBER(19,0)",
+        "nullable": false
+       }
+      ],
+      "rows": [
+       {
+        "number of rows inserted": 1
+       }
+      ],
+      "rowCount": 1,
+      "truncated": false,
+      "stats": {
+       "numRowsInserted": 1
+      }
+     },
+     {
+      "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d524",
+      "columns": [
+       {
+        "name": "status",
+        "type": "VARCHAR",
+        "nullable": true
+       }
+      ],
+      "rows": [
+       {
+        "status": "Statement executed successfully."
+       }
+      ],
+      "rowCount": 1,
+      "truncated": false
+     }
+    ]
+   }
+  }
+ ],
+ "cancelQuery": [
+  {
+   "input": {
+    "statementHandle": "01c1a2b4-0000-7d2e-0000-00a1b2c3d513"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "code": "000604",
+      "sqlState": "57014",
+      "message": "SQL execution canceled",
+      "statementHandle": "01c1a2b4-0000-7d2e-0000-00a1b2c3d513",
+      "statementStatusUrl": "/api/v2/statements/01c1a2b4-0000-7d2e-0000-00a1b2c3d513"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/v2/statements/01c1a2b4-0000-7d2e-0000-00a1b2c3d513/cancel"
+    }
+   ],
+   "output": {
+    "statementHandle": "01c1a2b4-0000-7d2e-0000-00a1b2c3d513",
+    "cancelled": true,
+    "message": "SQL execution canceled"
+   }
+  }
+ ],
+ "listObjects": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 4,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 4,
+         "uncompressedSize": 520
+        }
+       ],
+       "rowType": [
+        {
+         "name": "created_on",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "timestamp_ltz",
+         "precision": 0,
+         "scale": 3,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_default",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_current",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "origin",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "owner",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "comment",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "options",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "retention_time",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "kind",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "budget",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "owner_role_type",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "1740910272.123000000",
+        "ANALYTICS",
+        "N",
+        "N",
+        "",
+        "SYSADMIN",
+        "Curated reporting data",
+        "",
+        "1",
+        "STANDARD",
+        null,
+        "ROLE"
+       ],
+       [
+        "1740909940.000000000",
+        "RAW",
+        "N",
+        "N",
+        "",
+        "LOADER",
+        "",
+        "",
+        "1",
+        "STANDARD",
+        null,
+        "ROLE"
+       ],
+       [
+        "1732089600.000000000",
+        "SNOWFLAKE",
+        "N",
+        "N",
+        "",
+        "",
+        "",
+        "",
+        "1",
+        "APPLICATION",
+        null,
+        ""
+       ],
+       [
+        "1732089601.000000000",
+        "SNOWFLAKE_SAMPLE_DATA",
+        "N",
+        "N",
+        "SFSALESSHARED.SFC_SAMPLES.SAMPLE_DATA",
+        "ACCOUNTADMIN",
+        "Sample data for TPC-H and TPC-DS",
+        "",
+        "1",
+        "IMPORTED DATABASE",
+        null,
+        "ROLE"
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2c0-0000-7d2e-0000-00a1b2c3d601?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2c0-0000-7d2e-0000-00a1b2c3d601",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 2,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 2,
+         "uncompressedSize": 280
+        }
+       ],
+       "rowType": [
+        {
+         "name": "name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "state",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "type",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "size",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "min_cluster_count",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 18,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "max_cluster_count",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 18,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "started_clusters",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 18,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "running",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 18,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "queued",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 18,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "is_default",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_current",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "auto_suspend",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 18,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "auto_resume",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "available",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "provisioning",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "quiescing",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "other",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "created_on",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "timestamp_ltz",
+         "precision": 0,
+         "scale": 3,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "resumed_on",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "timestamp_ltz",
+         "precision": 0,
+         "scale": 3,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "updated_on",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "timestamp_ltz",
+         "precision": 0,
+         "scale": 3,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "owner",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "comment",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "enable_query_acceleration",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "query_acceleration_max_scale_factor",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "resource_monitor",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "scaling_policy",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "owner_role_type",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "REPORTING_WH",
+        "STARTED",
+        "STANDARD",
+        "X-Small",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0",
+        "Y",
+        "N",
+        "60",
+        "true",
+        "100",
+        "0",
+        "0",
+        "0",
+        "1740909600.000000000",
+        "1797667121.000000000",
+        "1780315200.000000000",
+        "SYSADMIN",
+        "Dashboards and ad-hoc queries",
+        "false",
+        "8",
+        "null",
+        "STANDARD",
+        "ROLE"
+       ],
+       [
+        "TRANSFORM_WH",
+        "SUSPENDED",
+        "STANDARD",
+        "Medium",
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "N",
+        "N",
+        "300",
+        "true",
+        "",
+        "",
+        "",
+        "",
+        "1740909630.000000000",
+        "1797649202.000000000",
+        "1780315200.000000000",
+        "SYSADMIN",
+        "dbt runs",
+        "false",
+        "8",
+        "null",
+        "STANDARD",
+        "ROLE"
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2c0-0000-7d2e-0000-00a1b2c3d602?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2c0-0000-7d2e-0000-00a1b2c3d602",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/v2/statements",
+     "body": {
+      "statement": "SHOW DATABASES LIMIT 500"
+     }
+    },
+    {
+     "request": "POST api/v2/statements",
+     "body": {
+      "statement": "SHOW WAREHOUSES"
+     }
+    }
+   ],
+   "output": {
+    "databases": [
+     {
+      "name": "ANALYTICS",
+      "kind": "STANDARD",
+      "owner": "SYSADMIN",
+      "comment": "Curated reporting data",
+      "retentionDays": 1,
+      "createdAt": "2025-03-02T10:11:12.123Z"
+     },
+     {
+      "name": "RAW",
+      "kind": "STANDARD",
+      "owner": "LOADER",
+      "retentionDays": 1,
+      "createdAt": "2025-03-02T10:05:40Z"
+     },
+     {
+      "name": "SNOWFLAKE",
+      "kind": "APPLICATION",
+      "retentionDays": 1,
+      "createdAt": "2024-11-20T08:00:00Z"
+     },
+     {
+      "name": "SNOWFLAKE_SAMPLE_DATA",
+      "kind": "IMPORTED DATABASE",
+      "owner": "ACCOUNTADMIN",
+      "comment": "Sample data for TPC-H and TPC-DS",
+      "origin": "SFSALESSHARED.SFC_SAMPLES.SAMPLE_DATA",
+      "retentionDays": 1,
+      "createdAt": "2024-11-20T08:00:01Z"
+     }
+    ],
+    "warehouses": [
+     {
+      "name": "REPORTING_WH",
+      "state": "STARTED",
+      "type": "STANDARD",
+      "size": "X-Small",
+      "running": 1,
+      "queued": 0,
+      "autoSuspendSeconds": 60,
+      "autoResume": true,
+      "owner": "SYSADMIN",
+      "comment": "Dashboards and ad-hoc queries",
+      "isDefault": true
+     },
+     {
+      "name": "TRANSFORM_WH",
+      "state": "SUSPENDED",
+      "type": "STANDARD",
+      "size": "Medium",
+      "running": 0,
+      "queued": 0,
+      "autoSuspendSeconds": 300,
+      "autoResume": true,
+      "owner": "SYSADMIN",
+      "comment": "dbt runs"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "database": "analytics"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 4,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 4,
+         "uncompressedSize": 520
+        }
+       ],
+       "rowType": [
+        {
+         "name": "created_on",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "timestamp_ltz",
+         "precision": 0,
+         "scale": 3,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_default",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_current",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "database_name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "owner",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "comment",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "options",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "retention_time",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "owner_role_type",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "budget",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "1797667200.000000000",
+        "INFORMATION_SCHEMA",
+        "N",
+        "N",
+        "ANALYTICS",
+        "",
+        "Views describing the contents of schemas in this database",
+        "",
+        "1",
+        "",
+        null
+       ],
+       [
+        "1740910272.000000000",
+        "PUBLIC",
+        "N",
+        "N",
+        "ANALYTICS",
+        "SYSADMIN",
+        "",
+        "",
+        "1",
+        "ROLE",
+        null
+       ],
+       [
+        "1740910800.000000000",
+        "SALES",
+        "N",
+        "N",
+        "ANALYTICS",
+        "SYSADMIN",
+        "Orders, customers and revenue",
+        "",
+        "7",
+        "ROLE",
+        null
+       ],
+       [
+        "1744385400.000000000",
+        "WEB",
+        "N",
+        "N",
+        "ANALYTICS",
+        "SYSADMIN",
+        "Site events",
+        "",
+        "1",
+        "ROLE",
+        null
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2c0-0000-7d2e-0000-00a1b2c3d603?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2c0-0000-7d2e-0000-00a1b2c3d603",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/v2/statements",
+     "body": {
+      "statement": "SHOW SCHEMAS IN DATABASE analytics LIMIT 500"
+     }
+    }
+   ],
+   "output": {
+    "database": "ANALYTICS",
+    "schemas": [
+     {
+      "name": "INFORMATION_SCHEMA",
+      "comment": "Views describing the contents of schemas in this database",
+      "retentionDays": 1,
+      "createdAt": "2026-12-19T08:00:00Z"
+     },
+     {
+      "name": "PUBLIC",
+      "owner": "SYSADMIN",
+      "retentionDays": 1,
+      "createdAt": "2025-03-02T10:11:12Z"
+     },
+     {
+      "name": "SALES",
+      "owner": "SYSADMIN",
+      "comment": "Orders, customers and revenue",
+      "retentionDays": 7,
+      "createdAt": "2025-03-02T10:20:00Z"
+     },
+     {
+      "name": "WEB",
+      "owner": "SYSADMIN",
+      "comment": "Site events",
+      "retentionDays": 1,
+      "createdAt": "2025-04-11T15:30:00Z"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "database": "analytics",
+    "schema": "sales",
+    "like": "%order%",
+    "role": "analyst"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 4,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 4,
+         "uncompressedSize": 520
+        }
+       ],
+       "rowType": [
+        {
+         "name": "created_on",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "timestamp_ltz",
+         "precision": 0,
+         "scale": 3,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "database_name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "schema_name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "kind",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "comment",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "cluster_by",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "rows",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 38,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "bytes",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 38,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "owner",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "retention_time",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "owner_role_type",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "budget",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_hybrid",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_dynamic",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_iceberg",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_interactive",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "1740911160.000000000",
+        "OPEN_ORDERS",
+        "ANALYTICS",
+        "SALES",
+        "VIEW",
+        "Orders not shipped yet",
+        "",
+        null,
+        null,
+        "SYSADMIN",
+        "7",
+        "ROLE",
+        null,
+        "N",
+        "N",
+        "N",
+        "N"
+       ],
+       [
+        "1747213200.000000000",
+        "ORDER_EVENTS",
+        "ANALYTICS",
+        "SALES",
+        "TABLE",
+        "",
+        "",
+        "5120988",
+        "161480704",
+        "SYSADMIN",
+        "7",
+        "ROLE",
+        null,
+        "N",
+        "N",
+        "N",
+        "N"
+       ],
+       [
+        "1740911100.500000000",
+        "ORDERS",
+        "ANALYTICS",
+        "SALES",
+        "TABLE",
+        "One row per order",
+        "LINEAR(ordered_at)",
+        "1284331",
+        "48210944",
+        "SYSADMIN",
+        "7",
+        "ROLE",
+        null,
+        "N",
+        "N",
+        "N",
+        "N"
+       ],
+       [
+        "1767873600.000000000",
+        "ORDERS_DAILY",
+        "ANALYTICS",
+        "SALES",
+        "TABLE",
+        "Orders and revenue per day, refreshed every hour",
+        "",
+        "712",
+        "30208",
+        "SYSADMIN",
+        "7",
+        "ROLE",
+        null,
+        "N",
+        "Y",
+        "N",
+        "N"
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2c0-0000-7d2e-0000-00a1b2c3d604?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2c0-0000-7d2e-0000-00a1b2c3d604",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/v2/statements",
+     "body": {
+      "statement": "SHOW OBJECTS LIKE '%order%' IN SCHEMA analytics.sales LIMIT 500",
+      "role": "ANALYST"
+     }
+    }
+   ],
+   "output": {
+    "database": "ANALYTICS",
+    "schema": "SALES",
+    "objects": [
+     {
+      "name": "OPEN_ORDERS",
+      "kind": "VIEW",
+      "owner": "SYSADMIN",
+      "comment": "Orders not shipped yet",
+      "createdAt": "2025-03-02T10:26:00Z"
+     },
+     {
+      "name": "ORDER_EVENTS",
+      "kind": "TABLE",
+      "rowCount": 5120988,
+      "bytes": 161480704,
+      "owner": "SYSADMIN",
+      "createdAt": "2025-05-14T09:00:00Z"
+     },
+     {
+      "name": "ORDERS",
+      "kind": "TABLE",
+      "rowCount": 1284331,
+      "bytes": 48210944,
+      "owner": "SYSADMIN",
+      "comment": "One row per order",
+      "clusterBy": "LINEAR(ordered_at)",
+      "createdAt": "2025-03-02T10:25:00.5Z"
+     },
+     {
+      "name": "ORDERS_DAILY",
+      "kind": "DYNAMIC TABLE",
+      "rowCount": 712,
+      "bytes": 30208,
+      "owner": "SYSADMIN",
+      "comment": "Orders and revenue per day, refreshed every hour",
+      "createdAt": "2026-01-08T12:00:00Z"
+     }
+    ]
+   }
+  }
+ ],
+ "describeTable": [
+  {
+   "input": {
+    "table": "analytics.sales.orders",
+    "sampleRows": 2,
+    "warehouse": "reporting_wh"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 7,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 7,
+         "uncompressedSize": 880
+        }
+       ],
+       "rowType": [
+        {
+         "name": "name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "type",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "kind",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "null?",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "default",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "primary key",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "unique key",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "check",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "expression",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "comment",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "policy name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "privacy domain",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "ORDER_ID",
+        "NUMBER(38,0)",
+        "COLUMN",
+        "N",
+        null,
+        "Y",
+        "N",
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        "CUSTOMER_ID",
+        "NUMBER(38,0)",
+        "COLUMN",
+        "N",
+        null,
+        "N",
+        "N",
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        "STATUS",
+        "VARCHAR(20)",
+        "COLUMN",
+        "Y",
+        "'new'",
+        "N",
+        "N",
+        null,
+        null,
+        "new, paid, shipped or cancelled",
+        null,
+        null
+       ],
+       [
+        "AMOUNT",
+        "NUMBER(12,2)",
+        "COLUMN",
+        "Y",
+        null,
+        "N",
+        "N",
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        "ORDERED_AT",
+        "TIMESTAMP_LTZ(9)",
+        "COLUMN",
+        "N",
+        "CURRENT_TIMESTAMP()",
+        "N",
+        "N",
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        "EMAIL",
+        "VARCHAR(255)",
+        "COLUMN",
+        "Y",
+        null,
+        "N",
+        "N",
+        null,
+        null,
+        null,
+        "ANALYTICS.GOVERNANCE.EMAIL_MASK",
+        null
+       ],
+       [
+        "IS_PAID",
+        "BOOLEAN",
+        "VIRTUAL",
+        "Y",
+        null,
+        "N",
+        "N",
+        null,
+        "STATUS IN ('paid', 'shipped')",
+        null,
+        null,
+        null
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2c0-0000-7d2e-0000-00a1b2c3d605?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2c0-0000-7d2e-0000-00a1b2c3d605",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 1,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 1,
+         "uncompressedSize": 160
+        }
+       ],
+       "rowType": [
+        {
+         "name": "created_on",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "timestamp_ltz",
+         "precision": 0,
+         "scale": 3,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "database_name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "schema_name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "kind",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "comment",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "cluster_by",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "rows",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 38,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "bytes",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 38,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "owner",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "retention_time",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "owner_role_type",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "budget",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_hybrid",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_dynamic",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_iceberg",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_interactive",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "1740911100.500000000",
+        "ORDERS",
+        "ANALYTICS",
+        "SALES",
+        "TABLE",
+        "One row per order",
+        "LINEAR(ordered_at)",
+        "1284331",
+        "48210944",
+        "SYSADMIN",
+        "7",
+        "ROLE",
+        null,
+        "N",
+        "N",
+        "N",
+        "N"
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2c0-0000-7d2e-0000-00a1b2c3d606?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2c0-0000-7d2e-0000-00a1b2c3d606",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 2,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 2,
+         "uncompressedSize": 280
+        }
+       ],
+       "rowType": [
+        {
+         "name": "ORDER_ID",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": false,
+         "type": "fixed",
+         "precision": 38,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "CUSTOMER_ID",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": false,
+         "type": "fixed",
+         "precision": 38,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "STATUS",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 20,
+         "byteLength": 80,
+         "collation": null
+        },
+        {
+         "name": "AMOUNT",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 12,
+         "scale": 2,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "ORDERED_AT",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": false,
+         "type": "timestamp_ltz",
+         "precision": 0,
+         "scale": 9,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "EMAIL",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 255,
+         "byteLength": 1020,
+         "collation": null
+        },
+        {
+         "name": "IS_PAID",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "boolean",
+         "precision": null,
+         "scale": null,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "1042",
+        "311",
+        "shipped",
+        "129.90",
+        "1797516202.000000000",
+        "***MASKED***",
+        "true"
+       ],
+       [
+        "1043",
+        "87",
+        "new",
+        "15.00",
+        "1797583269.500000000",
+        "***MASKED***",
+        "false"
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2c0-0000-7d2e-0000-00a1b2c3d607?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2c0-0000-7d2e-0000-00a1b2c3d607",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/v2/statements",
+     "body": {
+      "statement": "DESCRIBE TABLE analytics.sales.orders"
+     }
+    },
+    {
+     "request": "POST api/v2/statements",
+     "body": {
+      "statement": "SHOW OBJECTS LIKE 'ORDERS' IN SCHEMA analytics.sales"
+     }
+    },
+    {
+     "request": "POST api/v2/statements",
+     "body": {
+      "statement": "SELECT * FROM analytics.sales.orders LIMIT 2",
+      "warehouse": "REPORTING_WH"
+     }
+    }
+   ],
+   "output": {
+    "database": "ANALYTICS",
+    "schema": "SALES",
+    "name": "ORDERS",
+    "kind": "TABLE",
+    "rowCount": 1284331,
+    "bytes": 48210944,
+    "owner": "SYSADMIN",
+    "comment": "One row per order",
+    "clusterBy": "LINEAR(ordered_at)",
+    "createdAt": "2025-03-02T10:25:00.5Z",
+    "columns": [
+     {
+      "name": "ORDER_ID",
+      "type": "NUMBER(38,0)",
+      "nullable": false,
+      "primaryKey": true
+     },
+     {
+      "name": "CUSTOMER_ID",
+      "type": "NUMBER(38,0)",
+      "nullable": false
+     },
+     {
+      "name": "STATUS",
+      "type": "VARCHAR(20)",
+      "nullable": true,
+      "default": "'new'",
+      "comment": "new, paid, shipped or cancelled"
+     },
+     {
+      "name": "AMOUNT",
+      "type": "NUMBER(12,2)",
+      "nullable": true
+     },
+     {
+      "name": "ORDERED_AT",
+      "type": "TIMESTAMP_LTZ(9)",
+      "nullable": false,
+      "default": "CURRENT_TIMESTAMP()"
+     },
+     {
+      "name": "EMAIL",
+      "type": "VARCHAR(255)",
+      "nullable": true,
+      "maskingPolicy": "ANALYTICS.GOVERNANCE.EMAIL_MASK"
+     },
+     {
+      "name": "IS_PAID",
+      "type": "BOOLEAN",
+      "nullable": true,
+      "expression": "STATUS IN ('paid', 'shipped')"
+     }
+    ],
+    "sampleRows": [
+     {
+      "ORDER_ID": 1042,
+      "CUSTOMER_ID": 311,
+      "STATUS": "shipped",
+      "AMOUNT": 129.9,
+      "ORDERED_AT": "2026-12-17T14:03:22Z",
+      "EMAIL": "***MASKED***",
+      "IS_PAID": true
+     },
+     {
+      "ORDER_ID": 1043,
+      "CUSTOMER_ID": 87,
+      "STATUS": "new",
+      "AMOUNT": 15.0,
+      "ORDERED_AT": "2026-12-18T08:41:09.5Z",
+      "EMAIL": "***MASKED***",
+      "IS_PAID": false
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "table": "\"Q4 Targets\"",
+    "database": "analytics",
+    "schema": "sales",
+    "role": "analyst"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 2,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 2,
+         "uncompressedSize": 280
+        }
+       ],
+       "rowType": [
+        {
+         "name": "name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "type",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "kind",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "null?",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "default",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "primary key",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "unique key",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "check",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "expression",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "comment",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "policy name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "privacy domain",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "Region",
+        "VARCHAR(16777216)",
+        "COLUMN",
+        "Y",
+        null,
+        "N",
+        "N",
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        "Target",
+        "NUMBER(38,2)",
+        "COLUMN",
+        "Y",
+        null,
+        "N",
+        "N",
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2c0-0000-7d2e-0000-00a1b2c3d608?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2c0-0000-7d2e-0000-00a1b2c3d608",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "resultSetMetaData": {
+       "numRows": 1,
+       "format": "jsonv2",
+       "partitionInfo": [
+        {
+         "rowCount": 1,
+         "uncompressedSize": 160
+        }
+       ],
+       "rowType": [
+        {
+         "name": "created_on",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "timestamp_ltz",
+         "precision": 0,
+         "scale": 3,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "database_name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "schema_name",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "kind",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "comment",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "cluster_by",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "rows",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 38,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "bytes",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "fixed",
+         "precision": 38,
+         "scale": 0,
+         "length": null,
+         "byteLength": null,
+         "collation": null
+        },
+        {
+         "name": "owner",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "retention_time",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "owner_role_type",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "budget",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_hybrid",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_dynamic",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_iceberg",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        },
+        {
+         "name": "is_interactive",
+         "database": "",
+         "schema": "",
+         "table": "",
+         "nullable": true,
+         "type": "text",
+         "precision": null,
+         "scale": null,
+         "length": 16777216,
+         "byteLength": 67108864,
+         "collation": null
+        }
+       ]
+      },
+      "data": [
+       [
+        "1790845200.000000000",
+        "Q4 Targets",
+        "ANALYTICS",
+        "SALES",
+        "VIEW",
+        "Revenue targets per region for Q4",
+        "",
+        null,
+        null,
+        "ANALYST",
+        "1",
+        "ROLE",
+        null,
+        "N",
+        "N",
+        "N",
+        "N"
+       ]
+      ],
+      "code": "090001",
+      "statementStatusUrl": "/api/v2/statements/01c1a2c0-0000-7d2e-0000-00a1b2c3d609?requestId=7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "requestId": "7f3a9c1e-5b2d-4e8f-a1c3-0d9e8f7a6b5c",
+      "sqlState": "00000",
+      "statementHandle": "01c1a2c0-0000-7d2e-0000-00a1b2c3d609",
+      "message": "Statement executed successfully.",
+      "createdOn": 1797590412318
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/v2/statements",
+     "body": {
+      "statement": "DESCRIBE TABLE analytics.sales.\"Q4 Targets\"",
+      "role": "ANALYST"
+     }
+    },
+    {
+     "request": "POST api/v2/statements",
+     "body": {
+      "statement": "SHOW OBJECTS LIKE 'Q4 Targets' IN SCHEMA analytics.sales",
+      "role": "ANALYST"
+     }
+    }
+   ],
+   "output": {
+    "database": "ANALYTICS",
+    "schema": "SALES",
+    "name": "Q4 Targets",
+    "kind": "VIEW",
+    "owner": "ANALYST",
+    "comment": "Revenue targets per region for Q4",
+    "createdAt": "2026-10-01T09:00:00Z",
+    "columns": [
+     {
+      "name": "Region",
+      "type": "VARCHAR(16777216)",
+      "nullable": true
+     },
+     {
+      "name": "Target",
+      "type": "NUMBER(38,2)",
+      "nullable": true
+     }
+    ]
+   }
+  }
+ ]
+}
