@@ -56,6 +56,7 @@ Google's remote `gmail` server only drafts.
 | --- | --- | --- |
 | [`facebook-pages`](connectors/social-media/social-media/facebook-pages) | Facebook Login (OAuth 2.0) or `Authorization: Bearer` (Page / long-lived user token) | `listPages` (Pages with followers and your tasks), `listPosts` (published, scheduled or the feed, with comment, reaction and share totals), `publishPost` (text, link or photos; now or scheduled), `managePost` (edit, AI label, delete), `listComments` (one post, or the newest posts at once), `manageComment` (reply, hide, unhide, delete), `getInsights` (Page metrics by day, week or 28 days; post lifetime metrics), `listConversations` (Messenger inbox with newest messages), `sendMessage` (reply, human agent, private reply to a comment) |
 | [`instagram-business`](connectors/social-media/social-media/instagram-business) | Facebook Login (OAuth 2.0) or `Authorization: Bearer` (Unified Login system-user token, or a user / Page token) | `listAccounts` (the Instagram professional accounts the token reaches, with followers and posts), `listMedia` (posts and reels, stories or posts you are tagged in, with likes, comments and views), `publishPost` (photo, carousel, reel or story: makes the containers, waits for processing and publishes in one call), `manageMedia` (comments on or off, delete), `listComments` (one post, or the newest posts at once), `manageComment` (reply, hide, unhide, delete), `getInsights` (account totals, time series and audience; post metrics), `searchHashtag` (top or recent public posts under a hashtag), `lookupAccount` (another business or creator account's profile and posts) |
+| [`youtube`](connectors/social-media/social-media/youtube) | Google sign-in (OAuth 2.0) | `listChannels` (your channel with subscribers, views and uploads playlist), `listVideos` (your uploads, a playlist's videos or videos by id or link, with views, likes, comments, privacy and schedule), `updateVideo` (title, description, tags, category, privacy, schedule; keeps what you leave out), `listPlaylists` (your playlists, or one with its videos), `managePlaylist` (create, edit, delete; add and remove videos), `listComments` (across the channel or on a video, held for review too, or a whole thread), `manageComments` (reply, comment, edit, delete, publish, hold, reject and ban), `searchYouTube` (videos, channels, playlists or your own videos, with statistics), `queryAnalytics` (YouTube Analytics by day, video, country, traffic source and more, with video titles); every answer gives the quota units it spent |
 
 ### Remote MCP servers (`remote-connectors/`)
 
@@ -595,7 +596,7 @@ connectors/
   productivity/documents/google-forms/
   productivity/email/{google-gmail,sendgrid}/
   sales-marketing/marketing/{campaign-monitor,facebook-lead-ads,google-ads,google-adsense,google-analytics,google-search-console,linkedin-ads}/
-  social-media/social-media/{facebook-pages,instagram-business}/
+  social-media/social-media/{facebook-pages,instagram-business,youtube}/
 remote-connectors/
   productivity/cloud-storage/         group productivity, category cloud-storage
     mesher-manifest.json              the category index

@@ -3,7 +3,52 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! Moments as agents write them (Unix seconds, or an ISO 8601 date or
-//! date-time) turned into the Unix seconds APIs take.
+//! date-time) turned into the Unix seconds APIs take, and the days of
+//! reporting APIs that take only `YYYY-MM-DD` (which agents also write as
+//! `today`, `yesterday` or `NdaysAgo`), counted as days since 1970-01-01.
+
+/// Seconds in a day.
+pub const DAY: i64 = 86_400;
+
+/// Seconds Pacific (Standard) Time is behind UTC: the day Google's
+/// reporting APIs (Search Console, YouTube Analytics) count in.
+pub const PACIFIC_OFFSET: i64 = 8 * 3600;
+
+/// Today in Pacific Time at Unix time `now`, in days since the epoch.
+#[must_use]
+pub fn pacific_today(now: i64) -> i64 {
+    (now - PACIFIC_OFFSET).div_euclid(DAY)
+}
+
+/// The day `text` names (`2026-12-01`, `today`, `yesterday`,
+/// `28daysAgo`), in days since the epoch, `today` being the day it is now;
+/// `None` when it names none.
+#[must_use]
+pub fn relative_day(text: &str, today: i64) -> Option<i64> {
+    let text = text.trim();
+    match text {
+        "today" => return Some(today),
+        "yesterday" => return Some(today - 1),
+        _ => {}
+    }
+    if let Some(count) = text.strip_suffix("daysAgo") {
+        if !is_number(count) {
+            return None;
+        }
+        return count.parse::<i64>().ok().map(|count| today - count);
+    }
+    if text.len() != 10 || !text.contains('-') {
+        return None;
+    }
+    parse_time(text).map(|seconds| seconds.div_euclid(DAY))
+}
+
+/// The `YYYY-MM-DD` of `days` since the epoch.
+#[must_use]
+pub fn format_day(days: i64) -> String {
+    let (year, month, day) = civil_from_days(days);
+    format!("{year:04}-{month:02}-{day:02}")
+}
 
 /// Unix seconds, or an ISO 8601 date (`2026-12-01`) or date-time
 /// (`2026-12-01T09:30`, `…:15`, `….250`, with `Z` or `±hh:mm`; UTC
@@ -29,7 +74,7 @@ pub fn parse_time(text: &str) -> Option<i64> {
     if !(1..=12).contains(&month) || !(1..=days_in_month).contains(&day) {
         return None;
     }
-    let midnight = days_from_civil(year, month, day) * 86_400;
+    let midnight = days_from_civil(year, month, day) * DAY;
     if rest.is_empty() {
         return Some(midnight);
     }
@@ -72,9 +117,31 @@ fn digits(part: Option<&str>, len: usize) -> Option<i64> {
         .ok()
 }
 
+/// The year, month and day of `days` since 1970-01-01 (Howard Hinnant's
+/// `civil_from_days`).
+#[must_use]
+pub fn civil_from_days(days: i64) -> (i64, i64, i64) {
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let day_of_era = z - era * 146_097;
+    let year_of_era =
+        (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
+    let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
+    let month_index = (5 * day_of_year + 2) / 153;
+    let day = day_of_year - (153 * month_index + 2) / 5 + 1;
+    let month = if month_index < 10 {
+        month_index + 3
+    } else {
+        month_index - 9
+    };
+    let year = year_of_era + era * 400 + i64::from(month <= 2);
+    (year, month, day)
+}
+
 /// Days since 1970-01-01 of a proleptic Gregorian date (Howard Hinnant's
 /// `days_from_civil`).
-fn days_from_civil(year: i64, month: i64, day: i64) -> i64 {
+#[must_use]
+pub fn days_from_civil(year: i64, month: i64, day: i64) -> i64 {
     let year = if month <= 2 { year - 1 } else { year };
     let era = year.div_euclid(400);
     let year_of_era = year - era * 400;
