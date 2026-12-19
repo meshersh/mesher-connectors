@@ -256,8 +256,14 @@ for (const dir of connectors) {
 
     const baseUrl = manifest.inputs?.find((input) => input.name === 'base_url')?.default
     assert.ok(baseUrl, 'a base_url input with a default')
+    // A self-hosted product (`https://{instance}`) has no host of its own: a
+    // required input names the whole host, and the allowlist must reach some.
+    const slot = baseUrl.match(/^https:\/\/\{([a-z_]+)\}$/)?.[1]
+    const hostInput = manifest.inputs.some((input) => input.name === slot && input.required === true)
     assert.ok(
-      manifest.permissions.http.allow.some((origin) => allows(origin, baseUrl)),
+      hostInput
+        ? manifest.permissions.http.allow.some((origin) => /^https:\/\/\*\.[a-z]+$/.test(origin))
+        : manifest.permissions.http.allow.some((origin) => allows(origin, baseUrl)),
       'the default base URL is allowed'
     )
 

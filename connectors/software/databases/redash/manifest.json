@@ -1,0 +1,3906 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "redash",
+  "group": "software",
+  "category": "databases",
+  "title": "Redash",
+  "version": "0.1.0",
+  "description": "Redash (self-hosted) through a user API key: find queries and dashboards, run a saved or ad-hoc query and get its rows in one call, write, schedule and archive queries, build dashboards from visualizations and text, read data sources with their tables and columns, and create, mute or delete alerts.",
+  "instructions": "Redash (self-hosted; app.redash.io closed in 2021) through its REST API. Setup: in Redash open your profile (Settings > Account, or <instance>/users/me) and copy your user API key (it has your permissions); mesher redash auth login takes the key and your instance (instance: https://redash.example.com, or a multi-org one such as https://redash.example.com/acme), and mesher sends it as Authorization: Key <key>. Start with listQueries or listDashboards to find what exists, and listDataSources for the data sources (with dataSourceId, their tables and columns). getQuery opens a query's SQL, parameters and visualizations. runQuery runs a saved query (its saved parameter values filled in) or ad-hoc SQL on a data source and answers the rows in one call: it starts the run, waits for Redash's job (waitSeconds) and reads the result; a run still going answers its jobId, which runQuery takes to go on waiting. getDashboard opens a dashboard's widgets and, with rows, what each widget's query answers. saveQuery creates (then publishes), edits, schedules or archives a query; saveDashboard creates or edits a dashboard and adds or removes widgets; listAlerts and saveAlert read and write alerts (state, condition, mute, delete). Errors quote Redash; a key Redash does not take answers 404 'Please login'. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://redash/redash/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export redash); read it before the first call.",
+  "websiteUrl": "https://redash.io/help/user-guide/integrations-and-api/api",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkY3OTY0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UmVkYXNoPC90aXRsZT48cGF0aCBkPSJNMTIgMEM2Ljc3NSAwIDIuNTQ2IDQuMjM4IDIuNTQ2IDkuNDU1YzAgNC45NzEgMy44NDIgOS4wNSA4LjcyNyA5LjQyM1YyNGMzLjQwNS0zLjQ5IDUuODM3LTYuMDcyIDcuMzA3LTcuNzU2YTkuNSA5LjUgMCAwIDAgMS41MzItMS45M2wuMDA1LS4wMDZxLjAwMy0uMDA3LjAwNy0uMDE0YTkuNCA5LjQgMCAwIDAgMS4zMy00Ljg0QzIxLjQ1NSA0LjIzOCAxNy4yMjYgMCAxMiAwbTMuODIxIDUuODE4aDEuMzg1Yy4zMzcuMDAxLjYxMS4yNS42MTIuNTU4djYuMTU3Yy0uMDAxLjMwOC0uMjc1LjU1Ny0uNjEyLjU1OEgxNS44MmMtLjMzNy0uMDAxLS42MTEtLjI1LS42MTItLjU1OFY2LjM3NmMwLS4zMDcuMjc1LS41NTcuNjEyLS41NThNOS4yOTcgNy45MjFoMS4zODZjLjMzOCAwIC42MTEuMjUuNjEzLjU1OHY0LjA1NGMtLjAwMi4zMDgtLjI3NS41NTctLjYxMy41NThIOS4yOTdjLS4zMzctLjAwMS0uNjEtLjI1LS42MS0uNTU4VjguNDc5YzAtLjMwOC4yNzMtLjU1OC42MS0uNTU4bTMuMjIyIDEuNTM0aDEuMzk2Yy4zMzcgMCAuNjEuMjUuNjEuNTU4djIuNTJjMCAuMzA4LS4yNzMuNTU3LS42MS41NThoLTEuMzk2Yy0uMzM4LS4wMDEtLjYxMi0uMjUtLjYxMy0uNTU4di0yLjUyYy4wMDEtLjMwOC4yNzUtLjU1OC42MTMtLjU1OE02LjA2NyAxMC43MWgxLjM5NmMuMzM3LjAwMS42MS4yNS42MS41NTl2MS4yNjRjMCAuMzA4LS4yNzMuNTU3LS42MS41NThINi4wNjdjLS4zMzgtLjAwMS0uNjExLS4yNS0uNjEyLS41NTh2LTEuMjY0YzAtLjMwOC4yNzQtLjU1OC42MTItLjU1OSIvPjwvc3ZnPg==",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "header",
+        "name": "Authorization",
+        "prefix": "Key "
+      }
+    ],
+    "keyUrl": "https://redash.io/help/user-guide/integrations-and-api/api"
+  },
+  "inputs": [
+    {
+      "name": "instance",
+      "title": "Redash address",
+      "description": "Your Redash: an https address such as https://redash.example.com, or https://redash.example.com/acme for a multi-org instance",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where Redash is (requests go to <base>/api); {instance} stands for the instance input, and the host must be allowed below",
+      "type": "string",
+      "default": "https://{instance}"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://*.com",
+        "https://*.net",
+        "https://*.org",
+        "https://*.io",
+        "https://*.co",
+        "https://*.info",
+        "https://*.biz",
+        "https://*.app",
+        "https://*.dev",
+        "https://*.cloud",
+        "https://*.tech",
+        "https://*.online",
+        "https://*.site",
+        "https://*.eu",
+        "https://*.de",
+        "https://*.fr",
+        "https://*.uk",
+        "https://*.nl",
+        "https://*.be",
+        "https://*.ch",
+        "https://*.at",
+        "https://*.it",
+        "https://*.es",
+        "https://*.pt",
+        "https://*.ie",
+        "https://*.lu",
+        "https://*.se",
+        "https://*.no",
+        "https://*.dk",
+        "https://*.fi",
+        "https://*.is",
+        "https://*.pl",
+        "https://*.cz",
+        "https://*.sk",
+        "https://*.hu",
+        "https://*.ro",
+        "https://*.bg",
+        "https://*.gr",
+        "https://*.si",
+        "https://*.hr",
+        "https://*.ee",
+        "https://*.lv",
+        "https://*.lt",
+        "https://*.ca",
+        "https://*.us",
+        "https://*.mx",
+        "https://*.br",
+        "https://*.ar",
+        "https://*.cl",
+        "https://*.au",
+        "https://*.nz",
+        "https://*.jp",
+        "https://*.in",
+        "https://*.sg",
+        "https://*.hk",
+        "https://*.tw",
+        "https://*.kr",
+        "https://*.za",
+        "https://*.il",
+        "https://*.tr",
+        "https://*.ua",
+        "https://*.edu",
+        "https://*.gov",
+        "https://*.ai"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 300000,
+    "cli": {
+      "timeoutMs": 300000
+    }
+  },
+  "tools": [
+    {
+      "name": "listQueries",
+      "title": "List or search queries",
+      "description": "Saved queries (all you may see, your own, or archived ones), found by words in their name, description or SQL and by tags.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "description": "Words to find in names, descriptions and SQL",
+            "examples": [
+              "revenue"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only queries with all these tags",
+            "examples": [
+              [
+                "sales"
+              ]
+            ]
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "Only your own queries"
+          },
+          "archived": {
+            "type": "boolean",
+            "description": "Only archived queries"
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page, from 1"
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "Queries per page, 1 to 250 (default 25)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "search": "revenue",
+            "tags": [
+              "sales"
+            ],
+            "pageSize": 10
+          },
+          {
+            "mine": true,
+            "page": 2,
+            "pageSize": 2
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "Queries that match"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "more": {
+            "type": "boolean",
+            "description": "Later pages hold more"
+          },
+          "queries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "dataSourceId": {
+                  "type": "integer"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "draft": {
+                  "type": "boolean"
+                },
+                "archived": {
+                  "type": "boolean"
+                },
+                "schedule": {
+                  "type": "object",
+                  "properties": {
+                    "everySeconds": {
+                      "type": "integer"
+                    },
+                    "at": {
+                      "type": "string",
+                      "description": "Time of day, UTC"
+                    },
+                    "weekday": {
+                      "type": "string"
+                    },
+                    "until": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "When Redash refreshes it; left out when it does not"
+                },
+                "parameters": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Names of its parameters"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "lastRunAt": {
+                  "type": "string"
+                },
+                "runtime": {
+                  "type": "number",
+                  "description": "Seconds its last run took"
+                },
+                "updatedAt": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "count",
+          "page",
+          "more",
+          "queries"
+        ],
+        "examples": [
+          {
+            "count": 3,
+            "page": 1,
+            "more": false,
+            "queries": [
+              {
+                "id": 12,
+                "name": "Revenue by region",
+                "description": "Orders and revenue per region since a date",
+                "dataSourceId": 1,
+                "tags": [
+                  "sales"
+                ],
+                "draft": false,
+                "archived": false,
+                "schedule": {
+                  "everySeconds": 86400,
+                  "at": "07:30"
+                },
+                "parameters": [
+                  "since"
+                ],
+                "author": "Ada Lovelace",
+                "lastRunAt": "2026-12-19T07:30:04.512Z",
+                "runtime": 0.0213,
+                "updatedAt": "2026-12-18T09:12:44.120Z",
+                "url": "https://redash.example.com/queries/12"
+              },
+              {
+                "id": 14,
+                "name": "Orders today",
+                "dataSourceId": 1,
+                "tags": [
+                  "sales",
+                  "daily"
+                ],
+                "draft": false,
+                "archived": false,
+                "author": "Ada Lovelace",
+                "lastRunAt": "2026-12-19T08:00:02.020Z",
+                "runtime": 0.0041,
+                "updatedAt": "2026-12-17T16:40:00.000Z",
+                "url": "https://redash.example.com/queries/14"
+              },
+              {
+                "id": 15,
+                "name": "Top customers",
+                "dataSourceId": 2,
+                "tags": [],
+                "draft": true,
+                "archived": false,
+                "author": "Grace Hopper",
+                "updatedAt": "2026-12-16T11:05:31.000Z",
+                "url": "https://redash.example.com/queries/15"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "page": 1,
+            "more": false,
+            "queries": [
+              {
+                "id": 12,
+                "name": "Revenue by region",
+                "description": "Orders and revenue per region since a date",
+                "dataSourceId": 1,
+                "tags": [
+                  "sales"
+                ],
+                "draft": false,
+                "archived": false,
+                "schedule": {
+                  "everySeconds": 86400,
+                  "at": "07:30"
+                },
+                "parameters": [
+                  "since"
+                ],
+                "author": "Ada Lovelace",
+                "lastRunAt": "2026-12-19T07:30:04.512Z",
+                "runtime": 0.0213,
+                "updatedAt": "2026-12-18T09:12:44.120Z",
+                "url": "https://redash.example.com/queries/12"
+              }
+            ]
+          },
+          {
+            "count": 3,
+            "page": 2,
+            "more": false,
+            "queries": [
+              {
+                "id": 14,
+                "name": "Orders today",
+                "dataSourceId": 1,
+                "tags": [
+                  "sales",
+                  "daily"
+                ],
+                "draft": false,
+                "archived": false,
+                "author": "Ada Lovelace",
+                "lastRunAt": "2026-12-19T08:00:02.020Z",
+                "runtime": 0.0041,
+                "updatedAt": "2026-12-17T16:40:00.000Z",
+                "url": "https://redash.example.com/queries/14"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getQuery",
+      "title": "Open a query",
+      "description": "One saved query with its SQL, parameters (type and saved value), schedule and visualizations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "queryId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The query's id (listQueries)",
+            "examples": [
+              12
+            ]
+          }
+        },
+        "required": [
+          "queryId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "queryId": 12
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "dataSourceId": {
+            "type": "integer"
+          },
+          "sql": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "schedule": {
+            "type": "object",
+            "properties": {
+              "everySeconds": {
+                "type": "integer"
+              },
+              "at": {
+                "type": "string",
+                "description": "Time of day, UTC"
+              },
+              "weekday": {
+                "type": "string"
+              },
+              "until": {
+                "type": "string"
+              }
+            },
+            "description": "When Redash refreshes it; left out when it does not"
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "value": {
+                  "description": "Saved value, used when a run gives none"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "An enum's choices"
+                },
+                "queryId": {
+                  "type": "integer",
+                  "description": "A dropdown's source query"
+                }
+              }
+            }
+          },
+          "visualizations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "version": {
+            "type": "integer"
+          },
+          "canEdit": {
+            "type": "boolean"
+          },
+          "author": {
+            "type": "string"
+          },
+          "lastModifiedBy": {
+            "type": "string"
+          },
+          "latestResultId": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "examples": [
+          {
+            "id": 12,
+            "name": "Revenue by region",
+            "description": "Orders and revenue per region since a date",
+            "dataSourceId": 1,
+            "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+            "tags": [
+              "sales"
+            ],
+            "draft": false,
+            "archived": false,
+            "schedule": {
+              "everySeconds": 86400,
+              "at": "07:30"
+            },
+            "parameters": [
+              {
+                "name": "since",
+                "title": "Since",
+                "type": "date",
+                "value": "2026-12-01"
+              }
+            ],
+            "visualizations": [
+              {
+                "id": 21,
+                "type": "TABLE",
+                "name": "Table"
+              },
+              {
+                "id": 22,
+                "type": "CHART",
+                "name": "Revenue chart"
+              }
+            ],
+            "version": 4,
+            "canEdit": true,
+            "author": "Ada Lovelace",
+            "lastModifiedBy": "Ada Lovelace",
+            "latestResultId": 40,
+            "createdAt": "2026-11-02T14:03:10.488Z",
+            "updatedAt": "2026-12-18T09:12:44.120Z",
+            "url": "https://redash.example.com/queries/12"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "runQuery",
+      "title": "Run a query and get its rows",
+      "description": "Runs a saved query (its saved parameter values filled in) or ad-hoc SQL on a data source, waits for the job and answers the rows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "queryId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "A saved query (listQueries)",
+            "examples": [
+              12
+            ]
+          },
+          "dataSourceId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "With sql: the data source to run it on (listDataSources)",
+            "examples": [
+              1
+            ]
+          },
+          "sql": {
+            "type": "string",
+            "description": "Ad-hoc SQL (or the source's query language), with dataSourceId"
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "description": "Parameter values by name; a date range is {\"start\", \"end\"}. A saved query's saved values fill the rest",
+            "examples": [
+              {
+                "since": "2026-12-10"
+              }
+            ]
+          },
+          "maxAge": {
+            "type": "integer",
+            "description": "Seconds a cached result may be old: 0 runs now (default), -1 takes any cached result"
+          },
+          "maxRows": {
+            "type": "integer",
+            "description": "Rows to answer, 1 to 1000 (default 100)"
+          },
+          "waitSeconds": {
+            "type": "integer",
+            "description": "How long to wait for the run, 0 to 240 (default 60)"
+          },
+          "jobId": {
+            "type": "string",
+            "description": "Go on waiting for a run that was still queued or running"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "queryId": 12
+          },
+          {
+            "queryId": 12,
+            "parameters": {
+              "since": "2026-12-10"
+            },
+            "maxAge": 3600,
+            "maxRows": 2
+          },
+          {
+            "dataSourceId": 1,
+            "sql": "select region, count(*) as orders, sum(amount) as revenue from shop.orders group by 1 order by 1"
+          },
+          {
+            "dataSourceId": 1,
+            "sql": "select * from shop.orders_archive",
+            "waitSeconds": 0
+          },
+          {
+            "jobId": "a4b3c2d1-e0f9-4a8b-b7c6-d5e4f3a2b1c0",
+            "waitSeconds": 30
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "done, queued or running"
+          },
+          "queryId": {
+            "type": "integer"
+          },
+          "queryName": {
+            "type": "string"
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "description": "The parameter values the run used"
+          },
+          "dataSourceId": {
+            "type": "integer"
+          },
+          "fromCache": {
+            "type": "boolean",
+            "description": "Redash answered a cached result (maxAge allowed it)"
+          },
+          "queryResultId": {
+            "type": "integer"
+          },
+          "retrievedAt": {
+            "type": "string"
+          },
+          "runtime": {
+            "type": "number",
+            "description": "Seconds the run took"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "rowCount": {
+            "type": "integer",
+            "description": "Rows the result holds"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More rows than shown"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "description": "A row: column name to value"
+            }
+          },
+          "jobId": {
+            "type": "string",
+            "description": "Give it back as jobId to go on waiting"
+          },
+          "waitedSeconds": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "examples": [
+          {
+            "status": "done",
+            "queryId": 12,
+            "queryName": "Revenue by region",
+            "parameters": {
+              "since": "2026-12-01"
+            },
+            "fromCache": false,
+            "queryResultId": 42,
+            "retrievedAt": "2026-12-19T10:54:11.172Z",
+            "runtime": 0.0077,
+            "columns": [
+              {
+                "name": "region",
+                "type": "string"
+              },
+              {
+                "name": "orders",
+                "type": "integer"
+              },
+              {
+                "name": "revenue",
+                "type": "float"
+              }
+            ],
+            "rowCount": 3,
+            "truncated": false,
+            "rows": [
+              {
+                "region": "APAC",
+                "orders": 20,
+                "revenue": 4575.0
+              },
+              {
+                "region": "EU",
+                "orders": 20,
+                "revenue": 4725.0
+              },
+              {
+                "region": "US",
+                "orders": 20,
+                "revenue": 4425.0
+              }
+            ]
+          },
+          {
+            "status": "done",
+            "queryId": 12,
+            "queryName": "Revenue by region",
+            "parameters": {
+              "since": "2026-12-10"
+            },
+            "fromCache": true,
+            "queryResultId": 40,
+            "retrievedAt": "2026-12-19T09:41:27.903Z",
+            "runtime": 0.0102,
+            "columns": [
+              {
+                "name": "region",
+                "type": "string"
+              },
+              {
+                "name": "orders",
+                "type": "integer"
+              },
+              {
+                "name": "revenue",
+                "type": "float"
+              }
+            ],
+            "rowCount": 3,
+            "truncated": true,
+            "rows": [
+              {
+                "region": "APAC",
+                "orders": 9,
+                "revenue": 2160.0
+              },
+              {
+                "region": "EU",
+                "orders": 9,
+                "revenue": 2227.5
+              }
+            ]
+          },
+          {
+            "status": "done",
+            "dataSourceId": 1,
+            "fromCache": false,
+            "queryResultId": 43,
+            "retrievedAt": "2026-12-19T10:58:40.310Z",
+            "runtime": 0.4182,
+            "columns": [
+              {
+                "name": "region",
+                "type": "string"
+              },
+              {
+                "name": "orders",
+                "type": "integer"
+              },
+              {
+                "name": "revenue",
+                "type": "float"
+              }
+            ],
+            "rowCount": 3,
+            "truncated": false,
+            "rows": [
+              {
+                "region": "APAC",
+                "orders": 412,
+                "revenue": 98650.0
+              },
+              {
+                "region": "EU",
+                "orders": 538,
+                "revenue": 131204.5
+              },
+              {
+                "region": "US",
+                "orders": 601,
+                "revenue": 152310.0
+              }
+            ]
+          },
+          {
+            "status": "queued",
+            "dataSourceId": 1,
+            "jobId": "a4b3c2d1-e0f9-4a8b-b7c6-d5e4f3a2b1c0",
+            "waitedSeconds": 0
+          },
+          {
+            "status": "done",
+            "fromCache": false,
+            "queryResultId": 43,
+            "retrievedAt": "2026-12-19T10:58:40.310Z",
+            "runtime": 0.4182,
+            "columns": [
+              {
+                "name": "region",
+                "type": "string"
+              },
+              {
+                "name": "orders",
+                "type": "integer"
+              },
+              {
+                "name": "revenue",
+                "type": "float"
+              }
+            ],
+            "rowCount": 3,
+            "truncated": false,
+            "rows": [
+              {
+                "region": "APAC",
+                "orders": 412,
+                "revenue": 98650.0
+              },
+              {
+                "region": "EU",
+                "orders": 538,
+                "revenue": 131204.5
+              },
+              {
+                "region": "US",
+                "orders": 601,
+                "revenue": 152310.0
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveQuery",
+      "title": "Create, change or archive a query",
+      "description": "Creates a query (draft, or published with publish), changes its SQL, name, tags, parameters or schedule, or archives it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "queryId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The query to change; leave out to create one",
+            "examples": [
+              12
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "sql": {
+            "type": "string",
+            "description": "The query text; {{ name }} marks a parameter"
+          },
+          "dataSourceId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The data source it runs on (listDataSources)",
+            "examples": [
+              1
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Replaces its tags"
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "As in {{ name }} in the SQL"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Label in Redash (default: the name)"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "text (default), number, enum, query, date, datetime-local, datetime-with-seconds, date-range, datetime-range or datetime-range-with-seconds"
+                },
+                "value": {
+                  "description": "Saved value, used when a run gives none"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "An enum's choices"
+                },
+                "queryId": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "description": "A query-dropdown's source query"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Replaces its parameter definitions"
+          },
+          "schedule": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "When Redash refreshes the query (null stops it): every (seconds, or 30m, 1h, 1d, 1w), at (HH:MM UTC, for whole days), weekday (for whole weeks), until (YYYY-MM-DD)",
+            "properties": {
+              "every": {
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "examples": [
+                  "1h",
+                  "1d",
+                  3600
+                ]
+              },
+              "at": {
+                "type": "string",
+                "examples": [
+                  "07:30"
+                ]
+              },
+              "weekday": {
+                "type": "string",
+                "examples": [
+                  "Monday"
+                ]
+              },
+              "until": {
+                "type": "string",
+                "examples": [
+                  "2027-06-30"
+                ]
+              }
+            },
+            "required": [
+              "every"
+            ],
+            "additionalProperties": false
+          },
+          "publish": {
+            "type": "boolean",
+            "description": "true publishes it, false makes it a draft again"
+          },
+          "archive": {
+            "type": "boolean",
+            "description": "Archive the query (with queryId alone)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "Revenue by region",
+            "dataSourceId": 1,
+            "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+            "description": "Orders and revenue per region since a date",
+            "tags": [
+              "sales"
+            ],
+            "parameters": [
+              {
+                "name": "since",
+                "title": "Since",
+                "type": "date",
+                "value": "2026-12-01"
+              }
+            ],
+            "publish": true
+          },
+          {
+            "queryId": 12,
+            "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\nand status = 'paid'\ngroup by 1 order by 1",
+            "schedule": {
+              "every": "1d",
+              "at": "06:00"
+            }
+          },
+          {
+            "queryId": 12,
+            "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\nand region = '{{ region }}'\ngroup by 1 order by 1",
+            "parameters": [
+              {
+                "name": "since",
+                "title": "Since",
+                "type": "date",
+                "value": "2026-12-01"
+              },
+              {
+                "name": "region",
+                "type": "enum",
+                "title": "Region",
+                "options": [
+                  "EU",
+                  "US",
+                  "APAC"
+                ],
+                "value": "EU"
+              }
+            ]
+          },
+          {
+            "queryId": 12,
+            "schedule": null,
+            "publish": false
+          },
+          {
+            "queryId": 12,
+            "archive": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "created, updated or archived"
+          },
+          "query": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "dataSourceId": {
+                "type": "integer"
+              },
+              "sql": {
+                "type": "string"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "draft": {
+                "type": "boolean"
+              },
+              "archived": {
+                "type": "boolean"
+              },
+              "schedule": {
+                "type": "object",
+                "properties": {
+                  "everySeconds": {
+                    "type": "integer"
+                  },
+                  "at": {
+                    "type": "string",
+                    "description": "Time of day, UTC"
+                  },
+                  "weekday": {
+                    "type": "string"
+                  },
+                  "until": {
+                    "type": "string"
+                  }
+                },
+                "description": "When Redash refreshes it; left out when it does not"
+              },
+              "parameters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "description": "Saved value, used when a run gives none"
+                    },
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "An enum's choices"
+                    },
+                    "queryId": {
+                      "type": "integer",
+                      "description": "A dropdown's source query"
+                    }
+                  }
+                }
+              },
+              "visualizations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "version": {
+                "type": "integer"
+              },
+              "canEdit": {
+                "type": "boolean"
+              },
+              "author": {
+                "type": "string"
+              },
+              "lastModifiedBy": {
+                "type": "string"
+              },
+              "latestResultId": {
+                "type": "integer"
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "examples": [
+              {
+                "id": 12,
+                "name": "Revenue by region",
+                "description": "Orders and revenue per region since a date",
+                "dataSourceId": 1,
+                "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+                "tags": [
+                  "sales"
+                ],
+                "draft": false,
+                "archived": false,
+                "schedule": {
+                  "everySeconds": 86400,
+                  "at": "07:30"
+                },
+                "parameters": [
+                  {
+                    "name": "since",
+                    "title": "Since",
+                    "type": "date",
+                    "value": "2026-12-01"
+                  }
+                ],
+                "visualizations": [
+                  {
+                    "id": 21,
+                    "type": "TABLE",
+                    "name": "Table"
+                  },
+                  {
+                    "id": 22,
+                    "type": "CHART",
+                    "name": "Revenue chart"
+                  }
+                ],
+                "version": 4,
+                "canEdit": true,
+                "author": "Ada Lovelace",
+                "lastModifiedBy": "Ada Lovelace",
+                "latestResultId": 40,
+                "createdAt": "2026-11-02T14:03:10.488Z",
+                "updatedAt": "2026-12-18T09:12:44.120Z",
+                "url": "https://redash.example.com/queries/12"
+              }
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "query"
+        ],
+        "examples": [
+          {
+            "action": "created",
+            "query": {
+              "id": 12,
+              "name": "Revenue by region",
+              "description": "Orders and revenue per region since a date",
+              "dataSourceId": 1,
+              "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+              "tags": [
+                "sales"
+              ],
+              "draft": false,
+              "archived": false,
+              "parameters": [
+                {
+                  "name": "since",
+                  "title": "Since",
+                  "type": "date",
+                  "value": "2026-12-01"
+                }
+              ],
+              "visualizations": [
+                {
+                  "id": 21,
+                  "type": "TABLE",
+                  "name": "Table"
+                }
+              ],
+              "version": 1,
+              "canEdit": true,
+              "author": "Ada Lovelace",
+              "lastModifiedBy": "Ada Lovelace",
+              "createdAt": "2026-12-19T11:02:00.000Z",
+              "updatedAt": "2026-12-19T11:02:01.000Z",
+              "url": "https://redash.example.com/queries/12"
+            }
+          },
+          {
+            "action": "updated",
+            "query": {
+              "id": 12,
+              "name": "Revenue by region",
+              "description": "Orders and revenue per region since a date",
+              "dataSourceId": 1,
+              "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\nand status = 'paid'\ngroup by 1 order by 1",
+              "tags": [
+                "sales"
+              ],
+              "draft": false,
+              "archived": false,
+              "schedule": {
+                "everySeconds": 86400,
+                "at": "06:00"
+              },
+              "parameters": [
+                {
+                  "name": "since",
+                  "title": "Since",
+                  "type": "date",
+                  "value": "2026-12-01"
+                }
+              ],
+              "visualizations": [
+                {
+                  "id": 21,
+                  "type": "TABLE",
+                  "name": "Table"
+                },
+                {
+                  "id": 22,
+                  "type": "CHART",
+                  "name": "Revenue chart"
+                }
+              ],
+              "version": 5,
+              "canEdit": true,
+              "author": "Ada Lovelace",
+              "lastModifiedBy": "Ada Lovelace",
+              "latestResultId": 40,
+              "createdAt": "2026-11-02T14:03:10.488Z",
+              "updatedAt": "2026-12-19T11:10:00.000Z",
+              "url": "https://redash.example.com/queries/12"
+            }
+          },
+          {
+            "action": "updated",
+            "query": {
+              "id": 12,
+              "name": "Revenue by region",
+              "description": "Orders and revenue per region since a date",
+              "dataSourceId": 1,
+              "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\nand region = '{{ region }}'\ngroup by 1 order by 1",
+              "tags": [
+                "sales"
+              ],
+              "draft": false,
+              "archived": false,
+              "schedule": {
+                "everySeconds": 86400,
+                "at": "07:30"
+              },
+              "parameters": [
+                {
+                  "name": "since",
+                  "title": "Since",
+                  "type": "date",
+                  "value": "2026-12-01"
+                },
+                {
+                  "name": "region",
+                  "title": "Region",
+                  "type": "enum",
+                  "value": "EU",
+                  "options": [
+                    "EU",
+                    "US",
+                    "APAC"
+                  ]
+                }
+              ],
+              "visualizations": [
+                {
+                  "id": 21,
+                  "type": "TABLE",
+                  "name": "Table"
+                },
+                {
+                  "id": 22,
+                  "type": "CHART",
+                  "name": "Revenue chart"
+                }
+              ],
+              "version": 5,
+              "canEdit": true,
+              "author": "Ada Lovelace",
+              "lastModifiedBy": "Ada Lovelace",
+              "latestResultId": 40,
+              "createdAt": "2026-11-02T14:03:10.488Z",
+              "updatedAt": "2026-12-19T11:12:00.000Z",
+              "url": "https://redash.example.com/queries/12"
+            }
+          },
+          {
+            "action": "updated",
+            "query": {
+              "id": 12,
+              "name": "Revenue by region",
+              "description": "Orders and revenue per region since a date",
+              "dataSourceId": 1,
+              "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+              "tags": [
+                "sales"
+              ],
+              "draft": true,
+              "archived": false,
+              "parameters": [
+                {
+                  "name": "since",
+                  "title": "Since",
+                  "type": "date",
+                  "value": "2026-12-01"
+                }
+              ],
+              "visualizations": [
+                {
+                  "id": 21,
+                  "type": "TABLE",
+                  "name": "Table"
+                },
+                {
+                  "id": 22,
+                  "type": "CHART",
+                  "name": "Revenue chart"
+                }
+              ],
+              "version": 5,
+              "canEdit": true,
+              "author": "Ada Lovelace",
+              "lastModifiedBy": "Ada Lovelace",
+              "latestResultId": 40,
+              "createdAt": "2026-11-02T14:03:10.488Z",
+              "updatedAt": "2026-12-19T11:14:00.000Z",
+              "url": "https://redash.example.com/queries/12"
+            }
+          },
+          {
+            "action": "archived",
+            "query": {
+              "id": 12,
+              "name": "Revenue by region",
+              "description": "Orders and revenue per region since a date",
+              "dataSourceId": 1,
+              "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+              "tags": [
+                "sales"
+              ],
+              "draft": false,
+              "archived": true,
+              "parameters": [
+                {
+                  "name": "since",
+                  "title": "Since",
+                  "type": "date",
+                  "value": "2026-12-01"
+                }
+              ],
+              "visualizations": [
+                {
+                  "id": 21,
+                  "type": "TABLE",
+                  "name": "Table"
+                },
+                {
+                  "id": 22,
+                  "type": "CHART",
+                  "name": "Revenue chart"
+                }
+              ],
+              "version": 5,
+              "canEdit": true,
+              "author": "Ada Lovelace",
+              "lastModifiedBy": "Ada Lovelace",
+              "latestResultId": 40,
+              "createdAt": "2026-11-02T14:03:10.488Z",
+              "updatedAt": "2026-12-19T11:16:00.000Z",
+              "url": "https://redash.example.com/queries/12"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listDashboards",
+      "title": "List or search dashboards",
+      "description": "Dashboards (all you may see, or your own), found by words in their name and by tags.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "description": "Words to find in dashboard names",
+            "examples": [
+              "sales"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only dashboards with all these tags",
+            "examples": [
+              [
+                "weekly"
+              ]
+            ]
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "Only your own dashboards"
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page, from 1"
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "Dashboards per page, 1 to 250 (default 25)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "search": "sales",
+            "tags": [
+              "weekly"
+            ],
+            "mine": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "dashboards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "slug": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "draft": {
+                  "type": "boolean"
+                },
+                "archived": {
+                  "type": "boolean"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "count",
+          "page",
+          "more",
+          "dashboards"
+        ],
+        "examples": [
+          {
+            "count": 3,
+            "page": 1,
+            "more": false,
+            "dashboards": [
+              {
+                "id": 3,
+                "slug": "sales-overview",
+                "name": "Sales overview",
+                "tags": [
+                  "sales"
+                ],
+                "draft": false,
+                "archived": false,
+                "author": "Ada Lovelace",
+                "updatedAt": "2026-12-18T09:20:00.000Z",
+                "url": "https://redash.example.com/dashboards/3-sales-overview"
+              },
+              {
+                "id": 5,
+                "slug": "weekly-kpis",
+                "name": "Weekly KPIs",
+                "tags": [
+                  "weekly",
+                  "sales"
+                ],
+                "draft": false,
+                "archived": false,
+                "author": "Ada Lovelace",
+                "updatedAt": "2026-12-15T12:00:00.000Z",
+                "url": "https://redash.example.com/dashboards/5-weekly-kpis"
+              },
+              {
+                "id": 6,
+                "slug": "support-load-draft",
+                "name": "Support load (draft)",
+                "tags": [],
+                "draft": true,
+                "archived": false,
+                "author": "Ada Lovelace",
+                "updatedAt": "2026-12-10T12:00:00.000Z",
+                "url": "https://redash.example.com/dashboards/6-support-load-draft"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "page": 1,
+            "more": false,
+            "dashboards": [
+              {
+                "id": 5,
+                "slug": "weekly-kpis",
+                "name": "Weekly KPIs",
+                "tags": [
+                  "weekly",
+                  "sales"
+                ],
+                "draft": false,
+                "archived": false,
+                "author": "Ada Lovelace",
+                "updatedAt": "2026-12-15T12:00:00.000Z",
+                "url": "https://redash.example.com/dashboards/5-weekly-kpis"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getDashboard",
+      "title": "Open a dashboard",
+      "description": "A dashboard's widgets (what each shows, from which query, where) and, with rows, what each widget's query answers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dashboard": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Its id (12), its address, or its slug",
+            "examples": [
+              3,
+              "sales-overview"
+            ]
+          },
+          "rows": {
+            "type": "integer",
+            "description": "Rows to show per widget, 0 to 200 (default 0: no data)"
+          },
+          "waitSeconds": {
+            "type": "integer",
+            "description": "With rows: how long to wait for queries that run, 0 to 240 (default 60)"
+          }
+        },
+        "required": [
+          "dashboard"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "dashboard": 3
+          },
+          {
+            "dashboard": "https://redash.example.com/dashboards/3-sales-overview",
+            "rows": 5
+          },
+          {
+            "dashboard": "sales-overview"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "author": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "widgets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "visualization, text or restricted (a query the key may not see)"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "visualization": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "query": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "position": {
+                  "type": "object",
+                  "properties": {
+                    "col": {
+                      "type": "integer"
+                    },
+                    "row": {
+                      "type": "integer"
+                    },
+                    "width": {
+                      "type": "integer"
+                    },
+                    "height": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "queryResultId": {
+                      "type": "integer"
+                    },
+                    "retrievedAt": {
+                      "type": "string"
+                    },
+                    "runtime": {
+                      "type": "number",
+                      "description": "Seconds the run took"
+                    },
+                    "columns": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "rowCount": {
+                      "type": "integer",
+                      "description": "Rows the result holds"
+                    },
+                    "truncated": {
+                      "type": "boolean",
+                      "description": "More rows than shown"
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {},
+                        "description": "A row: column name to value"
+                      }
+                    }
+                  },
+                  "description": "With rows: what its query answers"
+                },
+                "pending": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "jobId": {
+                      "type": "string",
+                      "description": "Give it back as jobId to go on waiting"
+                    },
+                    "waitedSeconds": {
+                      "type": "integer"
+                    }
+                  },
+                  "description": "With rows: its query still runs"
+                },
+                "error": {
+                  "type": "string",
+                  "description": "With rows: why its query gave no rows"
+                }
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "id": 3,
+            "slug": "sales-overview",
+            "name": "Sales overview",
+            "tags": [
+              "sales"
+            ],
+            "draft": false,
+            "archived": false,
+            "author": "Ada Lovelace",
+            "updatedAt": "2026-12-18T09:20:00.000Z",
+            "url": "https://redash.example.com/dashboards/3-sales-overview",
+            "widgets": [
+              {
+                "id": 31,
+                "type": "visualization",
+                "visualization": {
+                  "id": 22,
+                  "type": "CHART",
+                  "name": "Revenue chart"
+                },
+                "query": {
+                  "id": 12,
+                  "name": "Revenue by region"
+                },
+                "position": {
+                  "col": 0,
+                  "row": 0,
+                  "width": 6,
+                  "height": 8
+                }
+              },
+              {
+                "id": 32,
+                "type": "visualization",
+                "visualization": {
+                  "id": 23,
+                  "type": "COUNTER",
+                  "name": "Orders today"
+                },
+                "query": {
+                  "id": 14,
+                  "name": "Orders today"
+                },
+                "position": {
+                  "col": 6,
+                  "row": 0,
+                  "width": 6,
+                  "height": 8
+                }
+              },
+              {
+                "id": 33,
+                "type": "text",
+                "text": "Numbers refresh daily at 07:30 UTC.",
+                "position": {
+                  "col": 0,
+                  "row": 8,
+                  "width": 12,
+                  "height": 3
+                }
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "slug": "sales-overview",
+            "name": "Sales overview",
+            "tags": [
+              "sales"
+            ],
+            "draft": false,
+            "archived": false,
+            "author": "Ada Lovelace",
+            "updatedAt": "2026-12-18T09:20:00.000Z",
+            "url": "https://redash.example.com/dashboards/3-sales-overview",
+            "widgets": [
+              {
+                "id": 31,
+                "type": "visualization",
+                "visualization": {
+                  "id": 22,
+                  "type": "CHART",
+                  "name": "Revenue chart"
+                },
+                "query": {
+                  "id": 12,
+                  "name": "Revenue by region"
+                },
+                "position": {
+                  "col": 0,
+                  "row": 0,
+                  "width": 6,
+                  "height": 8
+                },
+                "result": {
+                  "queryResultId": 40,
+                  "retrievedAt": "2026-12-19T07:30:04.512Z",
+                  "runtime": 0.0213,
+                  "columns": [
+                    {
+                      "name": "region",
+                      "type": "string"
+                    },
+                    {
+                      "name": "orders",
+                      "type": "integer"
+                    },
+                    {
+                      "name": "revenue",
+                      "type": "float"
+                    }
+                  ],
+                  "rowCount": 3,
+                  "truncated": false,
+                  "rows": [
+                    {
+                      "region": "APAC",
+                      "orders": 20,
+                      "revenue": 4575.0
+                    },
+                    {
+                      "region": "EU",
+                      "orders": 20,
+                      "revenue": 4725.0
+                    },
+                    {
+                      "region": "US",
+                      "orders": 20,
+                      "revenue": 4425.0
+                    }
+                  ]
+                }
+              },
+              {
+                "id": 32,
+                "type": "visualization",
+                "visualization": {
+                  "id": 23,
+                  "type": "COUNTER",
+                  "name": "Orders today"
+                },
+                "query": {
+                  "id": 14,
+                  "name": "Orders today"
+                },
+                "position": {
+                  "col": 6,
+                  "row": 0,
+                  "width": 6,
+                  "height": 8
+                },
+                "result": {
+                  "queryResultId": 44,
+                  "retrievedAt": "2026-12-19T11:00:03.000Z",
+                  "runtime": 0.0039,
+                  "columns": [
+                    {
+                      "name": "orders",
+                      "type": "integer"
+                    }
+                  ],
+                  "rowCount": 1,
+                  "truncated": false,
+                  "rows": [
+                    {
+                      "orders": 37
+                    }
+                  ]
+                }
+              },
+              {
+                "id": 33,
+                "type": "text",
+                "text": "Numbers refresh daily at 07:30 UTC.",
+                "position": {
+                  "col": 0,
+                  "row": 8,
+                  "width": 12,
+                  "height": 3
+                }
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "slug": "sales-overview",
+            "name": "Sales overview",
+            "tags": [
+              "sales"
+            ],
+            "draft": false,
+            "archived": false,
+            "author": "Ada Lovelace",
+            "updatedAt": "2026-12-18T09:20:00.000Z",
+            "url": "https://redash.example.com/dashboards/3-sales-overview",
+            "widgets": [
+              {
+                "id": 31,
+                "type": "visualization",
+                "visualization": {
+                  "id": 22,
+                  "type": "CHART",
+                  "name": "Revenue chart"
+                },
+                "query": {
+                  "id": 12,
+                  "name": "Revenue by region"
+                },
+                "position": {
+                  "col": 0,
+                  "row": 0,
+                  "width": 6,
+                  "height": 8
+                }
+              },
+              {
+                "id": 32,
+                "type": "visualization",
+                "visualization": {
+                  "id": 23,
+                  "type": "COUNTER",
+                  "name": "Orders today"
+                },
+                "query": {
+                  "id": 14,
+                  "name": "Orders today"
+                },
+                "position": {
+                  "col": 6,
+                  "row": 0,
+                  "width": 6,
+                  "height": 8
+                }
+              },
+              {
+                "id": 33,
+                "type": "text",
+                "text": "Numbers refresh daily at 07:30 UTC.",
+                "position": {
+                  "col": 0,
+                  "row": 8,
+                  "width": 12,
+                  "height": 3
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveDashboard",
+      "title": "Create, change or archive a dashboard",
+      "description": "Creates a dashboard or changes one (name, tags, publish, widgets added from visualizations, queries or text, widgets removed), or archives it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dashboard": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The dashboard's id to change; leave out to create one",
+            "examples": [
+              3
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Replaces its tags"
+          },
+          "publish": {
+            "type": "boolean",
+            "description": "true publishes it, false makes it a draft again"
+          },
+          "addWidgets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "visualizationId": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "description": "A visualization (getQuery lists a query's)"
+                },
+                "queryId": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "description": "A query: its first visualization (its table)"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "A text box, in Markdown"
+                },
+                "width": {
+                  "type": "string",
+                  "description": "half (default) or full",
+                  "enum": [
+                    "half",
+                    "full"
+                  ]
+                },
+                "height": {
+                  "type": "integer",
+                  "description": "Rows of 50 px, 2 to 40 (default 8, text 3)"
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "Widgets to add, placed in rows below the others"
+          },
+          "removeWidgets": {
+            "type": "array",
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ],
+              "description": "A widget id (getDashboard)"
+            },
+            "description": "Widgets to take off"
+          },
+          "archive": {
+            "type": "boolean",
+            "description": "Archive the dashboard (with dashboard alone)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "Sales overview",
+            "tags": [
+              "sales"
+            ],
+            "publish": true,
+            "addWidgets": [
+              {
+                "queryId": 12
+              },
+              {
+                "visualizationId": 23
+              },
+              {
+                "text": "Numbers refresh daily at 07:30 UTC.",
+                "width": "full"
+              }
+            ]
+          },
+          {
+            "dashboard": 3,
+            "removeWidgets": [
+              33
+            ],
+            "addWidgets": [
+              {
+                "visualizationId": 22,
+                "width": "full",
+                "height": 10
+              }
+            ]
+          },
+          {
+            "dashboard": 3,
+            "name": "Sales (all regions)"
+          },
+          {
+            "dashboard": 3,
+            "archive": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "created, updated or archived"
+          },
+          "dashboard": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "draft": {
+                "type": "boolean"
+              },
+              "archived": {
+                "type": "boolean"
+              },
+              "author": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "widgets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "visualization, text or restricted (a query the key may not see)"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "visualization": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "type": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "query": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "position": {
+                      "type": "object",
+                      "properties": {
+                        "col": {
+                          "type": "integer"
+                        },
+                        "row": {
+                          "type": "integer"
+                        },
+                        "width": {
+                          "type": "integer"
+                        },
+                        "height": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "queryResultId": {
+                          "type": "integer"
+                        },
+                        "retrievedAt": {
+                          "type": "string"
+                        },
+                        "runtime": {
+                          "type": "number",
+                          "description": "Seconds the run took"
+                        },
+                        "columns": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "rowCount": {
+                          "type": "integer",
+                          "description": "Rows the result holds"
+                        },
+                        "truncated": {
+                          "type": "boolean",
+                          "description": "More rows than shown"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {},
+                            "description": "A row: column name to value"
+                          }
+                        }
+                      },
+                      "description": "With rows: what its query answers"
+                    },
+                    "pending": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "jobId": {
+                          "type": "string",
+                          "description": "Give it back as jobId to go on waiting"
+                        },
+                        "waitedSeconds": {
+                          "type": "integer"
+                        }
+                      },
+                      "description": "With rows: its query still runs"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "With rows: why its query gave no rows"
+                    }
+                  }
+                }
+              }
+            },
+            "examples": [
+              {
+                "id": 3,
+                "slug": "sales-overview",
+                "name": "Sales overview",
+                "tags": [
+                  "sales"
+                ],
+                "draft": false,
+                "archived": false,
+                "author": "Ada Lovelace",
+                "updatedAt": "2026-12-18T09:20:00.000Z",
+                "url": "https://redash.example.com/dashboards/3-sales-overview",
+                "widgets": [
+                  {
+                    "id": 31,
+                    "type": "visualization",
+                    "visualization": {
+                      "id": 22,
+                      "type": "CHART",
+                      "name": "Revenue chart"
+                    },
+                    "query": {
+                      "id": 12,
+                      "name": "Revenue by region"
+                    },
+                    "position": {
+                      "col": 0,
+                      "row": 0,
+                      "width": 6,
+                      "height": 8
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "visualization",
+                    "visualization": {
+                      "id": 23,
+                      "type": "COUNTER",
+                      "name": "Orders today"
+                    },
+                    "query": {
+                      "id": 14,
+                      "name": "Orders today"
+                    },
+                    "position": {
+                      "col": 6,
+                      "row": 0,
+                      "width": 6,
+                      "height": 8
+                    }
+                  },
+                  {
+                    "id": 33,
+                    "type": "text",
+                    "text": "Numbers refresh daily at 07:30 UTC.",
+                    "position": {
+                      "col": 0,
+                      "row": 8,
+                      "width": 12,
+                      "height": 3
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "slug": "sales-overview",
+                "name": "Sales overview",
+                "tags": [
+                  "sales"
+                ],
+                "draft": false,
+                "archived": false,
+                "author": "Ada Lovelace",
+                "updatedAt": "2026-12-18T09:20:00.000Z",
+                "url": "https://redash.example.com/dashboards/3-sales-overview",
+                "widgets": [
+                  {
+                    "id": 31,
+                    "type": "visualization",
+                    "visualization": {
+                      "id": 22,
+                      "type": "CHART",
+                      "name": "Revenue chart"
+                    },
+                    "query": {
+                      "id": 12,
+                      "name": "Revenue by region"
+                    },
+                    "position": {
+                      "col": 0,
+                      "row": 0,
+                      "width": 6,
+                      "height": 8
+                    },
+                    "result": {
+                      "queryResultId": 40,
+                      "retrievedAt": "2026-12-19T07:30:04.512Z",
+                      "runtime": 0.0213,
+                      "columns": [
+                        {
+                          "name": "region",
+                          "type": "string"
+                        },
+                        {
+                          "name": "orders",
+                          "type": "integer"
+                        },
+                        {
+                          "name": "revenue",
+                          "type": "float"
+                        }
+                      ],
+                      "rowCount": 3,
+                      "truncated": false,
+                      "rows": [
+                        {
+                          "region": "APAC",
+                          "orders": 20,
+                          "revenue": 4575.0
+                        },
+                        {
+                          "region": "EU",
+                          "orders": 20,
+                          "revenue": 4725.0
+                        },
+                        {
+                          "region": "US",
+                          "orders": 20,
+                          "revenue": 4425.0
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "visualization",
+                    "visualization": {
+                      "id": 23,
+                      "type": "COUNTER",
+                      "name": "Orders today"
+                    },
+                    "query": {
+                      "id": 14,
+                      "name": "Orders today"
+                    },
+                    "position": {
+                      "col": 6,
+                      "row": 0,
+                      "width": 6,
+                      "height": 8
+                    },
+                    "result": {
+                      "queryResultId": 44,
+                      "retrievedAt": "2026-12-19T11:00:03.000Z",
+                      "runtime": 0.0039,
+                      "columns": [
+                        {
+                          "name": "orders",
+                          "type": "integer"
+                        }
+                      ],
+                      "rowCount": 1,
+                      "truncated": false,
+                      "rows": [
+                        {
+                          "orders": 37
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": 33,
+                    "type": "text",
+                    "text": "Numbers refresh daily at 07:30 UTC.",
+                    "position": {
+                      "col": 0,
+                      "row": 8,
+                      "width": 12,
+                      "height": 3
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "slug": "sales-overview",
+                "name": "Sales overview",
+                "tags": [
+                  "sales"
+                ],
+                "draft": false,
+                "archived": false,
+                "author": "Ada Lovelace",
+                "updatedAt": "2026-12-18T09:20:00.000Z",
+                "url": "https://redash.example.com/dashboards/3-sales-overview",
+                "widgets": [
+                  {
+                    "id": 31,
+                    "type": "visualization",
+                    "visualization": {
+                      "id": 22,
+                      "type": "CHART",
+                      "name": "Revenue chart"
+                    },
+                    "query": {
+                      "id": 12,
+                      "name": "Revenue by region"
+                    },
+                    "position": {
+                      "col": 0,
+                      "row": 0,
+                      "width": 6,
+                      "height": 8
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "visualization",
+                    "visualization": {
+                      "id": 23,
+                      "type": "COUNTER",
+                      "name": "Orders today"
+                    },
+                    "query": {
+                      "id": 14,
+                      "name": "Orders today"
+                    },
+                    "position": {
+                      "col": 6,
+                      "row": 0,
+                      "width": 6,
+                      "height": 8
+                    }
+                  },
+                  {
+                    "id": 33,
+                    "type": "text",
+                    "text": "Numbers refresh daily at 07:30 UTC.",
+                    "position": {
+                      "col": 0,
+                      "row": 8,
+                      "width": 12,
+                      "height": 3
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "addedWidgets": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "removedWidgets": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "action",
+          "dashboard",
+          "addedWidgets",
+          "removedWidgets"
+        ],
+        "examples": [
+          {
+            "action": "created",
+            "dashboard": {
+              "id": 3,
+              "slug": "sales-overview",
+              "name": "Sales overview",
+              "tags": [
+                "sales"
+              ],
+              "draft": false,
+              "archived": false,
+              "author": "Ada Lovelace",
+              "updatedAt": "2026-12-19T11:20:01.000Z",
+              "url": "https://redash.example.com/dashboards/3-sales-overview",
+              "widgets": [
+                {
+                  "id": 31,
+                  "type": "visualization",
+                  "visualization": {
+                    "id": 21,
+                    "type": "TABLE",
+                    "name": "Table"
+                  },
+                  "query": {
+                    "id": 12,
+                    "name": "Revenue by region"
+                  },
+                  "position": {
+                    "col": 0,
+                    "row": 0,
+                    "width": 6,
+                    "height": 8
+                  }
+                },
+                {
+                  "id": 32,
+                  "type": "visualization",
+                  "visualization": {
+                    "id": 23,
+                    "type": "COUNTER",
+                    "name": "Orders today"
+                  },
+                  "query": {
+                    "id": 14,
+                    "name": "Orders today"
+                  },
+                  "position": {
+                    "col": 6,
+                    "row": 0,
+                    "width": 6,
+                    "height": 8
+                  }
+                },
+                {
+                  "id": 33,
+                  "type": "text",
+                  "text": "Numbers refresh daily at 07:30 UTC.",
+                  "position": {
+                    "col": 0,
+                    "row": 8,
+                    "width": 12,
+                    "height": 3
+                  }
+                }
+              ]
+            },
+            "addedWidgets": [
+              31,
+              32,
+              33
+            ],
+            "removedWidgets": []
+          },
+          {
+            "action": "updated",
+            "dashboard": {
+              "id": 3,
+              "slug": "sales-overview",
+              "name": "Sales overview",
+              "tags": [
+                "sales"
+              ],
+              "draft": false,
+              "archived": false,
+              "author": "Ada Lovelace",
+              "updatedAt": "2026-12-19T11:30:00.000Z",
+              "url": "https://redash.example.com/dashboards/3-sales-overview",
+              "widgets": [
+                {
+                  "id": 31,
+                  "type": "visualization",
+                  "visualization": {
+                    "id": 22,
+                    "type": "CHART",
+                    "name": "Revenue chart"
+                  },
+                  "query": {
+                    "id": 12,
+                    "name": "Revenue by region"
+                  },
+                  "position": {
+                    "col": 0,
+                    "row": 0,
+                    "width": 6,
+                    "height": 8
+                  }
+                },
+                {
+                  "id": 32,
+                  "type": "visualization",
+                  "visualization": {
+                    "id": 23,
+                    "type": "COUNTER",
+                    "name": "Orders today"
+                  },
+                  "query": {
+                    "id": 14,
+                    "name": "Orders today"
+                  },
+                  "position": {
+                    "col": 6,
+                    "row": 0,
+                    "width": 6,
+                    "height": 8
+                  }
+                },
+                {
+                  "id": 34,
+                  "type": "visualization",
+                  "visualization": {
+                    "id": 22,
+                    "type": "CHART",
+                    "name": "Revenue chart"
+                  },
+                  "query": {
+                    "id": 12,
+                    "name": "Revenue by region"
+                  },
+                  "position": {
+                    "col": 0,
+                    "row": 8,
+                    "width": 12,
+                    "height": 10
+                  }
+                }
+              ]
+            },
+            "addedWidgets": [
+              34
+            ],
+            "removedWidgets": [
+              33
+            ]
+          },
+          {
+            "action": "updated",
+            "dashboard": {
+              "id": 3,
+              "slug": "sales-all-regions",
+              "name": "Sales (all regions)",
+              "tags": [
+                "sales"
+              ],
+              "draft": false,
+              "archived": false,
+              "author": "Ada Lovelace",
+              "updatedAt": "2026-12-19T11:32:00.000Z",
+              "url": "https://redash.example.com/dashboards/3-sales-all-regions",
+              "widgets": [
+                {
+                  "id": 31,
+                  "type": "visualization",
+                  "visualization": {
+                    "id": 22,
+                    "type": "CHART",
+                    "name": "Revenue chart"
+                  },
+                  "query": {
+                    "id": 12,
+                    "name": "Revenue by region"
+                  },
+                  "position": {
+                    "col": 0,
+                    "row": 0,
+                    "width": 6,
+                    "height": 8
+                  }
+                },
+                {
+                  "id": 32,
+                  "type": "visualization",
+                  "visualization": {
+                    "id": 23,
+                    "type": "COUNTER",
+                    "name": "Orders today"
+                  },
+                  "query": {
+                    "id": 14,
+                    "name": "Orders today"
+                  },
+                  "position": {
+                    "col": 6,
+                    "row": 0,
+                    "width": 6,
+                    "height": 8
+                  }
+                },
+                {
+                  "id": 33,
+                  "type": "text",
+                  "text": "Numbers refresh daily at 07:30 UTC.",
+                  "position": {
+                    "col": 0,
+                    "row": 8,
+                    "width": 12,
+                    "height": 3
+                  }
+                }
+              ]
+            },
+            "addedWidgets": [],
+            "removedWidgets": []
+          },
+          {
+            "action": "archived",
+            "dashboard": {
+              "id": 3,
+              "slug": "sales-overview",
+              "name": "Sales overview",
+              "tags": [
+                "sales"
+              ],
+              "draft": false,
+              "archived": true,
+              "author": "Ada Lovelace",
+              "updatedAt": "2026-12-19T11:34:00.000Z",
+              "url": "https://redash.example.com/dashboards/3-sales-overview",
+              "widgets": [
+                {
+                  "id": 31,
+                  "type": "visualization",
+                  "visualization": {
+                    "id": 22,
+                    "type": "CHART",
+                    "name": "Revenue chart"
+                  },
+                  "query": {
+                    "id": 12,
+                    "name": "Revenue by region"
+                  },
+                  "position": {
+                    "col": 0,
+                    "row": 0,
+                    "width": 6,
+                    "height": 8
+                  }
+                },
+                {
+                  "id": 32,
+                  "type": "visualization",
+                  "visualization": {
+                    "id": 23,
+                    "type": "COUNTER",
+                    "name": "Orders today"
+                  },
+                  "query": {
+                    "id": 14,
+                    "name": "Orders today"
+                  },
+                  "position": {
+                    "col": 6,
+                    "row": 0,
+                    "width": 6,
+                    "height": 8
+                  }
+                },
+                {
+                  "id": 33,
+                  "type": "text",
+                  "text": "Numbers refresh daily at 07:30 UTC.",
+                  "position": {
+                    "col": 0,
+                    "row": 8,
+                    "width": 12,
+                    "height": 3
+                  }
+                }
+              ]
+            },
+            "addedWidgets": [],
+            "removedWidgets": []
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listDataSources",
+      "title": "List data sources and their tables",
+      "description": "The data sources queries run on and, with dataSourceId, that source's tables and columns (for writing SQL).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataSourceId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Also list this source's tables and columns",
+            "examples": [
+              1
+            ]
+          },
+          "search": {
+            "type": "string",
+            "description": "With dataSourceId: only tables whose name, or a column's, holds this",
+            "examples": [
+              "order"
+            ]
+          },
+          "refresh": {
+            "type": "boolean",
+            "description": "With dataSourceId: read the tables from the source again instead of Redash's copy"
+          },
+          "maxTables": {
+            "type": "integer",
+            "description": "Tables to list, 1 to 1000 (default 100)"
+          },
+          "waitSeconds": {
+            "type": "integer",
+            "description": "How long to wait for Redash to read the tables, 0 to 240 (default 60)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "dataSourceId": 1,
+            "search": "order"
+          },
+          {
+            "dataSourceId": 1,
+            "refresh": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "dataSources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "pg, mysql, bigquery..."
+                },
+                "syntax": {
+                  "type": "string",
+                  "description": "sql, json..."
+                },
+                "paused": {
+                  "type": "boolean"
+                },
+                "pauseReason": {
+                  "type": "string"
+                },
+                "viewOnly": {
+                  "type": "boolean",
+                  "description": "The key may read its queries but not run new SQL"
+                }
+              }
+            }
+          },
+          "schema": {
+            "type": "object",
+            "properties": {
+              "dataSourceId": {
+                "type": "integer"
+              },
+              "tableCount": {
+                "type": "integer"
+              },
+              "matched": {
+                "type": "integer",
+                "description": "Tables that match search"
+              },
+              "truncated": {
+                "type": "boolean"
+              },
+              "tables": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "columns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "name (type)"
+                      }
+                    }
+                  }
+                }
+              },
+              "error": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "description": "queued or running: call again"
+              },
+              "jobId": {
+                "type": "string",
+                "description": "Give it back as jobId to go on waiting"
+              },
+              "waitedSeconds": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "required": [
+          "dataSources"
+        ],
+        "examples": [
+          {
+            "dataSources": [
+              {
+                "id": 2,
+                "name": "Events (BigQuery)",
+                "type": "bigquery",
+                "syntax": "sql",
+                "paused": false,
+                "viewOnly": true
+              },
+              {
+                "id": 1,
+                "name": "Shop DB",
+                "type": "pg",
+                "syntax": "sql",
+                "paused": false,
+                "viewOnly": false
+              },
+              {
+                "id": 3,
+                "name": "Legacy MySQL",
+                "type": "mysql",
+                "syntax": "sql",
+                "paused": true,
+                "pauseReason": "Migrating to Shop DB",
+                "viewOnly": false
+              }
+            ]
+          },
+          {
+            "dataSources": [
+              {
+                "id": 2,
+                "name": "Events (BigQuery)",
+                "type": "bigquery",
+                "syntax": "sql",
+                "paused": false,
+                "viewOnly": true
+              },
+              {
+                "id": 1,
+                "name": "Shop DB",
+                "type": "pg",
+                "syntax": "sql",
+                "paused": false,
+                "viewOnly": false
+              },
+              {
+                "id": 3,
+                "name": "Legacy MySQL",
+                "type": "mysql",
+                "syntax": "sql",
+                "paused": true,
+                "pauseReason": "Migrating to Shop DB",
+                "viewOnly": false
+              }
+            ],
+            "schema": {
+              "dataSourceId": 1,
+              "tableCount": 4,
+              "matched": 2,
+              "truncated": false,
+              "tables": [
+                {
+                  "name": "shop.order_items",
+                  "columns": [
+                    "order_id (integer)",
+                    "product_id (integer)",
+                    "quantity (integer)"
+                  ]
+                },
+                {
+                  "name": "shop.orders",
+                  "columns": [
+                    "amount (numeric)",
+                    "created_at (date)",
+                    "customer_id (integer)",
+                    "id (integer)",
+                    "region (text)"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "dataSources": [
+              {
+                "id": 2,
+                "name": "Events (BigQuery)",
+                "type": "bigquery",
+                "syntax": "sql",
+                "paused": false,
+                "viewOnly": true
+              },
+              {
+                "id": 1,
+                "name": "Shop DB",
+                "type": "pg",
+                "syntax": "sql",
+                "paused": false,
+                "viewOnly": false
+              },
+              {
+                "id": 3,
+                "name": "Legacy MySQL",
+                "type": "mysql",
+                "syntax": "sql",
+                "paused": true,
+                "pauseReason": "Migrating to Shop DB",
+                "viewOnly": false
+              }
+            ],
+            "schema": {
+              "dataSourceId": 1,
+              "tableCount": 4,
+              "matched": 4,
+              "truncated": false,
+              "tables": [
+                {
+                  "name": "shop.customers",
+                  "columns": [
+                    "country (text)",
+                    "created_at (timestamp with time zone)",
+                    "email (text)",
+                    "id (integer)"
+                  ]
+                },
+                {
+                  "name": "shop.order_items",
+                  "columns": [
+                    "order_id (integer)",
+                    "product_id (integer)",
+                    "quantity (integer)"
+                  ]
+                },
+                {
+                  "name": "shop.orders",
+                  "columns": [
+                    "amount (numeric)",
+                    "created_at (date)",
+                    "customer_id (integer)",
+                    "id (integer)",
+                    "region (text)"
+                  ]
+                },
+                {
+                  "name": "shop.products",
+                  "columns": [
+                    "id (integer)",
+                    "name (text)",
+                    "price (numeric)"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listAlerts",
+      "title": "List alerts",
+      "description": "Alerts with their state (triggered, ok, unknown), condition, query and when they last fired.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Only alerts in this state",
+            "enum": [
+              "triggered",
+              "ok",
+              "unknown"
+            ]
+          },
+          "queryId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Only alerts on this query",
+            "examples": [
+              14
+            ]
+          },
+          "search": {
+            "type": "string",
+            "description": "Only alerts whose name holds this",
+            "examples": [
+              "orders"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "state": "triggered"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "triggered": {
+            "type": "integer",
+            "description": "Alerts triggered now"
+          },
+          "alerts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "description": "triggered, ok or unknown"
+                },
+                "condition": {
+                  "type": "string",
+                  "description": "The condition, as Redash checks it"
+                },
+                "column": {
+                  "type": "string"
+                },
+                "op": {
+                  "type": "string"
+                },
+                "value": {
+                  "description": "The threshold"
+                },
+                "selector": {
+                  "type": "string",
+                  "description": "first, min or max: which row's value is checked"
+                },
+                "muted": {
+                  "type": "boolean"
+                },
+                "rearm": {
+                  "type": "integer",
+                  "description": "Seconds before it notifies again while triggered"
+                },
+                "customSubject": {
+                  "type": "string"
+                },
+                "customBody": {
+                  "type": "string"
+                },
+                "lastTriggeredAt": {
+                  "type": "string"
+                },
+                "query": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "author": {
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "count",
+          "triggered",
+          "alerts"
+        ],
+        "examples": [
+          {
+            "count": 3,
+            "triggered": 1,
+            "alerts": [
+              {
+                "id": 4,
+                "name": "Few orders today",
+                "state": "triggered",
+                "condition": "orders < 50 in the first row",
+                "column": "orders",
+                "op": "<",
+                "value": 50,
+                "selector": "first",
+                "muted": false,
+                "rearm": 3600,
+                "lastTriggeredAt": "2026-12-19T08:00:05.000Z",
+                "query": {
+                  "id": 14,
+                  "name": "Orders today"
+                },
+                "author": "Ada Lovelace",
+                "updatedAt": "2026-12-18T10:00:00.000Z",
+                "url": "https://redash.example.com/alerts/4"
+              },
+              {
+                "id": 7,
+                "name": "EU revenue drop",
+                "state": "ok",
+                "condition": "min(revenue) < 4000",
+                "column": "revenue",
+                "op": "<",
+                "value": 4000,
+                "selector": "min",
+                "muted": false,
+                "customSubject": "EU revenue under 4000",
+                "query": {
+                  "id": 12,
+                  "name": "Revenue by region"
+                },
+                "author": "Ada Lovelace",
+                "updatedAt": "2026-12-12T10:00:00.000Z",
+                "url": "https://redash.example.com/alerts/7"
+              },
+              {
+                "id": 9,
+                "name": "Big spender",
+                "state": "unknown",
+                "condition": "max(spent) > 10000",
+                "column": "spent",
+                "op": ">",
+                "value": 10000,
+                "selector": "max",
+                "muted": true,
+                "query": {
+                  "id": 15,
+                  "name": "Top customers"
+                },
+                "author": "Ada Lovelace",
+                "updatedAt": "2026-12-16T11:10:00.000Z",
+                "url": "https://redash.example.com/alerts/9"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "triggered": 1,
+            "alerts": [
+              {
+                "id": 4,
+                "name": "Few orders today",
+                "state": "triggered",
+                "condition": "orders < 50 in the first row",
+                "column": "orders",
+                "op": "<",
+                "value": 50,
+                "selector": "first",
+                "muted": false,
+                "rearm": 3600,
+                "lastTriggeredAt": "2026-12-19T08:00:05.000Z",
+                "query": {
+                  "id": 14,
+                  "name": "Orders today"
+                },
+                "author": "Ada Lovelace",
+                "updatedAt": "2026-12-18T10:00:00.000Z",
+                "url": "https://redash.example.com/alerts/4"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveAlert",
+      "title": "Create, change, mute or delete an alert",
+      "description": "Creates an alert on a query's column, changes its condition, name, rearm or notification text, mutes or unmutes it, or deletes it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "alertId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The alert to change; leave out to create one",
+            "examples": [
+              4
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "queryId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The query whose result it checks",
+            "examples": [
+              12
+            ]
+          },
+          "column": {
+            "type": "string",
+            "description": "The result column it checks"
+          },
+          "op": {
+            "type": "string",
+            "description": "How the value compares with the threshold",
+            "enum": [
+              ">",
+              ">=",
+              "<",
+              "<=",
+              "==",
+              "!="
+            ]
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ],
+            "description": "The threshold"
+          },
+          "selector": {
+            "type": "string",
+            "description": "Which row's value: first (default), min or max",
+            "enum": [
+              "first",
+              "min",
+              "max"
+            ]
+          },
+          "rearm": {
+            "type": "integer",
+            "description": "Seconds before it notifies again while still triggered; 0 notifies once"
+          },
+          "muted": {
+            "type": "boolean",
+            "description": "Mute or unmute its notifications"
+          },
+          "customSubject": {
+            "type": "string",
+            "description": "Notification subject (Redash template)"
+          },
+          "customBody": {
+            "type": "string",
+            "description": "Notification body (Redash template)"
+          },
+          "delete": {
+            "type": "boolean",
+            "description": "Delete the alert (with alertId alone)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "Few EU orders",
+            "queryId": 12,
+            "column": "orders",
+            "op": "<",
+            "value": 100,
+            "rearm": 3600
+          },
+          {
+            "alertId": 4,
+            "muted": true
+          },
+          {
+            "alertId": 7,
+            "value": 3500,
+            "selector": "first",
+            "customSubject": "EU revenue under 3500"
+          },
+          {
+            "alertId": 9,
+            "delete": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "created, updated or deleted"
+          },
+          "alert": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "description": "triggered, ok or unknown"
+              },
+              "condition": {
+                "type": "string",
+                "description": "The condition, as Redash checks it"
+              },
+              "column": {
+                "type": "string"
+              },
+              "op": {
+                "type": "string"
+              },
+              "value": {
+                "description": "The threshold"
+              },
+              "selector": {
+                "type": "string",
+                "description": "first, min or max: which row's value is checked"
+              },
+              "muted": {
+                "type": "boolean"
+              },
+              "rearm": {
+                "type": "integer",
+                "description": "Seconds before it notifies again while triggered"
+              },
+              "customSubject": {
+                "type": "string"
+              },
+              "customBody": {
+                "type": "string"
+              },
+              "lastTriggeredAt": {
+                "type": "string"
+              },
+              "query": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              },
+              "author": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "action",
+          "alert"
+        ],
+        "examples": [
+          {
+            "action": "created",
+            "alert": {
+              "id": 11,
+              "name": "Few EU orders",
+              "state": "unknown",
+              "condition": "orders < 100 in the first row",
+              "column": "orders",
+              "op": "<",
+              "value": 100,
+              "selector": "first",
+              "muted": false,
+              "rearm": 3600,
+              "query": {
+                "id": 12,
+                "name": "Revenue by region"
+              },
+              "author": "Ada Lovelace",
+              "updatedAt": "2026-12-19T11:40:00.000Z",
+              "url": "https://redash.example.com/alerts/11"
+            }
+          },
+          {
+            "action": "updated",
+            "alert": {
+              "id": 4,
+              "name": "Few orders today",
+              "state": "triggered",
+              "condition": "orders < 50 in the first row",
+              "column": "orders",
+              "op": "<",
+              "value": 50,
+              "selector": "first",
+              "muted": true,
+              "rearm": 3600,
+              "lastTriggeredAt": "2026-12-19T08:00:05.000Z",
+              "query": {
+                "id": 14,
+                "name": "Orders today"
+              },
+              "author": "Ada Lovelace",
+              "updatedAt": "2026-12-19T11:42:00.000Z",
+              "url": "https://redash.example.com/alerts/4"
+            }
+          },
+          {
+            "action": "updated",
+            "alert": {
+              "id": 7,
+              "name": "EU revenue drop",
+              "state": "ok",
+              "condition": "revenue < 3500 in the first row",
+              "column": "revenue",
+              "op": "<",
+              "value": 3500,
+              "selector": "first",
+              "muted": false,
+              "customSubject": "EU revenue under 3500",
+              "query": {
+                "id": 12,
+                "name": "Revenue by region"
+              },
+              "author": "Ada Lovelace",
+              "updatedAt": "2026-12-19T11:44:00.000Z",
+              "url": "https://redash.example.com/alerts/7"
+            }
+          },
+          {
+            "action": "deleted",
+            "alert": {
+              "id": 9,
+              "name": "Big spender",
+              "state": "unknown",
+              "condition": "max(spent) > 10000",
+              "column": "spent",
+              "op": ">",
+              "value": 10000,
+              "selector": "max",
+              "muted": true,
+              "query": {
+                "id": 15,
+                "name": "Top customers"
+              },
+              "author": "Ada Lovelace",
+              "updatedAt": "2026-12-16T11:10:00.000Z",
+              "url": "https://redash.example.com/alerts/9"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

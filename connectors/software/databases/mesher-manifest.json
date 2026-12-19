@@ -3,6 +3,9 @@
   "manifestVersion": 1,
   "group": "software",
   "category": "databases",
+  "connectors": [
+    { "manifest": "connectors/software/databases/redash/manifest.json" }
+  ],
   "remotes": [
     { "file": "remote-connectors/software/databases/airtable/remote-connector.json" },
     { "file": "remote-connectors/software/databases/amplitude-eu/remote-connector.json" },

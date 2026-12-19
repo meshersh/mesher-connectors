@@ -1,0 +1,6912 @@
+{
+ "listQueries": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 3,
+      "page": 1,
+      "page_size": 25,
+      "results": [
+       {
+        "id": 12,
+        "latest_query_data_id": 40,
+        "name": "Revenue by region",
+        "description": "Orders and revenue per region since a date",
+        "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+        "schedule": {
+         "interval": 86400,
+         "time": "07:30",
+         "day_of_week": null,
+         "until": null
+        },
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+        "is_archived": false,
+        "is_draft": false,
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z",
+        "data_source_id": 1,
+        "options": {
+         "parameters": [
+          {
+           "name": "since",
+           "title": "Since",
+           "type": "date",
+           "value": "2026-12-01"
+          }
+         ]
+        },
+        "version": 4,
+        "tags": [
+         "sales"
+        ],
+        "is_safe": true,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "last_modified_by_id": 1,
+        "retrieved_at": "2026-12-19T07:30:04.512Z",
+        "runtime": 0.0213,
+        "is_favorite": false
+       },
+       {
+        "id": 14,
+        "latest_query_data_id": 41,
+        "name": "Orders today",
+        "description": null,
+        "query": "select count(*) as orders from shop.orders where created_at = current_date",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+        "schedule": null,
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+        "is_archived": false,
+        "is_draft": false,
+        "updated_at": "2026-12-17T16:40:00.000Z",
+        "created_at": "2026-11-20T10:00:00.000Z",
+        "data_source_id": 1,
+        "options": {},
+        "version": 1,
+        "tags": [
+         "sales",
+         "daily"
+        ],
+        "is_safe": true,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "last_modified_by_id": 1,
+        "retrieved_at": "2026-12-19T08:00:02.020Z",
+        "runtime": 0.0041,
+        "is_favorite": false
+       },
+       {
+        "id": 15,
+        "latest_query_data_id": null,
+        "name": "Top customers",
+        "description": null,
+        "query": "select customer_id, sum(amount) as spent\nfrom shop.orders\ngroup by 1 order by 2 desc\nlimit 20",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc85",
+        "schedule": null,
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB15",
+        "is_archived": false,
+        "is_draft": true,
+        "updated_at": "2026-12-16T11:05:31.000Z",
+        "created_at": "2026-12-16T11:01:12.000Z",
+        "data_source_id": 2,
+        "options": {},
+        "version": 1,
+        "tags": [],
+        "is_safe": true,
+        "user": {
+         "id": 2,
+         "name": "Grace Hopper",
+         "email": "grace@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/a1b2c3d4?s=40&d=identicon"
+        },
+        "last_modified_by_id": 2,
+        "retrieved_at": null,
+        "runtime": null,
+        "is_favorite": false
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/queries?page=1&page_size=25"
+    }
+   ],
+   "output": {
+    "count": 3,
+    "page": 1,
+    "more": false,
+    "queries": [
+     {
+      "id": 12,
+      "name": "Revenue by region",
+      "description": "Orders and revenue per region since a date",
+      "dataSourceId": 1,
+      "tags": [
+       "sales"
+      ],
+      "draft": false,
+      "archived": false,
+      "schedule": {
+       "everySeconds": 86400,
+       "at": "07:30"
+      },
+      "parameters": [
+       "since"
+      ],
+      "author": "Ada Lovelace",
+      "lastRunAt": "2026-12-19T07:30:04.512Z",
+      "runtime": 0.0213,
+      "updatedAt": "2026-12-18T09:12:44.120Z",
+      "url": "https://redash.example.com/queries/12"
+     },
+     {
+      "id": 14,
+      "name": "Orders today",
+      "dataSourceId": 1,
+      "tags": [
+       "sales",
+       "daily"
+      ],
+      "draft": false,
+      "archived": false,
+      "author": "Ada Lovelace",
+      "lastRunAt": "2026-12-19T08:00:02.020Z",
+      "runtime": 0.0041,
+      "updatedAt": "2026-12-17T16:40:00.000Z",
+      "url": "https://redash.example.com/queries/14"
+     },
+     {
+      "id": 15,
+      "name": "Top customers",
+      "dataSourceId": 2,
+      "tags": [],
+      "draft": true,
+      "archived": false,
+      "author": "Grace Hopper",
+      "updatedAt": "2026-12-16T11:05:31.000Z",
+      "url": "https://redash.example.com/queries/15"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "search": "revenue",
+    "tags": [
+     "sales"
+    ],
+    "pageSize": 10
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 1,
+      "page": 1,
+      "page_size": 10,
+      "results": [
+       {
+        "id": 12,
+        "latest_query_data_id": 40,
+        "name": "Revenue by region",
+        "description": "Orders and revenue per region since a date",
+        "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+        "schedule": {
+         "interval": 86400,
+         "time": "07:30",
+         "day_of_week": null,
+         "until": null
+        },
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+        "is_archived": false,
+        "is_draft": false,
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z",
+        "data_source_id": 1,
+        "options": {
+         "parameters": [
+          {
+           "name": "since",
+           "title": "Since",
+           "type": "date",
+           "value": "2026-12-01"
+          }
+         ]
+        },
+        "version": 4,
+        "tags": [
+         "sales"
+        ],
+        "is_safe": true,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "last_modified_by_id": 1,
+        "retrieved_at": "2026-12-19T07:30:04.512Z",
+        "runtime": 0.0213,
+        "is_favorite": false
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/queries?q=revenue&tags=sales&page=1&page_size=10"
+    }
+   ],
+   "output": {
+    "count": 1,
+    "page": 1,
+    "more": false,
+    "queries": [
+     {
+      "id": 12,
+      "name": "Revenue by region",
+      "description": "Orders and revenue per region since a date",
+      "dataSourceId": 1,
+      "tags": [
+       "sales"
+      ],
+      "draft": false,
+      "archived": false,
+      "schedule": {
+       "everySeconds": 86400,
+       "at": "07:30"
+      },
+      "parameters": [
+       "since"
+      ],
+      "author": "Ada Lovelace",
+      "lastRunAt": "2026-12-19T07:30:04.512Z",
+      "runtime": 0.0213,
+      "updatedAt": "2026-12-18T09:12:44.120Z",
+      "url": "https://redash.example.com/queries/12"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "mine": true,
+    "page": 2,
+    "pageSize": 2
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 3,
+      "page": 2,
+      "page_size": 2,
+      "results": [
+       {
+        "id": 14,
+        "latest_query_data_id": 41,
+        "name": "Orders today",
+        "description": null,
+        "query": "select count(*) as orders from shop.orders where created_at = current_date",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+        "schedule": null,
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+        "is_archived": false,
+        "is_draft": false,
+        "updated_at": "2026-12-17T16:40:00.000Z",
+        "created_at": "2026-11-20T10:00:00.000Z",
+        "data_source_id": 1,
+        "options": {},
+        "version": 1,
+        "tags": [
+         "sales",
+         "daily"
+        ],
+        "is_safe": true,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "last_modified_by_id": 1,
+        "retrieved_at": "2026-12-19T08:00:02.020Z",
+        "runtime": 0.0041,
+        "is_favorite": false
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/queries/my?page=2&page_size=2"
+    }
+   ],
+   "output": {
+    "count": 3,
+    "page": 2,
+    "more": false,
+    "queries": [
+     {
+      "id": 14,
+      "name": "Orders today",
+      "dataSourceId": 1,
+      "tags": [
+       "sales",
+       "daily"
+      ],
+      "draft": false,
+      "archived": false,
+      "author": "Ada Lovelace",
+      "lastRunAt": "2026-12-19T08:00:02.020Z",
+      "runtime": 0.0041,
+      "updatedAt": "2026-12-17T16:40:00.000Z",
+      "url": "https://redash.example.com/queries/14"
+     }
+    ]
+   }
+  }
+ ],
+ "getQuery": [
+  {
+   "input": {
+    "queryId": 12
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 12,
+      "latest_query_data_id": 40,
+      "name": "Revenue by region",
+      "description": "Orders and revenue per region since a date",
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+      "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+      "schedule": {
+       "interval": 86400,
+       "time": "07:30",
+       "day_of_week": null,
+       "until": null
+      },
+      "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+      "is_archived": false,
+      "is_draft": false,
+      "updated_at": "2026-12-18T09:12:44.120Z",
+      "created_at": "2026-11-02T14:03:10.488Z",
+      "data_source_id": 1,
+      "options": {
+       "parameters": [
+        {
+         "name": "since",
+         "title": "Since",
+         "type": "date",
+         "value": "2026-12-01"
+        }
+       ]
+      },
+      "version": 4,
+      "tags": [
+       "sales"
+      ],
+      "is_safe": true,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "is_favorite": false,
+      "last_modified_by": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "visualizations": [
+       {
+        "id": 21,
+        "type": "TABLE",
+        "name": "Table",
+        "description": "",
+        "options": {},
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       },
+       {
+        "id": 22,
+        "type": "CHART",
+        "name": "Revenue chart",
+        "description": "",
+        "options": {
+         "globalSeriesType": "column"
+        },
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       }
+      ],
+      "can_edit": true
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/queries/12"
+    }
+   ],
+   "output": {
+    "id": 12,
+    "name": "Revenue by region",
+    "description": "Orders and revenue per region since a date",
+    "dataSourceId": 1,
+    "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+    "tags": [
+     "sales"
+    ],
+    "draft": false,
+    "archived": false,
+    "schedule": {
+     "everySeconds": 86400,
+     "at": "07:30"
+    },
+    "parameters": [
+     {
+      "name": "since",
+      "title": "Since",
+      "type": "date",
+      "value": "2026-12-01"
+     }
+    ],
+    "visualizations": [
+     {
+      "id": 21,
+      "type": "TABLE",
+      "name": "Table"
+     },
+     {
+      "id": 22,
+      "type": "CHART",
+      "name": "Revenue chart"
+     }
+    ],
+    "version": 4,
+    "canEdit": true,
+    "author": "Ada Lovelace",
+    "lastModifiedBy": "Ada Lovelace",
+    "latestResultId": 40,
+    "createdAt": "2026-11-02T14:03:10.488Z",
+    "updatedAt": "2026-12-18T09:12:44.120Z",
+    "url": "https://redash.example.com/queries/12"
+   }
+  }
+ ],
+ "runQuery": [
+  {
+   "input": {
+    "queryId": 12
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 12,
+      "latest_query_data_id": 40,
+      "name": "Revenue by region",
+      "description": "Orders and revenue per region since a date",
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+      "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+      "schedule": {
+       "interval": 86400,
+       "time": "07:30",
+       "day_of_week": null,
+       "until": null
+      },
+      "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+      "is_archived": false,
+      "is_draft": false,
+      "updated_at": "2026-12-18T09:12:44.120Z",
+      "created_at": "2026-11-02T14:03:10.488Z",
+      "data_source_id": 1,
+      "options": {
+       "parameters": [
+        {
+         "name": "since",
+         "title": "Since",
+         "type": "date",
+         "value": "2026-12-01"
+        }
+       ]
+      },
+      "version": 4,
+      "tags": [
+       "sales"
+      ],
+      "is_safe": true,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "is_favorite": false,
+      "last_modified_by": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "visualizations": [
+       {
+        "id": 21,
+        "type": "TABLE",
+        "name": "Table",
+        "description": "",
+        "options": {},
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       },
+       {
+        "id": 22,
+        "type": "CHART",
+        "name": "Revenue chart",
+        "description": "",
+        "options": {
+         "globalSeriesType": "column"
+        },
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       }
+      ],
+      "can_edit": true
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "job": {
+       "id": "6f1c2a8e-3b4d-4e5f-9a10-b2c3d4e5f601",
+       "updated_at": 0,
+       "status": 1,
+       "error": "",
+       "result": null,
+       "query_result_id": null
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "job": {
+       "id": "6f1c2a8e-3b4d-4e5f-9a10-b2c3d4e5f601",
+       "updated_at": 1797678851.2,
+       "status": 2,
+       "error": "",
+       "result": null,
+       "query_result_id": null
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "job": {
+       "id": "6f1c2a8e-3b4d-4e5f-9a10-b2c3d4e5f601",
+       "updated_at": 1797678851.2,
+       "status": 3,
+       "error": "",
+       "result": 42,
+       "query_result_id": 42
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "query_result": {
+       "id": 42,
+       "query_hash": "cbb0db811c0bcee8ecb15ce93ae3c3aa",
+       "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '2026-12-01'\ngroup by 1 order by 1",
+       "data": {
+        "columns": [
+         {
+          "name": "region",
+          "friendly_name": "region",
+          "type": "string"
+         },
+         {
+          "name": "orders",
+          "friendly_name": "orders",
+          "type": "integer"
+         },
+         {
+          "name": "revenue",
+          "friendly_name": "revenue",
+          "type": "float"
+         }
+        ],
+        "rows": [
+         {
+          "region": "APAC",
+          "orders": 20,
+          "revenue": 4575.0
+         },
+         {
+          "region": "EU",
+          "orders": 20,
+          "revenue": 4725.0
+         },
+         {
+          "region": "US",
+          "orders": 20,
+          "revenue": 4425.0
+         }
+        ]
+       },
+       "data_source_id": 1,
+       "runtime": 0.0077,
+       "retrieved_at": "2026-12-19T10:54:11.172Z"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/queries/12"
+    },
+    {
+     "request": "POST api/queries/12/results",
+     "body": {
+      "parameters": {
+       "since": "2026-12-01"
+      },
+      "max_age": 0
+     }
+    },
+    {
+     "request": "GET api/jobs/6f1c2a8e-3b4d-4e5f-9a10-b2c3d4e5f601"
+    },
+    {
+     "request": "GET api/jobs/6f1c2a8e-3b4d-4e5f-9a10-b2c3d4e5f601"
+    },
+    {
+     "request": "GET api/query_results/42"
+    }
+   ],
+   "output": {
+    "status": "done",
+    "queryId": 12,
+    "queryName": "Revenue by region",
+    "parameters": {
+     "since": "2026-12-01"
+    },
+    "fromCache": false,
+    "queryResultId": 42,
+    "retrievedAt": "2026-12-19T10:54:11.172Z",
+    "runtime": 0.0077,
+    "columns": [
+     {
+      "name": "region",
+      "type": "string"
+     },
+     {
+      "name": "orders",
+      "type": "integer"
+     },
+     {
+      "name": "revenue",
+      "type": "float"
+     }
+    ],
+    "rowCount": 3,
+    "truncated": false,
+    "rows": [
+     {
+      "region": "APAC",
+      "orders": 20,
+      "revenue": 4575.0
+     },
+     {
+      "region": "EU",
+      "orders": 20,
+      "revenue": 4725.0
+     },
+     {
+      "region": "US",
+      "orders": 20,
+      "revenue": 4425.0
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "queryId": 12,
+    "parameters": {
+     "since": "2026-12-10"
+    },
+    "maxAge": 3600,
+    "maxRows": 2
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 12,
+      "latest_query_data_id": 40,
+      "name": "Revenue by region",
+      "description": "Orders and revenue per region since a date",
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+      "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+      "schedule": {
+       "interval": 86400,
+       "time": "07:30",
+       "day_of_week": null,
+       "until": null
+      },
+      "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+      "is_archived": false,
+      "is_draft": false,
+      "updated_at": "2026-12-18T09:12:44.120Z",
+      "created_at": "2026-11-02T14:03:10.488Z",
+      "data_source_id": 1,
+      "options": {
+       "parameters": [
+        {
+         "name": "since",
+         "title": "Since",
+         "type": "date",
+         "value": "2026-12-01"
+        }
+       ]
+      },
+      "version": 4,
+      "tags": [
+       "sales"
+      ],
+      "is_safe": true,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "is_favorite": false,
+      "last_modified_by": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "visualizations": [
+       {
+        "id": 21,
+        "type": "TABLE",
+        "name": "Table",
+        "description": "",
+        "options": {},
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       },
+       {
+        "id": 22,
+        "type": "CHART",
+        "name": "Revenue chart",
+        "description": "",
+        "options": {
+         "globalSeriesType": "column"
+        },
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       }
+      ],
+      "can_edit": true
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "query_result": {
+       "id": 40,
+       "query_hash": "cbb0db811c0bcee8ecb15ce93ae3c3aa",
+       "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '2026-12-10'\ngroup by 1 order by 1",
+       "data": {
+        "columns": [
+         {
+          "name": "region",
+          "friendly_name": "region",
+          "type": "string"
+         },
+         {
+          "name": "orders",
+          "friendly_name": "orders",
+          "type": "integer"
+         },
+         {
+          "name": "revenue",
+          "friendly_name": "revenue",
+          "type": "float"
+         }
+        ],
+        "rows": [
+         {
+          "region": "APAC",
+          "orders": 9,
+          "revenue": 2160.0
+         },
+         {
+          "region": "EU",
+          "orders": 9,
+          "revenue": 2227.5
+         },
+         {
+          "region": "US",
+          "orders": 8,
+          "revenue": 1890.0
+         }
+        ]
+       },
+       "data_source_id": 1,
+       "runtime": 0.0102,
+       "retrieved_at": "2026-12-19T09:41:27.903Z"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/queries/12"
+    },
+    {
+     "request": "POST api/queries/12/results",
+     "body": {
+      "parameters": {
+       "since": "2026-12-10"
+      },
+      "max_age": 3600
+     }
+    }
+   ],
+   "output": {
+    "status": "done",
+    "queryId": 12,
+    "queryName": "Revenue by region",
+    "parameters": {
+     "since": "2026-12-10"
+    },
+    "fromCache": true,
+    "queryResultId": 40,
+    "retrievedAt": "2026-12-19T09:41:27.903Z",
+    "runtime": 0.0102,
+    "columns": [
+     {
+      "name": "region",
+      "type": "string"
+     },
+     {
+      "name": "orders",
+      "type": "integer"
+     },
+     {
+      "name": "revenue",
+      "type": "float"
+     }
+    ],
+    "rowCount": 3,
+    "truncated": true,
+    "rows": [
+     {
+      "region": "APAC",
+      "orders": 9,
+      "revenue": 2160.0
+     },
+     {
+      "region": "EU",
+      "orders": 9,
+      "revenue": 2227.5
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "dataSourceId": 1,
+    "sql": "select region, count(*) as orders, sum(amount) as revenue from shop.orders group by 1 order by 1"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "job": {
+       "id": "0d9e8f7a-6b5c-4d3e-8f21-a0b1c2d3e4f5",
+       "updated_at": 0,
+       "status": 1,
+       "error": "",
+       "result": null,
+       "query_result_id": null
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "job": {
+       "id": "0d9e8f7a-6b5c-4d3e-8f21-a0b1c2d3e4f5",
+       "updated_at": 0,
+       "status": 3,
+       "error": "",
+       "result": 43,
+       "query_result_id": 43
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "query_result": {
+       "id": 43,
+       "query_hash": "cbb0db811c0bcee8ecb15ce93ae3c3aa",
+       "query": "select region, count(*) as orders, sum(amount) as revenue from shop.orders group by 1 order by 1",
+       "data": {
+        "columns": [
+         {
+          "name": "region",
+          "friendly_name": "region",
+          "type": "string"
+         },
+         {
+          "name": "orders",
+          "friendly_name": "orders",
+          "type": "integer"
+         },
+         {
+          "name": "revenue",
+          "friendly_name": "revenue",
+          "type": "float"
+         }
+        ],
+        "rows": [
+         {
+          "region": "APAC",
+          "orders": 412,
+          "revenue": 98650.0
+         },
+         {
+          "region": "EU",
+          "orders": 538,
+          "revenue": 131204.5
+         },
+         {
+          "region": "US",
+          "orders": 601,
+          "revenue": 152310.0
+         }
+        ]
+       },
+       "data_source_id": 1,
+       "runtime": 0.4182,
+       "retrieved_at": "2026-12-19T10:58:40.310Z"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/query_results",
+     "body": {
+      "data_source_id": 1,
+      "query": "select region, count(*) as orders, sum(amount) as revenue from shop.orders group by 1 order by 1",
+      "max_age": 0
+     }
+    },
+    {
+     "request": "GET api/jobs/0d9e8f7a-6b5c-4d3e-8f21-a0b1c2d3e4f5"
+    },
+    {
+     "request": "GET api/query_results/43"
+    }
+   ],
+   "output": {
+    "status": "done",
+    "dataSourceId": 1,
+    "fromCache": false,
+    "queryResultId": 43,
+    "retrievedAt": "2026-12-19T10:58:40.310Z",
+    "runtime": 0.4182,
+    "columns": [
+     {
+      "name": "region",
+      "type": "string"
+     },
+     {
+      "name": "orders",
+      "type": "integer"
+     },
+     {
+      "name": "revenue",
+      "type": "float"
+     }
+    ],
+    "rowCount": 3,
+    "truncated": false,
+    "rows": [
+     {
+      "region": "APAC",
+      "orders": 412,
+      "revenue": 98650.0
+     },
+     {
+      "region": "EU",
+      "orders": 538,
+      "revenue": 131204.5
+     },
+     {
+      "region": "US",
+      "orders": 601,
+      "revenue": 152310.0
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "dataSourceId": 1,
+    "sql": "select * from shop.orders_archive",
+    "waitSeconds": 0
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "job": {
+       "id": "a4b3c2d1-e0f9-4a8b-b7c6-d5e4f3a2b1c0",
+       "updated_at": 0,
+       "status": 1,
+       "error": "",
+       "result": null,
+       "query_result_id": null
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/query_results",
+     "body": {
+      "data_source_id": 1,
+      "query": "select * from shop.orders_archive",
+      "max_age": 0
+     }
+    }
+   ],
+   "output": {
+    "status": "queued",
+    "dataSourceId": 1,
+    "jobId": "a4b3c2d1-e0f9-4a8b-b7c6-d5e4f3a2b1c0",
+    "waitedSeconds": 0
+   }
+  },
+  {
+   "input": {
+    "jobId": "a4b3c2d1-e0f9-4a8b-b7c6-d5e4f3a2b1c0",
+    "waitSeconds": 30
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "job": {
+       "id": "a4b3c2d1-e0f9-4a8b-b7c6-d5e4f3a2b1c0",
+       "updated_at": 1797679000.5,
+       "status": 2,
+       "error": "",
+       "result": null,
+       "query_result_id": null
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "job": {
+       "id": "a4b3c2d1-e0f9-4a8b-b7c6-d5e4f3a2b1c0",
+       "updated_at": 1797679000.5,
+       "status": 3,
+       "error": "",
+       "result": 43,
+       "query_result_id": 43
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "query_result": {
+       "id": 43,
+       "query_hash": "cbb0db811c0bcee8ecb15ce93ae3c3aa",
+       "query": "select region, count(*) as orders, sum(amount) as revenue from shop.orders group by 1 order by 1",
+       "data": {
+        "columns": [
+         {
+          "name": "region",
+          "friendly_name": "region",
+          "type": "string"
+         },
+         {
+          "name": "orders",
+          "friendly_name": "orders",
+          "type": "integer"
+         },
+         {
+          "name": "revenue",
+          "friendly_name": "revenue",
+          "type": "float"
+         }
+        ],
+        "rows": [
+         {
+          "region": "APAC",
+          "orders": 412,
+          "revenue": 98650.0
+         },
+         {
+          "region": "EU",
+          "orders": 538,
+          "revenue": 131204.5
+         },
+         {
+          "region": "US",
+          "orders": 601,
+          "revenue": 152310.0
+         }
+        ]
+       },
+       "data_source_id": 1,
+       "runtime": 0.4182,
+       "retrieved_at": "2026-12-19T10:58:40.310Z"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/jobs/a4b3c2d1-e0f9-4a8b-b7c6-d5e4f3a2b1c0"
+    },
+    {
+     "request": "GET api/jobs/a4b3c2d1-e0f9-4a8b-b7c6-d5e4f3a2b1c0"
+    },
+    {
+     "request": "GET api/query_results/43"
+    }
+   ],
+   "output": {
+    "status": "done",
+    "fromCache": false,
+    "queryResultId": 43,
+    "retrievedAt": "2026-12-19T10:58:40.310Z",
+    "runtime": 0.4182,
+    "columns": [
+     {
+      "name": "region",
+      "type": "string"
+     },
+     {
+      "name": "orders",
+      "type": "integer"
+     },
+     {
+      "name": "revenue",
+      "type": "float"
+     }
+    ],
+    "rowCount": 3,
+    "truncated": false,
+    "rows": [
+     {
+      "region": "APAC",
+      "orders": 412,
+      "revenue": 98650.0
+     },
+     {
+      "region": "EU",
+      "orders": 538,
+      "revenue": 131204.5
+     },
+     {
+      "region": "US",
+      "orders": 601,
+      "revenue": 152310.0
+     }
+    ]
+   }
+  }
+ ],
+ "saveQuery": [
+  {
+   "input": {
+    "name": "Revenue by region",
+    "dataSourceId": 1,
+    "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+    "description": "Orders and revenue per region since a date",
+    "tags": [
+     "sales"
+    ],
+    "parameters": [
+     {
+      "name": "since",
+      "title": "Since",
+      "type": "date",
+      "value": "2026-12-01"
+     }
+    ],
+    "publish": true
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 12,
+      "latest_query_data_id": null,
+      "name": "Revenue by region",
+      "description": "Orders and revenue per region since a date",
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+      "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+      "schedule": null,
+      "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+      "is_archived": false,
+      "is_draft": true,
+      "updated_at": "2026-12-19T11:02:00.000Z",
+      "created_at": "2026-12-19T11:02:00.000Z",
+      "data_source_id": 1,
+      "options": {
+       "parameters": [
+        {
+         "name": "since",
+         "title": "Since",
+         "type": "date",
+         "value": "2026-12-01"
+        }
+       ]
+      },
+      "version": 1,
+      "tags": [
+       "sales"
+      ],
+      "is_safe": true,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "is_favorite": false,
+      "last_modified_by": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "visualizations": [
+       {
+        "id": 21,
+        "type": "TABLE",
+        "name": "Table",
+        "description": "",
+        "options": {},
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       }
+      ],
+      "can_edit": true
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 12,
+      "latest_query_data_id": null,
+      "name": "Revenue by region",
+      "description": "Orders and revenue per region since a date",
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+      "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+      "schedule": null,
+      "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+      "is_archived": false,
+      "is_draft": false,
+      "updated_at": "2026-12-19T11:02:01.000Z",
+      "created_at": "2026-12-19T11:02:00.000Z",
+      "data_source_id": 1,
+      "options": {
+       "parameters": [
+        {
+         "name": "since",
+         "title": "Since",
+         "type": "date",
+         "value": "2026-12-01"
+        }
+       ]
+      },
+      "version": 1,
+      "tags": [
+       "sales"
+      ],
+      "is_safe": true,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "is_favorite": false,
+      "last_modified_by": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "visualizations": [
+       {
+        "id": 21,
+        "type": "TABLE",
+        "name": "Table",
+        "description": "",
+        "options": {},
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       }
+      ],
+      "can_edit": true
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/queries",
+     "body": {
+      "name": "Revenue by region",
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+      "data_source_id": 1,
+      "description": "Orders and revenue per region since a date",
+      "tags": [
+       "sales"
+      ],
+      "options": {
+       "parameters": [
+        {
+         "name": "since",
+         "title": "Since",
+         "type": "date",
+         "value": "2026-12-01"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "request": "POST api/queries/12",
+     "body": {
+      "is_draft": false
+     }
+    }
+   ],
+   "output": {
+    "action": "created",
+    "query": {
+     "id": 12,
+     "name": "Revenue by region",
+     "description": "Orders and revenue per region since a date",
+     "dataSourceId": 1,
+     "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+     "tags": [
+      "sales"
+     ],
+     "draft": false,
+     "archived": false,
+     "parameters": [
+      {
+       "name": "since",
+       "title": "Since",
+       "type": "date",
+       "value": "2026-12-01"
+      }
+     ],
+     "visualizations": [
+      {
+       "id": 21,
+       "type": "TABLE",
+       "name": "Table"
+      }
+     ],
+     "version": 1,
+     "canEdit": true,
+     "author": "Ada Lovelace",
+     "lastModifiedBy": "Ada Lovelace",
+     "createdAt": "2026-12-19T11:02:00.000Z",
+     "updatedAt": "2026-12-19T11:02:01.000Z",
+     "url": "https://redash.example.com/queries/12"
+    }
+   }
+  },
+  {
+   "input": {
+    "queryId": 12,
+    "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\nand status = 'paid'\ngroup by 1 order by 1",
+    "schedule": {
+     "every": "1d",
+     "at": "06:00"
+    }
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 12,
+      "latest_query_data_id": 40,
+      "name": "Revenue by region",
+      "description": "Orders and revenue per region since a date",
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\nand status = 'paid'\ngroup by 1 order by 1",
+      "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+      "schedule": {
+       "interval": 86400,
+       "time": "06:00",
+       "day_of_week": null,
+       "until": null
+      },
+      "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+      "is_archived": false,
+      "is_draft": false,
+      "updated_at": "2026-12-19T11:10:00.000Z",
+      "created_at": "2026-11-02T14:03:10.488Z",
+      "data_source_id": 1,
+      "options": {
+       "parameters": [
+        {
+         "name": "since",
+         "title": "Since",
+         "type": "date",
+         "value": "2026-12-01"
+        }
+       ]
+      },
+      "version": 5,
+      "tags": [
+       "sales"
+      ],
+      "is_safe": true,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "is_favorite": false,
+      "last_modified_by": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "visualizations": [
+       {
+        "id": 21,
+        "type": "TABLE",
+        "name": "Table",
+        "description": "",
+        "options": {},
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       },
+       {
+        "id": 22,
+        "type": "CHART",
+        "name": "Revenue chart",
+        "description": "",
+        "options": {
+         "globalSeriesType": "column"
+        },
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       }
+      ],
+      "can_edit": true
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/queries/12",
+     "body": {
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\nand status = 'paid'\ngroup by 1 order by 1",
+      "schedule": {
+       "interval": 86400,
+       "time": "06:00",
+       "day_of_week": null,
+       "until": null
+      }
+     }
+    }
+   ],
+   "output": {
+    "action": "updated",
+    "query": {
+     "id": 12,
+     "name": "Revenue by region",
+     "description": "Orders and revenue per region since a date",
+     "dataSourceId": 1,
+     "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\nand status = 'paid'\ngroup by 1 order by 1",
+     "tags": [
+      "sales"
+     ],
+     "draft": false,
+     "archived": false,
+     "schedule": {
+      "everySeconds": 86400,
+      "at": "06:00"
+     },
+     "parameters": [
+      {
+       "name": "since",
+       "title": "Since",
+       "type": "date",
+       "value": "2026-12-01"
+      }
+     ],
+     "visualizations": [
+      {
+       "id": 21,
+       "type": "TABLE",
+       "name": "Table"
+      },
+      {
+       "id": 22,
+       "type": "CHART",
+       "name": "Revenue chart"
+      }
+     ],
+     "version": 5,
+     "canEdit": true,
+     "author": "Ada Lovelace",
+     "lastModifiedBy": "Ada Lovelace",
+     "latestResultId": 40,
+     "createdAt": "2026-11-02T14:03:10.488Z",
+     "updatedAt": "2026-12-19T11:10:00.000Z",
+     "url": "https://redash.example.com/queries/12"
+    }
+   }
+  },
+  {
+   "input": {
+    "queryId": 12,
+    "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\nand region = '{{ region }}'\ngroup by 1 order by 1",
+    "parameters": [
+     {
+      "name": "since",
+      "title": "Since",
+      "type": "date",
+      "value": "2026-12-01"
+     },
+     {
+      "name": "region",
+      "type": "enum",
+      "title": "Region",
+      "options": [
+       "EU",
+       "US",
+       "APAC"
+      ],
+      "value": "EU"
+     }
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 12,
+      "latest_query_data_id": 40,
+      "name": "Revenue by region",
+      "description": "Orders and revenue per region since a date",
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+      "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+      "schedule": {
+       "interval": 86400,
+       "time": "07:30",
+       "day_of_week": null,
+       "until": null
+      },
+      "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+      "is_archived": false,
+      "is_draft": false,
+      "updated_at": "2026-12-18T09:12:44.120Z",
+      "created_at": "2026-11-02T14:03:10.488Z",
+      "data_source_id": 1,
+      "options": {
+       "parameters": [
+        {
+         "name": "since",
+         "title": "Since",
+         "type": "date",
+         "value": "2026-12-01"
+        }
+       ]
+      },
+      "version": 4,
+      "tags": [
+       "sales"
+      ],
+      "is_safe": true,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "is_favorite": false,
+      "last_modified_by": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "visualizations": [
+       {
+        "id": 21,
+        "type": "TABLE",
+        "name": "Table",
+        "description": "",
+        "options": {},
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       },
+       {
+        "id": 22,
+        "type": "CHART",
+        "name": "Revenue chart",
+        "description": "",
+        "options": {
+         "globalSeriesType": "column"
+        },
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       }
+      ],
+      "can_edit": true
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 12,
+      "latest_query_data_id": 40,
+      "name": "Revenue by region",
+      "description": "Orders and revenue per region since a date",
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\nand region = '{{ region }}'\ngroup by 1 order by 1",
+      "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+      "schedule": {
+       "interval": 86400,
+       "time": "07:30",
+       "day_of_week": null,
+       "until": null
+      },
+      "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+      "is_archived": false,
+      "is_draft": false,
+      "updated_at": "2026-12-19T11:12:00.000Z",
+      "created_at": "2026-11-02T14:03:10.488Z",
+      "data_source_id": 1,
+      "options": {
+       "parameters": [
+        {
+         "name": "since",
+         "title": "Since",
+         "type": "date",
+         "value": "2026-12-01"
+        },
+        {
+         "name": "region",
+         "title": "Region",
+         "type": "enum",
+         "value": "EU",
+         "enumOptions": "EU\nUS\nAPAC"
+        }
+       ]
+      },
+      "version": 5,
+      "tags": [
+       "sales"
+      ],
+      "is_safe": true,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "is_favorite": false,
+      "last_modified_by": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "visualizations": [
+       {
+        "id": 21,
+        "type": "TABLE",
+        "name": "Table",
+        "description": "",
+        "options": {},
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       },
+       {
+        "id": 22,
+        "type": "CHART",
+        "name": "Revenue chart",
+        "description": "",
+        "options": {
+         "globalSeriesType": "column"
+        },
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       }
+      ],
+      "can_edit": true
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/queries/12"
+    },
+    {
+     "request": "POST api/queries/12",
+     "body": {
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\nand region = '{{ region }}'\ngroup by 1 order by 1",
+      "options": {
+       "parameters": [
+        {
+         "name": "since",
+         "title": "Since",
+         "type": "date",
+         "value": "2026-12-01"
+        },
+        {
+         "name": "region",
+         "title": "Region",
+         "type": "enum",
+         "value": "EU",
+         "enumOptions": "EU\nUS\nAPAC"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "output": {
+    "action": "updated",
+    "query": {
+     "id": 12,
+     "name": "Revenue by region",
+     "description": "Orders and revenue per region since a date",
+     "dataSourceId": 1,
+     "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\nand region = '{{ region }}'\ngroup by 1 order by 1",
+     "tags": [
+      "sales"
+     ],
+     "draft": false,
+     "archived": false,
+     "schedule": {
+      "everySeconds": 86400,
+      "at": "07:30"
+     },
+     "parameters": [
+      {
+       "name": "since",
+       "title": "Since",
+       "type": "date",
+       "value": "2026-12-01"
+      },
+      {
+       "name": "region",
+       "title": "Region",
+       "type": "enum",
+       "value": "EU",
+       "options": [
+        "EU",
+        "US",
+        "APAC"
+       ]
+      }
+     ],
+     "visualizations": [
+      {
+       "id": 21,
+       "type": "TABLE",
+       "name": "Table"
+      },
+      {
+       "id": 22,
+       "type": "CHART",
+       "name": "Revenue chart"
+      }
+     ],
+     "version": 5,
+     "canEdit": true,
+     "author": "Ada Lovelace",
+     "lastModifiedBy": "Ada Lovelace",
+     "latestResultId": 40,
+     "createdAt": "2026-11-02T14:03:10.488Z",
+     "updatedAt": "2026-12-19T11:12:00.000Z",
+     "url": "https://redash.example.com/queries/12"
+    }
+   }
+  },
+  {
+   "input": {
+    "queryId": 12,
+    "schedule": null,
+    "publish": false
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 12,
+      "latest_query_data_id": 40,
+      "name": "Revenue by region",
+      "description": "Orders and revenue per region since a date",
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+      "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+      "schedule": null,
+      "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+      "is_archived": false,
+      "is_draft": true,
+      "updated_at": "2026-12-19T11:14:00.000Z",
+      "created_at": "2026-11-02T14:03:10.488Z",
+      "data_source_id": 1,
+      "options": {
+       "parameters": [
+        {
+         "name": "since",
+         "title": "Since",
+         "type": "date",
+         "value": "2026-12-01"
+        }
+       ]
+      },
+      "version": 5,
+      "tags": [
+       "sales"
+      ],
+      "is_safe": true,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "is_favorite": false,
+      "last_modified_by": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "visualizations": [
+       {
+        "id": 21,
+        "type": "TABLE",
+        "name": "Table",
+        "description": "",
+        "options": {},
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       },
+       {
+        "id": 22,
+        "type": "CHART",
+        "name": "Revenue chart",
+        "description": "",
+        "options": {
+         "globalSeriesType": "column"
+        },
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       }
+      ],
+      "can_edit": true
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/queries/12",
+     "body": {
+      "schedule": null,
+      "is_draft": true
+     }
+    }
+   ],
+   "output": {
+    "action": "updated",
+    "query": {
+     "id": 12,
+     "name": "Revenue by region",
+     "description": "Orders and revenue per region since a date",
+     "dataSourceId": 1,
+     "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+     "tags": [
+      "sales"
+     ],
+     "draft": true,
+     "archived": false,
+     "parameters": [
+      {
+       "name": "since",
+       "title": "Since",
+       "type": "date",
+       "value": "2026-12-01"
+      }
+     ],
+     "visualizations": [
+      {
+       "id": 21,
+       "type": "TABLE",
+       "name": "Table"
+      },
+      {
+       "id": 22,
+       "type": "CHART",
+       "name": "Revenue chart"
+      }
+     ],
+     "version": 5,
+     "canEdit": true,
+     "author": "Ada Lovelace",
+     "lastModifiedBy": "Ada Lovelace",
+     "latestResultId": 40,
+     "createdAt": "2026-11-02T14:03:10.488Z",
+     "updatedAt": "2026-12-19T11:14:00.000Z",
+     "url": "https://redash.example.com/queries/12"
+    }
+   }
+  },
+  {
+   "input": {
+    "queryId": 12,
+    "archive": true
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": null
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 12,
+      "latest_query_data_id": 40,
+      "name": "Revenue by region",
+      "description": "Orders and revenue per region since a date",
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+      "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+      "schedule": null,
+      "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+      "is_archived": true,
+      "is_draft": false,
+      "updated_at": "2026-12-19T11:16:00.000Z",
+      "created_at": "2026-11-02T14:03:10.488Z",
+      "data_source_id": 1,
+      "options": {
+       "parameters": [
+        {
+         "name": "since",
+         "title": "Since",
+         "type": "date",
+         "value": "2026-12-01"
+        }
+       ]
+      },
+      "version": 5,
+      "tags": [
+       "sales"
+      ],
+      "is_safe": true,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "is_favorite": false,
+      "last_modified_by": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "visualizations": [
+       {
+        "id": 21,
+        "type": "TABLE",
+        "name": "Table",
+        "description": "",
+        "options": {},
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       },
+       {
+        "id": 22,
+        "type": "CHART",
+        "name": "Revenue chart",
+        "description": "",
+        "options": {
+         "globalSeriesType": "column"
+        },
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       }
+      ],
+      "can_edit": true
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "DELETE api/queries/12"
+    },
+    {
+     "request": "GET api/queries/12"
+    }
+   ],
+   "output": {
+    "action": "archived",
+    "query": {
+     "id": 12,
+     "name": "Revenue by region",
+     "description": "Orders and revenue per region since a date",
+     "dataSourceId": 1,
+     "sql": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+     "tags": [
+      "sales"
+     ],
+     "draft": false,
+     "archived": true,
+     "parameters": [
+      {
+       "name": "since",
+       "title": "Since",
+       "type": "date",
+       "value": "2026-12-01"
+      }
+     ],
+     "visualizations": [
+      {
+       "id": 21,
+       "type": "TABLE",
+       "name": "Table"
+      },
+      {
+       "id": 22,
+       "type": "CHART",
+       "name": "Revenue chart"
+      }
+     ],
+     "version": 5,
+     "canEdit": true,
+     "author": "Ada Lovelace",
+     "lastModifiedBy": "Ada Lovelace",
+     "latestResultId": 40,
+     "createdAt": "2026-11-02T14:03:10.488Z",
+     "updatedAt": "2026-12-19T11:16:00.000Z",
+     "url": "https://redash.example.com/queries/12"
+    }
+   }
+  }
+ ],
+ "listDashboards": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 3,
+      "page": 1,
+      "page_size": 25,
+      "results": [
+       {
+        "id": 3,
+        "slug": "sales-overview",
+        "name": "Sales overview",
+        "user_id": 1,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "layout": [],
+        "dashboard_filters_enabled": false,
+        "widgets": null,
+        "options": {},
+        "is_archived": false,
+        "is_draft": false,
+        "tags": [
+         "sales"
+        ],
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-01T08:00:00.000Z",
+        "version": 3,
+        "is_favorite": false
+       },
+       {
+        "id": 5,
+        "slug": "weekly-kpis",
+        "name": "Weekly KPIs",
+        "user_id": 1,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "layout": [],
+        "dashboard_filters_enabled": false,
+        "widgets": null,
+        "options": {},
+        "is_archived": false,
+        "is_draft": false,
+        "tags": [
+         "weekly",
+         "sales"
+        ],
+        "updated_at": "2026-12-15T12:00:00.000Z",
+        "created_at": "2026-12-01T08:00:00.000Z",
+        "version": 3,
+        "is_favorite": false
+       },
+       {
+        "id": 6,
+        "slug": "support-load-draft",
+        "name": "Support load (draft)",
+        "user_id": 1,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "layout": [],
+        "dashboard_filters_enabled": false,
+        "widgets": null,
+        "options": {},
+        "is_archived": false,
+        "is_draft": true,
+        "tags": [],
+        "updated_at": "2026-12-10T12:00:00.000Z",
+        "created_at": "2026-12-01T08:00:00.000Z",
+        "version": 3,
+        "is_favorite": false
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/dashboards?page=1&page_size=25"
+    }
+   ],
+   "output": {
+    "count": 3,
+    "page": 1,
+    "more": false,
+    "dashboards": [
+     {
+      "id": 3,
+      "slug": "sales-overview",
+      "name": "Sales overview",
+      "tags": [
+       "sales"
+      ],
+      "draft": false,
+      "archived": false,
+      "author": "Ada Lovelace",
+      "updatedAt": "2026-12-18T09:20:00.000Z",
+      "url": "https://redash.example.com/dashboards/3-sales-overview"
+     },
+     {
+      "id": 5,
+      "slug": "weekly-kpis",
+      "name": "Weekly KPIs",
+      "tags": [
+       "weekly",
+       "sales"
+      ],
+      "draft": false,
+      "archived": false,
+      "author": "Ada Lovelace",
+      "updatedAt": "2026-12-15T12:00:00.000Z",
+      "url": "https://redash.example.com/dashboards/5-weekly-kpis"
+     },
+     {
+      "id": 6,
+      "slug": "support-load-draft",
+      "name": "Support load (draft)",
+      "tags": [],
+      "draft": true,
+      "archived": false,
+      "author": "Ada Lovelace",
+      "updatedAt": "2026-12-10T12:00:00.000Z",
+      "url": "https://redash.example.com/dashboards/6-support-load-draft"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "search": "sales",
+    "tags": [
+     "weekly"
+    ],
+    "mine": true
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 1,
+      "page": 1,
+      "page_size": 25,
+      "results": [
+       {
+        "id": 5,
+        "slug": "weekly-kpis",
+        "name": "Weekly KPIs",
+        "user_id": 1,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "layout": [],
+        "dashboard_filters_enabled": false,
+        "widgets": null,
+        "options": {},
+        "is_archived": false,
+        "is_draft": false,
+        "tags": [
+         "weekly",
+         "sales"
+        ],
+        "updated_at": "2026-12-15T12:00:00.000Z",
+        "created_at": "2026-12-01T08:00:00.000Z",
+        "version": 3,
+        "is_favorite": false
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/dashboards/my?q=sales&tags=weekly&page=1&page_size=25"
+    }
+   ],
+   "output": {
+    "count": 1,
+    "page": 1,
+    "more": false,
+    "dashboards": [
+     {
+      "id": 5,
+      "slug": "weekly-kpis",
+      "name": "Weekly KPIs",
+      "tags": [
+       "weekly",
+       "sales"
+      ],
+      "draft": false,
+      "archived": false,
+      "author": "Ada Lovelace",
+      "updatedAt": "2026-12-15T12:00:00.000Z",
+      "url": "https://redash.example.com/dashboards/5-weekly-kpis"
+     }
+    ]
+   }
+  }
+ ],
+ "getDashboard": [
+  {
+   "input": {
+    "dashboard": 3
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "slug": "sales-overview",
+      "name": "Sales overview",
+      "user_id": 1,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "layout": [],
+      "dashboard_filters_enabled": false,
+      "widgets": [
+       {
+        "id": 33,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 8,
+          "sizeX": 12,
+          "sizeY": 3
+         }
+        },
+        "dashboard_id": 3,
+        "text": "Numbers refresh daily at 07:30 UTC.",
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z"
+       },
+       {
+        "id": 31,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         },
+         "parameterMappings": {
+          "since": {
+           "name": "since",
+           "type": "dashboard-level",
+           "mapTo": "since",
+           "value": null,
+           "title": ""
+          }
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 22,
+         "type": "CHART",
+         "name": "Revenue chart",
+         "description": "",
+         "options": {
+          "globalSeriesType": "column"
+         },
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 12,
+          "latest_query_data_id": 40,
+          "name": "Revenue by region",
+          "description": "Orders and revenue per region since a date",
+          "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+          "schedule": {
+           "interval": 86400,
+           "time": "07:30",
+           "day_of_week": null,
+           "until": null
+          },
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-18T09:12:44.120Z",
+          "created_at": "2026-11-02T14:03:10.488Z",
+          "data_source_id": 1,
+          "options": {
+           "parameters": [
+            {
+             "name": "since",
+             "title": "Since",
+             "type": "date",
+             "value": "2026-12-01"
+            }
+           ]
+          },
+          "version": 4,
+          "tags": [
+           "sales"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       },
+       {
+        "id": 32,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 6,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 23,
+         "type": "COUNTER",
+         "name": "Orders today",
+         "description": "",
+         "options": {},
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 14,
+          "latest_query_data_id": 41,
+          "name": "Orders today",
+          "description": null,
+          "query": "select count(*) as orders from shop.orders where created_at = current_date",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+          "schedule": null,
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-17T16:40:00.000Z",
+          "created_at": "2026-11-20T10:00:00.000Z",
+          "data_source_id": 1,
+          "options": {},
+          "version": 1,
+          "tags": [
+           "sales",
+           "daily"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       }
+      ],
+      "options": {},
+      "is_archived": false,
+      "is_draft": false,
+      "tags": [
+       "sales"
+      ],
+      "updated_at": "2026-12-18T09:20:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "version": 3,
+      "is_favorite": false,
+      "can_edit": true
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/dashboards/3"
+    }
+   ],
+   "output": {
+    "id": 3,
+    "slug": "sales-overview",
+    "name": "Sales overview",
+    "tags": [
+     "sales"
+    ],
+    "draft": false,
+    "archived": false,
+    "author": "Ada Lovelace",
+    "updatedAt": "2026-12-18T09:20:00.000Z",
+    "url": "https://redash.example.com/dashboards/3-sales-overview",
+    "widgets": [
+     {
+      "id": 31,
+      "type": "visualization",
+      "visualization": {
+       "id": 22,
+       "type": "CHART",
+       "name": "Revenue chart"
+      },
+      "query": {
+       "id": 12,
+       "name": "Revenue by region"
+      },
+      "position": {
+       "col": 0,
+       "row": 0,
+       "width": 6,
+       "height": 8
+      }
+     },
+     {
+      "id": 32,
+      "type": "visualization",
+      "visualization": {
+       "id": 23,
+       "type": "COUNTER",
+       "name": "Orders today"
+      },
+      "query": {
+       "id": 14,
+       "name": "Orders today"
+      },
+      "position": {
+       "col": 6,
+       "row": 0,
+       "width": 6,
+       "height": 8
+      }
+     },
+     {
+      "id": 33,
+      "type": "text",
+      "text": "Numbers refresh daily at 07:30 UTC.",
+      "position": {
+       "col": 0,
+       "row": 8,
+       "width": 12,
+       "height": 3
+      }
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "dashboard": "https://redash.example.com/dashboards/3-sales-overview",
+    "rows": 5
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "slug": "sales-overview",
+      "name": "Sales overview",
+      "user_id": 1,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "layout": [],
+      "dashboard_filters_enabled": false,
+      "widgets": [
+       {
+        "id": 33,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 8,
+          "sizeX": 12,
+          "sizeY": 3
+         }
+        },
+        "dashboard_id": 3,
+        "text": "Numbers refresh daily at 07:30 UTC.",
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z"
+       },
+       {
+        "id": 31,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         },
+         "parameterMappings": {
+          "since": {
+           "name": "since",
+           "type": "dashboard-level",
+           "mapTo": "since",
+           "value": null,
+           "title": ""
+          }
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 22,
+         "type": "CHART",
+         "name": "Revenue chart",
+         "description": "",
+         "options": {
+          "globalSeriesType": "column"
+         },
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 12,
+          "latest_query_data_id": 40,
+          "name": "Revenue by region",
+          "description": "Orders and revenue per region since a date",
+          "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+          "schedule": {
+           "interval": 86400,
+           "time": "07:30",
+           "day_of_week": null,
+           "until": null
+          },
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-18T09:12:44.120Z",
+          "created_at": "2026-11-02T14:03:10.488Z",
+          "data_source_id": 1,
+          "options": {
+           "parameters": [
+            {
+             "name": "since",
+             "title": "Since",
+             "type": "date",
+             "value": "2026-12-01"
+            }
+           ]
+          },
+          "version": 4,
+          "tags": [
+           "sales"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       },
+       {
+        "id": 32,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 6,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 23,
+         "type": "COUNTER",
+         "name": "Orders today",
+         "description": "",
+         "options": {},
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 14,
+          "latest_query_data_id": 41,
+          "name": "Orders today",
+          "description": null,
+          "query": "select count(*) as orders from shop.orders where created_at = current_date",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+          "schedule": null,
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-17T16:40:00.000Z",
+          "created_at": "2026-11-20T10:00:00.000Z",
+          "data_source_id": 1,
+          "options": {},
+          "version": 1,
+          "tags": [
+           "sales",
+           "daily"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       }
+      ],
+      "options": {},
+      "is_archived": false,
+      "is_draft": false,
+      "tags": [
+       "sales"
+      ],
+      "updated_at": "2026-12-18T09:20:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "version": 3,
+      "is_favorite": false,
+      "can_edit": true
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "query_result": {
+       "id": 40,
+       "query_hash": "cbb0db811c0bcee8ecb15ce93ae3c3aa",
+       "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '2026-12-01'\ngroup by 1 order by 1",
+       "data": {
+        "columns": [
+         {
+          "name": "region",
+          "friendly_name": "region",
+          "type": "string"
+         },
+         {
+          "name": "orders",
+          "friendly_name": "orders",
+          "type": "integer"
+         },
+         {
+          "name": "revenue",
+          "friendly_name": "revenue",
+          "type": "float"
+         }
+        ],
+        "rows": [
+         {
+          "region": "APAC",
+          "orders": 20,
+          "revenue": 4575.0
+         },
+         {
+          "region": "EU",
+          "orders": 20,
+          "revenue": 4725.0
+         },
+         {
+          "region": "US",
+          "orders": 20,
+          "revenue": 4425.0
+         }
+        ]
+       },
+       "data_source_id": 1,
+       "runtime": 0.0213,
+       "retrieved_at": "2026-12-19T07:30:04.512Z"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "job": {
+       "id": "c2f0a4d6-8b1e-4c3a-9d5f-7e6b2a1c0d9e",
+       "updated_at": 0,
+       "status": 1,
+       "error": "",
+       "result": null,
+       "query_result_id": null
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "job": {
+       "id": "c2f0a4d6-8b1e-4c3a-9d5f-7e6b2a1c0d9e",
+       "updated_at": 0,
+       "status": 3,
+       "error": "",
+       "result": 44,
+       "query_result_id": 44
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "query_result": {
+       "id": 44,
+       "query_hash": "cbb0db811c0bcee8ecb15ce93ae3c3aa",
+       "query": "select count(*) as orders from shop.orders where created_at = current_date",
+       "data": {
+        "columns": [
+         {
+          "name": "orders",
+          "friendly_name": "orders",
+          "type": "integer"
+         }
+        ],
+        "rows": [
+         {
+          "orders": 37
+         }
+        ]
+       },
+       "data_source_id": 1,
+       "runtime": 0.0039,
+       "retrieved_at": "2026-12-19T11:00:03.000Z"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/dashboards/3"
+    },
+    {
+     "request": "POST api/queries/12/results",
+     "body": {
+      "parameters": {
+       "since": "2026-12-01"
+      },
+      "max_age": -1
+     }
+    },
+    {
+     "request": "POST api/queries/14/results",
+     "body": {
+      "parameters": {},
+      "max_age": -1
+     }
+    },
+    {
+     "request": "GET api/jobs/c2f0a4d6-8b1e-4c3a-9d5f-7e6b2a1c0d9e"
+    },
+    {
+     "request": "GET api/query_results/44"
+    }
+   ],
+   "output": {
+    "id": 3,
+    "slug": "sales-overview",
+    "name": "Sales overview",
+    "tags": [
+     "sales"
+    ],
+    "draft": false,
+    "archived": false,
+    "author": "Ada Lovelace",
+    "updatedAt": "2026-12-18T09:20:00.000Z",
+    "url": "https://redash.example.com/dashboards/3-sales-overview",
+    "widgets": [
+     {
+      "id": 31,
+      "type": "visualization",
+      "visualization": {
+       "id": 22,
+       "type": "CHART",
+       "name": "Revenue chart"
+      },
+      "query": {
+       "id": 12,
+       "name": "Revenue by region"
+      },
+      "position": {
+       "col": 0,
+       "row": 0,
+       "width": 6,
+       "height": 8
+      },
+      "result": {
+       "queryResultId": 40,
+       "retrievedAt": "2026-12-19T07:30:04.512Z",
+       "runtime": 0.0213,
+       "columns": [
+        {
+         "name": "region",
+         "type": "string"
+        },
+        {
+         "name": "orders",
+         "type": "integer"
+        },
+        {
+         "name": "revenue",
+         "type": "float"
+        }
+       ],
+       "rowCount": 3,
+       "truncated": false,
+       "rows": [
+        {
+         "region": "APAC",
+         "orders": 20,
+         "revenue": 4575.0
+        },
+        {
+         "region": "EU",
+         "orders": 20,
+         "revenue": 4725.0
+        },
+        {
+         "region": "US",
+         "orders": 20,
+         "revenue": 4425.0
+        }
+       ]
+      }
+     },
+     {
+      "id": 32,
+      "type": "visualization",
+      "visualization": {
+       "id": 23,
+       "type": "COUNTER",
+       "name": "Orders today"
+      },
+      "query": {
+       "id": 14,
+       "name": "Orders today"
+      },
+      "position": {
+       "col": 6,
+       "row": 0,
+       "width": 6,
+       "height": 8
+      },
+      "result": {
+       "queryResultId": 44,
+       "retrievedAt": "2026-12-19T11:00:03.000Z",
+       "runtime": 0.0039,
+       "columns": [
+        {
+         "name": "orders",
+         "type": "integer"
+        }
+       ],
+       "rowCount": 1,
+       "truncated": false,
+       "rows": [
+        {
+         "orders": 37
+        }
+       ]
+      }
+     },
+     {
+      "id": 33,
+      "type": "text",
+      "text": "Numbers refresh daily at 07:30 UTC.",
+      "position": {
+       "col": 0,
+       "row": 8,
+       "width": 12,
+       "height": 3
+      }
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "dashboard": "sales-overview"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "slug": "sales-overview",
+      "name": "Sales overview",
+      "user_id": 1,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "layout": [],
+      "dashboard_filters_enabled": false,
+      "widgets": [
+       {
+        "id": 33,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 8,
+          "sizeX": 12,
+          "sizeY": 3
+         }
+        },
+        "dashboard_id": 3,
+        "text": "Numbers refresh daily at 07:30 UTC.",
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z"
+       },
+       {
+        "id": 31,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         },
+         "parameterMappings": {
+          "since": {
+           "name": "since",
+           "type": "dashboard-level",
+           "mapTo": "since",
+           "value": null,
+           "title": ""
+          }
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 22,
+         "type": "CHART",
+         "name": "Revenue chart",
+         "description": "",
+         "options": {
+          "globalSeriesType": "column"
+         },
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 12,
+          "latest_query_data_id": 40,
+          "name": "Revenue by region",
+          "description": "Orders and revenue per region since a date",
+          "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+          "schedule": {
+           "interval": 86400,
+           "time": "07:30",
+           "day_of_week": null,
+           "until": null
+          },
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-18T09:12:44.120Z",
+          "created_at": "2026-11-02T14:03:10.488Z",
+          "data_source_id": 1,
+          "options": {
+           "parameters": [
+            {
+             "name": "since",
+             "title": "Since",
+             "type": "date",
+             "value": "2026-12-01"
+            }
+           ]
+          },
+          "version": 4,
+          "tags": [
+           "sales"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       },
+       {
+        "id": 32,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 6,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 23,
+         "type": "COUNTER",
+         "name": "Orders today",
+         "description": "",
+         "options": {},
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 14,
+          "latest_query_data_id": 41,
+          "name": "Orders today",
+          "description": null,
+          "query": "select count(*) as orders from shop.orders where created_at = current_date",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+          "schedule": null,
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-17T16:40:00.000Z",
+          "created_at": "2026-11-20T10:00:00.000Z",
+          "data_source_id": 1,
+          "options": {},
+          "version": 1,
+          "tags": [
+           "sales",
+           "daily"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       }
+      ],
+      "options": {},
+      "is_archived": false,
+      "is_draft": false,
+      "tags": [
+       "sales"
+      ],
+      "updated_at": "2026-12-18T09:20:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "version": 3,
+      "is_favorite": false,
+      "can_edit": true
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/dashboards/sales-overview?legacy="
+    }
+   ],
+   "output": {
+    "id": 3,
+    "slug": "sales-overview",
+    "name": "Sales overview",
+    "tags": [
+     "sales"
+    ],
+    "draft": false,
+    "archived": false,
+    "author": "Ada Lovelace",
+    "updatedAt": "2026-12-18T09:20:00.000Z",
+    "url": "https://redash.example.com/dashboards/3-sales-overview",
+    "widgets": [
+     {
+      "id": 31,
+      "type": "visualization",
+      "visualization": {
+       "id": 22,
+       "type": "CHART",
+       "name": "Revenue chart"
+      },
+      "query": {
+       "id": 12,
+       "name": "Revenue by region"
+      },
+      "position": {
+       "col": 0,
+       "row": 0,
+       "width": 6,
+       "height": 8
+      }
+     },
+     {
+      "id": 32,
+      "type": "visualization",
+      "visualization": {
+       "id": 23,
+       "type": "COUNTER",
+       "name": "Orders today"
+      },
+      "query": {
+       "id": 14,
+       "name": "Orders today"
+      },
+      "position": {
+       "col": 6,
+       "row": 0,
+       "width": 6,
+       "height": 8
+      }
+     },
+     {
+      "id": 33,
+      "type": "text",
+      "text": "Numbers refresh daily at 07:30 UTC.",
+      "position": {
+       "col": 0,
+       "row": 8,
+       "width": 12,
+       "height": 3
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "saveDashboard": [
+  {
+   "input": {
+    "name": "Sales overview",
+    "tags": [
+     "sales"
+    ],
+    "publish": true,
+    "addWidgets": [
+     {
+      "queryId": 12
+     },
+     {
+      "visualizationId": 23
+     },
+     {
+      "text": "Numbers refresh daily at 07:30 UTC.",
+      "width": "full"
+     }
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "slug": "sales-overview",
+      "name": "Sales overview",
+      "user_id": 1,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "layout": [],
+      "dashboard_filters_enabled": false,
+      "widgets": null,
+      "options": {},
+      "is_archived": false,
+      "is_draft": true,
+      "tags": [],
+      "updated_at": "2026-12-19T11:20:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "version": 1,
+      "is_favorite": false
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "slug": "sales-overview",
+      "name": "Sales overview",
+      "user_id": 1,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "layout": [],
+      "dashboard_filters_enabled": false,
+      "widgets": [],
+      "options": {},
+      "is_archived": false,
+      "is_draft": false,
+      "tags": [
+       "sales"
+      ],
+      "updated_at": "2026-12-19T11:20:01.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "version": 2,
+      "is_favorite": false
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 12,
+      "latest_query_data_id": 40,
+      "name": "Revenue by region",
+      "description": "Orders and revenue per region since a date",
+      "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+      "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+      "schedule": {
+       "interval": 86400,
+       "time": "07:30",
+       "day_of_week": null,
+       "until": null
+      },
+      "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+      "is_archived": false,
+      "is_draft": false,
+      "updated_at": "2026-12-18T09:12:44.120Z",
+      "created_at": "2026-11-02T14:03:10.488Z",
+      "data_source_id": 1,
+      "options": {
+       "parameters": [
+        {
+         "name": "since",
+         "title": "Since",
+         "type": "date",
+         "value": "2026-12-01"
+        }
+       ]
+      },
+      "version": 4,
+      "tags": [
+       "sales"
+      ],
+      "is_safe": true,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "is_favorite": false,
+      "last_modified_by": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "visualizations": [
+       {
+        "id": 21,
+        "type": "TABLE",
+        "name": "Table",
+        "description": "",
+        "options": {},
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       },
+       {
+        "id": 22,
+        "type": "CHART",
+        "name": "Revenue chart",
+        "description": "",
+        "options": {
+         "globalSeriesType": "column"
+        },
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z"
+       }
+      ],
+      "can_edit": true
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 31,
+      "width": 1,
+      "options": {
+       "position": {
+        "col": 0,
+        "row": 0,
+        "sizeX": 6,
+        "sizeY": 8
+       }
+      },
+      "dashboard_id": 3,
+      "text": null,
+      "updated_at": "2026-12-18T09:20:00.000Z",
+      "created_at": "2026-12-18T09:20:00.000Z",
+      "visualization": {
+       "id": 21,
+       "type": "TABLE",
+       "name": "Table",
+       "description": "",
+       "options": {},
+       "updated_at": "2026-12-18T09:12:44.120Z",
+       "created_at": "2026-11-02T14:03:10.488Z",
+       "query": {
+        "id": 12,
+        "latest_query_data_id": 40,
+        "name": "Revenue by region",
+        "description": "Orders and revenue per region since a date",
+        "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+        "schedule": {
+         "interval": 86400,
+         "time": "07:30",
+         "day_of_week": null,
+         "until": null
+        },
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+        "is_archived": false,
+        "is_draft": false,
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z",
+        "data_source_id": 1,
+        "options": {
+         "parameters": [
+          {
+           "name": "since",
+           "title": "Since",
+           "type": "date",
+           "value": "2026-12-01"
+          }
+         ]
+        },
+        "version": 4,
+        "tags": [
+         "sales"
+        ],
+        "is_safe": true,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "is_favorite": false,
+        "last_modified_by": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        }
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 32,
+      "width": 1,
+      "options": {
+       "position": {
+        "col": 6,
+        "row": 0,
+        "sizeX": 6,
+        "sizeY": 8
+       }
+      },
+      "dashboard_id": 3,
+      "text": null,
+      "updated_at": "2026-12-18T09:20:00.000Z",
+      "created_at": "2026-12-18T09:20:00.000Z",
+      "visualization": {
+       "id": 23,
+       "type": "COUNTER",
+       "name": "Orders today",
+       "description": "",
+       "options": {},
+       "updated_at": "2026-12-18T09:12:44.120Z",
+       "created_at": "2026-11-02T14:03:10.488Z",
+       "query": {
+        "id": 14,
+        "latest_query_data_id": 41,
+        "name": "Orders today",
+        "description": null,
+        "query": "select count(*) as orders from shop.orders where created_at = current_date",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+        "schedule": null,
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+        "is_archived": false,
+        "is_draft": false,
+        "updated_at": "2026-12-17T16:40:00.000Z",
+        "created_at": "2026-11-20T10:00:00.000Z",
+        "data_source_id": 1,
+        "options": {},
+        "version": 1,
+        "tags": [
+         "sales",
+         "daily"
+        ],
+        "is_safe": true,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "is_favorite": false,
+        "last_modified_by": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        }
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 33,
+      "width": 1,
+      "options": {
+       "position": {
+        "col": 0,
+        "row": 8,
+        "sizeX": 12,
+        "sizeY": 3
+       }
+      },
+      "dashboard_id": 3,
+      "text": "Numbers refresh daily at 07:30 UTC.",
+      "updated_at": "2026-12-18T09:20:00.000Z",
+      "created_at": "2026-12-18T09:20:00.000Z"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "slug": "sales-overview",
+      "name": "Sales overview",
+      "user_id": 1,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "layout": [],
+      "dashboard_filters_enabled": false,
+      "widgets": [
+       {
+        "id": 31,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 21,
+         "type": "TABLE",
+         "name": "Table",
+         "description": "",
+         "options": {},
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 12,
+          "latest_query_data_id": 40,
+          "name": "Revenue by region",
+          "description": "Orders and revenue per region since a date",
+          "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+          "schedule": {
+           "interval": 86400,
+           "time": "07:30",
+           "day_of_week": null,
+           "until": null
+          },
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-18T09:12:44.120Z",
+          "created_at": "2026-11-02T14:03:10.488Z",
+          "data_source_id": 1,
+          "options": {
+           "parameters": [
+            {
+             "name": "since",
+             "title": "Since",
+             "type": "date",
+             "value": "2026-12-01"
+            }
+           ]
+          },
+          "version": 4,
+          "tags": [
+           "sales"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       },
+       {
+        "id": 32,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 6,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 23,
+         "type": "COUNTER",
+         "name": "Orders today",
+         "description": "",
+         "options": {},
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 14,
+          "latest_query_data_id": 41,
+          "name": "Orders today",
+          "description": null,
+          "query": "select count(*) as orders from shop.orders where created_at = current_date",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+          "schedule": null,
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-17T16:40:00.000Z",
+          "created_at": "2026-11-20T10:00:00.000Z",
+          "data_source_id": 1,
+          "options": {},
+          "version": 1,
+          "tags": [
+           "sales",
+           "daily"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       },
+       {
+        "id": 33,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 8,
+          "sizeX": 12,
+          "sizeY": 3
+         }
+        },
+        "dashboard_id": 3,
+        "text": "Numbers refresh daily at 07:30 UTC.",
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z"
+       }
+      ],
+      "options": {},
+      "is_archived": false,
+      "is_draft": false,
+      "tags": [
+       "sales"
+      ],
+      "updated_at": "2026-12-19T11:20:01.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "version": 2,
+      "is_favorite": false,
+      "can_edit": true
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/dashboards",
+     "body": {
+      "name": "Sales overview"
+     }
+    },
+    {
+     "request": "POST api/dashboards/3",
+     "body": {
+      "tags": [
+       "sales"
+      ],
+      "is_draft": false
+     }
+    },
+    {
+     "request": "GET api/queries/12"
+    },
+    {
+     "request": "POST api/widgets",
+     "body": {
+      "dashboard_id": 3,
+      "visualization_id": 21,
+      "text": null,
+      "width": 1,
+      "options": {
+       "position": {
+        "col": 0,
+        "row": 0,
+        "sizeX": 6,
+        "sizeY": 8
+       }
+      }
+     }
+    },
+    {
+     "request": "POST api/widgets",
+     "body": {
+      "dashboard_id": 3,
+      "visualization_id": 23,
+      "text": null,
+      "width": 1,
+      "options": {
+       "position": {
+        "col": 6,
+        "row": 0,
+        "sizeX": 6,
+        "sizeY": 8
+       }
+      }
+     }
+    },
+    {
+     "request": "POST api/widgets",
+     "body": {
+      "dashboard_id": 3,
+      "visualization_id": null,
+      "text": "Numbers refresh daily at 07:30 UTC.",
+      "width": 1,
+      "options": {
+       "position": {
+        "col": 0,
+        "row": 8,
+        "sizeX": 12,
+        "sizeY": 3
+       }
+      }
+     }
+    },
+    {
+     "request": "GET api/dashboards/3"
+    }
+   ],
+   "output": {
+    "action": "created",
+    "dashboard": {
+     "id": 3,
+     "slug": "sales-overview",
+     "name": "Sales overview",
+     "tags": [
+      "sales"
+     ],
+     "draft": false,
+     "archived": false,
+     "author": "Ada Lovelace",
+     "updatedAt": "2026-12-19T11:20:01.000Z",
+     "url": "https://redash.example.com/dashboards/3-sales-overview",
+     "widgets": [
+      {
+       "id": 31,
+       "type": "visualization",
+       "visualization": {
+        "id": 21,
+        "type": "TABLE",
+        "name": "Table"
+       },
+       "query": {
+        "id": 12,
+        "name": "Revenue by region"
+       },
+       "position": {
+        "col": 0,
+        "row": 0,
+        "width": 6,
+        "height": 8
+       }
+      },
+      {
+       "id": 32,
+       "type": "visualization",
+       "visualization": {
+        "id": 23,
+        "type": "COUNTER",
+        "name": "Orders today"
+       },
+       "query": {
+        "id": 14,
+        "name": "Orders today"
+       },
+       "position": {
+        "col": 6,
+        "row": 0,
+        "width": 6,
+        "height": 8
+       }
+      },
+      {
+       "id": 33,
+       "type": "text",
+       "text": "Numbers refresh daily at 07:30 UTC.",
+       "position": {
+        "col": 0,
+        "row": 8,
+        "width": 12,
+        "height": 3
+       }
+      }
+     ]
+    },
+    "addedWidgets": [
+     31,
+     32,
+     33
+    ],
+    "removedWidgets": []
+   }
+  },
+  {
+   "input": {
+    "dashboard": 3,
+    "removeWidgets": [
+     33
+    ],
+    "addWidgets": [
+     {
+      "visualizationId": 22,
+      "width": "full",
+      "height": 10
+     }
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "slug": "sales-overview",
+      "name": "Sales overview",
+      "user_id": 1,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "layout": [],
+      "dashboard_filters_enabled": false,
+      "widgets": [
+       {
+        "id": 33,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 8,
+          "sizeX": 12,
+          "sizeY": 3
+         }
+        },
+        "dashboard_id": 3,
+        "text": "Numbers refresh daily at 07:30 UTC.",
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z"
+       },
+       {
+        "id": 31,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         },
+         "parameterMappings": {
+          "since": {
+           "name": "since",
+           "type": "dashboard-level",
+           "mapTo": "since",
+           "value": null,
+           "title": ""
+          }
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 22,
+         "type": "CHART",
+         "name": "Revenue chart",
+         "description": "",
+         "options": {
+          "globalSeriesType": "column"
+         },
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 12,
+          "latest_query_data_id": 40,
+          "name": "Revenue by region",
+          "description": "Orders and revenue per region since a date",
+          "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+          "schedule": {
+           "interval": 86400,
+           "time": "07:30",
+           "day_of_week": null,
+           "until": null
+          },
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-18T09:12:44.120Z",
+          "created_at": "2026-11-02T14:03:10.488Z",
+          "data_source_id": 1,
+          "options": {
+           "parameters": [
+            {
+             "name": "since",
+             "title": "Since",
+             "type": "date",
+             "value": "2026-12-01"
+            }
+           ]
+          },
+          "version": 4,
+          "tags": [
+           "sales"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       },
+       {
+        "id": 32,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 6,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 23,
+         "type": "COUNTER",
+         "name": "Orders today",
+         "description": "",
+         "options": {},
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 14,
+          "latest_query_data_id": 41,
+          "name": "Orders today",
+          "description": null,
+          "query": "select count(*) as orders from shop.orders where created_at = current_date",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+          "schedule": null,
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-17T16:40:00.000Z",
+          "created_at": "2026-11-20T10:00:00.000Z",
+          "data_source_id": 1,
+          "options": {},
+          "version": 1,
+          "tags": [
+           "sales",
+           "daily"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       }
+      ],
+      "options": {},
+      "is_archived": false,
+      "is_draft": false,
+      "tags": [
+       "sales"
+      ],
+      "updated_at": "2026-12-18T09:20:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "version": 3,
+      "is_favorite": false,
+      "can_edit": true
+     }
+    },
+    {
+     "status": 200,
+     "body": null
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 34,
+      "width": 1,
+      "options": {
+       "position": {
+        "col": 0,
+        "row": 8,
+        "sizeX": 12,
+        "sizeY": 10
+       }
+      },
+      "dashboard_id": 3,
+      "text": null,
+      "updated_at": "2026-12-18T09:20:00.000Z",
+      "created_at": "2026-12-18T09:20:00.000Z",
+      "visualization": {
+       "id": 22,
+       "type": "CHART",
+       "name": "Revenue chart",
+       "description": "",
+       "options": {
+        "globalSeriesType": "column"
+       },
+       "updated_at": "2026-12-18T09:12:44.120Z",
+       "created_at": "2026-11-02T14:03:10.488Z",
+       "query": {
+        "id": 12,
+        "latest_query_data_id": 40,
+        "name": "Revenue by region",
+        "description": "Orders and revenue per region since a date",
+        "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+        "schedule": {
+         "interval": 86400,
+         "time": "07:30",
+         "day_of_week": null,
+         "until": null
+        },
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+        "is_archived": false,
+        "is_draft": false,
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z",
+        "data_source_id": 1,
+        "options": {
+         "parameters": [
+          {
+           "name": "since",
+           "title": "Since",
+           "type": "date",
+           "value": "2026-12-01"
+          }
+         ]
+        },
+        "version": 4,
+        "tags": [
+         "sales"
+        ],
+        "is_safe": true,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "is_favorite": false,
+        "last_modified_by": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        }
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "slug": "sales-overview",
+      "name": "Sales overview",
+      "user_id": 1,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "layout": [],
+      "dashboard_filters_enabled": false,
+      "widgets": [
+       {
+        "id": 31,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         },
+         "parameterMappings": {
+          "since": {
+           "name": "since",
+           "type": "dashboard-level",
+           "mapTo": "since",
+           "value": null,
+           "title": ""
+          }
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 22,
+         "type": "CHART",
+         "name": "Revenue chart",
+         "description": "",
+         "options": {
+          "globalSeriesType": "column"
+         },
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 12,
+          "latest_query_data_id": 40,
+          "name": "Revenue by region",
+          "description": "Orders and revenue per region since a date",
+          "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+          "schedule": {
+           "interval": 86400,
+           "time": "07:30",
+           "day_of_week": null,
+           "until": null
+          },
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-18T09:12:44.120Z",
+          "created_at": "2026-11-02T14:03:10.488Z",
+          "data_source_id": 1,
+          "options": {
+           "parameters": [
+            {
+             "name": "since",
+             "title": "Since",
+             "type": "date",
+             "value": "2026-12-01"
+            }
+           ]
+          },
+          "version": 4,
+          "tags": [
+           "sales"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       },
+       {
+        "id": 32,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 6,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 23,
+         "type": "COUNTER",
+         "name": "Orders today",
+         "description": "",
+         "options": {},
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 14,
+          "latest_query_data_id": 41,
+          "name": "Orders today",
+          "description": null,
+          "query": "select count(*) as orders from shop.orders where created_at = current_date",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+          "schedule": null,
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-17T16:40:00.000Z",
+          "created_at": "2026-11-20T10:00:00.000Z",
+          "data_source_id": 1,
+          "options": {},
+          "version": 1,
+          "tags": [
+           "sales",
+           "daily"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       },
+       {
+        "id": 34,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 8,
+          "sizeX": 12,
+          "sizeY": 10
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 22,
+         "type": "CHART",
+         "name": "Revenue chart",
+         "description": "",
+         "options": {
+          "globalSeriesType": "column"
+         },
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 12,
+          "latest_query_data_id": 40,
+          "name": "Revenue by region",
+          "description": "Orders and revenue per region since a date",
+          "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+          "schedule": {
+           "interval": 86400,
+           "time": "07:30",
+           "day_of_week": null,
+           "until": null
+          },
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-18T09:12:44.120Z",
+          "created_at": "2026-11-02T14:03:10.488Z",
+          "data_source_id": 1,
+          "options": {
+           "parameters": [
+            {
+             "name": "since",
+             "title": "Since",
+             "type": "date",
+             "value": "2026-12-01"
+            }
+           ]
+          },
+          "version": 4,
+          "tags": [
+           "sales"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       }
+      ],
+      "options": {},
+      "is_archived": false,
+      "is_draft": false,
+      "tags": [
+       "sales"
+      ],
+      "updated_at": "2026-12-19T11:30:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "version": 3,
+      "is_favorite": false,
+      "can_edit": true
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/dashboards/3"
+    },
+    {
+     "request": "DELETE api/widgets/33"
+    },
+    {
+     "request": "POST api/widgets",
+     "body": {
+      "dashboard_id": 3,
+      "visualization_id": 22,
+      "text": null,
+      "width": 1,
+      "options": {
+       "position": {
+        "col": 0,
+        "row": 8,
+        "sizeX": 12,
+        "sizeY": 10
+       }
+      }
+     }
+    },
+    {
+     "request": "GET api/dashboards/3"
+    }
+   ],
+   "output": {
+    "action": "updated",
+    "dashboard": {
+     "id": 3,
+     "slug": "sales-overview",
+     "name": "Sales overview",
+     "tags": [
+      "sales"
+     ],
+     "draft": false,
+     "archived": false,
+     "author": "Ada Lovelace",
+     "updatedAt": "2026-12-19T11:30:00.000Z",
+     "url": "https://redash.example.com/dashboards/3-sales-overview",
+     "widgets": [
+      {
+       "id": 31,
+       "type": "visualization",
+       "visualization": {
+        "id": 22,
+        "type": "CHART",
+        "name": "Revenue chart"
+       },
+       "query": {
+        "id": 12,
+        "name": "Revenue by region"
+       },
+       "position": {
+        "col": 0,
+        "row": 0,
+        "width": 6,
+        "height": 8
+       }
+      },
+      {
+       "id": 32,
+       "type": "visualization",
+       "visualization": {
+        "id": 23,
+        "type": "COUNTER",
+        "name": "Orders today"
+       },
+       "query": {
+        "id": 14,
+        "name": "Orders today"
+       },
+       "position": {
+        "col": 6,
+        "row": 0,
+        "width": 6,
+        "height": 8
+       }
+      },
+      {
+       "id": 34,
+       "type": "visualization",
+       "visualization": {
+        "id": 22,
+        "type": "CHART",
+        "name": "Revenue chart"
+       },
+       "query": {
+        "id": 12,
+        "name": "Revenue by region"
+       },
+       "position": {
+        "col": 0,
+        "row": 8,
+        "width": 12,
+        "height": 10
+       }
+      }
+     ]
+    },
+    "addedWidgets": [
+     34
+    ],
+    "removedWidgets": [
+     33
+    ]
+   }
+  },
+  {
+   "input": {
+    "dashboard": 3,
+    "name": "Sales (all regions)"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "slug": "sales-all-regions",
+      "name": "Sales (all regions)",
+      "user_id": 1,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "layout": [],
+      "dashboard_filters_enabled": false,
+      "widgets": [
+       {
+        "id": 33,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 8,
+          "sizeX": 12,
+          "sizeY": 3
+         }
+        },
+        "dashboard_id": 3,
+        "text": "Numbers refresh daily at 07:30 UTC.",
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z"
+       },
+       {
+        "id": 31,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         },
+         "parameterMappings": {
+          "since": {
+           "name": "since",
+           "type": "dashboard-level",
+           "mapTo": "since",
+           "value": null,
+           "title": ""
+          }
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 22,
+         "type": "CHART",
+         "name": "Revenue chart",
+         "description": "",
+         "options": {
+          "globalSeriesType": "column"
+         },
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 12,
+          "latest_query_data_id": 40,
+          "name": "Revenue by region",
+          "description": "Orders and revenue per region since a date",
+          "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+          "schedule": {
+           "interval": 86400,
+           "time": "07:30",
+           "day_of_week": null,
+           "until": null
+          },
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-18T09:12:44.120Z",
+          "created_at": "2026-11-02T14:03:10.488Z",
+          "data_source_id": 1,
+          "options": {
+           "parameters": [
+            {
+             "name": "since",
+             "title": "Since",
+             "type": "date",
+             "value": "2026-12-01"
+            }
+           ]
+          },
+          "version": 4,
+          "tags": [
+           "sales"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       },
+       {
+        "id": 32,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 6,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 23,
+         "type": "COUNTER",
+         "name": "Orders today",
+         "description": "",
+         "options": {},
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 14,
+          "latest_query_data_id": 41,
+          "name": "Orders today",
+          "description": null,
+          "query": "select count(*) as orders from shop.orders where created_at = current_date",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+          "schedule": null,
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-17T16:40:00.000Z",
+          "created_at": "2026-11-20T10:00:00.000Z",
+          "data_source_id": 1,
+          "options": {},
+          "version": 1,
+          "tags": [
+           "sales",
+           "daily"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       }
+      ],
+      "options": {},
+      "is_archived": false,
+      "is_draft": false,
+      "tags": [
+       "sales"
+      ],
+      "updated_at": "2026-12-19T11:32:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "version": 4,
+      "is_favorite": false,
+      "can_edit": true
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "slug": "sales-all-regions",
+      "name": "Sales (all regions)",
+      "user_id": 1,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "layout": [],
+      "dashboard_filters_enabled": false,
+      "widgets": [
+       {
+        "id": 33,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 8,
+          "sizeX": 12,
+          "sizeY": 3
+         }
+        },
+        "dashboard_id": 3,
+        "text": "Numbers refresh daily at 07:30 UTC.",
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z"
+       },
+       {
+        "id": 31,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         },
+         "parameterMappings": {
+          "since": {
+           "name": "since",
+           "type": "dashboard-level",
+           "mapTo": "since",
+           "value": null,
+           "title": ""
+          }
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 22,
+         "type": "CHART",
+         "name": "Revenue chart",
+         "description": "",
+         "options": {
+          "globalSeriesType": "column"
+         },
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 12,
+          "latest_query_data_id": 40,
+          "name": "Revenue by region",
+          "description": "Orders and revenue per region since a date",
+          "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+          "schedule": {
+           "interval": 86400,
+           "time": "07:30",
+           "day_of_week": null,
+           "until": null
+          },
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-18T09:12:44.120Z",
+          "created_at": "2026-11-02T14:03:10.488Z",
+          "data_source_id": 1,
+          "options": {
+           "parameters": [
+            {
+             "name": "since",
+             "title": "Since",
+             "type": "date",
+             "value": "2026-12-01"
+            }
+           ]
+          },
+          "version": 4,
+          "tags": [
+           "sales"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       },
+       {
+        "id": 32,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 6,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 23,
+         "type": "COUNTER",
+         "name": "Orders today",
+         "description": "",
+         "options": {},
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 14,
+          "latest_query_data_id": 41,
+          "name": "Orders today",
+          "description": null,
+          "query": "select count(*) as orders from shop.orders where created_at = current_date",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+          "schedule": null,
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-17T16:40:00.000Z",
+          "created_at": "2026-11-20T10:00:00.000Z",
+          "data_source_id": 1,
+          "options": {},
+          "version": 1,
+          "tags": [
+           "sales",
+           "daily"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       }
+      ],
+      "options": {},
+      "is_archived": false,
+      "is_draft": false,
+      "tags": [
+       "sales"
+      ],
+      "updated_at": "2026-12-19T11:32:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "version": 4,
+      "is_favorite": false,
+      "can_edit": true
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/dashboards/3",
+     "body": {
+      "name": "Sales (all regions)"
+     }
+    },
+    {
+     "request": "GET api/dashboards/3"
+    }
+   ],
+   "output": {
+    "action": "updated",
+    "dashboard": {
+     "id": 3,
+     "slug": "sales-all-regions",
+     "name": "Sales (all regions)",
+     "tags": [
+      "sales"
+     ],
+     "draft": false,
+     "archived": false,
+     "author": "Ada Lovelace",
+     "updatedAt": "2026-12-19T11:32:00.000Z",
+     "url": "https://redash.example.com/dashboards/3-sales-all-regions",
+     "widgets": [
+      {
+       "id": 31,
+       "type": "visualization",
+       "visualization": {
+        "id": 22,
+        "type": "CHART",
+        "name": "Revenue chart"
+       },
+       "query": {
+        "id": 12,
+        "name": "Revenue by region"
+       },
+       "position": {
+        "col": 0,
+        "row": 0,
+        "width": 6,
+        "height": 8
+       }
+      },
+      {
+       "id": 32,
+       "type": "visualization",
+       "visualization": {
+        "id": 23,
+        "type": "COUNTER",
+        "name": "Orders today"
+       },
+       "query": {
+        "id": 14,
+        "name": "Orders today"
+       },
+       "position": {
+        "col": 6,
+        "row": 0,
+        "width": 6,
+        "height": 8
+       }
+      },
+      {
+       "id": 33,
+       "type": "text",
+       "text": "Numbers refresh daily at 07:30 UTC.",
+       "position": {
+        "col": 0,
+        "row": 8,
+        "width": 12,
+        "height": 3
+       }
+      }
+     ]
+    },
+    "addedWidgets": [],
+    "removedWidgets": []
+   }
+  },
+  {
+   "input": {
+    "dashboard": 3,
+    "archive": true
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 3,
+      "slug": "sales-overview",
+      "name": "Sales overview",
+      "user_id": 1,
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      },
+      "layout": [],
+      "dashboard_filters_enabled": false,
+      "widgets": [
+       {
+        "id": 33,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 8,
+          "sizeX": 12,
+          "sizeY": 3
+         }
+        },
+        "dashboard_id": 3,
+        "text": "Numbers refresh daily at 07:30 UTC.",
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z"
+       },
+       {
+        "id": 31,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 0,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         },
+         "parameterMappings": {
+          "since": {
+           "name": "since",
+           "type": "dashboard-level",
+           "mapTo": "since",
+           "value": null,
+           "title": ""
+          }
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 22,
+         "type": "CHART",
+         "name": "Revenue chart",
+         "description": "",
+         "options": {
+          "globalSeriesType": "column"
+         },
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 12,
+          "latest_query_data_id": 40,
+          "name": "Revenue by region",
+          "description": "Orders and revenue per region since a date",
+          "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+          "schedule": {
+           "interval": 86400,
+           "time": "07:30",
+           "day_of_week": null,
+           "until": null
+          },
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-18T09:12:44.120Z",
+          "created_at": "2026-11-02T14:03:10.488Z",
+          "data_source_id": 1,
+          "options": {
+           "parameters": [
+            {
+             "name": "since",
+             "title": "Since",
+             "type": "date",
+             "value": "2026-12-01"
+            }
+           ]
+          },
+          "version": 4,
+          "tags": [
+           "sales"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       },
+       {
+        "id": 32,
+        "width": 1,
+        "options": {
+         "position": {
+          "col": 6,
+          "row": 0,
+          "sizeX": 6,
+          "sizeY": 8
+         }
+        },
+        "dashboard_id": 3,
+        "text": null,
+        "updated_at": "2026-12-18T09:20:00.000Z",
+        "created_at": "2026-12-18T09:20:00.000Z",
+        "visualization": {
+         "id": 23,
+         "type": "COUNTER",
+         "name": "Orders today",
+         "description": "",
+         "options": {},
+         "updated_at": "2026-12-18T09:12:44.120Z",
+         "created_at": "2026-11-02T14:03:10.488Z",
+         "query": {
+          "id": 14,
+          "latest_query_data_id": 41,
+          "name": "Orders today",
+          "description": null,
+          "query": "select count(*) as orders from shop.orders where created_at = current_date",
+          "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+          "schedule": null,
+          "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+          "is_archived": false,
+          "is_draft": false,
+          "updated_at": "2026-12-17T16:40:00.000Z",
+          "created_at": "2026-11-20T10:00:00.000Z",
+          "data_source_id": 1,
+          "options": {},
+          "version": 1,
+          "tags": [
+           "sales",
+           "daily"
+          ],
+          "is_safe": true,
+          "user": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          },
+          "is_favorite": false,
+          "last_modified_by": {
+           "id": 1,
+           "name": "Ada Lovelace",
+           "email": "ada@example.com",
+           "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+          }
+         }
+        }
+       }
+      ],
+      "options": {},
+      "is_archived": true,
+      "is_draft": false,
+      "tags": [
+       "sales"
+      ],
+      "updated_at": "2026-12-19T11:34:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "version": 5,
+      "is_favorite": false,
+      "can_edit": true
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "DELETE api/dashboards/3"
+    }
+   ],
+   "output": {
+    "action": "archived",
+    "dashboard": {
+     "id": 3,
+     "slug": "sales-overview",
+     "name": "Sales overview",
+     "tags": [
+      "sales"
+     ],
+     "draft": false,
+     "archived": true,
+     "author": "Ada Lovelace",
+     "updatedAt": "2026-12-19T11:34:00.000Z",
+     "url": "https://redash.example.com/dashboards/3-sales-overview",
+     "widgets": [
+      {
+       "id": 31,
+       "type": "visualization",
+       "visualization": {
+        "id": 22,
+        "type": "CHART",
+        "name": "Revenue chart"
+       },
+       "query": {
+        "id": 12,
+        "name": "Revenue by region"
+       },
+       "position": {
+        "col": 0,
+        "row": 0,
+        "width": 6,
+        "height": 8
+       }
+      },
+      {
+       "id": 32,
+       "type": "visualization",
+       "visualization": {
+        "id": 23,
+        "type": "COUNTER",
+        "name": "Orders today"
+       },
+       "query": {
+        "id": 14,
+        "name": "Orders today"
+       },
+       "position": {
+        "col": 6,
+        "row": 0,
+        "width": 6,
+        "height": 8
+       }
+      },
+      {
+       "id": 33,
+       "type": "text",
+       "text": "Numbers refresh daily at 07:30 UTC.",
+       "position": {
+        "col": 0,
+        "row": 8,
+        "width": 12,
+        "height": 3
+       }
+      }
+     ]
+    },
+    "addedWidgets": [],
+    "removedWidgets": []
+   }
+  }
+ ],
+ "listDataSources": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": 2,
+       "name": "Events (BigQuery)",
+       "type": "bigquery",
+       "syntax": "sql",
+       "paused": 0,
+       "pause_reason": null,
+       "supports_auto_limit": true,
+       "view_only": true
+      },
+      {
+       "id": 1,
+       "name": "Shop DB",
+       "type": "pg",
+       "syntax": "sql",
+       "paused": 0,
+       "pause_reason": null,
+       "supports_auto_limit": true,
+       "view_only": false
+      },
+      {
+       "id": 3,
+       "name": "Legacy MySQL",
+       "type": "mysql",
+       "syntax": "sql",
+       "paused": 1,
+       "pause_reason": "Migrating to Shop DB",
+       "supports_auto_limit": true,
+       "view_only": false
+      }
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/data_sources"
+    }
+   ],
+   "output": {
+    "dataSources": [
+     {
+      "id": 2,
+      "name": "Events (BigQuery)",
+      "type": "bigquery",
+      "syntax": "sql",
+      "paused": false,
+      "viewOnly": true
+     },
+     {
+      "id": 1,
+      "name": "Shop DB",
+      "type": "pg",
+      "syntax": "sql",
+      "paused": false,
+      "viewOnly": false
+     },
+     {
+      "id": 3,
+      "name": "Legacy MySQL",
+      "type": "mysql",
+      "syntax": "sql",
+      "paused": true,
+      "pauseReason": "Migrating to Shop DB",
+      "viewOnly": false
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "dataSourceId": 1,
+    "search": "order"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": 2,
+       "name": "Events (BigQuery)",
+       "type": "bigquery",
+       "syntax": "sql",
+       "paused": 0,
+       "pause_reason": null,
+       "supports_auto_limit": true,
+       "view_only": true
+      },
+      {
+       "id": 1,
+       "name": "Shop DB",
+       "type": "pg",
+       "syntax": "sql",
+       "paused": 0,
+       "pause_reason": null,
+       "supports_auto_limit": true,
+       "view_only": false
+      },
+      {
+       "id": 3,
+       "name": "Legacy MySQL",
+       "type": "mysql",
+       "syntax": "sql",
+       "paused": 1,
+       "pause_reason": "Migrating to Shop DB",
+       "supports_auto_limit": true,
+       "view_only": false
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": {
+      "schema": [
+       {
+        "name": "shop.customers",
+        "columns": [
+         {
+          "name": "country",
+          "type": "text"
+         },
+         {
+          "name": "created_at",
+          "type": "timestamp with time zone"
+         },
+         {
+          "name": "email",
+          "type": "text"
+         },
+         {
+          "name": "id",
+          "type": "integer"
+         }
+        ]
+       },
+       {
+        "name": "shop.order_items",
+        "columns": [
+         {
+          "name": "order_id",
+          "type": "integer"
+         },
+         {
+          "name": "product_id",
+          "type": "integer"
+         },
+         {
+          "name": "quantity",
+          "type": "integer"
+         }
+        ]
+       },
+       {
+        "name": "shop.orders",
+        "columns": [
+         {
+          "name": "amount",
+          "type": "numeric"
+         },
+         {
+          "name": "created_at",
+          "type": "date"
+         },
+         {
+          "name": "customer_id",
+          "type": "integer"
+         },
+         {
+          "name": "id",
+          "type": "integer"
+         },
+         {
+          "name": "region",
+          "type": "text"
+         }
+        ]
+       },
+       {
+        "name": "shop.products",
+        "columns": [
+         {
+          "name": "id",
+          "type": "integer"
+         },
+         {
+          "name": "name",
+          "type": "text"
+         },
+         {
+          "name": "price",
+          "type": "numeric"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/data_sources"
+    },
+    {
+     "request": "GET api/data_sources/1/schema"
+    }
+   ],
+   "output": {
+    "dataSources": [
+     {
+      "id": 2,
+      "name": "Events (BigQuery)",
+      "type": "bigquery",
+      "syntax": "sql",
+      "paused": false,
+      "viewOnly": true
+     },
+     {
+      "id": 1,
+      "name": "Shop DB",
+      "type": "pg",
+      "syntax": "sql",
+      "paused": false,
+      "viewOnly": false
+     },
+     {
+      "id": 3,
+      "name": "Legacy MySQL",
+      "type": "mysql",
+      "syntax": "sql",
+      "paused": true,
+      "pauseReason": "Migrating to Shop DB",
+      "viewOnly": false
+     }
+    ],
+    "schema": {
+     "dataSourceId": 1,
+     "tableCount": 4,
+     "matched": 2,
+     "truncated": false,
+     "tables": [
+      {
+       "name": "shop.order_items",
+       "columns": [
+        "order_id (integer)",
+        "product_id (integer)",
+        "quantity (integer)"
+       ]
+      },
+      {
+       "name": "shop.orders",
+       "columns": [
+        "amount (numeric)",
+        "created_at (date)",
+        "customer_id (integer)",
+        "id (integer)",
+        "region (text)"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": {
+    "dataSourceId": 1,
+    "refresh": true
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": 2,
+       "name": "Events (BigQuery)",
+       "type": "bigquery",
+       "syntax": "sql",
+       "paused": 0,
+       "pause_reason": null,
+       "supports_auto_limit": true,
+       "view_only": true
+      },
+      {
+       "id": 1,
+       "name": "Shop DB",
+       "type": "pg",
+       "syntax": "sql",
+       "paused": 0,
+       "pause_reason": null,
+       "supports_auto_limit": true,
+       "view_only": false
+      },
+      {
+       "id": 3,
+       "name": "Legacy MySQL",
+       "type": "mysql",
+       "syntax": "sql",
+       "paused": 1,
+       "pause_reason": "Migrating to Shop DB",
+       "supports_auto_limit": true,
+       "view_only": false
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": {
+      "job": {
+       "id": "c2f0a4d6-8b1e-4c3a-9d5f-7e6b2a1c0d9e",
+       "updated_at": 0,
+       "status": 1,
+       "error": "",
+       "result": null,
+       "query_result_id": null
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "job": {
+       "id": "c2f0a4d6-8b1e-4c3a-9d5f-7e6b2a1c0d9e",
+       "updated_at": 0,
+       "status": 3,
+       "error": "",
+       "result": [
+        {
+         "name": "shop.customers",
+         "columns": [
+          {
+           "name": "country",
+           "type": "text"
+          },
+          {
+           "name": "created_at",
+           "type": "timestamp with time zone"
+          },
+          {
+           "name": "email",
+           "type": "text"
+          },
+          {
+           "name": "id",
+           "type": "integer"
+          }
+         ]
+        },
+        {
+         "name": "shop.order_items",
+         "columns": [
+          {
+           "name": "order_id",
+           "type": "integer"
+          },
+          {
+           "name": "product_id",
+           "type": "integer"
+          },
+          {
+           "name": "quantity",
+           "type": "integer"
+          }
+         ]
+        },
+        {
+         "name": "shop.orders",
+         "columns": [
+          {
+           "name": "amount",
+           "type": "numeric"
+          },
+          {
+           "name": "created_at",
+           "type": "date"
+          },
+          {
+           "name": "customer_id",
+           "type": "integer"
+          },
+          {
+           "name": "id",
+           "type": "integer"
+          },
+          {
+           "name": "region",
+           "type": "text"
+          }
+         ]
+        },
+        {
+         "name": "shop.products",
+         "columns": [
+          {
+           "name": "id",
+           "type": "integer"
+          },
+          {
+           "name": "name",
+           "type": "text"
+          },
+          {
+           "name": "price",
+           "type": "numeric"
+          }
+         ]
+        }
+       ],
+       "query_result_id": null
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/data_sources"
+    },
+    {
+     "request": "GET api/data_sources/1/schema?refresh=true"
+    },
+    {
+     "request": "GET api/jobs/c2f0a4d6-8b1e-4c3a-9d5f-7e6b2a1c0d9e"
+    }
+   ],
+   "output": {
+    "dataSources": [
+     {
+      "id": 2,
+      "name": "Events (BigQuery)",
+      "type": "bigquery",
+      "syntax": "sql",
+      "paused": false,
+      "viewOnly": true
+     },
+     {
+      "id": 1,
+      "name": "Shop DB",
+      "type": "pg",
+      "syntax": "sql",
+      "paused": false,
+      "viewOnly": false
+     },
+     {
+      "id": 3,
+      "name": "Legacy MySQL",
+      "type": "mysql",
+      "syntax": "sql",
+      "paused": true,
+      "pauseReason": "Migrating to Shop DB",
+      "viewOnly": false
+     }
+    ],
+    "schema": {
+     "dataSourceId": 1,
+     "tableCount": 4,
+     "matched": 4,
+     "truncated": false,
+     "tables": [
+      {
+       "name": "shop.customers",
+       "columns": [
+        "country (text)",
+        "created_at (timestamp with time zone)",
+        "email (text)",
+        "id (integer)"
+       ]
+      },
+      {
+       "name": "shop.order_items",
+       "columns": [
+        "order_id (integer)",
+        "product_id (integer)",
+        "quantity (integer)"
+       ]
+      },
+      {
+       "name": "shop.orders",
+       "columns": [
+        "amount (numeric)",
+        "created_at (date)",
+        "customer_id (integer)",
+        "id (integer)",
+        "region (text)"
+       ]
+      },
+      {
+       "name": "shop.products",
+       "columns": [
+        "id (integer)",
+        "name (text)",
+        "price (numeric)"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "listAlerts": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": 4,
+       "name": "Few orders today",
+       "options": {
+        "column": "orders",
+        "op": "<",
+        "value": 50,
+        "selector": "first",
+        "muted": false
+       },
+       "state": "triggered",
+       "last_triggered_at": "2026-12-19T08:00:05.000Z",
+       "updated_at": "2026-12-18T10:00:00.000Z",
+       "created_at": "2026-12-01T08:00:00.000Z",
+       "rearm": 3600,
+       "query": {
+        "id": 14,
+        "latest_query_data_id": 41,
+        "name": "Orders today",
+        "description": null,
+        "query": "select count(*) as orders from shop.orders where created_at = current_date",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+        "schedule": null,
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+        "is_archived": false,
+        "is_draft": false,
+        "updated_at": "2026-12-17T16:40:00.000Z",
+        "created_at": "2026-11-20T10:00:00.000Z",
+        "data_source_id": 1,
+        "options": {},
+        "version": 1,
+        "tags": [
+         "sales",
+         "daily"
+        ],
+        "is_safe": true,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "is_favorite": false,
+        "last_modified_by": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        }
+       },
+       "user": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       }
+      },
+      {
+       "id": 7,
+       "name": "EU revenue drop",
+       "options": {
+        "column": "revenue",
+        "op": "<",
+        "value": 4000,
+        "selector": "min",
+        "muted": false,
+        "custom_subject": "EU revenue under 4000"
+       },
+       "state": "ok",
+       "last_triggered_at": null,
+       "updated_at": "2026-12-12T10:00:00.000Z",
+       "created_at": "2026-12-01T08:00:00.000Z",
+       "rearm": null,
+       "query": {
+        "id": 12,
+        "latest_query_data_id": 40,
+        "name": "Revenue by region",
+        "description": "Orders and revenue per region since a date",
+        "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+        "schedule": {
+         "interval": 86400,
+         "time": "07:30",
+         "day_of_week": null,
+         "until": null
+        },
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+        "is_archived": false,
+        "is_draft": false,
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z",
+        "data_source_id": 1,
+        "options": {
+         "parameters": [
+          {
+           "name": "since",
+           "title": "Since",
+           "type": "date",
+           "value": "2026-12-01"
+          }
+         ]
+        },
+        "version": 4,
+        "tags": [
+         "sales"
+        ],
+        "is_safe": true,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "is_favorite": false,
+        "last_modified_by": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        }
+       },
+       "user": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       }
+      },
+      {
+       "id": 9,
+       "name": "Big spender",
+       "options": {
+        "column": "spent",
+        "op": ">",
+        "value": 10000,
+        "selector": "max",
+        "muted": true
+       },
+       "state": "unknown",
+       "last_triggered_at": null,
+       "updated_at": "2026-12-16T11:10:00.000Z",
+       "created_at": "2026-12-01T08:00:00.000Z",
+       "rearm": null,
+       "query": {
+        "id": 15,
+        "latest_query_data_id": null,
+        "name": "Top customers",
+        "description": null,
+        "query": "select customer_id, sum(amount) as spent\nfrom shop.orders\ngroup by 1 order by 2 desc\nlimit 20",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc85",
+        "schedule": null,
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB15",
+        "is_archived": false,
+        "is_draft": true,
+        "updated_at": "2026-12-16T11:05:31.000Z",
+        "created_at": "2026-12-16T11:01:12.000Z",
+        "data_source_id": 2,
+        "options": {},
+        "version": 1,
+        "tags": [],
+        "is_safe": true,
+        "user": {
+         "id": 2,
+         "name": "Grace Hopper",
+         "email": "grace@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/a1b2c3d4?s=40&d=identicon"
+        },
+        "last_modified_by_id": 2,
+        "retrieved_at": null,
+        "runtime": null,
+        "is_favorite": false
+       },
+       "user": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       }
+      }
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/alerts"
+    }
+   ],
+   "output": {
+    "count": 3,
+    "triggered": 1,
+    "alerts": [
+     {
+      "id": 4,
+      "name": "Few orders today",
+      "state": "triggered",
+      "condition": "orders < 50 in the first row",
+      "column": "orders",
+      "op": "<",
+      "value": 50,
+      "selector": "first",
+      "muted": false,
+      "rearm": 3600,
+      "lastTriggeredAt": "2026-12-19T08:00:05.000Z",
+      "query": {
+       "id": 14,
+       "name": "Orders today"
+      },
+      "author": "Ada Lovelace",
+      "updatedAt": "2026-12-18T10:00:00.000Z",
+      "url": "https://redash.example.com/alerts/4"
+     },
+     {
+      "id": 7,
+      "name": "EU revenue drop",
+      "state": "ok",
+      "condition": "min(revenue) < 4000",
+      "column": "revenue",
+      "op": "<",
+      "value": 4000,
+      "selector": "min",
+      "muted": false,
+      "customSubject": "EU revenue under 4000",
+      "query": {
+       "id": 12,
+       "name": "Revenue by region"
+      },
+      "author": "Ada Lovelace",
+      "updatedAt": "2026-12-12T10:00:00.000Z",
+      "url": "https://redash.example.com/alerts/7"
+     },
+     {
+      "id": 9,
+      "name": "Big spender",
+      "state": "unknown",
+      "condition": "max(spent) > 10000",
+      "column": "spent",
+      "op": ">",
+      "value": 10000,
+      "selector": "max",
+      "muted": true,
+      "query": {
+       "id": 15,
+       "name": "Top customers"
+      },
+      "author": "Ada Lovelace",
+      "updatedAt": "2026-12-16T11:10:00.000Z",
+      "url": "https://redash.example.com/alerts/9"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "state": "triggered"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": 4,
+       "name": "Few orders today",
+       "options": {
+        "column": "orders",
+        "op": "<",
+        "value": 50,
+        "selector": "first",
+        "muted": false
+       },
+       "state": "triggered",
+       "last_triggered_at": "2026-12-19T08:00:05.000Z",
+       "updated_at": "2026-12-18T10:00:00.000Z",
+       "created_at": "2026-12-01T08:00:00.000Z",
+       "rearm": 3600,
+       "query": {
+        "id": 14,
+        "latest_query_data_id": 41,
+        "name": "Orders today",
+        "description": null,
+        "query": "select count(*) as orders from shop.orders where created_at = current_date",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+        "schedule": null,
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+        "is_archived": false,
+        "is_draft": false,
+        "updated_at": "2026-12-17T16:40:00.000Z",
+        "created_at": "2026-11-20T10:00:00.000Z",
+        "data_source_id": 1,
+        "options": {},
+        "version": 1,
+        "tags": [
+         "sales",
+         "daily"
+        ],
+        "is_safe": true,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "is_favorite": false,
+        "last_modified_by": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        }
+       },
+       "user": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       }
+      },
+      {
+       "id": 7,
+       "name": "EU revenue drop",
+       "options": {
+        "column": "revenue",
+        "op": "<",
+        "value": 4000,
+        "selector": "min",
+        "muted": false,
+        "custom_subject": "EU revenue under 4000"
+       },
+       "state": "ok",
+       "last_triggered_at": null,
+       "updated_at": "2026-12-12T10:00:00.000Z",
+       "created_at": "2026-12-01T08:00:00.000Z",
+       "rearm": null,
+       "query": {
+        "id": 12,
+        "latest_query_data_id": 40,
+        "name": "Revenue by region",
+        "description": "Orders and revenue per region since a date",
+        "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+        "schedule": {
+         "interval": 86400,
+         "time": "07:30",
+         "day_of_week": null,
+         "until": null
+        },
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+        "is_archived": false,
+        "is_draft": false,
+        "updated_at": "2026-12-18T09:12:44.120Z",
+        "created_at": "2026-11-02T14:03:10.488Z",
+        "data_source_id": 1,
+        "options": {
+         "parameters": [
+          {
+           "name": "since",
+           "title": "Since",
+           "type": "date",
+           "value": "2026-12-01"
+          }
+         ]
+        },
+        "version": 4,
+        "tags": [
+         "sales"
+        ],
+        "is_safe": true,
+        "user": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        },
+        "is_favorite": false,
+        "last_modified_by": {
+         "id": 1,
+         "name": "Ada Lovelace",
+         "email": "ada@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+        }
+       },
+       "user": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       }
+      },
+      {
+       "id": 9,
+       "name": "Big spender",
+       "options": {
+        "column": "spent",
+        "op": ">",
+        "value": 10000,
+        "selector": "max",
+        "muted": true
+       },
+       "state": "unknown",
+       "last_triggered_at": null,
+       "updated_at": "2026-12-16T11:10:00.000Z",
+       "created_at": "2026-12-01T08:00:00.000Z",
+       "rearm": null,
+       "query": {
+        "id": 15,
+        "latest_query_data_id": null,
+        "name": "Top customers",
+        "description": null,
+        "query": "select customer_id, sum(amount) as spent\nfrom shop.orders\ngroup by 1 order by 2 desc\nlimit 20",
+        "query_hash": "3b72fadac188e04c951cee98bb5cdc85",
+        "schedule": null,
+        "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB15",
+        "is_archived": false,
+        "is_draft": true,
+        "updated_at": "2026-12-16T11:05:31.000Z",
+        "created_at": "2026-12-16T11:01:12.000Z",
+        "data_source_id": 2,
+        "options": {},
+        "version": 1,
+        "tags": [],
+        "is_safe": true,
+        "user": {
+         "id": 2,
+         "name": "Grace Hopper",
+         "email": "grace@example.com",
+         "profile_image_url": "https://www.gravatar.com/avatar/a1b2c3d4?s=40&d=identicon"
+        },
+        "last_modified_by_id": 2,
+        "retrieved_at": null,
+        "runtime": null,
+        "is_favorite": false
+       },
+       "user": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       }
+      }
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/alerts"
+    }
+   ],
+   "output": {
+    "count": 1,
+    "triggered": 1,
+    "alerts": [
+     {
+      "id": 4,
+      "name": "Few orders today",
+      "state": "triggered",
+      "condition": "orders < 50 in the first row",
+      "column": "orders",
+      "op": "<",
+      "value": 50,
+      "selector": "first",
+      "muted": false,
+      "rearm": 3600,
+      "lastTriggeredAt": "2026-12-19T08:00:05.000Z",
+      "query": {
+       "id": 14,
+       "name": "Orders today"
+      },
+      "author": "Ada Lovelace",
+      "updatedAt": "2026-12-18T10:00:00.000Z",
+      "url": "https://redash.example.com/alerts/4"
+     }
+    ]
+   }
+  }
+ ],
+ "saveAlert": [
+  {
+   "input": {
+    "name": "Few EU orders",
+    "queryId": 12,
+    "column": "orders",
+    "op": "<",
+    "value": 100,
+    "rearm": 3600
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 11,
+      "name": "Few EU orders",
+      "options": {
+       "column": "orders",
+       "op": "<",
+       "value": 100,
+       "selector": "first",
+       "muted": false
+      },
+      "state": "unknown",
+      "last_triggered_at": null,
+      "updated_at": "2026-12-19T11:40:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "rearm": 3600,
+      "query": {
+       "id": 12,
+       "latest_query_data_id": 40,
+       "name": "Revenue by region",
+       "description": "Orders and revenue per region since a date",
+       "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+       "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+       "schedule": {
+        "interval": 86400,
+        "time": "07:30",
+        "day_of_week": null,
+        "until": null
+       },
+       "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+       "is_archived": false,
+       "is_draft": false,
+       "updated_at": "2026-12-18T09:12:44.120Z",
+       "created_at": "2026-11-02T14:03:10.488Z",
+       "data_source_id": 1,
+       "options": {
+        "parameters": [
+         {
+          "name": "since",
+          "title": "Since",
+          "type": "date",
+          "value": "2026-12-01"
+         }
+        ]
+       },
+       "version": 4,
+       "tags": [
+        "sales"
+       ],
+       "is_safe": true,
+       "user": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       },
+       "is_favorite": false,
+       "last_modified_by": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       }
+      },
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST api/alerts",
+     "body": {
+      "name": "Few EU orders",
+      "query_id": 12,
+      "rearm": 3600,
+      "options": {
+       "selector": "first",
+       "muted": false,
+       "column": "orders",
+       "op": "<",
+       "value": 100
+      }
+     }
+    }
+   ],
+   "output": {
+    "action": "created",
+    "alert": {
+     "id": 11,
+     "name": "Few EU orders",
+     "state": "unknown",
+     "condition": "orders < 100 in the first row",
+     "column": "orders",
+     "op": "<",
+     "value": 100,
+     "selector": "first",
+     "muted": false,
+     "rearm": 3600,
+     "query": {
+      "id": 12,
+      "name": "Revenue by region"
+     },
+     "author": "Ada Lovelace",
+     "updatedAt": "2026-12-19T11:40:00.000Z",
+     "url": "https://redash.example.com/alerts/11"
+    }
+   }
+  },
+  {
+   "input": {
+    "alertId": 4,
+    "muted": true
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 4,
+      "name": "Few orders today",
+      "options": {
+       "column": "orders",
+       "op": "<",
+       "value": 50,
+       "selector": "first",
+       "muted": false
+      },
+      "state": "triggered",
+      "last_triggered_at": "2026-12-19T08:00:05.000Z",
+      "updated_at": "2026-12-18T10:00:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "rearm": 3600,
+      "query": {
+       "id": 14,
+       "latest_query_data_id": 41,
+       "name": "Orders today",
+       "description": null,
+       "query": "select count(*) as orders from shop.orders where created_at = current_date",
+       "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+       "schedule": null,
+       "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+       "is_archived": false,
+       "is_draft": false,
+       "updated_at": "2026-12-17T16:40:00.000Z",
+       "created_at": "2026-11-20T10:00:00.000Z",
+       "data_source_id": 1,
+       "options": {},
+       "version": 1,
+       "tags": [
+        "sales",
+        "daily"
+       ],
+       "is_safe": true,
+       "user": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       },
+       "is_favorite": false,
+       "last_modified_by": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       }
+      },
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 4,
+      "name": "Few orders today",
+      "options": {
+       "column": "orders",
+       "op": "<",
+       "value": 50,
+       "selector": "first",
+       "muted": true
+      },
+      "state": "triggered",
+      "last_triggered_at": "2026-12-19T08:00:05.000Z",
+      "updated_at": "2026-12-19T11:42:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "rearm": 3600,
+      "query": {
+       "id": 14,
+       "latest_query_data_id": 41,
+       "name": "Orders today",
+       "description": null,
+       "query": "select count(*) as orders from shop.orders where created_at = current_date",
+       "query_hash": "3b72fadac188e04c951cee98bb5cdc84",
+       "schedule": null,
+       "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB14",
+       "is_archived": false,
+       "is_draft": false,
+       "updated_at": "2026-12-17T16:40:00.000Z",
+       "created_at": "2026-11-20T10:00:00.000Z",
+       "data_source_id": 1,
+       "options": {},
+       "version": 1,
+       "tags": [
+        "sales",
+        "daily"
+       ],
+       "is_safe": true,
+       "user": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       },
+       "is_favorite": false,
+       "last_modified_by": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       }
+      },
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/alerts/4"
+    },
+    {
+     "request": "POST api/alerts/4",
+     "body": {
+      "options": {
+       "column": "orders",
+       "op": "<",
+       "value": 50,
+       "selector": "first",
+       "muted": true
+      }
+     }
+    }
+   ],
+   "output": {
+    "action": "updated",
+    "alert": {
+     "id": 4,
+     "name": "Few orders today",
+     "state": "triggered",
+     "condition": "orders < 50 in the first row",
+     "column": "orders",
+     "op": "<",
+     "value": 50,
+     "selector": "first",
+     "muted": true,
+     "rearm": 3600,
+     "lastTriggeredAt": "2026-12-19T08:00:05.000Z",
+     "query": {
+      "id": 14,
+      "name": "Orders today"
+     },
+     "author": "Ada Lovelace",
+     "updatedAt": "2026-12-19T11:42:00.000Z",
+     "url": "https://redash.example.com/alerts/4"
+    }
+   }
+  },
+  {
+   "input": {
+    "alertId": 7,
+    "value": 3500,
+    "selector": "first",
+    "customSubject": "EU revenue under 3500"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 7,
+      "name": "EU revenue drop",
+      "options": {
+       "column": "revenue",
+       "op": "<",
+       "value": 4000,
+       "selector": "min",
+       "muted": false,
+       "custom_subject": "EU revenue under 4000"
+      },
+      "state": "ok",
+      "last_triggered_at": null,
+      "updated_at": "2026-12-12T10:00:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "rearm": null,
+      "query": {
+       "id": 12,
+       "latest_query_data_id": 40,
+       "name": "Revenue by region",
+       "description": "Orders and revenue per region since a date",
+       "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+       "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+       "schedule": {
+        "interval": 86400,
+        "time": "07:30",
+        "day_of_week": null,
+        "until": null
+       },
+       "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+       "is_archived": false,
+       "is_draft": false,
+       "updated_at": "2026-12-18T09:12:44.120Z",
+       "created_at": "2026-11-02T14:03:10.488Z",
+       "data_source_id": 1,
+       "options": {
+        "parameters": [
+         {
+          "name": "since",
+          "title": "Since",
+          "type": "date",
+          "value": "2026-12-01"
+         }
+        ]
+       },
+       "version": 4,
+       "tags": [
+        "sales"
+       ],
+       "is_safe": true,
+       "user": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       },
+       "is_favorite": false,
+       "last_modified_by": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       }
+      },
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 7,
+      "name": "EU revenue drop",
+      "options": {
+       "column": "revenue",
+       "op": "<",
+       "value": 3500,
+       "selector": "first",
+       "muted": false,
+       "custom_subject": "EU revenue under 3500"
+      },
+      "state": "ok",
+      "last_triggered_at": null,
+      "updated_at": "2026-12-19T11:44:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "rearm": null,
+      "query": {
+       "id": 12,
+       "latest_query_data_id": 40,
+       "name": "Revenue by region",
+       "description": "Orders and revenue per region since a date",
+       "query": "select region, count(*) as orders, sum(amount) as revenue\nfrom shop.orders\nwhere created_at >= '{{ since }}'\ngroup by 1 order by 1",
+       "query_hash": "3b72fadac188e04c951cee98bb5cdc82",
+       "schedule": {
+        "interval": 86400,
+        "time": "07:30",
+        "day_of_week": null,
+        "until": null
+       },
+       "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB12",
+       "is_archived": false,
+       "is_draft": false,
+       "updated_at": "2026-12-18T09:12:44.120Z",
+       "created_at": "2026-11-02T14:03:10.488Z",
+       "data_source_id": 1,
+       "options": {
+        "parameters": [
+         {
+          "name": "since",
+          "title": "Since",
+          "type": "date",
+          "value": "2026-12-01"
+         }
+        ]
+       },
+       "version": 4,
+       "tags": [
+        "sales"
+       ],
+       "is_safe": true,
+       "user": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       },
+       "is_favorite": false,
+       "last_modified_by": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+       }
+      },
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/alerts/7"
+    },
+    {
+     "request": "POST api/alerts/7",
+     "body": {
+      "options": {
+       "column": "revenue",
+       "op": "<",
+       "value": 3500,
+       "selector": "first",
+       "muted": false,
+       "custom_subject": "EU revenue under 3500"
+      }
+     }
+    }
+   ],
+   "output": {
+    "action": "updated",
+    "alert": {
+     "id": 7,
+     "name": "EU revenue drop",
+     "state": "ok",
+     "condition": "revenue < 3500 in the first row",
+     "column": "revenue",
+     "op": "<",
+     "value": 3500,
+     "selector": "first",
+     "muted": false,
+     "customSubject": "EU revenue under 3500",
+     "query": {
+      "id": 12,
+      "name": "Revenue by region"
+     },
+     "author": "Ada Lovelace",
+     "updatedAt": "2026-12-19T11:44:00.000Z",
+     "url": "https://redash.example.com/alerts/7"
+    }
+   }
+  },
+  {
+   "input": {
+    "alertId": 9,
+    "delete": true
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 9,
+      "name": "Big spender",
+      "options": {
+       "column": "spent",
+       "op": ">",
+       "value": 10000,
+       "selector": "max",
+       "muted": true
+      },
+      "state": "unknown",
+      "last_triggered_at": null,
+      "updated_at": "2026-12-16T11:10:00.000Z",
+      "created_at": "2026-12-01T08:00:00.000Z",
+      "rearm": null,
+      "query": {
+       "id": 15,
+       "latest_query_data_id": null,
+       "name": "Top customers",
+       "description": null,
+       "query": "select customer_id, sum(amount) as spent\nfrom shop.orders\ngroup by 1 order by 2 desc\nlimit 20",
+       "query_hash": "3b72fadac188e04c951cee98bb5cdc85",
+       "schedule": null,
+       "api_key": "Q5M1gGsEjY6VS6llfDOXpcu2DwzUcWQhSIOCRB15",
+       "is_archived": false,
+       "is_draft": true,
+       "updated_at": "2026-12-16T11:05:31.000Z",
+       "created_at": "2026-12-16T11:01:12.000Z",
+       "data_source_id": 2,
+       "options": {},
+       "version": 1,
+       "tags": [],
+       "is_safe": true,
+       "user": {
+        "id": 2,
+        "name": "Grace Hopper",
+        "email": "grace@example.com",
+        "profile_image_url": "https://www.gravatar.com/avatar/a1b2c3d4?s=40&d=identicon"
+       },
+       "last_modified_by_id": 2,
+       "retrieved_at": null,
+       "runtime": null,
+       "is_favorite": false
+      },
+      "user": {
+       "id": 1,
+       "name": "Ada Lovelace",
+       "email": "ada@example.com",
+       "profile_image_url": "https://www.gravatar.com/avatar/e64c7d89?s=40&d=identicon"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": null
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET api/alerts/9"
+    },
+    {
+     "request": "DELETE api/alerts/9"
+    }
+   ],
+   "output": {
+    "action": "deleted",
+    "alert": {
+     "id": 9,
+     "name": "Big spender",
+     "state": "unknown",
+     "condition": "max(spent) > 10000",
+     "column": "spent",
+     "op": ">",
+     "value": 10000,
+     "selector": "max",
+     "muted": true,
+     "query": {
+      "id": 15,
+      "name": "Top customers"
+     },
+     "author": "Ada Lovelace",
+     "updatedAt": "2026-12-16T11:10:00.000Z",
+     "url": "https://redash.example.com/alerts/9"
+    }
+   }
+  }
+ ]
+}
