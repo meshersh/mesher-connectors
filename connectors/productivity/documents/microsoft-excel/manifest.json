@@ -1,0 +1,1655 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "microsoft-excel",
+  "group": "productivity",
+  "category": "documents",
+  "title": "Microsoft Excel",
+  "version": "0.1.0",
+  "description": "Microsoft Excel workbooks in OneDrive for Business and SharePoint through Microsoft sign-in: find workbooks, read sheets, ranges and tables, write cells and formulas, add table rows, create workbooks and manage worksheets.",
+  "instructions": "Microsoft Excel workbooks in OneDrive for Business and SharePoint, through the Excel API of Microsoft Graph (v1.0); the API does not open workbooks in personal OneDrive, nor .xls files. Sign in with a work or school account through your own Microsoft Entra app registration: in the Entra admin center, register an app for \"Accounts in any organizational directory\", add the delegated Microsoft Graph permissions Files.ReadWrite.All and offline_access (no admin consent needed unless your tenant requires it), and add a redirect URI: for the mesher CLI, a \"Mobile and desktop applications\" redirect http://127.0.0.1/oauth/callback added through the app manifest (replyUrlsWithType; Entra ignores the port of a loopback redirect) and no client secret; for a hosted mesher, a \"Web\" redirect <your mesher address>/oauth/callback and a client secret. Store the app's Application (client) ID, and the secret if any, as the OAuth client. Or paste a Microsoft Graph access token instead (Graph Explorer, az account get-access-token --resource-type ms-graph), which lasts about an hour. Every tool takes workbook as findWorkbooks answers it (<driveId>/<itemId>), a path in your OneDrive (/Reports/Q3.xlsx) or a sharing link. Start with findWorkbooks (search OneDrive and SharePoint), then getWorkbook (worksheets with the range their data uses, tables with their columns, range names). readRange reads a page of rows from a sheet, an address, a range name or a table; writeRange writes values or formulas from a cell or below the data; addTableRows adds rows to a table, by column name; createWorkbook makes an .xlsx with sheets, values and tables; manageWorksheet adds, renames or deletes a worksheet. Calls that make several workbook requests run them in one workbook session. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://microsoft-excel/microsoft-excel/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export microsoft-excel); read it before the first call.",
+  "websiteUrl": "https://www.microsoft.com/microsoft-365/excel",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDg2IDUwMCIgdmVyc2lvbj0iMS4xIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9InJhZGlhbDAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjeD0iLTc0Ni42NTk5NzMiIGN5PSI3ODEuNDQwMDAyIiBmeD0iLTc0Ni42NTk5NzMiIGZ5PSI3ODEuNDQwMDAyIiByPSIxMy44OSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgtMjguMzI1OTUyLC0yOS44MDc2MjksLTIzLjExOTE2NSwyMS45Nzk4NTksLTI1OTYuMzg5ODkzLC0zODkwMC4zMDg1OTQpIj48c3RvcCBvZmZzZXQ9IjAuMDYiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigyMS41Njg2MjclLDU4LjQzMTM3MyUsMjIuMzUyOTQxJSk7c3RvcC1vcGFjaXR5OjE7Ii8+PHN0b3Agb2Zmc2V0PSIwLjQyIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMTYuMDc4NDMxJSw0OC42Mjc0NTElLDE3LjY0NzA1OSUpO3N0b3Atb3BhY2l0eToxOyIvPjxzdG9wIG9mZnNldD0iMC43IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoOC4yMzUyOTQlLDMzLjcyNTQ5JSwxMC45ODAzOTIlKTtzdG9wLW9wYWNpdHk6MTsiLz48L3JhZGlhbEdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSItNzczLjE5MDAwMiIgY3k9Ijc3MS4yNSIgZng9Ii03NzMuMTkwMDAyIiBmeT0iNzcxLjI1IiByPSIxMy44OSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgtMTEuOTc2MTIsLTExLjU4MTM3MSwtOC45NTg1MjYsOS4yNjgwNTksLTIxNTUuMTIwMTE3LC0xNTg1OC44Nzk4ODMpIj48c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigyLjc0NTA5OCUsMjMuMTM3MjU1JSw2LjI3NDUxJSk7c3RvcC1vcGFjaXR5OjAuNjk4MDM5OyIvPjxzdG9wIG9mZnNldD0iMC45OSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDMuMTM3MjU1JSwyOS4wMTk2MDglLDcuNDUwOTglKTtzdG9wLW9wYWNpdHk6MDsiLz48L3JhZGlhbEdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibGluZWFyMCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSI2OS40MyIgeTE9IjIxMC4zMzAwMDIiIHgyPSIyNjAuODM5OTk2IiB5Mj0iMjEwLjMzMDAwMiIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwwLDUwMikiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDMyLjE1Njg2MyUsODEuOTYwNzg0JSw0OC42Mjc0NTElKTtzdG9wLW9wYWNpdHk6MTsiLz48c3RvcCBvZmZzZXQ9IjAuMzMiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigyOS4wMTk2MDglLDY1LjA5ODAzOSUsMjcuODQzMTM3JSk7c3RvcC1vcGFjaXR5OjE7Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhcjEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMTk0LjM5OTk5NCIgeTE9IjMzNS4zMjk5ODciIHgyPSIxOTQuMzk5OTk0IiB5Mj0iMTYxLjY3OTk5MyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwwLDUwMikiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDE2LjA3ODQzMSUsNTIuMTU2ODYzJSwxOC40MzEzNzMlKTtzdG9wLW9wYWNpdHk6MC4zMDE5NjE7Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigyOS4wMTk2MDglLDY1LjA5ODAzOSUsMjcuODQzMTM3JSk7c3RvcC1vcGFjaXR5OjA7Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhcjIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iODAuNDg5OTk4IiB5MT0iMjk3LjIyMDAwMSIgeDI9IjMxMS40NTAwMTIiIHkyPSI0OTcuNTQwMDA5IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDAsNTAyKSI+PHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoNDAlLDgxLjU2ODYyNyUsMzIuMTU2ODYzJSk7c3RvcC1vcGFjaXR5OjE7Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoNTIuMTU2ODYzJSw5MS4zNzI1NDklLDQ0LjcwNTg4MiUpO3N0b3Atb3BhY2l0eToxOyIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWwyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9Ii04MjQuMTA5OTg1IiBjeT0iODEwLjk4OTk5IiBmeD0iLTgyNC4xMDk5ODUiIGZ5PSI4MTAuOTg5OTkiIHI9IjEzLjg5IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC05LjAyLC0wLjAwMDAwMDAwMDAwMDAwMTEwNSwtMC4wMDAwMDAwMDAwMDAwMDIzMzgsMTkuMDksLTcxMjAuMzk5OTAyLC0xNTM3OC42OTA0MykiPjxzdG9wIG9mZnNldD0iMC4yOSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDMwLjU4ODIzNSUsNzAuNTg4MjM1JSwyMy4xMzcyNTUlKTtzdG9wLW9wYWNpdHk6MTsiLz48c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig0NC43MDU4ODIlLDgwJSwzOC4wMzkyMTYlKTtzdG9wLW9wYWNpdHk6MDsiLz48L3JhZGlhbEdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibGluZWFyMyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIxODIuMTEwMDAxIiB5MT0iMzc3IiB4Mj0iNjkuNDMiIHkyPSIzNzciIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMCw1MDIpIj48c3RvcCBvZmZzZXQ9IjAuMTgiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig3NS4yOTQxMTglLDg3Ljg0MzEzNyUsNDUuODgyMzUzJSk7c3RvcC1vcGFjaXR5OjA7Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoODEuOTYwNzg0JSw5Mi4xNTY4NjMlLDU4LjQzMTM3MyUpO3N0b3Atb3BhY2l0eToxOyIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWwzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9Ii03NjkuMTQwMDE1IiBjeT0iODA4LjkwMDAyNCIgZng9Ii03NjkuMTQwMDE1IiBmeT0iODA4LjkwMDAyNCIgcj0iMTMuODkiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoLTE2LjkwNzcwMywtMTMuNjgxODE2LDEzLjY0MTEyMywtMTYuODYzNDQ5LC0yMzUyMy4zNjkxNDEsMzMwOS43MDk5NjEpIj48c3RvcCBvZmZzZXQ9IjAuNDQiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig0Ny40NTA5OCUsOTEuMzcyNTQ5JSw0Mi43NDUwOTglKTtzdG9wLW9wYWNpdHk6MTsiLz48c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig4MS41Njg2MjclLDkyLjE1Njg2MyUsNDYuMjc0NTElKTtzdG9wLW9wYWNpdHk6MTsiLz48L3JhZGlhbEdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsNCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSItNjc1LjY0MDAxNSIgY3k9Ijc5My4yODAwMjkiIGZ4PSItNjc1LjY0MDAxNSIgZnk9Ijc5My4yODAwMjkiIHI9IjEzLjg5IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDE1Ljk5MTk2NSwxNS45OTc1NDcsNDUuNTQxNTMzLC00NS41NDc5NywtMjUzMTUuODQ5NjA5LDQ3MTc4LjE3OTY4OCkiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDEyLjU0OTAyJSw2NS44ODIzNTMlLDM2Ljg2Mjc0NSUpO3N0b3Atb3BhY2l0eToxOyIvPjxzdG9wIG9mZnNldD0iMC45NCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDMuNTI5NDEyJSwyNi42NjY2NjclLDE2LjQ3MDU4OCUpO3N0b3Atb3BhY2l0eToxOyIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWw1IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9Ii02NTcuNjE5OTk1IiBjeT0iODUzLjk4OTk5IiBmeD0iLTY1Ny42MTk5OTUiIGZ5PSI4NTMuOTg5OTkiIHI9IjEzLjg5IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDAuMDAwMDAwMDAwMDAwMDAwNjg2LDExLjIsMTIuOSwtMC4wMDAwMDAwMDAwMDAwMDA3OSwtMTA5MDIuODQ5NjA5LDc3MzQuNzk5ODA1KSI+PHN0b3Agb2Zmc2V0PSIwLjU4IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMjAlLDY1LjA5ODAzOSUsMzguNDMxMzczJSk7c3RvcC1vcGFjaXR5OjA7Ii8+PHN0b3Agb2Zmc2V0PSIwLjk3IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoNTkuNjA3ODQzJSw5NC4xMTc2NDclLDY5LjAxOTYwOCUpO3N0b3Atb3BhY2l0eTowLjMwMTk2MTsiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48ZyBpZD0ic3VyZmFjZTEiPjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI3JhZGlhbDApOyIgZD0iTSA2OS40Mjk2ODggMTU5LjcxODc1IEMgNjkuNDI5Njg4IDEyNS4xOTkyMTkgOTcuNDEwMTU2IDk3LjIxODc1IDEzMS45MjE4NzUgOTcuMjE4NzUgTCA0ODYuMDExNzE5IDk3LjIxODc1IEwgNDg2LjAxMTcxOSA0NTguMzI4MTI1IEMgNDg2LjAxMTcxOSA0ODEuMzM5ODQ0IDQ2Ny4zNTkzNzUgNTAwIDQ0NC4zNTE1NjIgNTAwIEwgMTUyLjczODI4MSA1MDAgQyAxMDYuNzMwNDY5IDUwMCA2OS40Mjk2ODggNDYyLjY5MTQwNiA2OS40Mjk2ODggNDE2LjY3MTg3NSBaIE0gNjkuNDI5Njg4IDE1OS43MTg3NSAiLz48cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNyYWRpYWwxKTsiIGQ9Ik0gNjkuNDI5Njg4IDE1OS43MTg3NSBDIDY5LjQyOTY4OCAxMjUuMTk5MjE5IDk3LjQxMDE1NiA5Ny4yMTg3NSAxMzEuOTIxODc1IDk3LjIxODc1IEwgNDg2LjAxMTcxOSA5Ny4yMTg3NSBMIDQ4Ni4wMTE3MTkgNDU4LjMyODEyNSBDIDQ4Ni4wMTE3MTkgNDgxLjMzOTg0NCA0NjcuMzU5Mzc1IDUwMCA0NDQuMzUxNTYyIDUwMCBMIDE1Mi43MzgyODEgNTAwIEMgMTA2LjczMDQ2OSA1MDAgNjkuNDI5Njg4IDQ2Mi42OTE0MDYgNjkuNDI5Njg4IDQxNi42NzE4NzUgWiBNIDY5LjQyOTY4OCAxNTkuNzE4NzUgIi8+PHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjbGluZWFyMCk7IiBkPSJNIDY5LjQyOTY4OCAyMjkuMTcxODc1IEMgNjkuNDI5Njg4IDE5NC42NDg0MzggOTcuNDEwMTU2IDE2Ni42NzE4NzUgMTMxLjkyMTg3NSAxNjYuNjcxODc1IEwgMzE5LjM3ODkwNiAxNjYuNjcxODc1IEMgMjk2LjM3MTA5NCAxNjYuNjcxODc1IDI3Ny43MTg3NSAxODUuMzI4MTI1IDI3Ny43MTg3NSAyMDguMzM5ODQ0IEwgMjc3LjcxODc1IDI5MS42NzE4NzUgQyAyNzcuNzE4NzUgMzE0LjY3OTY4OCAyNTkuMDcwMzEyIDMzMy4zMzk4NDQgMjM2LjA1ODU5NCAzMzMuMzM5ODQ0IEwgMTUyLjc1IDMzMy4zMzk4NDQgQyAxMDYuNzM4MjgxIDMzMy4zMzk4NDQgNjkuNDQxNDA2IDM3MC42NDg0MzggNjkuNDQxNDA2IDQxNi42NzE4NzUgTCA2OS40NDE0MDYgMjI5LjE3MTg3NSBaIE0gNjkuNDI5Njg4IDIyOS4xNzE4NzUgIi8+PHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjbGluZWFyMSk7IiBkPSJNIDY5LjQyOTY4OCAyMjkuMTcxODc1IEMgNjkuNDI5Njg4IDE5NC42NDg0MzggOTcuNDEwMTU2IDE2Ni42NzE4NzUgMTMxLjkyMTg3NSAxNjYuNjcxODc1IEwgMzE5LjM3ODkwNiAxNjYuNjcxODc1IEMgMjk2LjM3MTA5NCAxNjYuNjcxODc1IDI3Ny43MTg3NSAxODUuMzI4MTI1IDI3Ny43MTg3NSAyMDguMzM5ODQ0IEwgMjc3LjcxODc1IDI5MS42NzE4NzUgQyAyNzcuNzE4NzUgMzE0LjY3OTY4OCAyNTkuMDcwMzEyIDMzMy4zMzk4NDQgMjM2LjA1ODU5NCAzMzMuMzM5ODQ0IEwgMTUyLjc1IDMzMy4zMzk4NDQgQyAxMDYuNzM4MjgxIDMzMy4zMzk4NDQgNjkuNDQxNDA2IDM3MC42NDg0MzggNjkuNDQxNDA2IDQxNi42NzE4NzUgTCA2OS40NDE0MDYgMjI5LjE3MTg3NSBaIE0gNjkuNDI5Njg4IDIyOS4xNzE4NzUgIi8+PHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjbGluZWFyMik7IiBkPSJNIDY5LjQyOTY4OCA4My4zMjgxMjUgQyA2OS40Mjk2ODggMzcuMzA4NTk0IDEwNi43MzA0NjkgMCAxNTIuNzM4MjgxIDAgTCAzMTkuMzcxMDk0IDAgTCAzMTkuMzcxMDk0IDE2Ni42NzE4NzUgTCAxNTIuNzM4MjgxIDE2Ni42NzE4NzUgQyAxMDYuNzMwNDY5IDE2Ni42NzE4NzUgNjkuNDI5Njg4IDIwMy45ODA0NjkgNjkuNDI5Njg4IDI1MCBaIE0gNjkuNDI5Njg4IDgzLjMyODEyNSAiLz48cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNyYWRpYWwyKTsiIGQ9Ik0gNjkuNDI5Njg4IDgzLjMyODEyNSBDIDY5LjQyOTY4OCAzNy4zMDg1OTQgMTA2LjczMDQ2OSAwIDE1Mi43MzgyODEgMCBMIDMxOS4zNzEwOTQgMCBMIDMxOS4zNzEwOTQgMTY2LjY3MTg3NSBMIDE1Mi43MzgyODEgMTY2LjY3MTg3NSBDIDEwNi43MzA0NjkgMTY2LjY3MTg3NSA2OS40Mjk2ODggMjAzLjk4MDQ2OSA2OS40Mjk2ODggMjUwIFogTSA2OS40Mjk2ODggODMuMzI4MTI1ICIvPjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI2xpbmVhcjMpOyIgZD0iTSA2OS40Mjk2ODggODMuMzI4MTI1IEMgNjkuNDI5Njg4IDM3LjMwODU5NCAxMDYuNzMwNDY5IDAgMTUyLjczODI4MSAwIEwgMzE5LjM3MTA5NCAwIEwgMzE5LjM3MTA5NCAxNjYuNjcxODc1IEwgMTUyLjczODI4MSAxNjYuNjcxODc1IEMgMTA2LjczMDQ2OSAxNjYuNjcxODc1IDY5LjQyOTY4OCAyMDMuOTgwNDY5IDY5LjQyOTY4OCAyNTAgWiBNIDY5LjQyOTY4OCA4My4zMjgxMjUgIi8+PHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsMyk7IiBkPSJNIDMxOS4zNzEwOTQgMCBMIDQ0NC4zMzk4NDQgMCBDIDQ2Ny4zNDc2NTYgMCA0ODYgMTguNjUyMzQ0IDQ4NiA0MS42NjAxNTYgTCA0ODYgMTI1LjAxMTcxOSBDIDQ4NiAxNDguMDE5NTMxIDQ2Ny4zNDc2NTYgMTY2LjY3MTg3NSA0NDQuMzM5ODQ0IDE2Ni42NzE4NzUgTCAzMTkuMzcxMDk0IDE2Ni42NzE4NzUgQyAyOTYuMzYzMjgxIDE2Ni42NzE4NzUgMjc3LjcxMDkzOCAxNDguMDE5NTMxIDI3Ny43MTA5MzggMTI1LjAxMTcxOSBMIDI3Ny43MTA5MzggNDEuNjYwMTU2IEMgMjc3LjcxMDkzOCAxOC42NTIzNDQgMjk2LjM2MzI4MSAwIDMxOS4zNzEwOTQgMCBaIE0gMzE5LjM3MTA5NCAwICIvPjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI3JhZGlhbDQpOyIgZD0iTSA0NS4xMjg5MDYgMjM2LjEwOTM3NSBMIDE3Ny4wMzkwNjIgMjM2LjEwOTM3NSBDIDIwMS45NjQ4NDQgMjM2LjEwOTM3NSAyMjIuMTcxODc1IDI1Ni4zMTY0MDYgMjIyLjE3MTg3NSAyODEuMjM4MjgxIEwgMjIyLjE3MTg3NSA0MTMuMTk5MjE5IEMgMjIyLjE3MTg3NSA0MzguMTI1IDIwMS45NjQ4NDQgNDU4LjMyODEyNSAxNzcuMDM5MDYyIDQ1OC4zMjgxMjUgTCA0NS4xMjg5MDYgNDU4LjMyODEyNSBDIDIwLjIwNzAzMSA0NTguMzI4MTI1IDAgNDM4LjEyNSAwIDQxMy4xOTkyMTkgTCAwIDI4MS4yMzgyODEgQyAwIDI1Ni4zMTY0MDYgMjAuMjA3MDMxIDIzNi4xMDkzNzUgNDUuMTI4OTA2IDIzNi4xMDkzNzUgWiBNIDQ1LjEyODkwNiAyMzYuMTA5Mzc1ICIvPjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI3JhZGlhbDUpOyIgZD0iTSA0NS4xMjg5MDYgMjM2LjEwOTM3NSBMIDE3Ny4wMzkwNjIgMjM2LjEwOTM3NSBDIDIwMS45NjQ4NDQgMjM2LjEwOTM3NSAyMjIuMTcxODc1IDI1Ni4zMTY0MDYgMjIyLjE3MTg3NSAyODEuMjM4MjgxIEwgMjIyLjE3MTg3NSA0MTMuMTk5MjE5IEMgMjIyLjE3MTg3NSA0MzguMTI1IDIwMS45NjQ4NDQgNDU4LjMyODEyNSAxNzcuMDM5MDYyIDQ1OC4zMjgxMjUgTCA0NS4xMjg5MDYgNDU4LjMyODEyNSBDIDIwLjIwNzAzMSA0NTguMzI4MTI1IDAgNDM4LjEyNSAwIDQxMy4xOTkyMTkgTCAwIDI4MS4yMzgyODEgQyAwIDI1Ni4zMTY0MDYgMjAuMjA3MDMxIDIzNi4xMDkzNzUgNDUuMTI4OTA2IDIzNi4xMDkzNzUgWiBNIDQ1LjEyODkwNiAyMzYuMTA5Mzc1ICIvPjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDpyZ2IoMTAwJSwxMDAlLDEwMCUpO2ZpbGwtb3BhY2l0eToxOyIgZD0iTSAxNjkuNDgwNDY5IDQxMC43MTA5MzggTCAxMzUuMjMwNDY5IDQxMC43MTA5MzggTCAxMTMuNzMwNDY5IDM3MC4yMzgyODEgQyAxMTIuOTYwOTM4IDM2OC44MjAzMTIgMTEyLjM3MTA5NCAzNjcuNjk5MjE5IDExMS45NjA5MzggMzY2Ljg3MTA5NCBDIDExMS42MDkzNzUgMzY1Ljk4ODI4MSAxMTEuMjE4NzUgMzY0Ljk4MDQ2OSAxMTAuODA4NTk0IDM2My44NTkzNzUgTCAxMTAuNDYwOTM4IDM2My44NTkzNzUgQyAxMDkuOTI5Njg4IDM2NS4yODEyNSAxMDkuNDI5Njg4IDM2Ni40Mjk2ODggMTA4Ljk2MDkzOCAzNjcuMzA4NTk0IEMgMTA4LjQ4ODI4MSAzNjguMTk5MjE5IDEwNy45Mjk2ODggMzY5LjI4OTA2MiAxMDcuMjgxMjUgMzcwLjU4OTg0NCBMIDg0Ljk4MDQ2OSA0MTAuNjk5MjE5IEwgNTIuNjc5Njg4IDQxMC42OTkyMTkgTCA5MS40NDE0MDYgMzQ3LjEyMTA5NCBMIDU1LjMzOTg0NCAyODMuNzE4NzUgTCA4OS4xNDA2MjUgMjgzLjcxODc1IEwgMTA4LjI1IDMxOS44NTE1NjIgQyAxMDkuMDE5NTMxIDMyMS4zMjgxMjUgMTA5LjY3MTg3NSAzMjIuNjI4OTA2IDExMC4xOTkyMTkgMzIzLjc1IEMgMTEwLjc4OTA2MiAzMjQuODA4NTk0IDExMS4zNzg5MDYgMzI2LjA3ODEyNSAxMTEuOTY4NzUgMzI3LjU1ODU5NCBMIDExMi4zMjAzMTIgMzI3LjU1ODU5NCBDIDExMy4xNDA2MjUgMzI1Ljg1MTU2MiAxMTMuNzg5MDYyIDMyNC40ODgyODEgMTE0LjI2OTUzMSAzMjMuNDg4MjgxIEMgMTE0LjgwMDc4MSAzMjIuNDg4MjgxIDExNS41MTE3MTkgMzIxLjE2MDE1NiAxMTYuMzkwNjI1IDMxOS41MTE3MTkgTCAxMzYuMjEwOTM4IDI4My43MzgyODEgTCAxNjguNDIxODc1IDI4My43MzgyODEgTCAxMzEuNzg5MDYyIDM0Ni4xNzE4NzUgTCAxNjkuNDg4MjgxIDQxMC43MTg3NSBaIE0gMTY5LjQ4MDQ2OSA0MTAuNzEwOTM4ICIvPjwvZz48L3N2Zz4=",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "oauth2",
+        "grants": [
+          "authorization_code"
+        ],
+        "authorizationUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize",
+        "tokenUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/token",
+        "scopes": [
+          {
+            "name": "Files.ReadWrite.All",
+            "description": "Read, create and change the files you can open in OneDrive and SharePoint, and search them"
+          },
+          {
+            "name": "offline_access",
+            "description": "Stay signed in: a refresh token renews access"
+          }
+        ],
+        "pkce": true,
+        "clientSecretRequired": false
+      },
+      {
+        "type": "bearer"
+      }
+    ],
+    "keyUrl": "https://developer.microsoft.com/graph/graph-explorer"
+  },
+  "inputs": [
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where Microsoft Graph is; it must be allowed below",
+      "type": "string",
+      "default": "https://graph.microsoft.com/v1.0"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://graph.microsoft.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "findWorkbooks",
+      "title": "Find workbooks",
+      "description": "Find .xlsx workbooks you can open in OneDrive and SharePoint by words in their name or content, newest matches first by relevance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words in the name or content, or KQL such as author:\"Ada Lovelace\" or path:\"https://contoso.sharepoint.com/sites/Sales\"; left out, every workbook",
+            "examples": [
+              "budget"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25,
+            "description": "How many to answer"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "How many to skip: nextOffset of the last answer"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "query": "budget"
+          },
+          {
+            "query": "author:\"Ada Lovelace\" quarterly",
+            "limit": 10
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "Matches in all, roughly"
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "nextOffset": {
+            "type": "integer",
+            "description": "Pass it as offset for the next page"
+          },
+          "workbooks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "workbook": {
+                  "type": "string",
+                  "description": "Pass it as workbook: <driveId>/<itemId>"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "webUrl": {
+                  "type": "string",
+                  "description": "Opens it in Excel for the web"
+                },
+                "size": {
+                  "type": "integer",
+                  "description": "Bytes"
+                },
+                "modifiedAt": {
+                  "type": "string"
+                },
+                "modifiedBy": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string",
+                  "description": "Where the words matched"
+                }
+              },
+              "required": [
+                "workbook",
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "total",
+          "more",
+          "workbooks"
+        ],
+        "examples": [
+          {
+            "total": 7,
+            "more": true,
+            "nextOffset": 25,
+            "workbooks": [
+              {
+                "workbook": "b!Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP/01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9",
+                "name": "Budget 2027.xlsx",
+                "webUrl": "https://contoso.sharepoint.com/sites/Finance/Shared Documents/Budget 2027.xlsx",
+                "size": 30774,
+                "modifiedAt": "2026-12-17T11:05:44Z",
+                "modifiedBy": "Grace Hopper",
+                "summary": "Budget 2027 Summary Region Plan Actual … North 120000 …"
+              },
+              {
+                "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+                "name": "Sales tracker.xlsx",
+                "webUrl": "https://contoso.sharepoint.com/sites/Sales/Shared Documents/Sales tracker.xlsx",
+                "size": 48213,
+                "modifiedAt": "2026-12-18T16:42:07Z",
+                "modifiedBy": "Ada Lovelace",
+                "summary": "Orders … marketing budget line …"
+              }
+            ]
+          },
+          {
+            "total": 0,
+            "more": false,
+            "workbooks": []
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getWorkbook",
+      "title": "Open a workbook",
+      "description": "A workbook's file details, its worksheets with the range their data uses, its tables with their columns and row counts, and its range names.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workbook": {
+            "type": "string",
+            "description": "The workbook: as findWorkbooks answers it (<driveId>/<itemId>), a path in your OneDrive (/Reports/Q3.xlsx), an item id in your OneDrive, or a sharing link or the address Excel shows",
+            "examples": [
+              "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+              "/Reports/Q3.xlsx",
+              "https://contoso.sharepoint.com/:x:/s/Finance/EQxR7mFvZk1Mm4Gq2b3c4d5BqT9w8v7u6t5s4r3q2p1o0A?e=Xy12Ab"
+            ]
+          }
+        },
+        "required": [
+          "workbook"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K"
+          },
+          {
+            "workbook": "https://contoso.sharepoint.com/:x:/s/Finance/EQxR7mFvZk1Mm4Gq2b3c4d5BqT9w8v7u6t5s4r3q2p1o0A?e=Xy12Ab"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "workbook": {
+            "type": "string",
+            "description": "Pass it as workbook: <driveId>/<itemId>"
+          },
+          "name": {
+            "type": "string"
+          },
+          "webUrl": {
+            "type": "string",
+            "description": "Opens it in Excel for the web"
+          },
+          "size": {
+            "type": "integer",
+            "description": "Bytes"
+          },
+          "modifiedAt": {
+            "type": "string"
+          },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "worksheets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "position": {
+                  "type": "integer",
+                  "description": "From 0, left to right"
+                },
+                "visibility": {
+                  "type": "string",
+                  "enum": [
+                    "Visible",
+                    "Hidden",
+                    "VeryHidden"
+                  ]
+                },
+                "usedRange": {
+                  "type": "string",
+                  "description": "The cells that hold values (A1 on an empty sheet)"
+                },
+                "rows": {
+                  "type": "integer"
+                },
+                "columns": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "tables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Pass it as table"
+                },
+                "worksheet": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "string",
+                  "description": "The whole table, header included"
+                },
+                "columns": {
+                  "type": "array",
+                  "description": "The header row",
+                  "items": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "rows": {
+                  "type": "integer",
+                  "description": "Data rows"
+                },
+                "totalsRow": {
+                  "type": "boolean",
+                  "description": "The table ends with a totals row"
+                }
+              }
+            }
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Pass it as address to readRange"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "refersTo": {
+                  "type": "string"
+                },
+                "hidden": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "workbook",
+          "worksheets",
+          "tables",
+          "names"
+        ],
+        "examples": [
+          {
+            "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+            "name": "Sales tracker.xlsx",
+            "webUrl": "https://contoso.sharepoint.com/sites/Sales/Shared%20Documents/Sales%20tracker.xlsx",
+            "size": 48213,
+            "modifiedAt": "2026-12-18T16:42:07Z",
+            "modifiedBy": "Ada Lovelace",
+            "worksheets": [
+              {
+                "name": "Orders",
+                "position": 0,
+                "visibility": "Visible",
+                "usedRange": "A1:E43",
+                "rows": 43,
+                "columns": 5
+              },
+              {
+                "name": "Summary",
+                "position": 1,
+                "visibility": "Visible",
+                "usedRange": "A1:C6",
+                "rows": 6,
+                "columns": 3
+              },
+              {
+                "name": "Lookups",
+                "position": 2,
+                "visibility": "Hidden",
+                "usedRange": "A1:B12",
+                "rows": 12,
+                "columns": 2
+              }
+            ],
+            "tables": [
+              {
+                "name": "OrdersTable",
+                "worksheet": "Orders",
+                "address": "A1:E43",
+                "columns": [
+                  "Order",
+                  "Date",
+                  "Customer",
+                  "Amount",
+                  "Status"
+                ],
+                "rows": 42
+              }
+            ],
+            "names": [
+              {
+                "name": "TaxRate",
+                "type": "Range",
+                "refersTo": "Summary!$B$8"
+              },
+              {
+                "name": "Regions",
+                "type": "Range",
+                "refersTo": "Lookups!$A$2:$A$5",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "workbook": "b!Fn4cE7tH2kQ9mWz1xV5bR8yL3pJ6sD0aG2uK7oI4eN9qT1wC5vB8nM3hX6jZ0lP/01FINANCEXK3QW7RT2Y6UP4ZM5NB8VC1D9",
+            "name": "Budget 2027.xlsx",
+            "webUrl": "https://contoso.sharepoint.com/sites/Finance/Shared%20Documents/Budget%202027.xlsx",
+            "size": 30774,
+            "modifiedAt": "2026-12-17T11:05:44Z",
+            "modifiedBy": "Grace Hopper",
+            "worksheets": [
+              {
+                "name": "Plan 2027",
+                "position": 0,
+                "visibility": "Visible",
+                "usedRange": "A1:F25",
+                "rows": 25,
+                "columns": 6
+              }
+            ],
+            "tables": [
+              {
+                "name": "Plan",
+                "worksheet": "Plan 2027",
+                "address": "A3:F25",
+                "columns": [
+                  "Department",
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4",
+                  "Year"
+                ],
+                "rows": 21,
+                "totalsRow": true
+              }
+            ],
+            "names": []
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "readRange",
+      "title": "Read a range",
+      "description": "Read a page of rows from a sheet's data, an address, a range name or a table: values, the text Excel shows, or formulas.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workbook": {
+            "type": "string",
+            "description": "The workbook: as findWorkbooks answers it (<driveId>/<itemId>), a path in your OneDrive (/Reports/Q3.xlsx), an item id in your OneDrive, or a sharing link or the address Excel shows",
+            "examples": [
+              "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+              "/Reports/Q3.xlsx",
+              "https://contoso.sharepoint.com/:x:/s/Finance/EQxR7mFvZk1Mm4Gq2b3c4d5BqT9w8v7u6t5s4r3q2p1o0A?e=Xy12Ab"
+            ]
+          },
+          "sheet": {
+            "type": "string",
+            "description": "The worksheet; alone, its data (the used range)",
+            "examples": [
+              "Orders"
+            ]
+          },
+          "address": {
+            "type": "string",
+            "description": "Cells (A1:D20, B2), whole columns or rows within the data (A:C, 2:5), with the sheet (Orders!A1:D20) or with sheet given; or a range name alone",
+            "examples": [
+              "A1:D20",
+              "'Q3 Sales'!A:C",
+              "TaxRate"
+            ]
+          },
+          "table": {
+            "type": "string",
+            "description": "A table's name: its data rows, with its header as headers",
+            "examples": [
+              "OrdersTable"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Rows to skip from the top: nextOffset of the last answer"
+          },
+          "maxRows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 100,
+            "description": "Rows to answer"
+          },
+          "valuesAs": {
+            "type": "string",
+            "enum": [
+              "values",
+              "text",
+              "formulas"
+            ],
+            "default": "values",
+            "description": "values: numbers, text and booleans (dates as serial numbers); text: what each cell shows; formulas: formulas, and values where there is none"
+          }
+        },
+        "required": [
+          "workbook"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+            "sheet": "Summary"
+          },
+          {
+            "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+            "table": "OrdersTable",
+            "maxRows": 2,
+            "valuesAs": "text"
+          },
+          {
+            "workbook": "/Finance/Budget 2027.xlsx",
+            "address": "'Plan 2027'!B4:C5",
+            "valuesAs": "formulas"
+          },
+          {
+            "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+            "address": "Regions",
+            "offset": 2
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "worksheet": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string",
+            "description": "The whole range the rows come from (a table: its data rows)"
+          },
+          "table": {
+            "type": "string"
+          },
+          "headers": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            },
+            "description": "The table's header row"
+          },
+          "firstRow": {
+            "type": "integer",
+            "description": "The sheet row of values[0]"
+          },
+          "totalRows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "integer",
+            "description": "Rows in this answer"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "nextOffset": {
+            "type": "integer",
+            "description": "Pass it as offset for the next rows"
+          }
+        },
+        "required": [
+          "worksheet",
+          "address",
+          "totalRows",
+          "rows",
+          "values",
+          "more"
+        ],
+        "examples": [
+          {
+            "worksheet": "Summary",
+            "address": "A1:C6",
+            "firstRow": 1,
+            "totalRows": 6,
+            "rows": 6,
+            "values": [
+              [
+                "Region",
+                "Orders",
+                "Revenue"
+              ],
+              [
+                "North",
+                18,
+                22450.5
+              ],
+              [
+                "South",
+                14,
+                17320
+              ],
+              [
+                "West",
+                11,
+                13980.25
+              ],
+              [
+                "",
+                "",
+                ""
+              ],
+              [
+                "Total",
+                43,
+                53750.75
+              ]
+            ],
+            "more": false
+          },
+          {
+            "worksheet": "Orders",
+            "address": "A2:E43",
+            "table": "OrdersTable",
+            "headers": [
+              "Order",
+              "Date",
+              "Customer",
+              "Amount",
+              "Status"
+            ],
+            "firstRow": 2,
+            "totalRows": 42,
+            "rows": 2,
+            "values": [
+              [
+                "1001",
+                "12/1/2026",
+                "Contoso",
+                "$1,250.50",
+                "Paid"
+              ],
+              [
+                "1002",
+                "12/1/2026",
+                "Fabrikam",
+                "$980.00",
+                "Open"
+              ]
+            ],
+            "more": true,
+            "nextOffset": 2
+          },
+          {
+            "worksheet": "Plan 2027",
+            "address": "B4:C5",
+            "firstRow": 4,
+            "totalRows": 2,
+            "rows": 2,
+            "values": [
+              [
+                120000,
+                95000
+              ],
+              [
+                "=B4*1.05",
+                "=C4*1.05"
+              ]
+            ],
+            "more": false
+          },
+          {
+            "worksheet": "Lookups",
+            "address": "A2:A5",
+            "firstRow": 4,
+            "totalRows": 4,
+            "rows": 2,
+            "values": [
+              [
+                "West"
+              ],
+              [
+                "East"
+              ]
+            ],
+            "more": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "writeRange",
+      "title": "Write a range",
+      "description": "Write rows of values or formulas from a top-left cell, or below a sheet's data with append, optionally with a number format.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workbook": {
+            "type": "string",
+            "description": "The workbook: as findWorkbooks answers it (<driveId>/<itemId>), a path in your OneDrive (/Reports/Q3.xlsx), an item id in your OneDrive, or a sharing link or the address Excel shows",
+            "examples": [
+              "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+              "/Reports/Q3.xlsx",
+              "https://contoso.sharepoint.com/:x:/s/Finance/EQxR7mFvZk1Mm4Gq2b3c4d5BqT9w8v7u6t5s4r3q2p1o0A?e=Xy12Ab"
+            ]
+          },
+          "sheet": {
+            "type": "string",
+            "description": "The worksheet (or give it in address)",
+            "examples": [
+              "Orders"
+            ]
+          },
+          "address": {
+            "type": "string",
+            "description": "The top-left cell (B2), or the whole range when it is exactly as big as values (B2:D4)",
+            "examples": [
+              "A1",
+              "Summary!B7"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "description": "Rows of cell values, written as if typed: text starting with = is a formula, 2026-12-19 a date, null leaves a cell as it is, \"\" clears it",
+            "examples": [
+              [
+                [
+                  "Region",
+                  "Revenue"
+                ],
+                [
+                  "North",
+                  22450.5
+                ]
+              ]
+            ]
+          },
+          "append": {
+            "type": "boolean",
+            "default": false,
+            "description": "Instead of address: write below the sheet's data, from its first column"
+          },
+          "numberFormat": {
+            "type": "string",
+            "description": "A number format for every cell written",
+            "examples": [
+              "yyyy-mm-dd",
+              "#,##0.00",
+              "@"
+            ]
+          }
+        },
+        "required": [
+          "workbook",
+          "values"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+            "sheet": "Orders",
+            "address": "A44",
+            "values": [
+              [
+                1043,
+                "2026-12-19",
+                "Northwind",
+                1520,
+                "Open"
+              ],
+              [
+                1044,
+                "2026-12-19",
+                "Tailspin Toys",
+                310.75,
+                "Paid"
+              ]
+            ]
+          },
+          {
+            "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+            "sheet": "Log",
+            "append": true,
+            "values": [
+              [
+                "2026-12-19 09:30",
+                "Ada",
+                "Approved the Q1 budget"
+              ]
+            ],
+            "numberFormat": "yyyy-mm-dd hh:mm"
+          },
+          {
+            "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+            "address": "Summary!B7:C7",
+            "values": [
+              [
+                "=SUM(B2:B4)",
+                "=SUM(C2:C4)"
+              ]
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "worksheet": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string",
+            "description": "The cells written"
+          },
+          "rows": {
+            "type": "integer"
+          },
+          "columns": {
+            "type": "integer"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "description": "The values Excel holds now: formulas worked out, dates as serial numbers"
+          }
+        },
+        "required": [
+          "worksheet",
+          "address",
+          "rows",
+          "columns",
+          "values"
+        ],
+        "examples": [
+          {
+            "worksheet": "Orders",
+            "address": "A44:E45",
+            "rows": 2,
+            "columns": 5,
+            "values": [
+              [
+                1043,
+                46375,
+                "Northwind",
+                1520,
+                "Open"
+              ],
+              [
+                1044,
+                46375,
+                "Tailspin Toys",
+                310.75,
+                "Paid"
+              ]
+            ]
+          },
+          {
+            "worksheet": "Log",
+            "address": "A18:C18",
+            "rows": 1,
+            "columns": 3,
+            "values": [
+              [
+                46375.395833333336,
+                "Ada",
+                "Approved the Q1 budget"
+              ]
+            ]
+          },
+          {
+            "worksheet": "Summary",
+            "address": "B7:C7",
+            "rows": 1,
+            "columns": 2,
+            "values": [
+              [
+                43,
+                53750.75
+              ]
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "addTableRows",
+      "title": "Add table rows",
+      "description": "Add rows to an Excel table, as lists of cells in column order or as objects keyed by column name; at the end, or at index.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workbook": {
+            "type": "string",
+            "description": "The workbook: as findWorkbooks answers it (<driveId>/<itemId>), a path in your OneDrive (/Reports/Q3.xlsx), an item id in your OneDrive, or a sharing link or the address Excel shows",
+            "examples": [
+              "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+              "/Reports/Q3.xlsx",
+              "https://contoso.sharepoint.com/:x:/s/Finance/EQxR7mFvZk1Mm4Gq2b3c4d5BqT9w8v7u6t5s4r3q2p1o0A?e=Xy12Ab"
+            ]
+          },
+          "table": {
+            "type": "string",
+            "description": "The table's name (getWorkbook lists them)",
+            "examples": [
+              "OrdersTable"
+            ]
+          },
+          "rows": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Lists of cells in column order, or objects by column name (case ignored; columns left out stay blank); all one kind",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              ]
+            },
+            "examples": [
+              [
+                {
+                  "Customer": "Contoso",
+                  "Amount": 2210
+                }
+              ]
+            ]
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Where to insert: 0 is above the first data row; left out, at the end"
+          }
+        },
+        "required": [
+          "workbook",
+          "table",
+          "rows"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+            "table": "OrdersTable",
+            "rows": [
+              [
+                1045,
+                "2026-12-19",
+                "Contoso",
+                2210,
+                "Open"
+              ]
+            ]
+          },
+          {
+            "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+            "table": "OrdersTable",
+            "rows": [
+              {
+                "Order": 1046,
+                "customer": "Fabrikam",
+                "Amount": 99.5
+              },
+              {
+                "Order": 1047,
+                "Customer": "Northwind",
+                "Status": "Open"
+              }
+            ],
+            "index": 0
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            },
+            "description": "The table's columns, when rows were objects"
+          },
+          "added": {
+            "type": "integer"
+          },
+          "index": {
+            "type": "integer",
+            "description": "The index of the first row added"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "description": "The rows as Excel holds them"
+          }
+        },
+        "required": [
+          "table",
+          "added",
+          "index",
+          "values"
+        ],
+        "examples": [
+          {
+            "table": "OrdersTable",
+            "added": 1,
+            "index": 44,
+            "values": [
+              [
+                1045,
+                46375,
+                "Contoso",
+                2210,
+                "Open"
+              ]
+            ]
+          },
+          {
+            "table": "OrdersTable",
+            "added": 2,
+            "index": 0,
+            "columns": [
+              "Order",
+              "Date",
+              "Customer",
+              "Amount",
+              "Status"
+            ],
+            "values": [
+              [
+                1046,
+                "",
+                "Fabrikam",
+                99.5,
+                ""
+              ],
+              [
+                1047,
+                "",
+                "Northwind",
+                "",
+                "Open"
+              ]
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createWorkbook",
+      "title": "Create a workbook",
+      "description": "Create an .xlsx workbook in your OneDrive or a SharePoint folder, with named worksheets, starting values and tables.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The file's name; .xlsx is added when left out",
+            "examples": [
+              "Q1 pipeline"
+            ]
+          },
+          "folder": {
+            "type": "string",
+            "description": "A path in your OneDrive (/Sales/2027) or a link to a folder; left out, your OneDrive root",
+            "examples": [
+              "/Sales/2027"
+            ]
+          },
+          "sheets": {
+            "type": "array",
+            "description": "The worksheets, in order; left out, one Sheet1",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "At most 31 characters, none of [ ] : * ? / \\"
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "description": "Rows of cell values from A1, written as if typed",
+                  "examples": [
+                    [
+                      [
+                        "Region",
+                        "Revenue"
+                      ],
+                      [
+                        "North",
+                        22450.5
+                      ]
+                    ]
+                  ]
+                },
+                "table": {
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "description": "true, or the table's name: make the values a table whose first row is its header"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "conflict": {
+            "type": "string",
+            "enum": [
+              "fail",
+              "rename",
+              "replace"
+            ],
+            "default": "fail",
+            "description": "When the folder has a file with that name: fail, rename (adds a number), or replace it"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "Q1 pipeline",
+            "folder": "/Sales/2027",
+            "sheets": [
+              {
+                "name": "Deals",
+                "values": [
+                  [
+                    "Deal",
+                    "Owner",
+                    "Stage",
+                    "Amount"
+                  ],
+                  [
+                    "Contoso renewal",
+                    "Ada",
+                    "Proposal",
+                    48000
+                  ],
+                  [
+                    "Fabrikam expansion",
+                    "Grace",
+                    "Negotiation",
+                    72500
+                  ]
+                ],
+                "table": "Pipeline"
+              },
+              {
+                "name": "Notes"
+              }
+            ]
+          },
+          {
+            "name": "Scratch.xlsx",
+            "conflict": "rename"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "workbook": {
+            "type": "string",
+            "description": "Pass it as workbook: <driveId>/<itemId>"
+          },
+          "name": {
+            "type": "string"
+          },
+          "webUrl": {
+            "type": "string",
+            "description": "Opens it in Excel for the web"
+          },
+          "size": {
+            "type": "integer",
+            "description": "Bytes"
+          },
+          "modifiedAt": {
+            "type": "string"
+          },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "worksheets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Pass it as table"
+                },
+                "worksheet": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "string",
+                  "description": "The whole table, header included"
+                },
+                "columns": {
+                  "type": "array",
+                  "description": "The header row",
+                  "items": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "rows": {
+                  "type": "integer",
+                  "description": "Data rows"
+                }
+              }
+            }
+          },
+          "error": {
+            "type": "string",
+            "description": "What Graph refused after the file was made (the workbook exists)"
+          }
+        },
+        "required": [
+          "workbook",
+          "name",
+          "worksheets"
+        ],
+        "examples": [
+          {
+            "workbook": "b!Xq2nVb7kQ0m3c8LrT5yUo1HfWd9sAeZg4KpJ6iMhN0lO2BvC7xR8tY3uE5wQ1aS/01NEWPIPE7LQ3XKZ5RB2WVYT6MUAH4DOC8",
+            "name": "Q1 pipeline.xlsx",
+            "webUrl": "https://contoso-my.sharepoint.com/personal/ada_contoso_com/Documents/Sales/2027/Q1%20pipeline.xlsx",
+            "size": 8114,
+            "modifiedAt": "2026-12-19T10:02:31Z",
+            "modifiedBy": "Ada Lovelace",
+            "worksheets": [
+              "Deals",
+              "Notes"
+            ],
+            "tables": [
+              {
+                "name": "Pipeline",
+                "worksheet": "Deals",
+                "address": "A1:D3",
+                "columns": [
+                  "Deal",
+                  "Owner",
+                  "Stage",
+                  "Amount"
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          {
+            "workbook": "b!Xq2nVb7kQ0m3c8LrT5yUo1HfWd9sAeZg4KpJ6iMhN0lO2BvC7xR8tY3uE5wQ1aS/01SCRATCH2B4D6F8H0J2L4N6P8R0T2V4X",
+            "name": "Scratch 1.xlsx",
+            "webUrl": "https://contoso-my.sharepoint.com/personal/ada_contoso_com/Documents/Scratch%201.xlsx",
+            "size": 2391,
+            "modifiedAt": "2026-12-19T10:04:12Z",
+            "modifiedBy": "Ada Lovelace",
+            "worksheets": [
+              "Sheet1"
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageWorksheet",
+      "title": "Add, rename or delete a worksheet",
+      "description": "Add a worksheet (with values from A1 and a table), rename one, or delete one with everything on it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workbook": {
+            "type": "string",
+            "description": "The workbook: as findWorkbooks answers it (<driveId>/<itemId>), a path in your OneDrive (/Reports/Q3.xlsx), an item id in your OneDrive, or a sharing link or the address Excel shows",
+            "examples": [
+              "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+              "/Reports/Q3.xlsx",
+              "https://contoso.sharepoint.com/:x:/s/Finance/EQxR7mFvZk1Mm4Gq2b3c4d5BqT9w8v7u6t5s4r3q2p1o0A?e=Xy12Ab"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "rename",
+              "delete"
+            ],
+            "description": "add puts the new worksheet last"
+          },
+          "sheet": {
+            "type": "string",
+            "description": "The worksheet; for add, the new one's name",
+            "examples": [
+              "December"
+            ]
+          },
+          "newName": {
+            "type": "string",
+            "description": "For rename: the new name",
+            "examples": [
+              "Archive 2025"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "description": "For add: rows of cell values from A1, written as if typed",
+            "examples": [
+              [
+                [
+                  "Region",
+                  "Revenue"
+                ],
+                [
+                  "North",
+                  22450.5
+                ]
+              ]
+            ]
+          },
+          "table": {
+            "type": [
+              "boolean",
+              "string"
+            ],
+            "description": "For add: true, or the table's name, to make the values a table"
+          }
+        },
+        "required": [
+          "workbook",
+          "action",
+          "sheet"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+            "action": "add",
+            "sheet": "December",
+            "values": [
+              [
+                "Day",
+                "Visits"
+              ],
+              [
+                "2026-12-01",
+                1830
+              ],
+              [
+                "2026-12-02",
+                1912
+              ]
+            ],
+            "table": true
+          },
+          {
+            "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+            "action": "rename",
+            "sheet": "Sheet2",
+            "newName": "Archive 2025"
+          },
+          {
+            "workbook": "b!pRm8Y1bOGkWlDKUi6c4mH1x2YqZ0nMhLvC3dE4fG5hI6jK7lM8nO9pQrStUvWxYz/01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+            "action": "delete",
+            "sheet": "Old data"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "worksheet": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "position": {
+                "type": "integer",
+                "description": "From 0, left to right"
+              },
+              "visibility": {
+                "type": "string",
+                "enum": [
+                  "Visible",
+                  "Hidden",
+                  "VeryHidden"
+                ]
+              }
+            }
+          },
+          "address": {
+            "type": "string",
+            "description": "The cells written"
+          },
+          "table": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Pass it as table"
+              },
+              "worksheet": {
+                "type": "string"
+              },
+              "address": {
+                "type": "string",
+                "description": "The whole table, header included"
+              },
+              "columns": {
+                "type": "array",
+                "description": "The header row",
+                "items": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "rows": {
+                "type": "integer",
+                "description": "Data rows"
+              }
+            }
+          },
+          "renamedFrom": {
+            "type": "string"
+          },
+          "deleted": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string",
+            "description": "What Graph refused after the worksheet was added (it exists)"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "examples": [
+          {
+            "action": "add",
+            "worksheet": {
+              "name": "December",
+              "position": 3,
+              "visibility": "Visible"
+            },
+            "address": "A1:B3",
+            "table": {
+              "name": "Table2",
+              "worksheet": "December",
+              "address": "A1:B3",
+              "columns": [
+                "Day",
+                "Visits"
+              ],
+              "rows": 2
+            }
+          },
+          {
+            "action": "rename",
+            "worksheet": {
+              "name": "Archive 2025",
+              "position": 1,
+              "visibility": "Visible"
+            },
+            "renamedFrom": "Sheet2"
+          },
+          {
+            "action": "delete",
+            "deleted": "Old data"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

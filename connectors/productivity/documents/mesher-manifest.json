@@ -4,7 +4,8 @@
   "group": "productivity",
   "category": "documents",
   "connectors": [
-    { "manifest": "connectors/productivity/documents/google-forms/manifest.json" }
+    { "manifest": "connectors/productivity/documents/google-forms/manifest.json" },
+    { "manifest": "connectors/productivity/documents/microsoft-excel/manifest.json" }
   ],
   "remotes": [
     { "file": "remote-connectors/productivity/documents/ambiguous/remote-connector.json" },
