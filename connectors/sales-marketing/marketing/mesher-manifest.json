@@ -4,6 +4,7 @@
   "group": "sales-marketing",
   "category": "marketing",
   "connectors": [
+    { "manifest": "connectors/sales-marketing/marketing/appfigures/manifest.json" },
     { "manifest": "connectors/sales-marketing/marketing/campaign-monitor/manifest.json" },
     { "manifest": "connectors/sales-marketing/marketing/chartbeat/manifest.json" },
     { "manifest": "connectors/sales-marketing/marketing/facebook-lead-ads/manifest.json" },
