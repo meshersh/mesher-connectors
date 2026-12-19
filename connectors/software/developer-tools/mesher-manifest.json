@@ -4,7 +4,8 @@
   "group": "software",
   "category": "developer-tools",
   "connectors": [
-    { "manifest": "connectors/software/developer-tools/pingdom/manifest.json" }
+    { "manifest": "connectors/software/developer-tools/pingdom/manifest.json" },
+    { "manifest": "connectors/software/developer-tools/statuscake/manifest.json" }
   ],
   "remotes": [
     { "file": "remote-connectors/software/developer-tools/adobe-experience-manager/remote-connector.json" },

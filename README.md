@@ -67,6 +67,7 @@ Google's remote `gmail` server only drafts.
 | Connector | Key | Tools |
 | --- | --- | --- |
 | [`pingdom`](connectors/software/developer-tools/pingdom) | Pingdom API token (`Authorization: Bearer`, made at my.pingdom.com/app/api-tokens) | `listChecks` (uptime and transaction checks with status counts; by tag, status, text), `getCheck` (settings, contacts, teams; passwords hidden), `createCheck` (HTTP, HTTP custom, TCP, ping, DNS, UDP, SMTP, POP3, IMAP or a transaction check from steps; a URL is split into host, path, port and encryption), `updateCheck` (changes only what you give; tags added or replaced), `pauseChecks` and `deleteChecks` (by id or tag, a result for each), `getCheckReport` (uptime percent, up and down time, average response, outages and intervals over a period), `getCheckResults` (raw probe results with probe names), `listAlerts` (alerts sent, by check, contact, status and channel), `listMaintenance`, `scheduleMaintenance`, `updateMaintenance` (a window or one occurrence), `deleteMaintenance`, `listContacts` (contacts with their targets, teams), `saveContact` (email and SMS targets by severity), `saveTeam` (members set, added or removed), `deleteContacts`, `runTest` (a single test or traceroute from a probe or region), `getAccount` (SMS credits, check slots, probes) |
+| [`statuscake`](connectors/software/developer-tools/statuscake) | StatusCake API token (`Authorization: Bearer`, made at app.statuscake.com/User.php) | `listChecks` (uptime, pagespeed, SSL and heartbeat checks with status counts and SSL days left; by kind, status, tag, text), `getCheck` (every setting: servers, certificate, ping URL), `createCheck` (any kind, with sensible defaults; a heartbeat check's ping URL), `updateCheck` (changes only what you give; lists replaced or cleared), `pauseChecks` (by check or tag) and `deleteChecks` (a result for each), `getCheckHistory` (an uptime check's up and down periods with uptime percent and downtime, alerts sent and test results; a pagespeed check's runs and aggregates), `listMaintenanceWindows`, `saveMaintenanceWindow` (once or repeating, by check or tag, in local time), `deleteMaintenanceWindows`, `listContactGroups`, `saveContactGroup` (emails, mobile numbers, integrations, webhook), `deleteContactGroups`, `listLocations` (region codes and server IPs) |
 
 ### Remote MCP servers (`remote-connectors/`)
 
@@ -607,7 +608,7 @@ connectors/
   productivity/email/{google-gmail,sendgrid}/
   sales-marketing/marketing/{appfigures,campaign-monitor,chartbeat,facebook-lead-ads,google-ads,google-adsense,google-analytics,google-search-console,gosquared,linkedin-ads,matomo}/
   social-media/social-media/{facebook-pages,instagram-business,youtube}/
-  software/developer-tools/pingdom/
+  software/developer-tools/{pingdom,statuscake}/
 remote-connectors/
   productivity/cloud-storage/         group productivity, category cloud-storage
     mesher-manifest.json              the category index

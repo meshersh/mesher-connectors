@@ -1,0 +1,24 @@
+[package]
+name = "statuscake"
+version = "0.1.0"
+description = "StatusCake for mesher.sh: uptime, pagespeed, SSL and heartbeat checks (list what is down, open, create, change, pause, delete), an uptime check's up and down periods, uptime percent, alerts and results, a pagespeed check's runs, maintenance windows, contact groups and monitoring locations"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"] # cdylib for the component, rlib for host tests
+
+[dependencies]
+mesher-connectors-kit.workspace = true
+mesher-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mesher-connectors-kit = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true
