@@ -5,6 +5,7 @@
   "category": "marketing",
   "connectors": [
     { "manifest": "connectors/sales-marketing/marketing/campaign-monitor/manifest.json" },
+    { "manifest": "connectors/sales-marketing/marketing/chartbeat/manifest.json" },
     { "manifest": "connectors/sales-marketing/marketing/facebook-lead-ads/manifest.json" },
     { "manifest": "connectors/sales-marketing/marketing/google-ads/manifest.json" },
     { "manifest": "connectors/sales-marketing/marketing/google-adsense/manifest.json" },
