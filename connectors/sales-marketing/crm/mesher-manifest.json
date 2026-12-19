@@ -3,6 +3,9 @@
   "manifestVersion": 1,
   "group": "sales-marketing",
   "category": "crm",
+  "connectors": [
+    { "manifest": "connectors/sales-marketing/crm/zendesk-sell/manifest.json" }
+  ],
   "remotes": [
     { "file": "remote-connectors/sales-marketing/crm/actively/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/crm/apollo-io/remote-connector.json" },
