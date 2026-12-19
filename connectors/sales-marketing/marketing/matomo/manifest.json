@@ -1,0 +1,2563 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "matomo",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "title": "Matomo",
+  "version": "0.1.0",
+  "description": "Matomo web analytics (Cloud or self-hosted) through an auth token: sites, a period's visits, conversions and revenue against the period before, any report (pages, channels, campaigns, events, products, custom reports), the visitor log and real-time counters, goals and ecommerce, and managing sites, goals, segments and annotations.",
+  "instructions": "Matomo (Matomo Cloud or a self-hosted Matomo 5.4 or later) through its Reporting API. Setup: in Matomo open Administration (the gear) > Personal > Security, create an auth token (it may stay \"Only allow secure requests\") and copy it; mesher matomo auth login takes the token and your Matomo address (instance: https://acme.matomo.cloud, just acme, or a self-hosted https URL such as https://analytics.example.com/matomo), and mesher sends the token as Authorization: Bearer <token>. A self-hosted server must pass that header on to PHP (Apache with PHP-FPM may need CGIPassAuth On). Optional input: site, the site id calls use when they name none. Start with listSites (site ids). getOverview gives a period's visits, pageviews, bounce rate, conversions, revenue and orders beside the period before; getReport gives any report as rows (shortcuts such as pages, channels, campaigns, countries, deviceTypes, eventCategories, products, or any Module.action, including custom reports and custom dimensions that listReports lists); getVisitorLog the latest visits with their pages, events and orders, the real-time counters, or one visitor's profile; getGoals goals with conversions and the shop's orders and abandoned carts. manageGoals, manageSegments, manageSites (settings, new sites with their tracking code) and manageAnnotations change the setup; updates keep the fields they are not given. Dates are YYYY-MM-DD, today, yesterday, or with period range lastN or YYYY-MM-DD,YYYY-MM-DD, in the site's time zone. Writes need write or admin access to the site (creating a site: a superuser). Errors quote Matomo. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://matomo/matomo/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export matomo); read it before the first call.",
+  "websiteUrl": "https://developer.matomo.org/api-reference/reporting-api",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMzE1MkEwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+TWF0b21vPC90aXRsZT48cGF0aCBkPSJNNi42NjQgMTUuMzdhMy4zMzYgMy4zMzYgMCAwIDEtMy4zMzIgMy4zMzJDMS40OTUgMTguNzAyIDAgMTcuMjA4IDAgMTUuMzdzMS40OTUtMy4zMzMgMy4zMzItMy4zMzNhMy4zMzggMy4zMzggMCAwIDEgMy4zMzIgMy4zMzN6bTExLjU2NS0zLjY0NGEzLjY1OCAzLjY1OCAwIDAgMS0xLjk4Ny41OTEgMy42NDIgMy42NDIgMCAwIDEtMS44NzItLjUyOWwuMDA4LjAxMmEzLjcyOCAzLjcyOCAwIDAgMS0xLjIzNS0xLjE5bC0yLjYxMi0zLjY5M2EuMTcuMTcgMCAwIDEtLjAyNy0uMDMzQTMuMzEyIDMuMzEyIDAgMCAwIDcuNjcgNS4yOThhMy4zMTggMy4zMTggMCAwIDAtMi44NDggMS41ODYuMTQ2LjE0NiAwIDAgMS0uMDIxLjAyOGwtMy40MjggNS4zNDNhMy42NjMgMy42NjMgMCAwIDEgNS4wOTQgMS4xOC4xMy4xMyAwIDAgMSAuMDE1LjAxOGwyLjc1NiAzLjg2OWEzLjMwNSAzLjMwNSAwIDAgMCAyLjY5OSAxLjM4IDMuMzEgMy4zMSAwIDAgMCAyLjcxMS0xLjM3OWwuMDA5LS4wMTNjLjA3My0uMTAzLjEzNy0uMjAyLjE5NS0uMzA1bDEuNDQyLTIuMjU1IDEuOTM1LTMuMDI0em01LjI3NSAxLjkwMmwtLjAxNC0uMDI4LS4wNDQtLjA2NmExLjEwOSAxLjEwOSAwIDAgMC0uMDI5LS4wNDRsLTMuNTI1LTUuMzdjLjAyNC4xNjguMDUyLjMzNS4wNTIuNTEgMCAuNzQxLS4yMTkgMS40NTctLjYzNCAyLjA2OGwtMi44MDMgNC4zOCAxLjQxNiAyLjE3OS0uMDAyLjAwMmEuMTMxLjEzMSAwIDAgMSAuMDI0LjAyOCAzLjMzOCAzLjMzOCAwIDAgMCAyLjcyMyAxLjQxNUEzLjMzNSAzLjMzNSAwIDAgMCAyNCAxNS4zN2MwLS42MTMtLjE3MS0xLjIxNi0uNDk2LTEuNzQyem0tNy4yNjItMS42NjZhMy4zMzYgMy4zMzYgMCAwIDAgMy4zMzItMy4zMzMgMy4zMzYgMy4zMzYgMCAwIDAtMy4zMzItMy4zMzIgMy4zMzYgMy4zMzYgMCAwIDAtMy4zMzIgMy4zMzIgMy4zMzggMy4zMzggMCAwIDAgMy4zMzIgMy4zMzN6Ii8+PC9zdmc+",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "listSites",
+      "title": "List sites",
+      "description": "The sites (websites and apps) your token can see, with their ids, URLs, time zone, currency and whether they are shops.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "description": "Only sites whose name or URL contains this (case ignored)",
+            "examples": [
+              "shop"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "search": "example"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "siteId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "mainUrl": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "website, intranet, mobileapp…"
+                },
+                "ecommerce": {
+                  "type": "boolean"
+                },
+                "siteSearch": {
+                  "type": "boolean"
+                },
+                "timezone": {
+                  "type": "string"
+                },
+                "currency": {
+                  "type": "string"
+                },
+                "group": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "excludeUnknownUrls": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "count",
+          "sites"
+        ],
+        "examples": [
+          {
+            "count": 2,
+            "sites": [
+              {
+                "siteId": 1,
+                "name": "Example Shop",
+                "mainUrl": "https://shop.example.com",
+                "type": "website",
+                "ecommerce": true,
+                "siteSearch": true,
+                "timezone": "Europe/Paris",
+                "currency": "EUR",
+                "createdAt": "2021-06-27 09:42:22",
+                "excludeUnknownUrls": false
+              },
+              {
+                "siteId": 3,
+                "name": "Example Blog",
+                "mainUrl": "https://blog.example.com",
+                "type": "website",
+                "ecommerce": false,
+                "siteSearch": true,
+                "timezone": "Europe/Paris",
+                "currency": "EUR",
+                "createdAt": "2023-02-01 10:00:00",
+                "excludeUnknownUrls": false
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getOverview",
+      "title": "Get a period's key figures",
+      "description": "A site's visits, pageviews, bounce rate, conversions, revenue and ecommerce orders for one period, beside the period before and the change.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The site (idSite), a number; else the site input; else your only site (listSites lists them)",
+            "examples": [
+              1
+            ]
+          },
+          "period": {
+            "type": "string",
+            "description": "What one row covers: day (default), week, month, year, or range for one total over the dates",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year",
+              "range"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "description": "YYYY-MM-DD, today or yesterday (default), in the site's time zone; with period range: lastN, previousN or YYYY-MM-DD,YYYY-MM-DD",
+            "examples": [
+              "yesterday",
+              "2026-11-01",
+              "last30",
+              "2026-11-01,2026-11-30"
+            ]
+          },
+          "segment": {
+            "type": "string",
+            "description": "Only visits matching a segment definition: dimension, operator, value; ; is AND, , is OR (operators == != <= >= < > =@ contains !@ =^ starts =$ ends)",
+            "examples": [
+              "deviceType==smartphone",
+              "countryCode==fr;referrerType==search",
+              "visitConverted==1"
+            ]
+          },
+          "compare": {
+            "type": "boolean",
+            "description": "Also the period just before and the change (default true)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "siteId": 1
+          },
+          {
+            "siteId": 1,
+            "period": "range",
+            "date": "last30"
+          },
+          {
+            "siteId": 1,
+            "period": "month",
+            "date": "2026-11-01",
+            "segment": "deviceType==smartphone"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": "integer"
+          },
+          "siteName": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "description": "The dates asked for, as explicit dates"
+          },
+          "previousDate": {
+            "type": "string"
+          },
+          "segment": {
+            "type": "string"
+          },
+          "current": {
+            "type": "object",
+            "properties": {
+              "visits": {
+                "type": "integer"
+              },
+              "uniqueVisitors": {
+                "type": "integer",
+                "description": "Not for period range unless the instance enables it"
+              },
+              "users": {
+                "type": "integer",
+                "description": "Visits with a user id"
+              },
+              "actions": {
+                "type": "integer"
+              },
+              "actionsPerVisit": {
+                "type": "number"
+              },
+              "avgTimeOnSiteSeconds": {
+                "type": "number"
+              },
+              "bounceRate": {
+                "type": "number",
+                "description": "A fraction: 0.66 is 66 %"
+              },
+              "convertedVisits": {
+                "type": "integer"
+              },
+              "pageviews": {
+                "type": "integer"
+              },
+              "uniquePageviews": {
+                "type": "integer"
+              },
+              "downloads": {
+                "type": "integer"
+              },
+              "outlinks": {
+                "type": "integer"
+              },
+              "siteSearches": {
+                "type": "integer"
+              },
+              "conversions": {
+                "type": "integer",
+                "description": "Goal conversions and ecommerce orders"
+              },
+              "conversionRate": {
+                "type": "number",
+                "description": "A fraction"
+              },
+              "revenue": {
+                "type": "number",
+                "description": "Goals and ecommerce, in the site's currency"
+              },
+              "ecommerceOrders": {
+                "type": "integer",
+                "description": "Shops only"
+              },
+              "ecommerceRevenue": {
+                "type": "number"
+              },
+              "averageOrderValue": {
+                "type": "number"
+              },
+              "itemsSold": {
+                "type": "integer"
+              },
+              "ecommerceConversionRate": {
+                "type": "number"
+              }
+            }
+          },
+          "previous": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "change": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Per figure, (current - previous) / previous: 0.08 is 8 % more; null where the previous was 0"
+          }
+        },
+        "required": [
+          "siteId",
+          "siteName",
+          "currency",
+          "period",
+          "date",
+          "current",
+          "previous",
+          "change"
+        ],
+        "examples": [
+          {
+            "siteId": 1,
+            "siteName": "Example Shop",
+            "currency": "EUR",
+            "period": "range",
+            "date": "2026-11-20,2026-12-19",
+            "previousDate": "2026-10-21,2026-11-19",
+            "current": {
+              "visits": 98631,
+              "users": 9,
+              "actions": 228743,
+              "actionsPerVisit": 2.3,
+              "avgTimeOnSiteSeconds": 180,
+              "bounceRate": 0.67,
+              "convertedVisits": 7243,
+              "pageviews": 190312,
+              "uniquePageviews": 160554,
+              "downloads": 241,
+              "outlinks": 12733,
+              "siteSearches": 1702,
+              "conversions": 7531,
+              "conversionRate": 0.0734,
+              "revenue": 521433.6,
+              "ecommerceOrders": 2788,
+              "ecommerceRevenue": 513620.1,
+              "averageOrderValue": 184.22,
+              "itemsSold": 3790,
+              "ecommerceConversionRate": 0.0283
+            },
+            "previous": {
+              "visits": 91204,
+              "users": 7,
+              "actions": 210115,
+              "actionsPerVisit": 2.3,
+              "avgTimeOnSiteSeconds": 176,
+              "bounceRate": 0.68,
+              "convertedVisits": 6511,
+              "pageviews": 175002,
+              "uniquePageviews": 148220,
+              "downloads": 230,
+              "outlinks": 11904,
+              "siteSearches": 1544,
+              "conversions": 6790,
+              "conversionRate": 0.0714,
+              "revenue": 470118.2,
+              "ecommerceOrders": 2502,
+              "ecommerceRevenue": 462930.8,
+              "averageOrderValue": 185.02,
+              "itemsSold": 3401,
+              "ecommerceConversionRate": 0.0274
+            },
+            "change": {
+              "visits": 0.0814,
+              "users": 0.2857,
+              "actions": 0.0887,
+              "actionsPerVisit": 0.0,
+              "avgTimeOnSiteSeconds": 0.0227,
+              "bounceRate": -0.0147,
+              "convertedVisits": 0.1124,
+              "pageviews": 0.0875,
+              "uniquePageviews": 0.0832,
+              "downloads": 0.0478,
+              "outlinks": 0.0696,
+              "siteSearches": 0.1023,
+              "conversions": 0.1091,
+              "conversionRate": 0.028,
+              "revenue": 0.1092,
+              "ecommerceOrders": 0.1143,
+              "ecommerceRevenue": 0.1095,
+              "averageOrderValue": -0.0043,
+              "itemsSold": 0.1144,
+              "ecommerceConversionRate": 0.0328
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getReport",
+      "title": "Get any report",
+      "description": "Any Matomo report as rows: a shortcut such as pages, channels, campaigns, eventCategories or products, or any Module.action listReports names (custom reports and dimensions too).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The site (idSite), a number; else the site input; else your only site (listSites lists them)",
+            "examples": [
+              1
+            ]
+          },
+          "report": {
+            "type": "string",
+            "description": "A shortcut (visitsSummary = VisitsSummary.get, pages = Actions.getPageUrls, pageTitles = Actions.getPageTitles, entryPages = Actions.getEntryPageUrls, exitPages = Actions.getExitPageUrls, outlinks = Actions.getOutlinks, downloads = Actions.getDownloads, siteSearchKeywords = Actions.getSiteSearchKeywords, channels = Referrers.getReferrerType, referrers = Referrers.getAll, websites = Referrers.getWebsites, searchEngines = Referrers.getSearchEngines, keywords = Referrers.getKeywords, campaigns = Referrers.getCampaigns, socials = Referrers.getSocials, countries = UserCountry.getCountry, regions = UserCountry.getRegion, cities = UserCountry.getCity, languages = UserLanguage.getLanguage, deviceTypes = DevicesDetection.getType, browsers = DevicesDetection.getBrowsers, operatingSystems = DevicesDetection.getOsFamilies, visitsByHour = VisitTime.getVisitInformationPerLocalTime, visitsByDayOfWeek = VisitTime.getByDayOfWeek, newVsReturning = VisitFrequency.get, eventCategories = Events.getCategory, eventActions = Events.getAction, eventNames = Events.getName, goals = Goals.get, ecommerce = Goals.get with idGoal ecommerceOrder, products = Goals.getItemsName, productSkus = Goals.getItemsSku, productCategories = Goals.getItemsCategory, abandonedCartProducts = Goals.getItemsName with abandonedCarts 1) or Module.action from listReports",
+            "examples": [
+              "pages",
+              "channels",
+              "campaigns",
+              "Events.getCategory",
+              "CustomReports.getCustomReport"
+            ]
+          },
+          "period": {
+            "type": "string",
+            "description": "What one row covers: day (default), week, month, year, or range for one total over the dates",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year",
+              "range"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "description": "YYYY-MM-DD, today or yesterday (default), in the site's time zone; with period range: lastN, previousN or YYYY-MM-DD,YYYY-MM-DD",
+            "examples": [
+              "yesterday",
+              "2026-11-01",
+              "last30",
+              "2026-11-01,2026-11-30"
+            ]
+          },
+          "segment": {
+            "type": "string",
+            "description": "Only visits matching a segment definition: dimension, operator, value; ; is AND, , is OR (operators == != <= >= < > =@ contains !@ =^ starts =$ ends)",
+            "examples": [
+              "deviceType==smartphone",
+              "countryCode==fr;referrerType==search",
+              "visitConverted==1"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Rows to give, 1 to 10000 (default 100)",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Rows to skip: the nextOffset of the last answer",
+            "minimum": 0
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "A metric to sort rows by, such as nb_visits, nb_hits or revenue",
+            "examples": [
+              "nb_visits",
+              "revenue"
+            ]
+          },
+          "sortOrder": {
+            "type": "string",
+            "description": "desc (default) or asc",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "search": {
+            "type": "string",
+            "description": "Only rows whose label matches this regular expression",
+            "examples": [
+              "checkout",
+              "^/blog/"
+            ]
+          },
+          "flat": {
+            "type": "boolean",
+            "description": "Flatten nested reports (page URLs by folder, event category > action) into one list of rows"
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "description": "More of the report's parameters, as listReports shows them: idGoal (a number, ecommerceOrder or ecommerceAbandonedCart), idDimension, idCustomReport, idSubtable (a row's idSubtable, to open it), secondaryDimension, abandonedCarts",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            }
+          }
+        },
+        "required": [
+          "report"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "siteId": 1,
+            "report": "channels"
+          },
+          {
+            "siteId": 1,
+            "report": "pages",
+            "period": "month",
+            "date": "2026-11-01",
+            "flat": true,
+            "limit": 20
+          },
+          {
+            "siteId": 1,
+            "report": "eventActions",
+            "period": "range",
+            "date": "last7",
+            "search": "Play"
+          },
+          {
+            "siteId": 1,
+            "report": "CustomReports.getCustomReport",
+            "parameters": {
+              "idCustomReport": 1
+            }
+          },
+          {
+            "siteId": 1,
+            "report": "visitsSummary",
+            "period": "day",
+            "date": "last7"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": "integer"
+          },
+          "report": {
+            "type": "string",
+            "description": "Module.action"
+          },
+          "name": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "prettyDate": {
+            "type": "string"
+          },
+          "dimension": {
+            "type": "string"
+          },
+          "segment": {
+            "type": "string"
+          },
+          "columns": {
+            "type": "object",
+            "properties": {},
+            "description": "Each column's name"
+          },
+          "metricTypes": {
+            "type": "object",
+            "properties": {},
+            "description": "number, money, percent (a fraction), duration_s…"
+          },
+          "rowCount": {
+            "type": "integer"
+          },
+          "nextOffset": {
+            "type": "integer",
+            "description": "Present when more rows may follow"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "label, the metrics, and segment, url and idSubtable when Matomo gives them; over several periods (period day with date last7) each row has its period"
+          },
+          "totals": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "siteId",
+          "report",
+          "name",
+          "period",
+          "date",
+          "columns",
+          "metricTypes",
+          "rowCount",
+          "rows",
+          "totals"
+        ],
+        "examples": [
+          {
+            "siteId": 1,
+            "report": "Referrers.getReferrerType",
+            "name": "Channel Type",
+            "period": "day",
+            "date": "yesterday",
+            "prettyDate": "Friday, December 18, 2026",
+            "dimension": "Channel Type",
+            "columns": {
+              "label": "Channel Type",
+              "nb_visits": "Visits",
+              "nb_actions": "Actions",
+              "revenue": "Revenue",
+              "nb_actions_per_visit": "Actions per Visit",
+              "avg_time_on_site": "Avg. Time on Website",
+              "bounce_rate": "Bounce Rate"
+            },
+            "metricTypes": {
+              "nb_visits": "number",
+              "nb_actions": "number",
+              "revenue": "money",
+              "nb_actions_per_visit": "number",
+              "avg_time_on_site": "duration_s",
+              "bounce_rate": "percent"
+            },
+            "rowCount": 2,
+            "rows": [
+              {
+                "label": "Search Engines",
+                "nb_visits": 7081,
+                "nb_actions": 12490,
+                "revenue": 11312.85,
+                "nb_actions_per_visit": 1.8,
+                "avg_time_on_site": 112,
+                "bounce_rate": 0.73,
+                "segment": "referrerType==search",
+                "idSubtable": 2
+              },
+              {
+                "label": "Direct Entry",
+                "nb_visits": 3102,
+                "nb_actions": 9020,
+                "revenue": 23030.95,
+                "nb_actions_per_visit": 2.9,
+                "avg_time_on_site": 251,
+                "bounce_rate": 0.58,
+                "segment": "referrerType==direct",
+                "idSubtable": 1
+              }
+            ],
+            "nextOffset": 2,
+            "totals": {
+              "nb_visits": 13303,
+              "nb_actions": 32278,
+              "nb_visits_converted": 1049,
+              "nb_conversions": 1084,
+              "revenue": 74575.8
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listReports",
+      "title": "List the reports a site has",
+      "description": "The reports getReport takes for a site (Module.action, shortcut, metrics and required parameters), including custom reports, custom dimensions and per-goal reports.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The site (idSite), a number; else the site input; else your only site (listSites lists them)",
+            "examples": [
+              1
+            ]
+          },
+          "search": {
+            "type": "string",
+            "description": "Only reports whose name, Module.action or category contains this",
+            "examples": [
+              "event",
+              "custom"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "description": "Only this category: Visitors, Behaviour, Acquisition, Goals, Ecommerce, Custom Reports…",
+            "examples": [
+              "Ecommerce"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "siteId": 1
+          },
+          {
+            "siteId": 1,
+            "search": "custom"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "reports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "report": {
+                  "type": "string",
+                  "description": "Module.action, getReport's report"
+                },
+                "shortcut": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "subcategory": {
+                  "type": "string"
+                },
+                "dimension": {
+                  "type": "string"
+                },
+                "metrics": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "parameters": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "Give these as getReport's parameters"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "siteId",
+          "count",
+          "reports"
+        ],
+        "examples": [
+          {
+            "siteId": 1,
+            "count": 2,
+            "reports": [
+              {
+                "name": "Event Categories",
+                "category": "Behaviour",
+                "subcategory": "Events",
+                "dimension": "Event Category",
+                "report": "Events.getCategory",
+                "shortcut": "eventCategories",
+                "metrics": [
+                  "nb_events",
+                  "sum_event_value",
+                  "min_event_value",
+                  "max_event_value",
+                  "nb_events_with_value",
+                  "avg_event_value"
+                ]
+              },
+              {
+                "name": "Pages by New/Returning visitor",
+                "category": "Custom Reports",
+                "subcategory": "Pages by New/Returning visitor",
+                "dimension": "Visitor type",
+                "report": "CustomReports.getCustomReport",
+                "metrics": [
+                  "nb_uniq_visitors",
+                  "nb_visits",
+                  "pageviews"
+                ],
+                "parameters": {
+                  "idCustomReport": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getVisitorLog",
+      "title": "Get the visitor log",
+      "description": "The latest visits with what each visitor did (pages, events, goals, orders) and the real-time counters, or one visitor's profile and visits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The site (idSite), a number; else the site input; else your only site (listSites lists them)",
+            "examples": [
+              1
+            ]
+          },
+          "visitorId": {
+            "type": "string",
+            "description": "One visitor's profile instead: the 16 hexadecimal characters of a visit's visitorId",
+            "examples": [
+              "0e57d0683cda3c6a"
+            ]
+          },
+          "segment": {
+            "type": "string",
+            "description": "Only visits matching a segment definition, such as visitConverted==1 or userId==jane@example.com",
+            "examples": [
+              "visitEcommerceStatus==ordered"
+            ]
+          },
+          "period": {
+            "type": "string",
+            "description": "What one row covers: day (default), week, month, year, or range for one total over the dates",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year",
+              "range"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "description": "Only visits of this date (with period), else the latest",
+            "examples": [
+              "today",
+              "2026-12-18"
+            ]
+          },
+          "minTimestamp": {
+            "type": "integer",
+            "description": "Only visits after this Unix time, for polling"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Visits to give, 1 to 100 (default 20)",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "realtimeMinutes": {
+            "type": "integer",
+            "description": "Counters over the last N minutes (default 30, 0 for none)",
+            "minimum": 0,
+            "maximum": 2880
+          },
+          "includeActions": {
+            "type": "boolean",
+            "description": "Each visit's actions (default true)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "siteId": 1
+          },
+          {
+            "siteId": 1,
+            "segment": "visitEcommerceStatus==ordered",
+            "limit": 5,
+            "realtimeMinutes": 0
+          },
+          {
+            "siteId": 1,
+            "visitorId": "0e57d0683cda3c6a"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": "integer"
+          },
+          "realtime": {
+            "type": "object",
+            "properties": {
+              "minutes": {
+                "type": "integer"
+              },
+              "visits": {
+                "type": "integer"
+              },
+              "actions": {
+                "type": "integer"
+              },
+              "visitors": {
+                "type": "integer"
+              },
+              "visitsConverted": {
+                "type": "integer"
+              }
+            }
+          },
+          "count": {
+            "type": "integer"
+          },
+          "visits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "visitId": {
+                  "type": "integer"
+                },
+                "visitorId": {
+                  "type": "string"
+                },
+                "userId": {
+                  "type": "string"
+                },
+                "startedAt": {
+                  "type": "integer",
+                  "description": "Unix seconds"
+                },
+                "lastActionAt": {
+                  "type": "string"
+                },
+                "durationSeconds": {
+                  "type": "integer"
+                },
+                "actions": {
+                  "type": "integer"
+                },
+                "visitorType": {
+                  "type": "string",
+                  "description": "new, returning or returningCustomer"
+                },
+                "visitCount": {
+                  "type": "integer"
+                },
+                "converted": {
+                  "type": "boolean"
+                },
+                "ecommerceStatus": {
+                  "type": "string",
+                  "description": "none, ordered, abandonedCart, orderedThenAbandonedCart"
+                },
+                "ecommerceRevenue": {
+                  "type": "number"
+                },
+                "referrerType": {
+                  "type": "string"
+                },
+                "referrerName": {
+                  "type": "string"
+                },
+                "referrerKeyword": {
+                  "type": "string"
+                },
+                "referrerUrl": {
+                  "type": "string"
+                },
+                "campaignName": {
+                  "type": "string"
+                },
+                "campaignSource": {
+                  "type": "string"
+                },
+                "campaignMedium": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "region": {
+                  "type": "string"
+                },
+                "city": {
+                  "type": "string"
+                },
+                "deviceType": {
+                  "type": "string"
+                },
+                "operatingSystem": {
+                  "type": "string"
+                },
+                "browser": {
+                  "type": "string"
+                },
+                "language": {
+                  "type": "string"
+                },
+                "actionDetails": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "action, event, goal, ecommerceOrder, ecommerceAbandonedCart, search, outlink, download…"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "timestamp": {
+                        "type": "integer"
+                      },
+                      "timeSpentSeconds": {
+                        "type": "integer"
+                      },
+                      "searchKeyword": {
+                        "type": "string"
+                      },
+                      "eventCategory": {
+                        "type": "string"
+                      },
+                      "eventAction": {
+                        "type": "string"
+                      },
+                      "eventName": {
+                        "type": "string"
+                      },
+                      "eventValue": {
+                        "type": "number"
+                      },
+                      "goalName": {
+                        "type": "string"
+                      },
+                      "orderId": {
+                        "type": "string"
+                      },
+                      "revenue": {
+                        "type": "number"
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "profile": {
+            "type": "object",
+            "properties": {
+              "visitorId": {
+                "type": "string"
+              },
+              "userId": {
+                "type": "string"
+              },
+              "totalVisits": {
+                "type": "integer"
+              },
+              "totalVisitDurationSeconds": {
+                "type": "integer"
+              },
+              "totalActions": {
+                "type": "integer"
+              },
+              "totalPageviews": {
+                "type": "integer"
+              },
+              "totalSearches": {
+                "type": "integer"
+              },
+              "totalEvents": {
+                "type": "integer"
+              },
+              "totalGoalConversions": {
+                "type": "integer"
+              },
+              "totalEcommerceOrders": {
+                "type": "integer"
+              },
+              "totalEcommerceRevenue": {
+                "type": "number"
+              },
+              "totalAbandonedCarts": {
+                "type": "integer"
+              },
+              "firstVisit": {
+                "type": "object"
+              },
+              "lastVisit": {
+                "type": "object"
+              },
+              "hasMoreVisits": {
+                "type": "boolean"
+              },
+              "visits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "visitId": {
+                      "type": "integer"
+                    },
+                    "visitorId": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "startedAt": {
+                      "type": "integer",
+                      "description": "Unix seconds"
+                    },
+                    "lastActionAt": {
+                      "type": "string"
+                    },
+                    "durationSeconds": {
+                      "type": "integer"
+                    },
+                    "actions": {
+                      "type": "integer"
+                    },
+                    "visitorType": {
+                      "type": "string",
+                      "description": "new, returning or returningCustomer"
+                    },
+                    "visitCount": {
+                      "type": "integer"
+                    },
+                    "converted": {
+                      "type": "boolean"
+                    },
+                    "ecommerceStatus": {
+                      "type": "string",
+                      "description": "none, ordered, abandonedCart, orderedThenAbandonedCart"
+                    },
+                    "ecommerceRevenue": {
+                      "type": "number"
+                    },
+                    "referrerType": {
+                      "type": "string"
+                    },
+                    "referrerName": {
+                      "type": "string"
+                    },
+                    "referrerKeyword": {
+                      "type": "string"
+                    },
+                    "referrerUrl": {
+                      "type": "string"
+                    },
+                    "campaignName": {
+                      "type": "string"
+                    },
+                    "campaignSource": {
+                      "type": "string"
+                    },
+                    "campaignMedium": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string"
+                    },
+                    "region": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "deviceType": {
+                      "type": "string"
+                    },
+                    "operatingSystem": {
+                      "type": "string"
+                    },
+                    "browser": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "type": "string"
+                    },
+                    "actionDetails": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "action, event, goal, ecommerceOrder, ecommerceAbandonedCart, search, outlink, download…"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "timestamp": {
+                            "type": "integer"
+                          },
+                          "timeSpentSeconds": {
+                            "type": "integer"
+                          },
+                          "searchKeyword": {
+                            "type": "string"
+                          },
+                          "eventCategory": {
+                            "type": "string"
+                          },
+                          "eventAction": {
+                            "type": "string"
+                          },
+                          "eventName": {
+                            "type": "string"
+                          },
+                          "eventValue": {
+                            "type": "number"
+                          },
+                          "goalName": {
+                            "type": "string"
+                          },
+                          "orderId": {
+                            "type": "string"
+                          },
+                          "revenue": {
+                            "type": "number"
+                          },
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "With visitorId only"
+          }
+        },
+        "required": [
+          "siteId"
+        ],
+        "examples": [
+          {
+            "siteId": 1,
+            "realtime": {
+              "visits": 272,
+              "actions": 522,
+              "visitors": 240,
+              "visitsConverted": 31,
+              "minutes": 30
+            },
+            "count": 1,
+            "visits": [
+              {
+                "visitId": 24938813,
+                "visitorId": "0e57d0683cda3c6a",
+                "startedAt": 1797665489,
+                "lastActionAt": "2026-12-19 07:31:30",
+                "durationSeconds": 95,
+                "actions": 3,
+                "visitorType": "returningCustomer",
+                "visitCount": 4,
+                "converted": true,
+                "ecommerceStatus": "ordered",
+                "ecommerceRevenue": 79.5,
+                "referrerType": "Search Engines",
+                "referrerName": "Google",
+                "country": "France",
+                "city": "Lyon",
+                "deviceType": "Smartphone",
+                "operatingSystem": "Android 15",
+                "browser": "Chrome Mobile 131.0",
+                "language": "fr-fr",
+                "actionDetails": [
+                  {
+                    "type": "action",
+                    "url": "https://shop.example.com/fins/",
+                    "title": "Fins - Example Shop",
+                    "timestamp": 1797665489,
+                    "timeSpentSeconds": 40
+                  },
+                  {
+                    "type": "event",
+                    "url": "https://shop.example.com/fins/",
+                    "timestamp": 1797665529,
+                    "eventCategory": "Video",
+                    "eventAction": "Play",
+                    "eventName": "Fin fitting guide"
+                  },
+                  {
+                    "type": "ecommerceOrder",
+                    "timestamp": 1797665584,
+                    "orderId": "A-10293",
+                    "revenue": 79.5,
+                    "items": [
+                      {
+                        "itemSKU": "FIN-42",
+                        "itemName": "Pro fins",
+                        "itemCategory": "Fins",
+                        "price": 79.5,
+                        "quantity": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getGoals",
+      "title": "Get goals and ecommerce",
+      "description": "A site's goals with their conversions, conversion rate and revenue for a period, and for a shop its orders, revenue, average order value and abandoned carts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The site (idSite), a number; else the site input; else your only site (listSites lists them)",
+            "examples": [
+              1
+            ]
+          },
+          "period": {
+            "type": "string",
+            "description": "What one row covers: day (default), week, month, year, or range for one total over the dates",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year",
+              "range"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "description": "YYYY-MM-DD, today or yesterday (default), in the site's time zone; with period range: lastN, previousN or YYYY-MM-DD,YYYY-MM-DD",
+            "examples": [
+              "yesterday",
+              "2026-11-01",
+              "last30",
+              "2026-11-01,2026-11-30"
+            ]
+          },
+          "segment": {
+            "type": "string",
+            "description": "Only visits matching a segment definition: dimension, operator, value; ; is AND, , is OR (operators == != <= >= < > =@ contains !@ =^ starts =$ ends)",
+            "examples": [
+              "deviceType==smartphone",
+              "countryCode==fr;referrerType==search",
+              "visitConverted==1"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "siteId": 1
+          },
+          {
+            "siteId": 1,
+            "period": "month",
+            "date": "2026-11-01"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": "integer"
+          },
+          "period": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "segment": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "overall": {
+            "type": "object",
+            "properties": {
+              "conversions": {
+                "type": "integer"
+              },
+              "convertedVisits": {
+                "type": "integer"
+              },
+              "conversionRate": {
+                "type": "number",
+                "description": "A fraction"
+              },
+              "revenue": {
+                "type": "number"
+              }
+            }
+          },
+          "goals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "goalId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "matchAttribute": {
+                  "type": "string"
+                },
+                "pattern": {
+                  "type": "string"
+                },
+                "patternType": {
+                  "type": "string"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                },
+                "allowMultiple": {
+                  "type": "boolean"
+                },
+                "defaultRevenue": {
+                  "type": "number"
+                },
+                "useEventValueAsRevenue": {
+                  "type": "boolean"
+                },
+                "conversions": {
+                  "type": "integer"
+                },
+                "convertedVisits": {
+                  "type": "integer"
+                },
+                "conversionRate": {
+                  "type": "number"
+                },
+                "revenue": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "ecommerce": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Shops only: orders, revenue, subtotal, tax, shipping, discount, items, averageOrderValue, conversionRate, abandonedCarts, abandonedCartsRevenue, abandonedCartsItems"
+          }
+        },
+        "required": [
+          "siteId",
+          "period",
+          "date",
+          "currency",
+          "overall",
+          "goals",
+          "ecommerce"
+        ],
+        "examples": [
+          {
+            "siteId": 1,
+            "period": "month",
+            "date": "2026-11-01",
+            "currency": "EUR",
+            "overall": {
+              "conversions": 7531,
+              "convertedVisits": 7243,
+              "conversionRate": 0.0734,
+              "revenue": 521433.6
+            },
+            "goals": [
+              {
+                "goalId": 4,
+                "name": "Newsletter sign-up",
+                "description": "",
+                "matchAttribute": "url",
+                "pattern": "/newsletter/thanks",
+                "patternType": "contains",
+                "caseSensitive": false,
+                "allowMultiple": false,
+                "defaultRevenue": 1,
+                "useEventValueAsRevenue": false,
+                "conversions": 812,
+                "convertedVisits": 812,
+                "conversionRate": 0.0082,
+                "revenue": 812
+              }
+            ],
+            "ecommerce": {
+              "orders": 2788,
+              "revenue": 513620.1,
+              "subtotal": 742120.4,
+              "tax": 14802.2,
+              "shipping": 0,
+              "discount": 76990.5,
+              "items": 3790,
+              "averageOrderValue": 184.22,
+              "conversionRate": 0.0283,
+              "abandonedCarts": 11320,
+              "abandonedCartsRevenue": 2560110.4,
+              "abandonedCartsItems": 18310
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageGoals",
+      "title": "Create, change or delete a goal",
+      "description": "Creates a goal (a URL, page title, event, file, outlink, visit length or manual conversion), changes one (fields left out stay as they are) or deletes one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The site (idSite), a number; else the site input; else your only site (listSites lists them)",
+            "examples": [
+              1
+            ]
+          },
+          "action": {
+            "type": "string",
+            "description": "create, update or delete",
+            "enum": [
+              "create",
+              "update",
+              "delete"
+            ]
+          },
+          "goalId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The goal to update or delete (getGoals lists them)"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "matchAttribute": {
+            "type": "string",
+            "description": "What converts: url, title, file (a download), external_website (an outlink), event_category, event_action, event_name, visit_duration (minutes), visit_total_actions, visit_total_pageviews, or manually (tracked from code)",
+            "enum": [
+              "url",
+              "title",
+              "file",
+              "external_website",
+              "manually",
+              "event_category",
+              "event_action",
+              "event_name",
+              "visit_duration",
+              "visit_total_actions",
+              "visit_total_pageviews"
+            ]
+          },
+          "pattern": {
+            "type": "string",
+            "description": "What it must match: a URL part, a title, an event value, or a number for the visit_* attributes",
+            "examples": [
+              "/checkout/thanks",
+              "Newsletter",
+              "5"
+            ]
+          },
+          "patternType": {
+            "type": "string",
+            "description": "contains (default), exact (a URL starting with http) or regex; greater_than for the visit_* attributes",
+            "enum": [
+              "contains",
+              "exact",
+              "regex",
+              "greater_than"
+            ]
+          },
+          "caseSensitive": {
+            "type": "boolean"
+          },
+          "revenue": {
+            "type": "number",
+            "description": "Revenue each conversion counts by default",
+            "minimum": 0
+          },
+          "allowMultiple": {
+            "type": "boolean",
+            "description": "Count every conversion in a visit, not just the first"
+          },
+          "useEventValueAsRevenue": {
+            "type": "boolean",
+            "description": "For event goals: the event's value is the revenue"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "siteId": 1,
+            "action": "create",
+            "name": "Demo requested",
+            "matchAttribute": "url",
+            "pattern": "/demo/thanks",
+            "revenue": 50
+          },
+          {
+            "siteId": 1,
+            "action": "update",
+            "goalId": 11,
+            "revenue": 75
+          },
+          {
+            "siteId": 1,
+            "action": "delete",
+            "goalId": 11
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "siteId": {
+            "type": "integer"
+          },
+          "goal": {
+            "type": "object",
+            "properties": {
+              "goalId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "matchAttribute": {
+                "type": "string"
+              },
+              "pattern": {
+                "type": "string"
+              },
+              "patternType": {
+                "type": "string"
+              },
+              "caseSensitive": {
+                "type": "boolean"
+              },
+              "allowMultiple": {
+                "type": "boolean"
+              },
+              "defaultRevenue": {
+                "type": "number"
+              },
+              "useEventValueAsRevenue": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "required": [
+          "action",
+          "siteId",
+          "goal"
+        ],
+        "examples": [
+          {
+            "action": "create",
+            "siteId": 1,
+            "goal": {
+              "goalId": 11,
+              "name": "Demo requested",
+              "description": "Thank-you page after the demo form",
+              "matchAttribute": "url",
+              "pattern": "/demo/thanks",
+              "patternType": "contains",
+              "caseSensitive": false,
+              "allowMultiple": false,
+              "defaultRevenue": 50,
+              "useEventValueAsRevenue": false
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageSegments",
+      "title": "List, create, change or delete segments",
+      "description": "The stored segments (saved visitor filters) of a site or every site, and creating, changing or deleting one; fields left out of an update stay as they are.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "list, create, update or delete",
+            "enum": [
+              "list",
+              "create",
+              "update",
+              "delete"
+            ]
+          },
+          "siteId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "list: only segments usable on this site; create or update: only on this site (else every site)"
+          },
+          "segmentId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The segment to update or delete"
+          },
+          "name": {
+            "type": "string"
+          },
+          "definition": {
+            "type": "string",
+            "description": "The segment definition, as getReport's segment takes it",
+            "examples": [
+              "deviceType==smartphone;visitEcommerceStatus==ordered"
+            ]
+          },
+          "allSites": {
+            "type": "boolean",
+            "description": "update: make it usable on every site"
+          },
+          "autoArchive": {
+            "type": "boolean",
+            "description": "Pre-process it for faster reports (needs the right to)"
+          },
+          "allUsers": {
+            "type": "boolean",
+            "description": "Share it with every user (superusers only)"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "action": "list",
+            "siteId": 1
+          },
+          {
+            "action": "create",
+            "siteId": 1,
+            "name": "Mobile buyers",
+            "definition": "deviceType==smartphone;visitEcommerceStatus==ordered"
+          },
+          {
+            "action": "update",
+            "segmentId": 7,
+            "allUsers": true
+          },
+          {
+            "action": "delete",
+            "segmentId": 7
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "segmentId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "definition": {
+                  "type": "string"
+                },
+                "siteId": {
+                  "type": "integer",
+                  "description": "0: every site"
+                },
+                "autoArchive": {
+                  "type": "boolean",
+                  "description": "Pre-processed (faster, needs a superuser or the right to)"
+                },
+                "allUsers": {
+                  "type": "boolean",
+                  "description": "Shared with every user"
+                },
+                "owner": {
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "segment": {
+            "type": "object",
+            "properties": {
+              "segmentId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "definition": {
+                "type": "string"
+              },
+              "siteId": {
+                "type": "integer",
+                "description": "0: every site"
+              },
+              "autoArchive": {
+                "type": "boolean",
+                "description": "Pre-processed (faster, needs a superuser or the right to)"
+              },
+              "allUsers": {
+                "type": "boolean",
+                "description": "Shared with every user"
+              },
+              "owner": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "examples": [
+          {
+            "action": "create",
+            "segment": {
+              "segmentId": 7,
+              "name": "Mobile buyers",
+              "definition": "deviceType==smartphone;visitEcommerceStatus==ordered",
+              "siteId": 1,
+              "autoArchive": false,
+              "allUsers": false,
+              "owner": "jane",
+              "updatedAt": "2026-12-19 08:12:03"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageSites",
+      "title": "Read, create or change a site",
+      "description": "A site's settings (URLs, exclusions, currency, time zone), creating a site with its tracking code, changing one (fields left out stay as they are), or its tracking code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "get, create, update or trackingCode",
+            "enum": [
+              "get",
+              "create",
+              "update",
+              "trackingCode"
+            ]
+          },
+          "siteId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The site (idSite), a number; else the site input; else your only site (listSites lists them)",
+            "examples": [
+              1
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The site's addresses, the main one first; on update it replaces them",
+            "examples": [
+              [
+                "https://www.example.com",
+                "https://example.com"
+              ]
+            ]
+          },
+          "ecommerce": {
+            "type": "boolean",
+            "description": "Track orders and carts"
+          },
+          "siteSearch": {
+            "type": "boolean",
+            "description": "Track the site's own search"
+          },
+          "searchKeywordParameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Query parameters holding the site-search keyword; on update it replaces the list ([] clears it), left out it stays"
+          },
+          "searchCategoryParameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Query parameters holding the site-search category; on update it replaces the list ([] clears it), left out it stays"
+          },
+          "excludedIps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "IPs or ranges (1.2.3.4, 1.2.3.*, 1.2.0.0/16) not tracked; on update it replaces the list ([] clears it), left out it stays"
+          },
+          "excludedQueryParameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "URL query parameters dropped from page URLs; on update it replaces the list ([] clears it), left out it stays"
+          },
+          "excludedUserAgents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "User agents not tracked; on update it replaces the list ([] clears it), left out it stays"
+          },
+          "excludedReferrers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Referrer URLs not counted as referrers; on update it replaces the list ([] clears it), left out it stays"
+          },
+          "excludeUnknownUrls": {
+            "type": "boolean",
+            "description": "Only track pages on the site's URLs"
+          },
+          "timezone": {
+            "type": "string",
+            "description": "Such as Europe/Paris or UTC+2",
+            "examples": [
+              "Europe/Paris"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "description": "Such as EUR or USD",
+            "examples": [
+              "EUR"
+            ]
+          },
+          "group": {
+            "type": "string",
+            "description": "A group name (superusers only)"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "YYYY-MM-DD: the first day reports cover"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "action": "get",
+            "siteId": 1
+          },
+          {
+            "action": "create",
+            "name": "Example Docs",
+            "urls": [
+              "https://docs.example.com",
+              "https://help.example.com"
+            ],
+            "excludedIps": [
+              "203.0.113.0/24"
+            ],
+            "timezone": "Europe/Paris",
+            "currency": "EUR"
+          },
+          {
+            "action": "update",
+            "siteId": 4,
+            "ecommerce": true
+          },
+          {
+            "action": "trackingCode",
+            "siteId": 4
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "siteId": {
+            "type": "integer"
+          },
+          "site": {
+            "type": "object",
+            "properties": {
+              "siteId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "mainUrl": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "description": "website, intranet, mobileapp…"
+              },
+              "ecommerce": {
+                "type": "boolean"
+              },
+              "siteSearch": {
+                "type": "boolean"
+              },
+              "timezone": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "group": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "excludeUnknownUrls": {
+                "type": "boolean"
+              },
+              "urls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "searchKeywordParameters": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "searchCategoryParameters": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "excludedIps": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "excludedQueryParameters": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "excludedUserAgents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "excludedReferrers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "trackingCode": {
+            "type": "string",
+            "description": "The JavaScript snippet for the site's pages (create and trackingCode)"
+          }
+        },
+        "required": [
+          "action",
+          "siteId"
+        ],
+        "examples": [
+          {
+            "siteId": 4,
+            "site": {
+              "siteId": 4,
+              "name": "Example Docs",
+              "mainUrl": "https://docs.example.com",
+              "type": "website",
+              "ecommerce": false,
+              "siteSearch": true,
+              "timezone": "Europe/Paris",
+              "currency": "EUR",
+              "createdAt": "2026-12-19 08:20:11",
+              "excludeUnknownUrls": false,
+              "urls": [
+                "https://docs.example.com",
+                "https://help.example.com"
+              ],
+              "searchKeywordParameters": [],
+              "searchCategoryParameters": [],
+              "excludedIps": [
+                "203.0.113.0/24"
+              ],
+              "excludedQueryParameters": [],
+              "excludedUserAgents": [],
+              "excludedReferrers": []
+            },
+            "trackingCode": "<!-- Matomo -->\n<script>\n  var _paq = window._paq = window._paq || [];\n  _paq.push(['trackPageView']);\n  _paq.push(['enableLinkTracking']);\n  (function() {\n    var u=\"https://acme.matomo.cloud/\";\n    _paq.push(['setTrackerUrl', u+'matomo.php']);\n    _paq.push(['setSiteId', '4']);\n    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];\n    g.async=true; g.src='https://cdn.matomo.cloud/acme.matomo.cloud/matomo.js'; s.parentNode.insertBefore(g,s);\n  })();\n</script>\n<!-- End Matomo Code -->",
+            "action": "create"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageAnnotations",
+      "title": "List, add, change or delete annotations",
+      "description": "The notes on a site's evolution graphs (launches, campaigns, outages): list them over dates, add one, change it or delete it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The site (idSite), a number; else the site input; else your only site (listSites lists them)",
+            "examples": [
+              1
+            ]
+          },
+          "action": {
+            "type": "string",
+            "description": "list, create, update or delete",
+            "enum": [
+              "list",
+              "create",
+              "update",
+              "delete"
+            ]
+          },
+          "annotationId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The annotation to update or delete"
+          },
+          "date": {
+            "type": "string",
+            "description": "create and update: its day, YYYY-MM-DD; list: the end of the dates to list (with period and lastN), else every annotation",
+            "examples": [
+              "2026-12-18"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "description": "The text"
+          },
+          "starred": {
+            "type": "boolean"
+          },
+          "period": {
+            "type": "string",
+            "description": "What one row covers: day (default), week, month, year, or range for one total over the dates",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year",
+              "range"
+            ]
+          },
+          "lastN": {
+            "type": "integer",
+            "description": "list: how many periods back from date",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "siteId": 1,
+            "action": "list"
+          },
+          {
+            "siteId": 1,
+            "action": "create",
+            "date": "2026-12-18",
+            "note": "Winter sale launched",
+            "starred": true
+          },
+          {
+            "siteId": 1,
+            "action": "update",
+            "annotationId": 12,
+            "note": "Winter sale launched (-20 %)"
+          },
+          {
+            "siteId": 1,
+            "action": "delete",
+            "annotationId": 12
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "siteId": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "annotationId": {
+                  "type": "integer"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "starred": {
+                  "type": "boolean"
+                },
+                "user": {
+                  "type": "string"
+                },
+                "canEdit": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "annotation": {
+            "type": "object",
+            "properties": {
+              "annotationId": {
+                "type": "integer"
+              },
+              "date": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "starred": {
+                "type": "boolean"
+              },
+              "user": {
+                "type": "string"
+              },
+              "canEdit": {
+                "type": "boolean"
+              }
+            }
+          },
+          "annotationId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action",
+          "siteId"
+        ],
+        "examples": [
+          {
+            "action": "create",
+            "siteId": 1,
+            "annotation": {
+              "annotationId": 12,
+              "date": "2026-12-18",
+              "note": "Winter sale launched",
+              "starred": true,
+              "user": "jane",
+              "canEdit": true
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "bearer"
+      }
+    ],
+    "keyUrl": "https://matomo.org/faq/general/faq_114/"
+  },
+  "inputs": [
+    {
+      "name": "instance",
+      "title": "Matomo address",
+      "description": "Your Matomo: https://acme.matomo.cloud, acme (for acme.matomo.cloud), or a self-hosted https URL such as https://analytics.example.com/matomo",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "site",
+      "title": "Default site",
+      "description": "The site id calls use when they name none (listSites lists them)",
+      "type": "string"
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where Matomo is (requests go to <base>/index.php); {instance} stands for a Matomo Cloud account in the instance input, and it must be allowed below",
+      "type": "string",
+      "default": "https://{instance}.matomo.cloud"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://*.matomo.cloud",
+        "https://*.innocraft.cloud",
+        "https://*.com",
+        "https://*.net",
+        "https://*.org",
+        "https://*.io",
+        "https://*.co",
+        "https://*.info",
+        "https://*.biz",
+        "https://*.app",
+        "https://*.dev",
+        "https://*.cloud",
+        "https://*.tech",
+        "https://*.online",
+        "https://*.site",
+        "https://*.eu",
+        "https://*.de",
+        "https://*.fr",
+        "https://*.uk",
+        "https://*.nl",
+        "https://*.be",
+        "https://*.ch",
+        "https://*.at",
+        "https://*.it",
+        "https://*.es",
+        "https://*.pt",
+        "https://*.ie",
+        "https://*.lu",
+        "https://*.se",
+        "https://*.no",
+        "https://*.dk",
+        "https://*.fi",
+        "https://*.is",
+        "https://*.pl",
+        "https://*.cz",
+        "https://*.sk",
+        "https://*.hu",
+        "https://*.ro",
+        "https://*.bg",
+        "https://*.gr",
+        "https://*.si",
+        "https://*.hr",
+        "https://*.ee",
+        "https://*.lv",
+        "https://*.lt",
+        "https://*.ca",
+        "https://*.us",
+        "https://*.mx",
+        "https://*.br",
+        "https://*.ar",
+        "https://*.cl",
+        "https://*.au",
+        "https://*.nz",
+        "https://*.jp",
+        "https://*.in",
+        "https://*.sg",
+        "https://*.hk",
+        "https://*.tw",
+        "https://*.kr",
+        "https://*.za",
+        "https://*.il",
+        "https://*.tr",
+        "https://*.ua",
+        "https://*.edu",
+        "https://*.gov"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  }
+}
