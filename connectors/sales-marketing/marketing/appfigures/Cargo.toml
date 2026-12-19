@@ -1,0 +1,24 @@
+[package]
+name = "appfigures"
+version = "0.1.0"
+description = "Appfigures for mesher.sh: your apps and their sales, downloads, revenue, subscriptions, ad revenue and ad spend, payments, usage and ratings, reviews and replies, category and keyword ranks, top charts, featured placements, app search with download and revenue estimates, and annotation events"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"] # cdylib for the component, rlib for host tests
+
+[dependencies]
+mesher-connectors-kit.workspace = true
+mesher-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mesher-connectors-kit = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

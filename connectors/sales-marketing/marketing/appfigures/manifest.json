@@ -1,0 +1,2703 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "appfigures",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "title": "Appfigures",
+  "version": "0.1.0",
+  "description": "Appfigures through a Personal Access Token: your apps' sales, downloads, revenue, subscriptions, ad revenue and spend, payments, usage and ratings by product, country and date; store reviews and replies; category and keyword ranks, top charts and featured placements; app search with download and revenue estimates; and chart events.",
+  "instructions": "Appfigures app-store analytics through its REST API (https://api.appfigures.com/v2). Setup: in Appfigures open My API Keys (https://appfigures.com/developers/keys), create an API client with the scopes the tools need (private:read for sales, revenue and ad reports; public:read for reviews, ranks, ratings and featured; public:write to reply to reviews; products:read and products:write for your products; account:read and account:write for the account and events; scopes cannot be changed later), open it and click Create Personal Access Token; mesher appfigures auth login takes the pat_… token and mesher sends it as Authorization: Bearer. Start with listProducts (Appfigures product ids, which every other tool takes) or getAccount. getReport reads sales and downloads, revenue, subscriptions, ad revenue, ad spend, payments, estimates, usage and ratings, broken down by product, country, date, store or network. listReviews and replyToReview read and answer store reviews (a reply is public: confirm its text first). getRanks, getTopCharts, getKeywordRanks and getFeatured cover store presence; findProducts finds any app by id, store id or name. updateProduct tracks or hides one of your products; manageEvents marks launches and campaigns on the charts. Dates are YYYY-MM-DD, today, yesterday, NdaysAgo or -N, counted in UTC (reports also take -2w, -1m, -1y). Appfigures allows 1,000 requests a day (100 on free plans); data about apps you do not own needs the Public Data add-on and spends credits. Errors quote Appfigures. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://appfigures/appfigures/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export appfigures); read it before the first call.",
+  "websiteUrl": "https://docs.appfigures.com/",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0zIDAgODggODgiPjxwYXRoIGQ9Ik03OS40MjE3IDcyLjAyMDNDODIuNTA5OCA2Ni44NzMzIDgyLjMyMjUgNjAuODg1MiA3OC45NDIgNTUuOTI1M0w1MC4wMjUxIDEzLjk2NTJDNDcuMjcxNSA5Ljk2OTU3IDQyLjI5NzYgNy40NDc0OSAzNy42ODI4IDguOTQ3OTlDMzcuNDE2NSA5LjAzNDU2IDM3LjE0OTEgOS4xMjg0MiAzNi44NzkxIDkuMjMwOTVDMzQuOTA0NyA5Ljk4MDY3IDMzLjM2MTIgMTEuNTEgMzIuMTMzNyAxMy4yMjg2TDI4Ljg1MzYgMTcuODIwN0MyOC40MTI3IDE4LjQzNzkgMjguMzU3IDE5LjI1MDggMjguNzA5NiAxOS45MjI0QzI5LjIzNjggMjAuOTI2NyAzMC40OTA0IDIxLjI5NTcgMzEuNDc3NiAyMC43MzcyTDM1LjQ1MTQgMTguNDg5NUMzNi4zOTQ1IDE3Ljk1NiAzNy41MTM0IDE3LjgyNjcgMzguNTUzNCAxOC4xMzExQzM5LjQ0MzkgMTguMzkxNyA0MC4yMTY2IDE4Ljk1MyA0MC43Mzk3IDE5LjcxOTNMNjkuNzM5NiA2Mi4xOTc0QzcwLjY3MyA2My41NjY5IDcwLjcyNDcgNjUuMzU0MiA2OS44NzIgNjYuNzc1NEM2OC4zNDI0IDY5LjMyNDcgNjQuNTkwNCA2OS41NTQ2IDYyLjc0OTUgNjcuMjIwMUwzNS41NzI5IDMyLjc1NjRDMzEuMDY2OSAyNy4wNDIxIDIyLjMyMjYgMjcuMzAwNSAxOC4xNjE5IDMzLjI3MDlMMi43NjM5IDU1LjM2NTlDLTAuMjk2NjkxIDU5Ljc1NzcgLTAuODM5MDM2IDY1LjExNTIgMS4yNTQ3NSA3MC4wNDE4QzYuMjY5MTkgODEuODQwNSAyMi4yNzMyIDgyLjcxNjIgMjkuMDg3IDcxLjg3MjdDMjkuNTg0OSA3MS4wODAzIDMwLjA0NDIgNzAuMjkyMSAzMC40NzI1IDY5LjUyNDZDMzIuMjkzIDY2LjI2MTcgMzEuNjg1MyA2Mi4wOTMgMjkuMDk0NiA1OS40MDA2QzI4LjQyMDYgNTguNzAwMiAyNy4yOTIgNTguNzIzNSAyNi42NDI4IDU5LjQ0NjlDMjUuMTI0NiA2MS4xMzg4IDIyLjM3NDkgNjQuMTUxMiAxOS42MzU2IDY2Ljg5MDVDMTYuNDExOSA3MC4xMTQzIDEyLjYwMiA2OS41MjgxIDExLjEzNjYgNjYuMzA0NEMxMC40NTg3IDY0LjgxMjkgMTEuMDMxNyA2Mi45ODAzIDExLjkwMDcgNjEuNzMzM0wyNi4xNzU2IDQxLjI0OTdDMjYuNjIzNSA0MC42MDcgMjcuNTYzNSA0MC41NzYgMjguMDUyOCA0MS4xODc3TDU0LjAwNDggNzMuNjMxMUM2MC42NzE3IDgyLjA4NTcgNzMuODgyMSA4MS4yNTI5IDc5LjQyMTcgNzIuMDIwM1oiIGZpbGw9IiNGRjQ2MDAiLz48L3N2Zz4=",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "getAccount",
+      "title": "Get the account",
+      "description": "Who the token signs in as, today's API requests against the daily limit, the user's currency, time zone and role, the account's plan, and the linked store accounts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "examples": [
+          {}
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "object",
+            "properties": {
+              "userId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              }
+            }
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "usedToday": {
+                "type": "integer"
+              },
+              "dailyLimit": {
+                "type": "integer"
+              }
+            }
+          },
+          "settings": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "isOwner": {
+                "type": "boolean"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "timezone": {
+                "type": "string"
+              },
+              "region": {
+                "type": "string"
+              },
+              "dateFormat": {
+                "type": "string"
+              }
+            }
+          },
+          "account": {
+            "type": "object",
+            "properties": {
+              "accountId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "company": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              }
+            }
+          },
+          "storeAccounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "storeAccountId": {
+                  "type": "integer"
+                },
+                "nickname": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": "string"
+                },
+                "store": {
+                  "type": "string"
+                },
+                "autoImport": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "errors": {
+            "type": "object",
+            "properties": {
+              "settings": {
+                "type": "string"
+              },
+              "storeAccounts": {
+                "type": "string"
+              }
+            },
+            "description": "Parts Appfigures refused (the token's API client lacks the account:read scope); the rest still answers"
+          }
+        },
+        "required": [
+          "user",
+          "usage"
+        ],
+        "examples": [
+          {
+            "user": {
+              "userId": 1980123,
+              "name": "Marshal E.",
+              "email": "marshal@example.com"
+            },
+            "usage": {
+              "usedToday": 125,
+              "dailyLimit": 1000
+            },
+            "settings": {
+              "role": "admin",
+              "isOwner": true,
+              "currency": "USD",
+              "timezone": "Eastern Standard Time",
+              "region": "US",
+              "dateFormat": "MM/dd/yy"
+            },
+            "account": {
+              "accountId": 42,
+              "company": "Consolidated Fob",
+              "plan": "premium"
+            },
+            "storeAccounts": [
+              {
+                "storeAccountId": 50956,
+                "nickname": "Main App Store Connect",
+                "username": "dev@example.com",
+                "store": "apple",
+                "autoImport": true
+              },
+              {
+                "storeAccountId": 31174,
+                "nickname": "Android apps",
+                "username": "android@example.com",
+                "store": "google_play",
+                "autoImport": true
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listProducts",
+      "title": "List your products",
+      "description": "The apps your Appfigures account tracks, its own and those shared with it, with their Appfigures product ids; optionally one store's, matching text, inactive ones or in-app purchases too.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "store": {
+            "type": "string",
+            "description": "Only this store: apple, google_play, amazon_appstore, windows_store…",
+            "examples": [
+              "google_play"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "description": "Only products whose name, developer or store id holds this text",
+            "examples": [
+              "finder"
+            ]
+          },
+          "includeInactive": {
+            "type": "boolean",
+            "description": "Also products no longer imported (default false)"
+          },
+          "includeInapps": {
+            "type": "boolean",
+            "description": "Also in-app purchases and subscriptions (default false: apps only)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "store": "google_play"
+          },
+          {
+            "query": "finder",
+            "includeInapps": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "developer": {
+                  "type": "string"
+                },
+                "store": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "storeId": {
+                  "type": "string",
+                  "description": "The id in the store: an Apple id or a package name"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "releaseDate": {
+                  "type": "string"
+                },
+                "updatedDate": {
+                  "type": "string"
+                },
+                "devices": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "price": {
+                  "type": "object",
+                  "properties": {
+                    "currency": {
+                      "type": "string"
+                    },
+                    "price": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "parentId": {
+                  "type": "integer"
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "inAppCount": {
+                  "type": "integer"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "ownership": {
+                  "type": "string",
+                  "description": "own or shared"
+                },
+                "storeAccountId": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "count",
+          "products"
+        ],
+        "examples": [
+          {
+            "count": 2,
+            "products": [
+              {
+                "productId": 280402920612,
+                "name": "Fob Finder Pro",
+                "developer": "Consolidated Fob",
+                "store": "apple",
+                "type": "app",
+                "storeId": "300101010",
+                "version": "4.2",
+                "releaseDate": "2019-11-15T05:00:00",
+                "updatedDate": "2026-12-02T09:02:44",
+                "devices": [
+                  "Handheld",
+                  "Tablet"
+                ],
+                "price": {
+                  "currency": "USD",
+                  "price": "0.00"
+                },
+                "icon": "https://is1-ssl.mzstatic.com/image/thumb/fob.png",
+                "features": [],
+                "inAppCount": 2,
+                "active": true,
+                "hidden": false,
+                "ownership": "own",
+                "storeAccountId": 50956
+              },
+              {
+                "productId": 41259149022,
+                "name": "Fob Finder Pro",
+                "developer": "Consolidated Fob",
+                "store": "google_play",
+                "type": "app",
+                "storeId": "com.consolidatedfob.finder",
+                "version": "4.2.1",
+                "releaseDate": "2020-02-03T00:00:00",
+                "updatedDate": "2026-12-10T03:00:00",
+                "devices": [
+                  "Handheld"
+                ],
+                "price": {
+                  "currency": "USD",
+                  "price": "0.00"
+                },
+                "icon": "https://play-lh.googleusercontent.com/fob",
+                "features": [
+                  "admob"
+                ],
+                "inAppCount": 0,
+                "active": true,
+                "hidden": false,
+                "ownership": "own",
+                "storeAccountId": 31174
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findProducts",
+      "title": "Find apps in the stores",
+      "description": "Any app in the stores Appfigures follows: one by its Appfigures id or its store id (Apple id, package name), or a search by name or developer; optionally its listing, categories and installed SDKs. Apps you do not own need the Public Data add-on and use credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "An Appfigures product id"
+          },
+          "store": {
+            "type": "string",
+            "description": "With storeId: apple, google_play, amazon_appstore…",
+            "examples": [
+              "apple"
+            ]
+          },
+          "storeId": {
+            "type": "string",
+            "description": "The app's id in that store: an Apple id (digits) or a Google Play package name",
+            "examples": [
+              "335060889",
+              "com.spotify.music"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "description": "Search by name or developer; prefix @name= or @developer= to search one field",
+            "examples": [
+              "key tracker",
+              "@developer=Tracker Labs"
+            ]
+          },
+          "storefronts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With query: only these storefronts (apple, apple:mac, google_play, amazon_appstore…)",
+            "examples": [
+              [
+                "apple",
+                "google_play"
+              ]
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "With query: the page, from 1"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "With query: results per page (default 25)"
+          },
+          "details": {
+            "type": "boolean",
+            "description": "Add each app's listing (description, rating, links) and categories; costs five more credits"
+          },
+          "includeSdks": {
+            "type": "boolean",
+            "description": "With productId or storeId: the SDKs the app has installed, now or before"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "query": "key tracker",
+            "storefronts": [
+              "apple"
+            ]
+          },
+          {
+            "store": "apple",
+            "storeId": "335060889",
+            "details": true,
+            "includeSdks": true
+          },
+          {
+            "productId": 280402920612
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "developer": {
+                  "type": "string"
+                },
+                "store": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "storeId": {
+                  "type": "string",
+                  "description": "The id in the store: an Apple id or a package name"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "releaseDate": {
+                  "type": "string"
+                },
+                "updatedDate": {
+                  "type": "string"
+                },
+                "devices": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "price": {
+                  "type": "object",
+                  "properties": {
+                    "currency": {
+                      "type": "string"
+                    },
+                    "price": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "parentId": {
+                  "type": "integer"
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "inAppCount": {
+                  "type": "integer"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "ownership": {
+                  "type": "string",
+                  "description": "own or shared"
+                },
+                "storeAccountId": {
+                  "type": "integer"
+                },
+                "categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "categoryId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "store": {
+                        "type": "string"
+                      },
+                      "device": {
+                        "type": "string"
+                      },
+                      "main": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                },
+                "details": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "The listing in English (else its first language), key to value: description, rating, view_url, release_notes…"
+                },
+                "languages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sdks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sdkId": {
+                        "type": "string"
+                      },
+                      "active": {
+                        "type": "boolean"
+                      },
+                      "foundOn": {
+                        "type": "string"
+                      },
+                      "lastUpdated": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "Appfigures is still looking the app up in the store: call again in a minute"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "count",
+          "products"
+        ],
+        "examples": [
+          {
+            "count": 1,
+            "products": [
+              {
+                "productId": 335060889012,
+                "name": "Key Tracker",
+                "developer": "Tracker Labs",
+                "store": "apple",
+                "type": "app",
+                "storeId": "335060889",
+                "version": "7.1",
+                "releaseDate": "2016-12-17T00:00:00",
+                "updatedDate": "2026-11-22T14:00:00",
+                "devices": [
+                  "Handheld",
+                  "Tablet"
+                ],
+                "price": {
+                  "currency": "USD",
+                  "price": "2.99"
+                },
+                "icon": "https://is1-ssl.mzstatic.com/image/thumb/keytracker.png"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "updateProduct",
+      "title": "Track or hide a product",
+      "description": "Turns importing of one of your products on or off (active) or hides it from your product list (hidden); the setting left out stays as it was.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "One of your products (listProducts lists them)"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether Appfigures keeps importing its data"
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "Whether it is hidden from your product list"
+          }
+        },
+        "required": [
+          "productId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "productId": 41259149022,
+            "hidden": true
+          },
+          {
+            "productId": 41259149022,
+            "active": false,
+            "hidden": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "developer": {
+            "type": "string"
+          },
+          "store": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "storeId": {
+            "type": "string",
+            "description": "The id in the store: an Apple id or a package name"
+          },
+          "version": {
+            "type": "string"
+          },
+          "releaseDate": {
+            "type": "string"
+          },
+          "updatedDate": {
+            "type": "string"
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "price": {
+            "type": "object",
+            "properties": {
+              "currency": {
+                "type": "string"
+              },
+              "price": {
+                "type": "string"
+              }
+            }
+          },
+          "icon": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": "integer"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inAppCount": {
+            "type": "integer"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "ownership": {
+            "type": "string",
+            "description": "own or shared"
+          },
+          "storeAccountId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "productId",
+          "active",
+          "hidden"
+        ],
+        "examples": [
+          {
+            "productId": 41259149022,
+            "name": "Fob Finder Pro",
+            "store": "google_play",
+            "active": false,
+            "hidden": true,
+            "ownership": "own"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getReport",
+      "title": "Get a report",
+      "description": "One Appfigures report over a period, broken down by product, country, date, store, network…: sales and downloads, revenue, subscriptions (MRR, churn, trials), ad revenue, ad spend, payments, download and revenue estimates, usage, or ratings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "report": {
+            "type": "string",
+            "enum": [
+              "sales",
+              "revenue",
+              "subscriptions",
+              "adRevenue",
+              "adSpend",
+              "payments",
+              "estimates",
+              "usage",
+              "ratings"
+            ],
+            "description": "sales (downloads, updates, revenue, returns), revenue (by source), subscriptions (active, MRR, churn, trials), adRevenue (ad networks you publish on), adSpend (your campaigns), payments, estimates (any app's downloads and revenue; select plans), usage (analytics networks), ratings"
+          },
+          "start": {
+            "type": "string",
+            "description": "First day, YYYY-MM-DD, today, yesterday, NdaysAgo or -N (N days ago), or an Appfigures offset such as -2w, -1m or -1y; default: the earliest data",
+            "examples": [
+              "2026-12-01",
+              "-30"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "description": "Last day, same forms; default: the latest data",
+            "examples": [
+              "yesterday"
+            ]
+          },
+          "groupBy": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "product",
+                "country",
+                "date",
+                "store",
+                "storefront",
+                "network",
+                "device",
+                "state",
+                "type"
+              ]
+            },
+            "description": "Breakdowns, outermost first (none: one total row). sales: product, country, date, store, storefront, device, state (financial only); revenue, subscriptions, estimates: product, country, date, store, storefront; adRevenue, adSpend: those and network; payments: those and type; usage: network (always first), product, country, date; ratings: product, country, date",
+            "examples": [
+              [
+                "product",
+                "date"
+              ]
+            ]
+          },
+          "granularity": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly",
+              "yearly"
+            ],
+            "description": "How dates are grouped (default daily; daily sales cover at most 30 days)"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Appfigures product ids (listProducts or findProducts gives them); default: all your active apps",
+            "examples": [
+              [
+                280402920612
+              ]
+            ]
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "description": "Two-letter ISO country codes; default: every country",
+            "examples": [
+              [
+                "US",
+                "GB"
+              ]
+            ]
+          },
+          "networks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "adRevenue, adSpend, usage: only these networks (admob, apple_search_ads, google_analytics, firebase…)",
+            "examples": [
+              [
+                "admob"
+              ]
+            ]
+          },
+          "financial": {
+            "type": "boolean",
+            "description": "sales: Apple's and Google's monthly financial reports instead of daily ones"
+          },
+          "includeInapps": {
+            "type": "boolean",
+            "description": "sales, subscriptions: also the in-app purchases of the products named"
+          },
+          "maxRows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Most rows returned (default 1000); rowCount counts them all"
+          }
+        },
+        "required": [
+          "report"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "report": "sales",
+            "start": "2026-12-16",
+            "end": "2026-12-17",
+            "groupBy": [
+              "date"
+            ]
+          },
+          {
+            "report": "revenue",
+            "start": "-30",
+            "groupBy": [
+              "product"
+            ]
+          },
+          {
+            "report": "subscriptions",
+            "start": "-3m",
+            "groupBy": [
+              "date"
+            ],
+            "granularity": "monthly"
+          },
+          {
+            "report": "estimates",
+            "products": [
+              335060889012
+            ],
+            "start": "-30",
+            "groupBy": [
+              "country"
+            ]
+          },
+          {
+            "report": "ratings",
+            "products": [
+              280402920612
+            ],
+            "countries": [
+              "US"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "report": {
+            "type": "string"
+          },
+          "groupBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "granularity": {
+            "type": "string"
+          },
+          "rowCount": {
+            "type": "integer",
+            "description": "Rows in all"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More rows than maxRows"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "The breakdown's values: product (id), productName, country, countryName, date, store, network…"
+                },
+                "metrics": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "The report's figures, as Appfigures names them (downloads, revenue, mrr, churn, ecpm, average…); money in the user's currency"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "report",
+          "groupBy",
+          "rowCount",
+          "truncated",
+          "rows"
+        ],
+        "examples": [
+          {
+            "report": "sales",
+            "groupBy": [
+              "date"
+            ],
+            "rowCount": 2,
+            "truncated": false,
+            "start": "2026-12-16",
+            "end": "2026-12-17",
+            "granularity": "daily",
+            "rows": [
+              {
+                "group": {
+                  "date": "2026-12-16"
+                },
+                "metrics": {
+                  "downloads": 233,
+                  "re_downloads": 150,
+                  "updates": 2,
+                  "returns": 0,
+                  "net_downloads": 233,
+                  "revenue": 246.97,
+                  "gross_revenue": 341.21,
+                  "uninstalls": 11
+                }
+              },
+              {
+                "group": {
+                  "date": "2026-12-17"
+                },
+                "metrics": {
+                  "downloads": 264,
+                  "re_downloads": 145,
+                  "updates": 0,
+                  "returns": 1,
+                  "net_downloads": 263,
+                  "revenue": 299.48,
+                  "gross_revenue": 412.48,
+                  "uninstalls": 8
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listReviews",
+      "title": "List reviews",
+      "description": "Store reviews of your apps (or any app, with the Public Data add-on), newest first, filtered by app, country, stars, version, text, author, dates and whether you replied; optionally translated, and counted by stars, version, country and app.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Appfigures product ids (listProducts or findProducts gives them); default: all your active apps",
+            "examples": [
+              [
+                280402920612
+              ]
+            ]
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "description": "Two-letter ISO codes (Google Play reviews have no country)",
+            "examples": [
+              [
+                "US"
+              ]
+            ]
+          },
+          "stars": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "description": "Only these star ratings",
+            "examples": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only reviews of these app versions",
+            "examples": [
+              [
+                "4.2"
+              ]
+            ]
+          },
+          "query": {
+            "type": "string",
+            "description": "Only reviews holding this text",
+            "examples": [
+              "crash"
+            ]
+          },
+          "author": {
+            "type": "string",
+            "description": "Only this author's reviews"
+          },
+          "start": {
+            "type": "string",
+            "description": "Reviews from this day, YYYY-MM-DD, today, yesterday, NdaysAgo or -N (N days ago), or an Appfigures offset such as -2w, -1m or -1y",
+            "examples": [
+              "-7"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "description": "Reviews up to this day, same forms"
+          },
+          "responded": {
+            "type": "boolean",
+            "description": "true: only reviews you replied to through Appfigures; false: only those you did not"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "oldest",
+              "highest",
+              "lowest",
+              "country"
+            ],
+            "description": "Order (default newest)"
+          },
+          "translateTo": {
+            "type": "string",
+            "description": "Translate reviews into this language code (en, de, ja…); the original stays in originalTitle and originalReview",
+            "examples": [
+              "en"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "The page, from 1"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Reviews per page (default 25)"
+          },
+          "includeCounts": {
+            "type": "boolean",
+            "description": "Also count every matching review by stars, version, country and app (one more request)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "products": [
+              280402920612
+            ],
+            "stars": [
+              1,
+              2
+            ],
+            "start": "-7",
+            "includeCounts": true
+          },
+          {
+            "responded": false,
+            "count": 50
+          },
+          {
+            "query": "crash",
+            "translateTo": "en"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "reviewId": {
+                  "type": "string"
+                },
+                "productId": {
+                  "type": "integer"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "stars": {
+                  "type": "number"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "review": {
+                  "type": "string"
+                },
+                "originalTitle": {
+                  "type": "string"
+                },
+                "originalReview": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "hasResponse": {
+                  "type": "boolean",
+                  "description": "A reply was sent through Appfigures"
+                },
+                "languages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "stars": {
+                "type": "object",
+                "properties": {}
+              },
+              "versions": {
+                "type": "object",
+                "properties": {}
+              },
+              "countries": {
+                "type": "object",
+                "properties": {}
+              },
+              "products": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        },
+        "required": [
+          "count",
+          "reviews"
+        ],
+        "examples": [
+          {
+            "total": 140,
+            "pages": 70,
+            "page": 1,
+            "count": 2,
+            "reviews": [
+              {
+                "reviewId": "5561747L7xnbsMRu8UbPvy7A71Dv6A==",
+                "productId": 280402920612,
+                "date": "2026-12-18T17:05:00",
+                "stars": 1,
+                "title": "Crashes on launch",
+                "review": "Since the last update the app closes right away.",
+                "author": "keyless",
+                "version": "4.2",
+                "country": "US",
+                "hasResponse": false,
+                "languages": [
+                  "en"
+                ]
+              },
+              {
+                "reviewId": "008bVy7L7xnbsMRu8UbPvy7xx1Dv6A==",
+                "productId": 280402920612,
+                "date": "2026-12-17T21:15:56",
+                "stars": 2,
+                "title": "Lost my tags",
+                "review": "My saved tags disappeared after updating.",
+                "author": "Dito",
+                "version": "4.2",
+                "country": "GB",
+                "hasResponse": true,
+                "languages": [
+                  "en"
+                ]
+              }
+            ],
+            "counts": {
+              "stars": {
+                "1": 98,
+                "2": 42
+              },
+              "versions": {
+                "4.2": 120,
+                "4.1": 20
+              },
+              "countries": {
+                "US": 101,
+                "GB": 39
+              },
+              "products": {
+                "280402920612": 140
+              }
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "replyToReview",
+      "title": "Reply to a review",
+      "description": "Posts a developer reply to a review on the App Store or Google Play (replacing an earlier one), or withdraws the reply; Appfigures queues it and posts it shortly after. Needs a plan with review replies.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reviewId": {
+            "type": "string",
+            "description": "The review (listReviews gives reviewId)",
+            "examples": [
+              "5561747L7xnbsMRu8UbPvy7A71Dv6A=="
+            ]
+          },
+          "content": {
+            "type": "string",
+            "description": "The reply, shown publicly under the review (Google Play allows 350 characters)",
+            "examples": [
+              "Thanks! The fix is in version 4.2.1."
+            ]
+          },
+          "withdraw": {
+            "type": "boolean",
+            "description": "true: take the posted reply back instead"
+          }
+        },
+        "required": [
+          "reviewId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "reviewId": "5561747L7xnbsMRu8UbPvy7A71Dv6A==",
+            "content": "Sorry about that! Version 4.2.1, out today, fixes the crash. Thanks for letting us know."
+          },
+          {
+            "reviewId": "5561747L7xnbsMRu8UbPvy7A71Dv6A==",
+            "withdraw": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "reviewId": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "withdraw"
+            ]
+          },
+          "status": {
+            "type": "integer",
+            "description": "Appfigures' HTTP status: 202 when queued"
+          },
+          "queued": {
+            "type": "boolean"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reviewId",
+          "action",
+          "status"
+        ],
+        "examples": [
+          {
+            "reviewId": "5561747L7xnbsMRu8UbPvy7A71Dv6A==",
+            "action": "reply",
+            "status": 202,
+            "queued": true,
+            "content": "Sorry about that! Version 4.2.1, out today, fixes the crash. Thanks for letting us know."
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getRanks",
+      "title": "Get category ranks",
+      "description": "Where apps stood in their store category charts each day or hour of a period, by country: one series per app, country and chart, with the latest position, change and best. Apps you do not own need the Public Data add-on.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "description": "1 to 20 Appfigures product ids",
+            "examples": [
+              [
+                280402920612
+              ]
+            ]
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "description": "Two-letter ISO codes (default US)",
+            "examples": [
+              [
+                "US",
+                "GB"
+              ]
+            ]
+          },
+          "start": {
+            "type": "string",
+            "description": "First day, YYYY-MM-DD, today, yesterday, NdaysAgo or -N (N days ago) (default: 6 days before end)",
+            "examples": [
+              "7daysAgo"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "description": "Last day, same forms (default today)"
+          },
+          "granularity": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "hourly"
+            ],
+            "description": "One position per day (default) or per hour"
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "Only positions within the top N (default 400)"
+          },
+          "timeZone": {
+            "type": "string",
+            "enum": [
+              "user",
+              "utc",
+              "est"
+            ],
+            "description": "The time zone of the dates (default est; user: the user's own)"
+          }
+        },
+        "required": [
+          "products"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "products": [
+              280402920612
+            ],
+            "countries": [
+              "US"
+            ],
+            "start": "2026-12-15",
+            "end": "2026-12-17"
+          },
+          {
+            "products": [
+              280402920612,
+              41259149022
+            ],
+            "granularity": "hourly",
+            "start": "yesterday"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "granularity": {
+            "type": "string"
+          },
+          "dates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "count": {
+            "type": "integer"
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "object",
+                  "properties": {
+                    "categoryId": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "store": {
+                      "type": "string"
+                    },
+                    "device": {
+                      "type": "string"
+                    },
+                    "subtype": {
+                      "type": "string"
+                    },
+                    "parentId": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "position": {
+                  "type": "integer",
+                  "description": "The latest known position, 1 = top"
+                },
+                "delta": {
+                  "type": "integer",
+                  "description": "Its change; positive moved up"
+                },
+                "best": {
+                  "type": "integer"
+                },
+                "positions": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "deltas": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "count",
+          "series"
+        ],
+        "examples": [
+          {
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "granularity": "daily",
+            "dates": [
+              "2026-12-15T00:00:00",
+              "2026-12-16T00:00:00",
+              "2026-12-17T00:00:00"
+            ],
+            "count": 1,
+            "series": [
+              {
+                "productId": 280402920612,
+                "country": "US",
+                "category": {
+                  "categoryId": 6007,
+                  "name": "Productivity",
+                  "store": "apple",
+                  "device": "handheld",
+                  "subtype": "free",
+                  "parentId": 25204
+                },
+                "position": 31,
+                "delta": 4,
+                "best": 31,
+                "positions": [
+                  42,
+                  35,
+                  31
+                ],
+                "deltas": [
+                  -3,
+                  7,
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getTopCharts",
+      "title": "Get top charts",
+      "description": "The apps at the top of a store category's free, paid or top-grossing chart in a country, now or at an hour of the last day; a category named by name is looked up first. Needs the Public Data add-on.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Two-letter ISO code",
+            "examples": [
+              "US"
+            ]
+          },
+          "category": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The category's id, or its name (Games, Games/Puzzle, Productivity…), narrowed by store and device",
+            "examples": [
+              6007,
+              "Productivity"
+            ]
+          },
+          "chart": {
+            "type": "string",
+            "enum": [
+              "free",
+              "paid",
+              "topGrossing"
+            ],
+            "description": "The chart (default free)"
+          },
+          "store": {
+            "type": "string",
+            "description": "With a category name: apple, google_play…",
+            "examples": [
+              "apple"
+            ]
+          },
+          "device": {
+            "type": "string",
+            "description": "With a category name: handheld, tablet or desktop",
+            "examples": [
+              "handheld"
+            ]
+          },
+          "hour": {
+            "type": "string",
+            "description": "An hour of the last 24, YYYY-MM-DDTHH (UTC); default now",
+            "examples": [
+              "2026-12-18T14"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "How many apps (default 100)"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 999,
+            "description": "Skip this many from the top (default 0)"
+          }
+        },
+        "required": [
+          "country",
+          "category"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "country": "US",
+            "category": "Productivity",
+            "store": "apple",
+            "device": "handheld",
+            "count": 2
+          },
+          {
+            "country": "GB",
+            "category": 6014,
+            "chart": "topGrossing"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "category": {
+            "type": "object",
+            "properties": {
+              "categoryId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "store": {
+                "type": "string"
+              },
+              "device": {
+                "type": "string"
+              },
+              "subtype": {
+                "type": "string"
+              },
+              "parentId": {
+                "type": "integer"
+              }
+            }
+          },
+          "chart": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "apps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer"
+                },
+                "productId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "developer": {
+                  "type": "string"
+                },
+                "store": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "storeId": {
+                  "type": "string",
+                  "description": "The id in the store: an Apple id or a package name"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "releaseDate": {
+                  "type": "string"
+                },
+                "updatedDate": {
+                  "type": "string"
+                },
+                "devices": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "price": {
+                  "type": "object",
+                  "properties": {
+                    "currency": {
+                      "type": "string"
+                    },
+                    "price": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "parentId": {
+                  "type": "integer"
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "inAppCount": {
+                  "type": "integer"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "ownership": {
+                  "type": "string",
+                  "description": "own or shared"
+                },
+                "storeAccountId": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "chart",
+          "count",
+          "apps"
+        ],
+        "examples": [
+          {
+            "country": "US",
+            "timestamp": "2026-12-19T07:00:00",
+            "total": 400,
+            "category": {
+              "categoryId": 6007,
+              "name": "Productivity",
+              "store": "apple",
+              "device": "handheld",
+              "subtype": "free"
+            },
+            "chart": "free",
+            "count": 2,
+            "apps": [
+              {
+                "rank": 1,
+                "productId": 336744124021,
+                "name": "ChatGPT",
+                "developer": "OpenAI",
+                "store": "apple",
+                "type": "app",
+                "storeId": "6448311069",
+                "version": "1.2026.346",
+                "price": {
+                  "currency": "USD",
+                  "price": "0.00"
+                }
+              },
+              {
+                "rank": 2,
+                "productId": 40373226012,
+                "name": "Gmail - Email by Google",
+                "developer": "Google",
+                "store": "apple",
+                "type": "app",
+                "storeId": "422689480",
+                "version": "6.0.251201",
+                "price": {
+                  "currency": "USD",
+                  "price": "0.00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getKeywordRanks",
+      "title": "Get keyword ranks",
+      "description": "Where an app ranks in App Store or Google Play search for each keyword your account tracks, in one country: position, change, popularity and competitiveness, with a summary (ranked, top 5, 25, 100, average, moved up or down).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The app",
+            "examples": [
+              280402920612
+            ]
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Two-letter ISO code",
+            "examples": [
+              "US"
+            ]
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "handheld",
+              "tablet"
+            ],
+            "description": "iOS apps: iPhone (handheld) or iPad (tablet) search"
+          },
+          "start": {
+            "type": "string",
+            "description": "First day, YYYY-MM-DD, today, yesterday, NdaysAgo or -N (N days ago) (default: 6 days before end)"
+          },
+          "end": {
+            "type": "string",
+            "description": "Last day, same forms (default today); a daily period is under 31 days, an hourly one under 14"
+          },
+          "granularity": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "hourly"
+            ],
+            "description": "Daily (default) or hourly ranks (hourly is not on every plan)"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The page, from 1"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Keywords per page (default 100)"
+          }
+        },
+        "required": [
+          "productId",
+          "country"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "productId": 280402920612,
+            "country": "US"
+          },
+          {
+            "productId": 280402920612,
+            "country": "GB",
+            "device": "tablet",
+            "start": "2026-12-01",
+            "end": "2026-12-19"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer"
+          },
+          "country": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "ranked": {
+                "type": "integer"
+              },
+              "unranked": {
+                "type": "integer"
+              },
+              "top5": {
+                "type": "integer"
+              },
+              "top25": {
+                "type": "integer"
+              },
+              "top100": {
+                "type": "integer"
+              },
+              "averagePosition": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "movedUp": {
+                "type": "integer"
+              },
+              "movedDown": {
+                "type": "integer"
+              }
+            },
+            "description": "Over the keywords on this page"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "keywordId": {
+                  "type": "string"
+                },
+                "keyword": {
+                  "type": "string"
+                },
+                "position": {
+                  "type": "integer",
+                  "description": "1 = top; absent when the app does not rank"
+                },
+                "delta": {
+                  "type": "integer",
+                  "description": "Positions moved at the last change; positive moved up"
+                },
+                "startingPosition": {
+                  "type": "integer"
+                },
+                "lastChange": {
+                  "type": "string"
+                },
+                "popularity": {
+                  "type": "integer",
+                  "description": "1 to 100"
+                },
+                "competitiveness": {
+                  "type": "integer",
+                  "description": "1 to 100"
+                },
+                "appsRanking": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "productId",
+          "country",
+          "summary",
+          "count",
+          "keywords"
+        ],
+        "examples": [
+          {
+            "total": 3,
+            "pages": 1,
+            "productId": 280402920612,
+            "country": "US",
+            "start": "2026-12-13",
+            "end": "2026-12-19",
+            "page": 1,
+            "summary": {
+              "ranked": 2,
+              "unranked": 1,
+              "top5": 1,
+              "top25": 1,
+              "top100": 2,
+              "averagePosition": 22.0,
+              "movedUp": 1,
+              "movedDown": 1
+            },
+            "count": 3,
+            "keywords": [
+              {
+                "keywordId": "00f2b1ead3a0990b818517356cb40280",
+                "keyword": "key finder",
+                "position": 3,
+                "delta": 2,
+                "startingPosition": 5,
+                "lastChange": "2026-12-18T10:00:00",
+                "popularity": 41,
+                "competitiveness": 63,
+                "appsRanking": 212
+              },
+              {
+                "keywordId": "1a7c0e29b9f6e7f40b8e3c1d7d6a2b11",
+                "keyword": "lost keys",
+                "position": 41,
+                "delta": -6,
+                "startingPosition": 35,
+                "lastChange": "2026-12-17T03:00:00",
+                "popularity": 22,
+                "competitiveness": 38,
+                "appsRanking": 154
+              },
+              {
+                "keywordId": "5e0b8d36a4c1f2e9d7b6a5c4e3f2a1b0",
+                "keyword": "bluetooth tracker",
+                "popularity": 55,
+                "competitiveness": 81,
+                "appsRanking": 240
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getFeatured",
+      "title": "Get featured placements",
+      "description": "Where apps were featured in the stores over a period: for one app every placement (country, page, positions over time); else a summary per app for the apps named or all of yours. Needs the Public Data add-on.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "One app: its every placement",
+            "examples": [
+              280402920612
+            ]
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Several apps: a summary of each (default: all your apps)"
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "description": "Two-letter ISO country codes; default: every country",
+            "examples": [
+              [
+                "US",
+                "GB"
+              ]
+            ]
+          },
+          "start": {
+            "type": "string",
+            "description": "First day, YYYY-MM-DD, today, yesterday, NdaysAgo or -N (N days ago) (default: 29 days before end)"
+          },
+          "end": {
+            "type": "string",
+            "description": "Last day, same forms (default today)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "productId": 280402920612,
+            "start": "30daysAgo",
+            "countries": [
+              "US"
+            ]
+          },
+          {
+            "start": "2026-11-19",
+            "end": "2026-12-18"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "enum": [
+              "placements",
+              "summary"
+            ]
+          },
+          "productId": {
+            "type": "integer"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "placements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "featuredCategoryId": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "viewedFrom": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "highestPosition": {
+                  "type": "integer"
+                },
+                "lowestPosition": {
+                  "type": "integer"
+                },
+                "positions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "start": {
+                        "type": "string"
+                      },
+                      "end": {
+                        "type": "string"
+                      },
+                      "position": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "category": {
+                  "type": "object",
+                  "properties": {
+                    "categoryId": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "store": {
+                      "type": "string"
+                    },
+                    "device": {
+                      "type": "string"
+                    },
+                    "subtype": {
+                      "type": "string"
+                    },
+                    "parentId": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "integer"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "countries": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "paths": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "view",
+          "start",
+          "end",
+          "count"
+        ],
+        "examples": [
+          {
+            "view": "placements",
+            "productId": 280402920612,
+            "start": "2026-11-19",
+            "end": "2026-12-18",
+            "count": 1,
+            "placements": [
+              {
+                "featuredCategoryId": "187899",
+                "country": "US",
+                "viewedFrom": "Handheld",
+                "path": [
+                  "Apps We Love"
+                ],
+                "start": "2026-12-01T00:00:00",
+                "end": "2026-12-07T00:00:00",
+                "highestPosition": 3,
+                "lowestPosition": 9,
+                "positions": [
+                  {
+                    "start": "2026-12-01T00:00:00",
+                    "end": "2026-12-03T00:00:00",
+                    "position": 3
+                  },
+                  {
+                    "start": "2026-12-04T00:00:00",
+                    "end": "2026-12-07T00:00:00",
+                    "position": 9
+                  }
+                ],
+                "category": {
+                  "categoryId": 6007,
+                  "name": "Productivity",
+                  "store": "apple",
+                  "device": "Handheld",
+                  "subtype": "Free"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageEvents",
+      "title": "List, add, change or delete events",
+      "description": "The events marked on Appfigures charts (launches, campaigns, price changes, outages): list them, optionally between two days, add one for some apps or all, change one, or delete one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "create",
+              "update",
+              "delete"
+            ],
+            "description": "list, create, update or delete"
+          },
+          "eventId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "update, delete: the event (list gives eventId)"
+          },
+          "caption": {
+            "type": "string",
+            "description": "create, update: its title",
+            "examples": [
+              "Winter sale"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "description": "create, update: its day, YYYY-MM-DD, today, yesterday, NdaysAgo or -N (N days ago)",
+            "examples": [
+              "2026-12-18"
+            ]
+          },
+          "details": {
+            "type": "string",
+            "description": "create, update: notes"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "create, update: the apps it concerns (default on create: all)",
+            "examples": [
+              [
+                280402920612
+              ]
+            ]
+          },
+          "start": {
+            "type": "string",
+            "description": "list: events from this day"
+          },
+          "end": {
+            "type": "string",
+            "description": "list: events up to this day"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "action": "list",
+            "start": "2026-12-01"
+          },
+          {
+            "action": "create",
+            "caption": "Winter sale",
+            "date": "2026-12-18",
+            "details": "20% off the Pro upgrade",
+            "products": [
+              280402920612
+            ]
+          },
+          {
+            "action": "update",
+            "eventId": 28961,
+            "caption": "Winter sale (extended)"
+          },
+          {
+            "action": "delete",
+            "eventId": 28961
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "eventId": {
+                  "type": "integer"
+                },
+                "caption": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "details": {
+                  "type": "string"
+                },
+                "products": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "origin": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "event": {
+            "type": "object",
+            "properties": {
+              "eventId": {
+                "type": "integer"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "details": {
+                "type": "string"
+              },
+              "products": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "origin": {
+                "type": "string"
+              }
+            }
+          },
+          "eventId": {
+            "type": "integer"
+          },
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "examples": [
+          {
+            "action": "create",
+            "event": {
+              "eventId": 28961,
+              "caption": "Winter sale",
+              "date": "2026-12-18T00:00:00",
+              "details": "20% off the Pro upgrade",
+              "products": [
+                "280402920612"
+              ],
+              "origin": "API"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "bearer"
+      }
+    ],
+    "keyUrl": "https://appfigures.com/developers/keys"
+  },
+  "inputs": [
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the Appfigures API is; it must be allowed below",
+      "type": "string",
+      "default": "https://api.appfigures.com/v2"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://api.appfigures.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  }
+}
