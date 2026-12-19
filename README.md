@@ -62,6 +62,12 @@ Google's remote `gmail` server only drafts.
 | [`instagram-business`](connectors/social-media/social-media/instagram-business) | Facebook Login (OAuth 2.0) or `Authorization: Bearer` (Unified Login system-user token, or a user / Page token) | `listAccounts` (the Instagram professional accounts the token reaches, with followers and posts), `listMedia` (posts and reels, stories or posts you are tagged in, with likes, comments and views), `publishPost` (photo, carousel, reel or story: makes the containers, waits for processing and publishes in one call), `manageMedia` (comments on or off, delete), `listComments` (one post, or the newest posts at once), `manageComment` (reply, hide, unhide, delete), `getInsights` (account totals, time series and audience; post metrics), `searchHashtag` (top or recent public posts under a hashtag), `lookupAccount` (another business or creator account's profile and posts) |
 | [`youtube`](connectors/social-media/social-media/youtube) | Google sign-in (OAuth 2.0) | `listChannels` (your channel with subscribers, views and uploads playlist), `listVideos` (your uploads, a playlist's videos or videos by id or link, with views, likes, comments, privacy and schedule), `updateVideo` (title, description, tags, category, privacy, schedule; keeps what you leave out), `listPlaylists` (your playlists, or one with its videos), `managePlaylist` (create, edit, delete; add and remove videos), `listComments` (across the channel or on a video, held for review too, or a whole thread), `manageComments` (reply, comment, edit, delete, publish, hold, reject and ban), `searchYouTube` (videos, channels, playlists or your own videos, with statistics), `queryAnalytics` (YouTube Analytics by day, video, country, traffic source and more, with video titles); every answer gives the quota units it spent |
 
+### Software (`connectors/software/`)
+
+| Connector | Key | Tools |
+| --- | --- | --- |
+| [`pingdom`](connectors/software/developer-tools/pingdom) | Pingdom API token (`Authorization: Bearer`, made at my.pingdom.com/app/api-tokens) | `listChecks` (uptime and transaction checks with status counts; by tag, status, text), `getCheck` (settings, contacts, teams; passwords hidden), `createCheck` (HTTP, HTTP custom, TCP, ping, DNS, UDP, SMTP, POP3, IMAP or a transaction check from steps; a URL is split into host, path, port and encryption), `updateCheck` (changes only what you give; tags added or replaced), `pauseChecks` and `deleteChecks` (by id or tag, a result for each), `getCheckReport` (uptime percent, up and down time, average response, outages and intervals over a period), `getCheckResults` (raw probe results with probe names), `listAlerts` (alerts sent, by check, contact, status and channel), `listMaintenance`, `scheduleMaintenance`, `updateMaintenance` (a window or one occurrence), `deleteMaintenance`, `listContacts` (contacts with their targets, teams), `saveContact` (email and SMS targets by severity), `saveTeam` (members set, added or removed), `deleteContacts`, `runTest` (a single test or traceroute from a probe or region), `getAccount` (SMS credits, check slots, probes) |
+
 ### Remote MCP servers (`remote-connectors/`)
 
 Hosted MCP servers that the catalog lists next to the components. Nothing is
@@ -601,6 +607,7 @@ connectors/
   productivity/email/{google-gmail,sendgrid}/
   sales-marketing/marketing/{appfigures,campaign-monitor,chartbeat,facebook-lead-ads,google-ads,google-adsense,google-analytics,google-search-console,gosquared,linkedin-ads,matomo}/
   social-media/social-media/{facebook-pages,instagram-business,youtube}/
+  software/developer-tools/pingdom/
 remote-connectors/
   productivity/cloud-storage/         group productivity, category cloud-storage
     mesher-manifest.json              the category index
