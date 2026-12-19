@@ -716,6 +716,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "redash"
+version = "0.1.0"
+dependencies = [
+ "mesher-connectors-kit",
+ "mesher-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "roxmltree"
 version = "0.21.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"

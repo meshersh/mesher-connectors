@@ -1,0 +1,24 @@
+[package]
+name = "redash"
+version = "0.1.0"
+description = "Redash for mesher.sh (self-hosted): find queries and dashboards, run a saved or ad-hoc query and get its rows in one call, write and schedule queries, build dashboards, read data sources and their tables, and manage alerts"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"] # cdylib for the component, rlib for host tests
+
+[dependencies]
+mesher-connectors-kit.workspace = true
+mesher-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mesher-connectors-kit = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true
