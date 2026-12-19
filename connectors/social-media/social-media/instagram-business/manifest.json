@@ -1,0 +1,1654 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "instagram-business",
+  "group": "social-media",
+  "category": "social-media",
+  "title": "Instagram Business",
+  "version": "0.1.0",
+  "description": "Instagram business and creator accounts through Meta's Graph API: publish photos, carousels, reels and stories, read and moderate comments, account and post insights, tagged media, hashtag search and business discovery.",
+  "websiteUrl": "https://business.instagram.com",
+  "instructions": "Instagram professional accounts (business and creator) through Meta's Graph API (v27.0) on graph.facebook.com: your accounts, posts, reels and stories, publishing, comments, insights, hashtag search and business discovery. Sign in with Facebook Login through your own Meta app (a Business app with the Instagram use case and Facebook Login for Business; add mesher's redirect URI to its valid OAuth redirect URIs and store its App ID and App Secret as the OAuth client); this reaches Instagram accounts linked to a Facebook Page you manage. Or paste a token instead: a system-user token from your app's Instagram 'API setup with Unified login' (Generate token; no Page needed, and by default it does not expire), a system user token from Business settings, or a user or Page token. Instagram Login (graph.instagram.com) tokens do not work here. Scopes: instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_insights, instagram_manage_contents, pages_show_list, pages_read_engagement, business_management, ads_read. Without Meta's App Review (Advanced Access, which also needs Business Verification) only people with a role on your app can grant them, which is enough for your own accounts; hashtag search also needs the Instagram Public Content Access feature. Meta has no refresh tokens: when a user token expires, sign in again. Start with listAccounts and pass its id as accountId (tools work without it when the token reaches one account). listMedia lists posts and reels with likes and comments, live stories, or media you were tagged in; publishPost publishes an image, a carousel, a reel or a story from public URLs and waits while Instagram processes it; manageMedia turns comments on or off or deletes; listComments reads comments on one post or the newest posts; manageComment replies, hides, unhides or deletes; getInsights reads account or post metrics; searchHashtag finds public posts by hashtag; lookupAccount reads another business account's profile and posts. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://instagram-business/instagram-manager/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export instagram-business); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkYwMDY5IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+SW5zdGFncmFtPC90aXRsZT48cGF0aCBkPSJNNy4wMzAxLjA4NGMtMS4yNzY4LjA2MDItMi4xNDg3LjI2NC0yLjkxMS41NjM0LS43ODg4LjMwNzUtMS40NTc1LjcyLTIuMTIyOCAxLjM4NzctLjY2NTIuNjY3Ny0xLjA3NSAxLjMzNjgtMS4zODAyIDIuMTI3LS4yOTU0Ljc2MzgtLjQ5NTYgMS42MzY1LS41NTIgMi45MTQtLjA1NjQgMS4yNzc1LS4wNjg5IDEuNjg4Mi0uMDYyNiA0Ljk0Ny4wMDYyIDMuMjU4Ni4wMjA2IDMuNjY3MS4wODI1IDQuOTQ3My4wNjEgMS4yNzY1LjI2NCAyLjE0ODIuNTYzNSAyLjkxMDcuMzA4Ljc4ODkuNzIgMS40NTczIDEuMzg4IDIuMTIyOC42Njc5LjY2NTUgMS4zMzY1IDEuMDc0MyAyLjEyODUgMS4zOC43NjMyLjI5NSAxLjYzNjEuNDk2MSAyLjkxMzQuNTUyIDEuMjc3My4wNTYgMS42ODg0LjA2OSA0Ljk0NjIuMDYyNyAzLjI1NzgtLjAwNjIgMy42NjgtLjAyMDcgNC45NDc4LS4wODE0IDEuMjgtLjA2MDcgMi4xNDctLjI2NTIgMi45MDk4LS41NjMzLjc4ODktLjMwODYgMS40NTc4LS43MiAyLjEyMjgtMS4zODgxLjY2NS0uNjY4MiAxLjA3NDUtMS4zMzc4IDEuMzc5NS0yLjEyODQuMjk1Ny0uNzYzMi40OTY2LTEuNjM2LjU1Mi0yLjkxMjQuMDU2LTEuMjgwOS4wNjkyLTEuNjg5OC4wNjMtNC45NDgtLjAwNjMtMy4yNTgzLS4wMjEtMy42NjY4LS4wODE3LTQuOTQ2NS0uMDYwNy0xLjI3OTctLjI2NC0yLjE0ODctLjU2MzMtMi45MTE3LS4zMDg0LS43ODg5LS43Mi0xLjQ1NjgtMS4zODc2LTIuMTIyOEMyMS4yOTgyIDEuMzMgMjAuNjI4LjkyMDggMTkuODM3OC42MTY1IDE5LjA3NC4zMjEgMTguMjAxNy4xMTk3IDE2LjkyNDQuMDY0NSAxNS42NDcxLjAwOTMgMTUuMjM2LS4wMDUgMTEuOTc3LjAwMTQgOC43MTguMDA3NiA4LjMxLjAyMTUgNy4wMzAxLjA4MzltLjE0MDIgMjEuNjkzMmMtMS4xNy0uMDUwOS0xLjgwNTMtLjI0NTMtMi4yMjg3LS40MDgtLjU2MDYtLjIxNi0uOTYtLjQ3NzEtMS4zODE5LS44OTUtLjQyMi0uNDE3OC0uNjgxMS0uODE4Ni0uOS0xLjM3OC0uMTY0NC0uNDIzNC0uMzYyNC0xLjA1OC0uNDE3MS0yLjIyOC0uMDU5NS0xLjI2NDUtLjA3Mi0xLjY0NDItLjA3OS00Ljg0OC0uMDA3LTMuMjAzNy4wMDUzLTMuNTgzLjA2MDctNC44NDguMDUtMS4xNjkuMjQ1Ni0xLjgwNS40MDgtMi4yMjgyLjIxNi0uNTYxMy40NzYyLS45Ni44OTUtMS4zODE2LjQxODgtLjQyMTcuODE4NC0uNjgxNCAxLjM3ODMtLjkwMDMuNDIzLS4xNjUxIDEuMDU3NS0uMzYxNCAyLjIyNy0uNDE3MSAxLjI2NTUtLjA2IDEuNjQ0Ny0uMDcyIDQuODQ4LS4wNzkgMy4yMDMzLS4wMDcgMy41ODM1LjAwNSA0Ljg0OTUuMDYwOCAxLjE2OS4wNTA4IDEuODA1My4yNDQ1IDIuMjI4LjQwOC41NjA4LjIxNi45Ni40NzU0IDEuMzgxNi44OTUuNDIxNy40MTk0LjY4MTYuODE3Ni45MDA1IDEuMzc4Ny4xNjUzLjQyMTcuMzYxNyAxLjA1Ni40MTY5IDIuMjI2My4wNjAyIDEuMjY1NS4wNzM5IDEuNjQ1LjA3OTYgNC44NDguMDA1OCAzLjIwMy0uMDA1NSAzLjU4MzQtLjA2MSA0Ljg0OC0uMDUxIDEuMTctLjI0NSAxLjgwNTUtLjQwOCAyLjIyOTQtLjIxNi41NjA0LS40NzYzLjk2LS44OTU0IDEuMzgxNC0uNDE5LjQyMTUtLjgxODEuNjgxMS0xLjM3ODMuOS0uNDIyNC4xNjQ5LTEuMDU3Ny4zNjE3LTIuMjI2Mi40MTc0LTEuMjY1Ni4wNTk1LTEuNjQ0OC4wNzItNC44NDkzLjA3OS0zLjIwNDUuMDA3LTMuNTgyNS0uMDA2LTQuODQ4LS4wNjA4TTE2Ljk1MyA1LjU4NjRBMS40NCAxLjQ0IDAgMSAwIDE4LjM5IDQuMTQ0YTEuNDQgMS40NCAwIDAgMC0xLjQzNyAxLjQ0MjRNNS44Mzg1IDEyLjAxMmMuMDA2NyAzLjQwMzIgMi43NzA2IDYuMTU1NyA2LjE3MyA2LjE0OTMgMy40MDI2LS4wMDY1IDYuMTU3LTIuNzcwMSA2LjE1MDYtNi4xNzMzLS4wMDY1LTMuNDAzMi0yLjc3MS02LjE1NjUtNi4xNzQtNi4xNDk4LTMuNDAzLjAwNjctNi4xNTYgMi43NzEtNi4xNDk2IDYuMTczOE04IDEyLjAwNzdhNCA0IDAgMSAxIDQuMDA4IDMuOTkyMUEzLjk5OTYgMy45OTk2IDAgMCAxIDggMTIuMDA3NyIvPjwvc3ZnPg==",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "oauth2",
+        "grants": [
+          "authorization_code"
+        ],
+        "authorizationUrl": "https://www.facebook.com/v27.0/dialog/oauth",
+        "tokenUrl": "https://graph.facebook.com/v27.0/oauth/access_token",
+        "scopes": [
+          {
+            "name": "instagram_basic",
+            "description": "Read your Instagram accounts' profiles and media"
+          },
+          {
+            "name": "instagram_content_publish",
+            "description": "Publish posts, carousels, reels and stories"
+          },
+          {
+            "name": "instagram_manage_comments",
+            "description": "Read, reply to, hide and delete comments, and see tagged media"
+          },
+          {
+            "name": "instagram_manage_insights",
+            "description": "Read account and media insights, and look up other accounts"
+          },
+          {
+            "name": "instagram_manage_contents",
+            "description": "Delete posts, reels and stories"
+          },
+          {
+            "name": "pages_show_list",
+            "description": "List the Pages your Instagram accounts are linked to"
+          },
+          {
+            "name": "pages_read_engagement",
+            "description": "Read the linked Pages, which Instagram calls need"
+          },
+          {
+            "name": "business_management",
+            "description": "Needed when your Page role comes from a business portfolio"
+          },
+          {
+            "name": "ads_read",
+            "description": "Needed with business_management when a business portfolio grants your role"
+          }
+        ],
+        "clientSecretRequired": true
+      },
+      {
+        "type": "bearer"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "api_version",
+      "title": "Graph API version",
+      "description": "The Graph API version every call uses, such as v27.0",
+      "type": "string",
+      "default": "v27.0"
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the Graph API is; it must be allowed below",
+      "type": "string",
+      "default": "https://graph.facebook.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://graph.facebook.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 300000,
+    "cli": {
+      "timeoutMs": 300000
+    }
+  },
+  "tools": [
+    {
+      "name": "listAccounts",
+      "title": "List your Instagram accounts",
+      "description": "List the Instagram professional accounts your token reaches, with their profile and follower counts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "examples": [
+          {}
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "assigned",
+              "pages",
+              "page"
+            ],
+            "description": "assigned: a system-user token's accounts; pages: accounts linked to your Facebook Pages; page: a Page token's account"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "biography": {
+                  "type": "string"
+                },
+                "website": {
+                  "type": "string"
+                },
+                "followers": {
+                  "type": "integer"
+                },
+                "follows": {
+                  "type": "integer"
+                },
+                "mediaCount": {
+                  "type": "integer"
+                },
+                "profilePictureUrl": {
+                  "type": "string"
+                },
+                "pageId": {
+                  "type": "string",
+                  "description": "The Facebook Page the account is linked to, when found through one"
+                },
+                "pageName": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          },
+          "hint": {
+            "type": "string",
+            "description": "When none was found: what to check"
+          }
+        },
+        "required": [
+          "count",
+          "accounts"
+        ],
+        "examples": [
+          {
+            "source": "pages",
+            "count": 1,
+            "accounts": [
+              {
+                "id": "17841405822304914",
+                "username": "examplebakery",
+                "name": "Example Bakery",
+                "biography": "Sourdough, stollen and coffee. Berlin.",
+                "website": "https://examplebakery.test",
+                "followers": 12840,
+                "follows": 311,
+                "mediaCount": 642,
+                "profilePictureUrl": "https://scontent.cdninstagram.com/v/t51/profile.jpg",
+                "pageId": "104729381234567",
+                "pageName": "Example Bakery"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listMedia",
+      "title": "List posts, reels, stories or tagged media",
+      "description": "List an account's posts and reels with likes and comments, its live stories, or the media others tagged it in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "description": "The Instagram account's id from listAccounts; leave it out when your token reaches one account",
+            "examples": [
+              "17841405822304914"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "description": "media: posts and reels, newest first; stories: stories of the last 24 hours; tagged: media where others tagged the account",
+            "enum": [
+              "media",
+              "stories",
+              "tagged"
+            ]
+          },
+          "since": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "media only: posted at or after, Unix seconds or ISO 8601",
+            "examples": [
+              "2026-12-01"
+            ]
+          },
+          "until": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "media only: posted before, Unix seconds or ISO 8601",
+            "examples": [
+              "2026-12-18T00:00:00Z"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "How many items to return (default 25)",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "after": {
+            "type": "string",
+            "description": "The next cursor of an earlier answer, to read on"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "accountId": "17841405822304914",
+            "limit": 1
+          },
+          {
+            "accountId": "17841405822304914",
+            "source": "tagged",
+            "limit": 10
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "media",
+              "stories",
+              "tagged"
+            ]
+          },
+          "count": {
+            "type": "integer"
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "caption": {
+                  "type": "string"
+                },
+                "mediaType": {
+                  "type": "string",
+                  "description": "IMAGE, VIDEO or CAROUSEL_ALBUM"
+                },
+                "productType": {
+                  "type": "string",
+                  "description": "FEED, REELS, STORY or AD"
+                },
+                "mediaUrl": {
+                  "type": "string"
+                },
+                "thumbnailUrl": {
+                  "type": "string"
+                },
+                "permalink": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": "string",
+                  "description": "The owner, for media of others"
+                },
+                "likes": {
+                  "type": "integer"
+                },
+                "comments": {
+                  "type": "integer"
+                },
+                "views": {
+                  "type": "integer"
+                },
+                "commentsEnabled": {
+                  "type": "boolean"
+                },
+                "children": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          },
+          "next": {
+            "type": "string",
+            "description": "Pass as after to read on"
+          }
+        },
+        "required": [
+          "accountId",
+          "source",
+          "count",
+          "media"
+        ],
+        "examples": [
+          {
+            "accountId": "17841405822304914",
+            "source": "media",
+            "count": 1,
+            "media": [
+              {
+                "id": "17918920912340654",
+                "caption": "Stollen season is here #stollen #berlin",
+                "mediaType": "CAROUSEL_ALBUM",
+                "productType": "FEED",
+                "permalink": "https://www.instagram.com/p/DSx1AbCdEfG/",
+                "timestamp": "2026-12-17T08:00:12+0000",
+                "likes": 418,
+                "comments": 23,
+                "commentsEnabled": true,
+                "children": [
+                  {
+                    "id": "17918920912340655",
+                    "mediaType": "IMAGE",
+                    "mediaUrl": "https://scontent.cdninstagram.com/v/t51/stollen-1.jpg"
+                  },
+                  {
+                    "id": "17918920912340656",
+                    "mediaType": "IMAGE",
+                    "mediaUrl": "https://scontent.cdninstagram.com/v/t51/stollen-2.jpg"
+                  }
+                ]
+              }
+            ],
+            "next": "QVFIUmlwbnFsM3N2cV9lZAFdC"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "publishPost",
+      "title": "Publish a photo, carousel, reel or story",
+      "description": "Publish an image, a carousel of 2 to 20 images and videos, a reel or a story from public URLs, waiting while Instagram processes it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "description": "The Instagram account's id from listAccounts; leave it out when your token reaches one account",
+            "examples": [
+              "17841405822304914"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "description": "feed (default): an image, or 2 to 20 items as a carousel (one video posts as a reel); reel: one video; story: one image or video",
+            "enum": [
+              "feed",
+              "reel",
+              "story"
+            ]
+          },
+          "media": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "description": "What to post, in order: each item has a public imageUrl (JPEG) or videoUrl (MP4 or MOV) that Instagram downloads",
+            "items": {
+              "type": "object",
+              "properties": {
+                "imageUrl": {
+                  "type": "string",
+                  "description": "A public JPEG URL",
+                  "examples": [
+                    "https://examplebakery.test/img/stollen-1.jpg"
+                  ]
+                },
+                "videoUrl": {
+                  "type": "string",
+                  "description": "A public MP4 or MOV URL",
+                  "examples": [
+                    "https://examplebakery.test/video/shaping.mp4"
+                  ]
+                },
+                "altText": {
+                  "type": "string",
+                  "description": "Images in the feed only: alternative text, at most 1000 characters"
+                },
+                "userTags": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "username": {
+                        "type": "string"
+                      },
+                      "x": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "From the left edge, 0 to 1; required on feed images"
+                      },
+                      "y": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "From the top edge, 0 to 1; required on feed images"
+                      }
+                    },
+                    "required": [
+                      "username"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "Public accounts to tag on this item"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "caption": {
+            "type": "string",
+            "description": "The caption: at most 2200 characters, 30 hashtags and 20 @mentions; not on stories",
+            "examples": [
+              "Stollen season is here #stollen #berlin"
+            ]
+          },
+          "locationId": {
+            "type": "string",
+            "description": "The id of a Facebook Page with a location to tag; not on stories",
+            "examples": [
+              "110843418940484"
+            ]
+          },
+          "collaborators": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "description": "Up to 3 usernames invited as collaborators; not on stories"
+          },
+          "shareToFeed": {
+            "type": "boolean",
+            "description": "Reels: also show the reel in the feed (default true)"
+          },
+          "coverUrl": {
+            "type": "string",
+            "description": "Reels: a public JPEG for the cover"
+          },
+          "thumbOffset": {
+            "type": "integer",
+            "description": "Reels: the frame to use as the cover, in milliseconds from the start",
+            "minimum": 0
+          },
+          "audioName": {
+            "type": "string",
+            "description": "Reels: a name for the reel's audio (it can be set once)"
+          },
+          "isAiGenerated": {
+            "type": "boolean",
+            "description": "Label the post as made with AI"
+          },
+          "waitSeconds": {
+            "type": "integer",
+            "description": "How long to wait for Instagram to process the media before answering IN_PROGRESS (default 120)",
+            "minimum": 0,
+            "maximum": 240
+          },
+          "containerId": {
+            "type": "string",
+            "description": "Resume: publish the container an IN_PROGRESS answer named, instead of media",
+            "examples": [
+              "17889455560051444"
+            ]
+          },
+          "childContainerIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Resume a carousel: the childContainerIds an IN_PROGRESS answer named, instead of media"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "accountId": "17841405822304914",
+            "media": [
+              {
+                "imageUrl": "https://examplebakery.test/img/stollen-1.jpg",
+                "altText": "A sliced stollen on a board"
+              },
+              {
+                "imageUrl": "https://examplebakery.test/img/stollen-2.jpg"
+              }
+            ],
+            "caption": "Stollen season is here #stollen #berlin",
+            "locationId": "110843418940484"
+          },
+          {
+            "accountId": "17841405822304914",
+            "kind": "reel",
+            "media": [
+              {
+                "videoUrl": "https://examplebakery.test/video/shaping.mp4"
+              }
+            ],
+            "caption": "How we shape 400 loaves a morning",
+            "shareToFeed": true
+          },
+          {
+            "accountId": "17841405822304914",
+            "containerId": "17889455560051444"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "feed",
+              "reel",
+              "story"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PUBLISHED",
+              "IN_PROGRESS"
+            ],
+            "description": "IN_PROGRESS: still processing; call again with containerId (or childContainerIds)"
+          },
+          "mediaId": {
+            "type": "string"
+          },
+          "permalink": {
+            "type": "string"
+          },
+          "containerId": {
+            "type": "string"
+          },
+          "childContainerIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "waitedSeconds": {
+            "type": "integer"
+          },
+          "configIssue": {
+            "type": "string",
+            "description": "Published, but this part was dropped: CAPTION_NOT_ATTACHED or USER_TAGGING_FAILURE"
+          }
+        },
+        "required": [
+          "accountId",
+          "kind",
+          "status",
+          "waitedSeconds"
+        ],
+        "examples": [
+          {
+            "accountId": "17841405822304914",
+            "kind": "feed",
+            "status": "PUBLISHED",
+            "mediaId": "17918920912340654",
+            "permalink": "https://www.instagram.com/p/DSx1AbCdEfG/",
+            "containerId": "17889455560051444",
+            "childContainerIds": [
+              "17889455560051442",
+              "17889455560051443"
+            ],
+            "waitedSeconds": 3
+          },
+          {
+            "accountId": "17841405822304914",
+            "kind": "reel",
+            "status": "IN_PROGRESS",
+            "containerId": "17889455560051447",
+            "waitedSeconds": 123
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageMedia",
+      "title": "Turn comments on or off, or delete a post",
+      "description": "Turn comments on or off on a post or reel, or delete a post, reel, story or whole carousel.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mediaId": {
+            "type": "string",
+            "description": "The media's id from listMedia",
+            "examples": [
+              "17918920912340654"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "description": "enableComments, disableComments, or delete (final; a carousel goes as a whole)",
+            "enum": [
+              "enableComments",
+              "disableComments",
+              "delete"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "mediaId",
+          "action"
+        ],
+        "examples": [
+          {
+            "mediaId": "17918920912340654",
+            "action": "disableComments"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "mediaId": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "enableComments",
+              "disableComments",
+              "delete"
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "mediaId",
+          "action",
+          "success"
+        ],
+        "examples": [
+          {
+            "mediaId": "17918920912340654",
+            "action": "disableComments",
+            "success": true
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listComments",
+      "title": "Read comments on posts",
+      "description": "Read the comments and replies on one post, or on an account's newest posts at once.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mediaId": {
+            "type": "string",
+            "description": "One post's id; leave it out to read the account's newest posts",
+            "examples": [
+              "17918920912340654"
+            ]
+          },
+          "accountId": {
+            "type": "string",
+            "description": "The Instagram account's id from listAccounts; leave it out when your token reaches one account",
+            "examples": [
+              "17841405822304914"
+            ]
+          },
+          "posts": {
+            "type": "integer",
+            "description": "Without mediaId: how many newest posts to read (default 5)",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "limit": {
+            "type": "integer",
+            "description": "How many comments to return per post (default 50; with mediaId up to 500, else up to 50)",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "after": {
+            "type": "string",
+            "description": "With mediaId: the next cursor of an earlier answer"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "accountId": "17841405822304914",
+            "posts": 3
+          },
+          {
+            "mediaId": "17918920912340654",
+            "limit": 100
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "mediaId": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "comments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "mediaId": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "likes": {
+                  "type": "integer"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "parentId": {
+                  "type": "string"
+                },
+                "replies": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "text"
+              ]
+            }
+          },
+          "media": {
+            "type": "array",
+            "description": "Without mediaId: the posts read",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "caption": {
+                  "type": "string"
+                },
+                "permalink": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": "string"
+                },
+                "totalComments": {
+                  "type": "integer"
+                },
+                "moreComments": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "next": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "count",
+          "comments"
+        ],
+        "examples": [
+          {
+            "accountId": "17841405822304914",
+            "count": 1,
+            "comments": [
+              {
+                "id": "17870913679156914",
+                "mediaId": "17918920912340654",
+                "text": "Do you ship to Hamburg?",
+                "timestamp": "2026-12-17T09:12:44+0000",
+                "from": {
+                  "id": "17841400000000001",
+                  "username": "hamburg.foodie"
+                },
+                "likes": 2,
+                "hidden": false,
+                "replies": [
+                  {
+                    "id": "17873440459141021",
+                    "text": "@hamburg.foodie Yes, every Tuesday!",
+                    "timestamp": "2026-12-17T09:40:02+0000",
+                    "from": {
+                      "id": "17841405822304914",
+                      "username": "examplebakery"
+                    },
+                    "likes": 0,
+                    "hidden": false,
+                    "parentId": "17870913679156914"
+                  }
+                ]
+              }
+            ],
+            "media": [
+              {
+                "id": "17918920912340654",
+                "caption": "Stollen season is here #stollen #berlin",
+                "permalink": "https://www.instagram.com/p/DSx1AbCdEfG/",
+                "timestamp": "2026-12-17T08:00:12+0000",
+                "totalComments": 2,
+                "moreComments": false
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageComment",
+      "title": "Reply to, hide or delete a comment",
+      "description": "Reply to a comment (or comment on a post) as the account, or hide, unhide or delete a comment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "reply, hide, unhide or delete (final)",
+            "enum": [
+              "reply",
+              "hide",
+              "unhide",
+              "delete"
+            ]
+          },
+          "commentId": {
+            "type": "string",
+            "description": "The comment's id from listComments",
+            "examples": [
+              "17870913679156914"
+            ]
+          },
+          "mediaId": {
+            "type": "string",
+            "description": "reply only: comment on this post instead of replying to a comment",
+            "examples": [
+              "17918920912340654"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "reply: the text",
+            "examples": [
+              "@hamburg.foodie Yes, every Tuesday!"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "action"
+        ],
+        "examples": [
+          {
+            "action": "reply",
+            "commentId": "17870913679156914",
+            "message": "@hamburg.foodie Yes, every Tuesday!"
+          },
+          {
+            "action": "hide",
+            "commentId": "17870913679156999"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "hide",
+              "unhide",
+              "delete"
+            ]
+          },
+          "commentId": {
+            "type": "string"
+          },
+          "mediaId": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "replyId": {
+            "type": "string",
+            "description": "reply: the new comment's id"
+          }
+        },
+        "required": [
+          "action",
+          "success"
+        ],
+        "examples": [
+          {
+            "action": "reply",
+            "commentId": "17870913679156914",
+            "success": true,
+            "replyId": "17873440459141021"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getInsights",
+      "title": "Read account or post insights",
+      "description": "Read an account's views, reach, engagement, follows and audience, or one post's or reel's metrics.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "description": "The Instagram account's id from listAccounts; leave it out when your token reaches one account",
+            "examples": [
+              "17841405822304914"
+            ]
+          },
+          "mediaId": {
+            "type": "string",
+            "description": "Read this post's, reel's or story's metrics instead of the account's",
+            "examples": [
+              "17918920912340654"
+            ]
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 30,
+            "description": "Metric names; default for an account views, reach, accounts_engaged, total_interactions, profile_views, website_clicks; for media views, reach, total_interactions, shares",
+            "examples": [
+              [
+                "views",
+                "reach",
+                "follows_and_unfollows"
+              ]
+            ]
+          },
+          "period": {
+            "type": "string",
+            "description": "Account: day (default) or lifetime (demographics); media: day, week, days_28, month, lifetime or total_over_range",
+            "enum": [
+              "day",
+              "week",
+              "days_28",
+              "month",
+              "lifetime",
+              "total_over_range"
+            ]
+          },
+          "metricType": {
+            "type": "string",
+            "description": "Account only: total_value (default) or time_series",
+            "enum": [
+              "total_value",
+              "time_series"
+            ]
+          },
+          "breakdown": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Such as media_product_type, follow_type, contact_button_type, age, city, country, gender; media: action_type, story_navigation_action_type"
+          },
+          "timeframe": {
+            "type": "string",
+            "description": "Account demographics: this_week or this_month (and the older last_14_days, last_30_days, last_90_days, prev_month)",
+            "enum": [
+              "this_week",
+              "this_month",
+              "last_14_days",
+              "last_30_days",
+              "last_90_days",
+              "prev_month"
+            ]
+          },
+          "since": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Account only: from, Unix seconds or ISO 8601 (default 24 hours ago)",
+            "examples": [
+              "2026-12-01"
+            ]
+          },
+          "until": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Account only: to, Unix seconds or ISO 8601",
+            "examples": [
+              "2026-12-18"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "accountId": "17841405822304914",
+            "metrics": [
+              "views",
+              "reach",
+              "total_interactions"
+            ],
+            "since": "2026-12-11",
+            "until": "2026-12-18"
+          },
+          {
+            "accountId": "17841405822304914",
+            "metrics": [
+              "follower_demographics"
+            ],
+            "period": "lifetime",
+            "timeframe": "this_month",
+            "breakdown": [
+              "country"
+            ]
+          },
+          {
+            "mediaId": "17918920912340654"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "mediaId": {
+            "type": "string"
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "period": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "total": {
+                  "description": "metricType total_value: the value over the range"
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  },
+                  "description": "time_series: one value per period, with endTime"
+                },
+                "breakdowns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  },
+                  "description": "Each breakdown's results, keyed by dimension"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "metrics"
+        ],
+        "examples": [
+          {
+            "accountId": "17841405822304914",
+            "metrics": [
+              {
+                "name": "views",
+                "period": "day",
+                "title": "Views",
+                "total": 48211
+              },
+              {
+                "name": "reach",
+                "period": "day",
+                "title": "Accounts reached",
+                "total": 9310,
+                "breakdowns": [
+                  {
+                    "dimensions": [
+                      "media_product_type"
+                    ],
+                    "results": [
+                      {
+                        "dimensions": {
+                          "media_product_type": "POST"
+                        },
+                        "value": 5120
+                      },
+                      {
+                        "dimensions": {
+                          "media_product_type": "REEL"
+                        },
+                        "value": 4190
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "total_interactions",
+                "period": "day",
+                "title": "Content interactions",
+                "total": 1873
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "searchHashtag",
+      "title": "Find public posts with a hashtag",
+      "description": "Find the top or most recent public posts tagged with a hashtag.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hashtag": {
+            "type": "string",
+            "description": "The hashtag, with or without #: letters, digits and _",
+            "examples": [
+              "stollen"
+            ]
+          },
+          "accountId": {
+            "type": "string",
+            "description": "The Instagram account's id from listAccounts; leave it out when your token reaches one account",
+            "examples": [
+              "17841405822304914"
+            ]
+          },
+          "sort": {
+            "type": "string",
+            "description": "top (default): most popular; recent: posted in the last 24 hours",
+            "enum": [
+              "top",
+              "recent"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "How many posts to return (default 25)",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "after": {
+            "type": "string",
+            "description": "The next cursor of an earlier answer, to read on"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "hashtag"
+        ],
+        "examples": [
+          {
+            "accountId": "17841405822304914",
+            "hashtag": "stollen",
+            "sort": "recent",
+            "limit": 10
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "hashtag": {
+            "type": "string"
+          },
+          "hashtagId": {
+            "type": "string"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "top",
+              "recent"
+            ]
+          },
+          "count": {
+            "type": "integer"
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "caption": {
+                  "type": "string"
+                },
+                "mediaType": {
+                  "type": "string",
+                  "description": "IMAGE, VIDEO or CAROUSEL_ALBUM"
+                },
+                "productType": {
+                  "type": "string",
+                  "description": "FEED, REELS, STORY or AD"
+                },
+                "mediaUrl": {
+                  "type": "string"
+                },
+                "thumbnailUrl": {
+                  "type": "string"
+                },
+                "permalink": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": "string",
+                  "description": "The owner, for media of others"
+                },
+                "likes": {
+                  "type": "integer"
+                },
+                "comments": {
+                  "type": "integer"
+                },
+                "views": {
+                  "type": "integer"
+                },
+                "commentsEnabled": {
+                  "type": "boolean"
+                },
+                "children": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          },
+          "next": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountId",
+          "hashtag",
+          "hashtagId",
+          "sort",
+          "count",
+          "media"
+        ],
+        "examples": [
+          {
+            "accountId": "17841405822304914",
+            "hashtag": "stollen",
+            "hashtagId": "17843857450040591",
+            "sort": "recent",
+            "count": 1,
+            "media": [
+              {
+                "id": "17880997618081620",
+                "caption": "First stollen of the year #stollen",
+                "mediaType": "IMAGE",
+                "mediaUrl": "https://scontent.cdninstagram.com/v/t51/first-stollen.jpg",
+                "permalink": "https://www.instagram.com/p/DSyQ2xYzAbC/",
+                "timestamp": "2026-12-18T07:31:09+0000",
+                "likes": 57,
+                "comments": 4
+              }
+            ],
+            "next": "NTAyYmE4"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "lookupAccount",
+      "title": "Look up another business or creator account",
+      "description": "Read another Instagram business or creator account's public profile, follower count and recent posts by username.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "The account's username, with or without @",
+            "examples": [
+              "bluebottle"
+            ]
+          },
+          "accountId": {
+            "type": "string",
+            "description": "The Instagram account's id from listAccounts; leave it out when your token reaches one account",
+            "examples": [
+              "17841405822304914"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "How many recent posts to return (default 12)",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "after": {
+            "type": "string",
+            "description": "The next cursor of an earlier answer, to read on"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "username"
+        ],
+        "examples": [
+          {
+            "accountId": "17841405822304914",
+            "username": "bluebottle",
+            "limit": 1
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "account": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "biography": {
+                "type": "string"
+              },
+              "website": {
+                "type": "string"
+              },
+              "followers": {
+                "type": "integer"
+              },
+              "follows": {
+                "type": "integer"
+              },
+              "mediaCount": {
+                "type": "integer"
+              },
+              "profilePictureUrl": {
+                "type": "string"
+              },
+              "pageId": {
+                "type": "string",
+                "description": "The Facebook Page the account is linked to, when found through one"
+              },
+              "pageName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "count": {
+            "type": "integer"
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "caption": {
+                  "type": "string"
+                },
+                "mediaType": {
+                  "type": "string",
+                  "description": "IMAGE, VIDEO or CAROUSEL_ALBUM"
+                },
+                "productType": {
+                  "type": "string",
+                  "description": "FEED, REELS, STORY or AD"
+                },
+                "mediaUrl": {
+                  "type": "string"
+                },
+                "thumbnailUrl": {
+                  "type": "string"
+                },
+                "permalink": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": "string",
+                  "description": "The owner, for media of others"
+                },
+                "likes": {
+                  "type": "integer"
+                },
+                "comments": {
+                  "type": "integer"
+                },
+                "views": {
+                  "type": "integer"
+                },
+                "commentsEnabled": {
+                  "type": "boolean"
+                },
+                "children": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          },
+          "next": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountId",
+          "account",
+          "count",
+          "media"
+        ],
+        "examples": [
+          {
+            "accountId": "17841405822304914",
+            "account": {
+              "id": "17841401441775531",
+              "username": "bluebottle",
+              "name": "Blue Bottle Coffee",
+              "biography": "Coffee roaster since 2002.",
+              "website": "https://bluebottlecoffee.com",
+              "followers": 267788,
+              "follows": 140,
+              "mediaCount": 1205
+            },
+            "count": 1,
+            "media": [
+              {
+                "id": "17858843269216389",
+                "caption": "New single origin from Huila",
+                "mediaType": "VIDEO",
+                "productType": "REELS",
+                "permalink": "https://www.instagram.com/reel/DSv0aBcDeFg/",
+                "timestamp": "2026-12-16T15:02:41+0000",
+                "likes": 5837,
+                "comments": 50,
+                "views": 77570
+              }
+            ],
+            "next": "QVFIUjRtc2VmTW"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
