@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.gorgias.com/mcp",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "gorgias",
+  "title": "Gorgias",
+  "description": "Gorgias's own hosted MCP server. Search and work tickets (reply to customers, add internal notes, change status, priority, assignee and tags), customers and team, macros and rules, Help Center articles, AI Agent settings and guidance, satisfaction surveys and statistics (CSAT, response times, volume), within the signed-in user's Gorgias role: some actions need Lead or Admin. New rules are created turned off, and Help Center articles and AI Agent guidance are saved as drafts. On every Helpdesk plan (AI Agent is not required). You type your Gorgias subdomain when you sign in; to pin one account of several, add https://mcp.gorgias.com/mcp?gorgias_subdomain=<your subdomain> by URL.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/gorgias/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

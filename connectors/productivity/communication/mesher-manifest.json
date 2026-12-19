@@ -10,6 +10,7 @@
     { "file": "remote-connectors/productivity/communication/agentphone/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/bird/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/circleback/remote-connector.json" },
+    { "file": "remote-connectors/productivity/communication/dialpad/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/fathom-your-meeting-intelligence-layer/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/fax-plus/remote-connector.json" },
     { "file": "remote-connectors/productivity/communication/fellow-ai/remote-connector.json" },

@@ -12,6 +12,7 @@
     { "file": "remote-connectors/finance/payments/gocardless/remote-connector.json" },
     { "file": "remote-connectors/finance/payments/mollie/remote-connector.json" },
     { "file": "remote-connectors/finance/payments/onchaindiligence/remote-connector.json" },
+    { "file": "remote-connectors/finance/payments/paddle/remote-connector.json" },
     { "file": "remote-connectors/finance/payments/paypal/remote-connector.json" },
     { "file": "remote-connectors/finance/payments/paytm-payment-gateway/remote-connector.json" },
     { "file": "remote-connectors/finance/payments/pine-labs-payments-assistant/remote-connector.json" },

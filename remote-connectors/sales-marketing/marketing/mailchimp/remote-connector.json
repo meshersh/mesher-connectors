@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.mailchimp.com/mcp",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "mailchimp",
+  "title": "Mailchimp",
+  "description": "Intuit Mailchimp's own hosted MCP server: audiences, contacts, tags and segments, campaign drafts, content, scheduling and sending, reports and campaign performance, and store data (with a connected e-commerce store). At sign-in you pick the account and turn on the Read, Write and Send permissions (Read only by default); a Viewer stays read-only, and changes show a preview to confirm first. To change permissions, sign out and in again.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/mailchimp/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

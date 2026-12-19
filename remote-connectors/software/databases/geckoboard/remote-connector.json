@@ -1,0 +1,17 @@
+{
+  "url": "https://gateway.geckoboard.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "geckoboard",
+  "title": "Geckoboard",
+  "description": "Geckoboard's own hosted Metrics MCP server, read-only: metrics Geckoboard calculates from your connected data sources (such as Zendesk, HubSpot, Aircall, Intercom, Shopify and Pipedrive), with period comparisons, breakdowns, ratios and individual records where available. It can't change source data, dashboards or settings. On every plan and trial. The user who signs in must be an Admin or Owner (an Editor), and the account needs at least one data source the MCP server supports.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/geckoboard/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

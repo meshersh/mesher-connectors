@@ -423,6 +423,44 @@ the vendors' own marks (Render's and HashiCorp's brand kits, Checkly's site
 logo; SonarQube Cloud's, from Simple Icons, as its hook in
 meshersh/mesher-hooks uses), 48x48.
 
+The `dixa` server takes only a key as well
+([Dixa MCP](https://docs.dixa.io/docs/dixamcp/dixa-mcp),
+[API tokens](https://docs.dixa.io/docs/tutorial-create-an-api-token)): it
+has no OAuth, and Dixa publishes it as a beta hosted on FastMCP Cloud. A
+token, which only an administrator can make, reads all of the
+organization's data; its permissions limit only writes. Like Render's, the
+server lists its tools for any key and answers a wrong one only at a call
+(a tool error, "Dixa API returned HTTP 401"), so its file names a key
+check: `fetch_organization_details`, which takes no arguments and only
+reads the organization's details.
+
+The `baremetrics`, `paddle` and `wistia` servers take a sign-in or a key.
+Each registers mesher as an OAuth client on the fly, so the sign-in needs
+no setup, and each also takes `Authorization: Bearer <key>`. Their files
+give `"oauth": {}` beside `apiKey`: mesher skips OAuth discovery for a file
+with a key and no `oauth`, so the empty `oauth` is what keeps the sign-in,
+offered first. A wrong key is refused at `initialize` (401), so they need
+no key check.
+
+- Baremetrics
+  ([MCP server](https://help.baremetrics.com/integration-guides/connecting-baremetrics-to-ai-tools-via-mcp-claude-cursor-codex),
+  [API keys](https://help.baremetrics.com/integration-guides/api-keys)): a
+  connection with a key only reads; annotations, goals and custom metrics
+  need the sign-in.
+- Paddle ([Paddle MCP](https://developer.paddle.com/sdks/ai/paddle-mcp),
+  [authentication](https://developer.paddle.com/api-reference/about/authentication)):
+  the live server takes a sign-in, which starts read-only until write
+  access is granted in Paddle, or a live key with the permissions it was
+  made with. Paddle's protected-resource metadata names its origin,
+  `https://mcp.paddle.com`, as the resource, and mesher signs in to it as
+  such. The sandbox server (`https://sandbox-mcp.paddle.com/mcp`) takes
+  only a sandbox key and is named in the description.
+- Wistia ([MCP server](https://docs.wistia.com/docs/mcp-server-guide),
+  [API tokens](https://docs.wistia.com/docs/making-api-requests)): anyone
+  on the account can sign in and acts as themselves; only the Account Owner
+  can make a token, which acts as the account. Its 401 carries no
+  `WWW-Authenticate`, so mesher finds its metadata at the well-known path.
+
 Every tool comes with:
 
 - an input example;

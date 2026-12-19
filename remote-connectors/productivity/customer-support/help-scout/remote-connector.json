@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.helpscout.net/mcp",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "help-scout",
+  "title": "Help Scout",
+  "description": "Help Scout's own hosted MCP server, read-only: search and read conversations, customers, inboxes and saved replies, users and teams, workflows and reports (reports need the Plus or Pro plan), and Docs sites and articles. It cannot reply to customers, add notes, change tags or edit Docs articles. On the Standard, Plus and Pro plans; Light Users can't connect. Docs tools also need a Docs API key (Your Profile > Security and Access), which you paste into the optional field on Help Scout's sign-in page.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/help-scout/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

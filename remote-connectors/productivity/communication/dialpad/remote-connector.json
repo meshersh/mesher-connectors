@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.dialpad.com/mcp",
+  "group": "productivity",
+  "category": "communication",
+  "name": "dialpad",
+  "title": "Dialpad",
+  "description": "Dialpad's own hosted MCP server: search calls, messages and meetings, read transcripts and meeting summaries, and look up contacts, with the signed-in user's Dialpad rights (some tools need a company admin; there is no read-only mode). Only for companies in Dialpad's Early Adopter Program: ask your Customer Success Manager or Dialpad support to enroll you, or every call answers 403. It needs a Dialpad (phone) account, not Meetings alone, and asks you to sign in again every 24 hours.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/communication/dialpad/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

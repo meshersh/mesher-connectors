@@ -6,10 +6,13 @@
   "remotes": [
     { "file": "remote-connectors/productivity/customer-support/chatbase/remote-connector.json" },
     { "file": "remote-connectors/productivity/customer-support/devrev/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/dixa/remote-connector.json" },
     { "file": "remote-connectors/productivity/customer-support/enterpret/remote-connector.json" },
     { "file": "remote-connectors/productivity/customer-support/epiq-access/remote-connector.json" },
     { "file": "remote-connectors/productivity/customer-support/gainsight-customer-communities/remote-connector.json" },
     { "file": "remote-connectors/productivity/customer-support/gainsight-staircase-ai/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/gorgias/remote-connector.json" },
+    { "file": "remote-connectors/productivity/customer-support/help-scout/remote-connector.json" },
     { "file": "remote-connectors/productivity/customer-support/intercom-eu/remote-connector.json" },
     { "file": "remote-connectors/productivity/customer-support/intercom/remote-connector.json" },
     { "file": "remote-connectors/productivity/customer-support/lorikeet/remote-connector.json" },

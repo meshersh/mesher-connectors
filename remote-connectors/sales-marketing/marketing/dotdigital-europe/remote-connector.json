@@ -1,0 +1,17 @@
+{
+  "url": "https://r1-mcp.dotdigital.com",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "dotdigital-europe",
+  "title": "Dotdigital (Europe)",
+  "description": "Dotdigital's own hosted MCP server for accounts in Region 1 (Europe); an account in another region adds that region's entry, as a server of the wrong region does not work. Look up, create and update contacts, list memberships and subscriptions (it cannot delete contacts), Insight data and segments, email, SMS and transactional reporting, create, send and schedule campaigns and SMS, enrol contacts in programs and read form responses. On the Accelerate, Amplify, Email & SMS Marketing and CXDP packages. The account owner (or a user who can manage the account) first turns it on in Settings › Access › MCP Server, and each user needs the MCP server access permission, plus that of each kind of data.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/dotdigital-europe/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}
