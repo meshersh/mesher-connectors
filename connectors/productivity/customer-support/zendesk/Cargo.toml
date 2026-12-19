@@ -1,0 +1,24 @@
+[package]
+name = "zendesk"
+version = "0.1.0"
+description = "Zendesk Support, Talk and Help Center for mesher.sh: find, read, create and update tickets (replies, internal notes, macros, tags, fields), users and organizations, help center articles, and phone stats and calls"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"] # cdylib for the component, rlib for host tests
+
+[dependencies]
+mesher-connectors-kit.workspace = true
+mesher-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mesher-connectors-kit = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true
