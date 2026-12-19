@@ -25,6 +25,10 @@ and durable: add an entry only when a future session needs to know it.
   `instructions` name the skill's URI, `skill://<connector>/<skill>/SKILL.md`,
   and say how to read it (MCP skills/get or resources/read; CLI
   `mesher skills export <connector>`).
+- An API that takes HTTP Basic uses the `basic` auth scheme (mesher-sdk
+  0.8: `{"type": "basic"}`, with an optional fixed `password` such as
+  `"X"` and a `usernameSuffix` such as `"/token"`), never a `Basic `
+  header the user builds with base64 (campaign-monitor predates `basic`).
 - Tool errors quote the provider (`<Provider> answered <status>: <message>`,
   from `kit::fetch`). Input the API would refuse is refused before anything
   is sent, as `ConnectorError::InvalidInput`.

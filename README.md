@@ -577,7 +577,10 @@ A component needs a mesher whose catalog reads category indexes and
 per-connector releases (group and category in every manifest, mesher-sdk
 0.2); an older one cannot read this repository's index at all. `copper`
 takes its key and its user's email as one two-key header credential
-(`second`, mesher-sdk 0.7), which an older mesher refuses. Install it
+(`second`, mesher-sdk 0.7), which an older mesher refuses. A connector
+whose API takes HTTP Basic uses the `basic` auth scheme (mesher-sdk 0.8:
+mesher builds `Authorization: Basic` from the username and password the
+user gives), which needs meshersh/mesher#167 or later. Install it
 from Discover in the mesher web UI (search for the connector or the
 `aimodels` bundle), or with the CLI from the asset of its own release (tag
 `<name>-v<version>`, see [Release](#release)):
