@@ -1,0 +1,1699 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "google-adsense",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "title": "Google AdSense",
+  "version": "0.1.0",
+  "description": "Google AdSense through Google sign-in: your publisher accounts and what needs attention in them (alerts, policy issues, payments, sites), sites, ad units and their code, channels, and earnings reports with date presets, filters, comparisons and saved reports.",
+  "websiteUrl": "https://adsense.google.com",
+  "instructions": "Google AdSense through Google sign-in, on the AdSense Management API v2 (read only). Setup: in a Google Cloud project, enable the AdSense Management API, set up the OAuth consent screen with the adsense.readonly scope, create a Web application OAuth client, add mesher's redirect URI to it and store its client id and secret; each user then signs in with the Google account that owns or can view the AdSense account. Optional input: account, the publisher ID (pub-…) calls use when they name none. Every tool takes account as a publisher ID or display name; with neither, a user with one account (most have one) gets it. getAccountStatus says what needs attention (alerts, policy issues, unpaid balance and payments, sites not ready); runReport gives earnings and traffic by date, site, ad unit, country, device or any dimension, with date presets, filters and a comparison with the previous period or year; runSavedReport lists and runs reports saved in AdSense; listSites, listAdUnits and listChannels show the inventory; getAdCode gives the code to paste into a site. Creating or changing ad units and channels is open only to AdSense for Platforms projects, so this connector does not offer it. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://google-adsense/google-adsense/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export google-adsense); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNDI4NUY0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R29vZ2xlIEFkU2Vuc2U8L3RpdGxlPjxwYXRoIGQ9Ik0yMi4wNTYgOC40NDdhMy44OTQgMy44OTQgMCAwIDAtNS4zMTMgMS40MTlsLTMuODg5IDYuNzJhMy44NzQgMy44NzQgMCAwIDAgMS40MTUgNS4yOTNsLjAxLjAwNWEzLjg5NCAzLjg5NCAwIDAgMCA1LjMxMi0xLjQybDMuODg5LTYuNzE4YTMuODc1IDMuODc1IDAgMCAwLTEuNDE2LTUuMjk0bC0uMDA4LS4wMDVtLTE0LjcgMTIuMTY4Yy0xLjA4IDEuODg4LTMuNTE0IDIuNTgzLTUuMzg0IDEuNDkzLTEuODctMS4wOS0yLjUzMy0zLjQ1NS0xLjQ1My01LjM0M3MzLjQ5NC0yLjU4NiA1LjM2NS0xLjQ5NmMxLjg3IDEuMDkgMi41NTQgMy40NTcgMS40NzQgNS4zNDRtNC4xMzEtMTkuMjI4YTMuOTM1IDMuOTM1IDAgMCAwLTMuMjY3IDIuMTg5bC0zLjY3IDYuMjc5YTQuNjM4IDQuNjM4IDAgMCAwLS4yMjcuMzg3bC0yLjc0NiA0LjczN2MxLjM0NS0uODYgMy4wOS0uOTkzIDQuNTUtLjE0M2E0LjQ1NiA0LjQ1NiAwIDAgMSAyLjIyIDQuMDQxbDIuNzctNC43NjNjLjA4Mi0uMTI0LjE1Ny0uMjUyLjIyNC0uMzg1bDMuNjctNi4yODFhMy44NiAzLjg2IDAgMCAwLTEuMjgzLTUuNTUgMy45NTggMy45NTggMCAwIDAtMi4yNC0uNTExeiIvPjwvc3ZnPg==",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "oauth2",
+        "grants": [
+          "authorization_code"
+        ],
+        "authorizationUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+        "tokenUrl": "https://oauth2.googleapis.com/token",
+        "scopes": [
+          {
+            "name": "https://www.googleapis.com/auth/adsense.readonly",
+            "description": "View your AdSense data: accounts, alerts, policy issues, payments, sites, ad units, channels, ad code and reports"
+          }
+        ],
+        "pkce": true,
+        "clientSecretRequired": true,
+        "extraAuthParams": {
+          "access_type": "offline",
+          "prompt": "consent"
+        }
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "account",
+      "title": "Default account",
+      "description": "The AdSense account calls use when they name none: a publisher ID such as pub-1234567890123456 (listAccounts lists them)",
+      "type": "string"
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the AdSense Management API is; it must be allowed below",
+      "type": "string",
+      "default": "https://adsense.googleapis.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://adsense.googleapis.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "listAccounts",
+      "title": "List accounts",
+      "description": "The AdSense publisher accounts you can reach, with state and time zone, and their child accounts when asked.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeChildren": {
+            "type": "boolean",
+            "description": "Also list each account's child (sub-)accounts, for AdSense for Platforms parents (default false)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {}
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "account": {
+                  "type": "string",
+                  "description": "Resource name; pass it, or publisherId, as account"
+                },
+                "publisherId": {
+                  "type": "string"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "description": "READY, NEEDS_ATTENTION or CLOSED"
+                },
+                "timeZone": {
+                  "type": "string",
+                  "description": "IANA time zone reports use"
+                },
+                "premium": {
+                  "type": "boolean"
+                },
+                "pendingTasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Sign-up steps still to do, such as phone-pin-verification"
+                },
+                "createTime": {
+                  "type": "string"
+                },
+                "parent": {
+                  "type": "string",
+                  "description": "For a child account: its parent account"
+                }
+              },
+              "required": [
+                "account",
+                "publisherId"
+              ]
+            }
+          }
+        },
+        "required": [
+          "accounts"
+        ],
+        "examples": [
+          {
+            "accounts": [
+              {
+                "account": "accounts/pub-1234567890123456",
+                "publisherId": "pub-1234567890123456",
+                "displayName": "Example Media",
+                "state": "READY",
+                "timeZone": "Europe/Berlin",
+                "premium": false,
+                "pendingTasks": [],
+                "createTime": "2019-04-02T09:15:00Z"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getAccountStatus",
+      "title": "Account status",
+      "description": "What needs attention in an account: its alerts, policy issues, unpaid balance, recent payments and sites that are not ready.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "The AdSense account: its publisher ID (pub-1234567890123456), resource name or display name. Left out: the account input, else your only account",
+            "examples": [
+              "pub-1234567890123456"
+            ]
+          },
+          "payments": {
+            "type": "integer",
+            "description": "How many paid payments to list, newest first (default 12)",
+            "minimum": 0,
+            "examples": [
+              24
+            ]
+          },
+          "languageCode": {
+            "type": "string",
+            "description": "Language of alert messages (BCP-47, default your display language)",
+            "examples": [
+              "en"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "payments": 2
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "object",
+            "properties": {
+              "account": {
+                "type": "string",
+                "description": "Resource name; pass it, or publisherId, as account"
+              },
+              "publisherId": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "description": "READY, NEEDS_ATTENTION or CLOSED"
+              },
+              "timeZone": {
+                "type": "string",
+                "description": "IANA time zone reports use"
+              },
+              "premium": {
+                "type": "boolean"
+              },
+              "pendingTasks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Sign-up steps still to do, such as phone-pin-verification"
+              },
+              "createTime": {
+                "type": "string"
+              },
+              "parent": {
+                "type": "string",
+                "description": "For a child account: its parent account"
+              }
+            },
+            "required": [
+              "account",
+              "publisherId"
+            ]
+          },
+          "alerts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "description": "Stable kind, such as payment-hold"
+                },
+                "severity": {
+                  "type": "string",
+                  "description": "INFO, WARNING or SEVERE"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Localized; may hold HTML"
+                }
+              }
+            }
+          },
+          "policyIssues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "site": {
+                  "type": "string"
+                },
+                "entityType": {
+                  "type": "string",
+                  "description": "SITE, SITE_SECTION or PAGE"
+                },
+                "siteSection": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string",
+                  "description": "Most severe action in the past 7 days: WARNED, AD_SERVING_RESTRICTED, AD_SERVING_DISABLED, AD_SERVED_WITH_CLICK_CONFIRMATION or AD_PERSONALIZATION_RESTRICTED"
+                },
+                "policyTopics": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "topic": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "POLICY, ADVERTISER_PREFERENCE or REGULATORY"
+                      }
+                    }
+                  }
+                },
+                "adRequestCount": {
+                  "type": "integer",
+                  "description": "Ad requests affected in the past 7 days"
+                },
+                "firstDetected": {
+                  "type": "string"
+                },
+                "lastDetected": {
+                  "type": "string"
+                },
+                "warningEscalation": {
+                  "type": "string",
+                  "description": "For WARNED: when serving gets restricted or disabled"
+                },
+                "adClients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "policyIssue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "unpaid": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "description": "adsense or youtube"
+                },
+                "amount": {
+                  "type": "string",
+                  "description": "Formatted with its currency"
+                }
+              },
+              "required": [
+                "kind",
+                "amount"
+              ]
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "description": "Day it was credited"
+                },
+                "amount": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "amount"
+              ]
+            }
+          },
+          "sites": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              },
+              "byState": {
+                "type": "object",
+                "description": "How many sites are in each state"
+              },
+              "notReady": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "site": {
+                      "type": "string",
+                      "description": "Resource name"
+                    },
+                    "domain": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "description": "REQUIRES_REVIEW, GETTING_READY, READY or NEEDS_ATTENTION"
+                    },
+                    "autoAdsEnabled": {
+                      "type": "boolean"
+                    },
+                    "reportingDimensionId": {
+                      "type": "string",
+                      "description": "Its OWNED_SITE_ID in reports"
+                    }
+                  },
+                  "required": [
+                    "site",
+                    "domain"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "total",
+              "byState",
+              "notReady"
+            ]
+          }
+        },
+        "required": [
+          "account",
+          "alerts",
+          "policyIssues",
+          "unpaid",
+          "payments",
+          "sites"
+        ],
+        "examples": [
+          {
+            "account": {
+              "account": "accounts/pub-1234567890123456",
+              "publisherId": "pub-1234567890123456",
+              "displayName": "Example Media",
+              "state": "READY",
+              "timeZone": "Europe/Berlin",
+              "premium": false,
+              "pendingTasks": [],
+              "createTime": "2019-04-02T09:15:00Z"
+            },
+            "alerts": [
+              {
+                "type": "ads-txt-issues",
+                "severity": "WARNING",
+                "message": "Earnings at risk – You need to fix some ads.txt file issues to avoid severe impact to your revenue."
+              }
+            ],
+            "policyIssues": [
+              {
+                "site": "blog.example.com",
+                "entityType": "PAGE",
+                "uri": "blog.example.com/2026/11/giveaway",
+                "action": "AD_SERVING_RESTRICTED",
+                "policyTopics": [
+                  {
+                    "topic": "deceptive-practices",
+                    "type": "POLICY"
+                  }
+                ],
+                "adRequestCount": 1840,
+                "firstDetected": "2026-12-10",
+                "lastDetected": "2026-12-17",
+                "adClients": [
+                  "ca-pub-1234567890123456"
+                ],
+                "policyIssue": "accounts/pub-1234567890123456/policyIssues/1a2b3c"
+              }
+            ],
+            "unpaid": [
+              {
+                "kind": "adsense",
+                "amount": "€412.58"
+              }
+            ],
+            "payments": [
+              {
+                "date": "2026-11-21",
+                "amount": "€380.12"
+              },
+              {
+                "date": "2026-10-21",
+                "amount": "€355.40"
+              }
+            ],
+            "sites": {
+              "total": 3,
+              "byState": {
+                "READY": 2,
+                "NEEDS_ATTENTION": 1
+              },
+              "notReady": [
+                {
+                  "site": "accounts/pub-1234567890123456/sites/shop.example.com",
+                  "domain": "shop.example.com",
+                  "state": "NEEDS_ATTENTION",
+                  "autoAdsEnabled": false,
+                  "reportingDimensionId": "ca-pub-1234567890123456:shop.example.com"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listSites",
+      "title": "List sites",
+      "description": "The sites an account shows ads on, with their review state and whether auto ads are on.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "The AdSense account: its publisher ID (pub-1234567890123456), resource name or display name. Left out: the account input, else your only account",
+            "examples": [
+              "pub-1234567890123456"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "REQUIRES_REVIEW",
+              "GETTING_READY",
+              "READY",
+              "NEEDS_ATTENTION"
+            ],
+            "description": "Only sites in this state"
+          },
+          "search": {
+            "type": "string",
+            "description": "Only sites whose domain contains this (case ignored)",
+            "examples": [
+              "example.com"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "state": "NEEDS_ATTENTION"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "site": {
+                  "type": "string",
+                  "description": "Resource name"
+                },
+                "domain": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "description": "REQUIRES_REVIEW, GETTING_READY, READY or NEEDS_ATTENTION"
+                },
+                "autoAdsEnabled": {
+                  "type": "boolean"
+                },
+                "reportingDimensionId": {
+                  "type": "string",
+                  "description": "Its OWNED_SITE_ID in reports"
+                }
+              },
+              "required": [
+                "site",
+                "domain"
+              ]
+            }
+          }
+        },
+        "required": [
+          "account",
+          "sites"
+        ],
+        "examples": [
+          {
+            "account": "accounts/pub-1234567890123456",
+            "sites": [
+              {
+                "site": "accounts/pub-1234567890123456/sites/shop.example.com",
+                "domain": "shop.example.com",
+                "state": "NEEDS_ATTENTION",
+                "autoAdsEnabled": false,
+                "reportingDimensionId": "ca-pub-1234567890123456:shop.example.com"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listAdUnits",
+      "title": "List ad units",
+      "description": "An account's ad clients and the ad units of its AdSense for Content clients, with type, size and state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "The AdSense account: its publisher ID (pub-1234567890123456), resource name or display name. Left out: the account input, else your only account",
+            "examples": [
+              "pub-1234567890123456"
+            ]
+          },
+          "adClient": {
+            "type": "string",
+            "description": "One ad client: its ID (ca-pub-1234567890123456) or resource name. Default: every AdSense for Content (AFC) client",
+            "examples": [
+              "ca-pub-1234567890123456"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "ARCHIVED"
+            ],
+            "description": "Only ad units in this state"
+          },
+          "search": {
+            "type": "string",
+            "description": "Only ad units whose name contains this (case ignored)",
+            "examples": [
+              "sidebar"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "state": "ACTIVE"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "adClients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "adClient": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Its AD_CLIENT_ID in reports, such as ca-pub-…"
+                },
+                "productCode": {
+                  "type": "string",
+                  "description": "AFC (content), AFS (search) …"
+                },
+                "state": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "adClient"
+              ]
+            }
+          },
+          "adUnits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "adUnit": {
+                  "type": "string",
+                  "description": "Resource name; pass it to getAdCode"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "description": "ACTIVE or ARCHIVED"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "DISPLAY, FEED, ARTICLE, MATCHED_CONTENT or LINK"
+                },
+                "size": {
+                  "type": "string",
+                  "description": "Such as 728x90, or 1x3 for responsive"
+                },
+                "reportingDimensionId": {
+                  "type": "string",
+                  "description": "Its AD_UNIT_ID in reports"
+                },
+                "adClient": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "adUnit",
+                "adClient"
+              ]
+            }
+          }
+        },
+        "required": [
+          "account",
+          "adClients",
+          "adUnits"
+        ],
+        "examples": [
+          {
+            "account": "accounts/pub-1234567890123456",
+            "adClients": [
+              {
+                "adClient": "accounts/pub-1234567890123456/adclients/ca-pub-1234567890123456",
+                "id": "ca-pub-1234567890123456",
+                "productCode": "AFC",
+                "state": "READY"
+              }
+            ],
+            "adUnits": [
+              {
+                "adUnit": "accounts/pub-1234567890123456/adclients/ca-pub-1234567890123456/adunits/1234567890",
+                "displayName": "Sidebar 300x250",
+                "state": "ACTIVE",
+                "type": "DISPLAY",
+                "size": "300x250",
+                "reportingDimensionId": "ca-pub-1234567890123456:1234567890",
+                "adClient": "accounts/pub-1234567890123456/adclients/ca-pub-1234567890123456"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listChannels",
+      "title": "List channels",
+      "description": "An account's custom channels (groups of ad units) and URL channels (pages tracked), with each custom channel's ad units when asked.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "The AdSense account: its publisher ID (pub-1234567890123456), resource name or display name. Left out: the account input, else your only account",
+            "examples": [
+              "pub-1234567890123456"
+            ]
+          },
+          "adClient": {
+            "type": "string",
+            "description": "One ad client: its ID (ca-pub-1234567890123456) or resource name. Default: every one",
+            "examples": [
+              "ca-pub-1234567890123456"
+            ]
+          },
+          "search": {
+            "type": "string",
+            "description": "Only channels whose name or URL pattern contains this (case ignored)",
+            "examples": [
+              "home"
+            ]
+          },
+          "withAdUnits": {
+            "type": "boolean",
+            "description": "Also list the ad units linked to each custom channel (one more request each; default false)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "withAdUnits": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "customChannels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "customChannel": {
+                  "type": "string"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "reportingDimensionId": {
+                  "type": "string",
+                  "description": "Its CUSTOM_CHANNEL_ID in reports"
+                },
+                "adClient": {
+                  "type": "string"
+                },
+                "adUnits": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "adUnit": {
+                        "type": "string",
+                        "description": "Resource name; pass it to getAdCode"
+                      },
+                      "displayName": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "type": "string",
+                        "description": "ACTIVE or ARCHIVED"
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "DISPLAY, FEED, ARTICLE, MATCHED_CONTENT or LINK"
+                      },
+                      "size": {
+                        "type": "string",
+                        "description": "Such as 728x90, or 1x3 for responsive"
+                      },
+                      "reportingDimensionId": {
+                        "type": "string",
+                        "description": "Its AD_UNIT_ID in reports"
+                      },
+                      "adClient": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "adUnit",
+                      "adClient"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "customChannel",
+                "adClient"
+              ]
+            }
+          },
+          "urlChannels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "urlChannel": {
+                  "type": "string"
+                },
+                "uriPattern": {
+                  "type": "string",
+                  "description": "Without http(s)://, such as www.example.com/home"
+                },
+                "reportingDimensionId": {
+                  "type": "string",
+                  "description": "Its URL_CHANNEL_ID in reports"
+                },
+                "adClient": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "urlChannel",
+                "adClient"
+              ]
+            }
+          }
+        },
+        "required": [
+          "account",
+          "customChannels",
+          "urlChannels"
+        ],
+        "examples": [
+          {
+            "account": "accounts/pub-1234567890123456",
+            "customChannels": [
+              {
+                "customChannel": "accounts/pub-1234567890123456/adclients/ca-pub-1234567890123456/customchannels/9876543210",
+                "displayName": "Homepage",
+                "active": true,
+                "reportingDimensionId": "ca-pub-1234567890123456:9876543210",
+                "adClient": "accounts/pub-1234567890123456/adclients/ca-pub-1234567890123456",
+                "adUnits": [
+                  {
+                    "adUnit": "accounts/pub-1234567890123456/adclients/ca-pub-1234567890123456/adunits/1234567890",
+                    "displayName": "Sidebar 300x250",
+                    "state": "ACTIVE",
+                    "type": "DISPLAY",
+                    "size": "300x250",
+                    "reportingDimensionId": "ca-pub-1234567890123456:1234567890",
+                    "adClient": "accounts/pub-1234567890123456/adclients/ca-pub-1234567890123456"
+                  }
+                ]
+              }
+            ],
+            "urlChannels": [
+              {
+                "urlChannel": "accounts/pub-1234567890123456/adclients/ca-pub-1234567890123456/urlchannels/5550001",
+                "uriPattern": "blog.example.com/recipes",
+                "reportingDimensionId": "ca-pub-1234567890123456:5550001",
+                "adClient": "accounts/pub-1234567890123456/adclients/ca-pub-1234567890123456"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getAdCode",
+      "title": "Get ad code",
+      "description": "The AdSense code to paste into a site: the site-wide code of the content ad client, or one ad unit's code, and the ad blocking recovery tag when asked.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "The AdSense account: its publisher ID (pub-1234567890123456), resource name or display name. Left out: the account input, else your only account",
+            "examples": [
+              "pub-1234567890123456"
+            ]
+          },
+          "adClient": {
+            "type": "string",
+            "description": "The ad client whose site-wide code to give (default the account's AdSense for Content client)",
+            "examples": [
+              "ca-pub-1234567890123456"
+            ]
+          },
+          "adUnit": {
+            "type": "string",
+            "description": "An ad unit whose code to give instead: its resource name, ID (ca-pub-…:123) or name",
+            "examples": [
+              "Sidebar 300x250"
+            ]
+          },
+          "adBlockingRecovery": {
+            "type": "boolean",
+            "description": "Also give the ad blocking recovery tag and error protection code (default false)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "adUnit": "Sidebar 300x250"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "adClient": {
+            "type": "string",
+            "description": "For site-wide code: the ad client"
+          },
+          "adUnit": {
+            "type": "string",
+            "description": "For an ad unit's code: the ad unit"
+          },
+          "adCode": {
+            "type": "string",
+            "description": "For site code: put it in the <head> of every page; for an ad unit: in the <body> where the ad goes"
+          },
+          "ampHead": {
+            "type": "string",
+            "description": "AMP pages: code for the <head>"
+          },
+          "ampBody": {
+            "type": "string",
+            "description": "AMP pages: code for the <body>"
+          },
+          "adBlockingRecovery": {
+            "type": "object",
+            "properties": {
+              "tag": {
+                "type": "string"
+              },
+              "errorProtectionCode": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "account"
+        ],
+        "examples": [
+          {
+            "account": "accounts/pub-1234567890123456",
+            "adUnit": "accounts/pub-1234567890123456/adclients/ca-pub-1234567890123456/adunits/1234567890",
+            "adCode": "<ins class=\"adsbygoogle\" style=\"display:inline-block;width:300px;height:250px\" data-ad-client=\"ca-pub-1234567890123456\" data-ad-slot=\"1234567890\"></ins>\n<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "runReport",
+      "title": "Run a report",
+      "description": "Earnings and traffic over a preset or custom date range, by date, site, ad unit, country, device or any dimension, filtered and sorted, optionally compared with the period or year before.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "The AdSense account: its publisher ID (pub-1234567890123456), resource name or display name. Left out: the account input, else your only account",
+            "examples": [
+              "pub-1234567890123456"
+            ]
+          },
+          "dateRange": {
+            "type": "string",
+            "enum": [
+              "TODAY",
+              "YESTERDAY",
+              "LAST_7_DAYS",
+              "LAST_30_DAYS",
+              "LAST_90_DAYS",
+              "MONTH_TO_DATE",
+              "LAST_MONTH",
+              "YEAR_TO_DATE",
+              "LAST_YEAR"
+            ],
+            "description": "A preset range (default LAST_30_DAYS; LAST_n_DAYS end yesterday). Not with startDate and endDate"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "First day: YYYY-MM-DD, today, yesterday or NdaysAgo (with endDate)",
+            "examples": [
+              "2026-11-01",
+              "60daysAgo"
+            ]
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Last day, inclusive (with startDate)",
+            "examples": [
+              "2026-11-30",
+              "yesterday"
+            ]
+          },
+          "currencyCode": {
+            "type": "string",
+            "description": "ISO 4217 currency for earnings (default the account's)",
+            "examples": [
+              "EUR"
+            ]
+          },
+          "languageCode": {
+            "type": "string",
+            "description": "Language of localized names in the rows (BCP-47, default en)",
+            "examples": [
+              "de"
+            ]
+          },
+          "reportingTimeZone": {
+            "type": "string",
+            "enum": [
+              "ACCOUNT_TIME_ZONE",
+              "GOOGLE_TIME_ZONE"
+            ],
+            "description": "Days in the account's time zone (default) or Google's (America/Los_Angeles)"
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Metrics, in order (default ESTIMATED_EARNINGS, PAGE_VIEWS, PAGE_VIEWS_RPM, IMPRESSIONS, IMPRESSIONS_RPM, CLICKS, COST_PER_CLICK); the skill lists them",
+            "examples": [
+              [
+                "ESTIMATED_EARNINGS",
+                "CLICKS"
+              ]
+            ]
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Group rows by these, in order, such as DATE, MONTH, OWNED_SITE_DOMAIN_NAME, AD_UNIT_NAME, COUNTRY_NAME, PLATFORM_TYPE_NAME; none gives totals only",
+            "examples": [
+              [
+                "DATE"
+              ],
+              [
+                "COUNTRY_NAME"
+              ]
+            ]
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dimension": {
+                  "type": "string",
+                  "description": "A dimension (not DATE, WEEK or MONTH)",
+                  "examples": [
+                    "COUNTRY_CODE"
+                  ]
+                },
+                "operator": {
+                  "type": "string",
+                  "enum": [
+                    "equals",
+                    "contains"
+                  ],
+                  "description": "equals (default) or contains"
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Keep rows matching any of these",
+                  "minItems": 1,
+                  "examples": [
+                    [
+                      "US",
+                      "GB"
+                    ]
+                  ]
+                }
+              },
+              "required": [
+                "dimension",
+                "values"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Every filter must match"
+          },
+          "orderBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sort by requested metrics or dimensions; - for descending (default: the time dimension, else the first metric, highest first)",
+            "examples": [
+              [
+                "-ESTIMATED_EARNINGS"
+              ]
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Most rows to give (default 1000, at most 100000)",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "compareTo": {
+            "type": "string",
+            "enum": [
+              "previousPeriod",
+              "previousYear"
+            ],
+            "description": "Also run the as-long period just before (the previous month for a whole month) or the same dates a year before; rows and totals get previous and change. Not with DATE, WEEK or MONTH"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "dateRange": "LAST_7_DAYS",
+            "dimensions": [
+              "OWNED_SITE_DOMAIN_NAME"
+            ],
+            "metrics": [
+              "ESTIMATED_EARNINGS",
+              "PAGE_VIEWS",
+              "PAGE_VIEWS_RPM"
+            ],
+            "compareTo": "previousPeriod"
+          },
+          {
+            "dateRange": "LAST_MONTH",
+            "dimensions": [
+              "DATE"
+            ],
+            "metrics": [
+              "ESTIMATED_EARNINGS"
+            ]
+          },
+          {
+            "startDate": "2026-11-01",
+            "endDate": "2026-11-30",
+            "dimensions": [
+              "AD_UNIT_NAME"
+            ],
+            "filters": [
+              {
+                "dimension": "COUNTRY_CODE",
+                "values": [
+                  "US",
+                  "GB"
+                ]
+              }
+            ],
+            "orderBy": [
+              "-CLICKS"
+            ],
+            "limit": 20
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "First day covered, YYYY-MM-DD"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Last day covered"
+          },
+          "headers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "DIMENSION, METRIC_TALLY, METRIC_RATIO, METRIC_CURRENCY, METRIC_MILLISECONDS or METRIC_DECIMAL"
+                },
+                "currencyCode": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "type"
+              ]
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "Each dimension and metric by name; with compareTo also previous and change"
+            }
+          },
+          "totals": {
+            "type": "object",
+            "description": "Each metric over the whole report"
+          },
+          "averages": {
+            "type": "object",
+            "description": "Each metric's average per row"
+          },
+          "totalMatchedRows": {
+            "type": "integer",
+            "description": "Rows the report has; more than rows given means limit cut it"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Whether limit cut the rows"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "comparedWith": {
+            "type": "object",
+            "properties": {
+              "startDate": {
+                "type": "string"
+              },
+              "endDate": {
+                "type": "string"
+              }
+            },
+            "description": "The earlier period compareTo used"
+          }
+        },
+        "required": [
+          "account",
+          "headers",
+          "rows",
+          "totalMatchedRows",
+          "truncated"
+        ],
+        "examples": [
+          {
+            "startDate": "2026-12-12",
+            "endDate": "2026-12-18",
+            "headers": [
+              {
+                "name": "OWNED_SITE_DOMAIN_NAME",
+                "type": "DIMENSION"
+              },
+              {
+                "name": "ESTIMATED_EARNINGS",
+                "type": "METRIC_CURRENCY",
+                "currencyCode": "EUR"
+              },
+              {
+                "name": "PAGE_VIEWS",
+                "type": "METRIC_TALLY"
+              },
+              {
+                "name": "PAGE_VIEWS_RPM",
+                "type": "METRIC_CURRENCY",
+                "currencyCode": "EUR"
+              }
+            ],
+            "rows": [
+              {
+                "OWNED_SITE_DOMAIN_NAME": "blog.example.com",
+                "ESTIMATED_EARNINGS": 96.41,
+                "PAGE_VIEWS": 48210,
+                "PAGE_VIEWS_RPM": 2,
+                "previous": {
+                  "ESTIMATED_EARNINGS": 88.1,
+                  "PAGE_VIEWS": 45020,
+                  "PAGE_VIEWS_RPM": 1.96
+                },
+                "change": {
+                  "ESTIMATED_EARNINGS": 8.31,
+                  "PAGE_VIEWS": 3190,
+                  "PAGE_VIEWS_RPM": 0.04
+                }
+              },
+              {
+                "OWNED_SITE_DOMAIN_NAME": "shop.example.com",
+                "ESTIMATED_EARNINGS": 12.07,
+                "PAGE_VIEWS": 9310,
+                "PAGE_VIEWS_RPM": 1.3,
+                "previous": {
+                  "ESTIMATED_EARNINGS": 15.5,
+                  "PAGE_VIEWS": 10102,
+                  "PAGE_VIEWS_RPM": 1.53
+                },
+                "change": {
+                  "ESTIMATED_EARNINGS": -3.43,
+                  "PAGE_VIEWS": -792,
+                  "PAGE_VIEWS_RPM": -0.23
+                }
+              }
+            ],
+            "totals": {
+              "ESTIMATED_EARNINGS": 108.48,
+              "PAGE_VIEWS": 57520,
+              "PAGE_VIEWS_RPM": 1.89,
+              "previous": {
+                "ESTIMATED_EARNINGS": 103.6,
+                "PAGE_VIEWS": 55122,
+                "PAGE_VIEWS_RPM": 1.88
+              },
+              "change": {
+                "ESTIMATED_EARNINGS": 4.88,
+                "PAGE_VIEWS": 2398,
+                "PAGE_VIEWS_RPM": 0.01
+              }
+            },
+            "averages": {
+              "ESTIMATED_EARNINGS": 54.24,
+              "PAGE_VIEWS": 28760,
+              "PAGE_VIEWS_RPM": 1.65
+            },
+            "totalMatchedRows": 2,
+            "truncated": false,
+            "comparedWith": {
+              "startDate": "2026-12-05",
+              "endDate": "2026-12-11"
+            },
+            "account": "accounts/pub-1234567890123456"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "runSavedReport",
+      "title": "Run a saved report",
+      "description": "Lists the reports saved in AdSense, or runs one by title over a preset or custom date range.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "The AdSense account: its publisher ID (pub-1234567890123456), resource name or display name. Left out: the account input, else your only account",
+            "examples": [
+              "pub-1234567890123456"
+            ]
+          },
+          "report": {
+            "type": "string",
+            "description": "The saved report to run: its title, ID or resource name. Left out: list the saved reports",
+            "examples": [
+              "Earnings by country"
+            ]
+          },
+          "dateRange": {
+            "type": "string",
+            "enum": [
+              "TODAY",
+              "YESTERDAY",
+              "LAST_7_DAYS",
+              "LAST_30_DAYS",
+              "LAST_90_DAYS",
+              "MONTH_TO_DATE",
+              "LAST_MONTH",
+              "YEAR_TO_DATE",
+              "LAST_YEAR"
+            ],
+            "description": "A preset range (default LAST_30_DAYS; LAST_n_DAYS end yesterday). Not with startDate and endDate"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "First day: YYYY-MM-DD, today, yesterday or NdaysAgo (with endDate)",
+            "examples": [
+              "2026-11-01",
+              "60daysAgo"
+            ]
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Last day, inclusive (with startDate)",
+            "examples": [
+              "2026-11-30",
+              "yesterday"
+            ]
+          },
+          "currencyCode": {
+            "type": "string",
+            "description": "ISO 4217 currency for earnings (default the account's)",
+            "examples": [
+              "EUR"
+            ]
+          },
+          "languageCode": {
+            "type": "string",
+            "description": "Language of localized names in the rows (BCP-47, default en)",
+            "examples": [
+              "de"
+            ]
+          },
+          "reportingTimeZone": {
+            "type": "string",
+            "enum": [
+              "ACCOUNT_TIME_ZONE",
+              "GOOGLE_TIME_ZONE"
+            ],
+            "description": "Days in the account's time zone (default) or Google's (America/Los_Angeles)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "report": "Earnings by country",
+            "dateRange": "MONTH_TO_DATE"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "First day covered, YYYY-MM-DD"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Last day covered"
+          },
+          "headers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "DIMENSION, METRIC_TALLY, METRIC_RATIO, METRIC_CURRENCY, METRIC_MILLISECONDS or METRIC_DECIMAL"
+                },
+                "currencyCode": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "type"
+              ]
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "Each dimension and metric by name; with compareTo also previous and change"
+            }
+          },
+          "totals": {
+            "type": "object",
+            "description": "Each metric over the whole report"
+          },
+          "averages": {
+            "type": "object",
+            "description": "Each metric's average per row"
+          },
+          "totalMatchedRows": {
+            "type": "integer",
+            "description": "Rows the report has; more than rows given means limit cut it"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Whether limit cut the rows"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "comparedWith": {
+            "type": "object",
+            "properties": {
+              "startDate": {
+                "type": "string"
+              },
+              "endDate": {
+                "type": "string"
+              }
+            },
+            "description": "The earlier period compareTo used"
+          },
+          "savedReports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "report": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "report"
+              ]
+            },
+            "description": "Without report: the saved reports"
+          },
+          "savedReport": {
+            "type": "object",
+            "properties": {
+              "report": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "report"
+            ],
+            "description": "With report: the one run"
+          }
+        },
+        "required": [
+          "account"
+        ],
+        "examples": [
+          {
+            "account": "accounts/pub-1234567890123456",
+            "savedReports": [
+              {
+                "report": "accounts/pub-1234567890123456/reports/sr-8f2e",
+                "title": "Earnings by country"
+              },
+              {
+                "report": "accounts/pub-1234567890123456/reports/sr-91aa",
+                "title": "Ad units this month"
+              }
+            ]
+          },
+          {
+            "startDate": "2026-12-01",
+            "endDate": "2026-12-18",
+            "headers": [
+              {
+                "name": "COUNTRY_NAME",
+                "type": "DIMENSION"
+              },
+              {
+                "name": "ESTIMATED_EARNINGS",
+                "type": "METRIC_CURRENCY",
+                "currencyCode": "EUR"
+              }
+            ],
+            "rows": [
+              {
+                "COUNTRY_NAME": "Germany",
+                "ESTIMATED_EARNINGS": 140.22
+              },
+              {
+                "COUNTRY_NAME": "United States",
+                "ESTIMATED_EARNINGS": 98.65
+              }
+            ],
+            "totals": {
+              "ESTIMATED_EARNINGS": 238.87
+            },
+            "averages": {
+              "ESTIMATED_EARNINGS": 119.44
+            },
+            "totalMatchedRows": 2,
+            "truncated": false,
+            "account": "accounts/pub-1234567890123456",
+            "savedReport": {
+              "report": "accounts/pub-1234567890123456/reports/sr-8f2e",
+              "title": "Earnings by country"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
