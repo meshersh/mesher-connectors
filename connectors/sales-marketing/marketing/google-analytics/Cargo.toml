@@ -1,0 +1,24 @@
+[package]
+name = "google-analytics"
+version = "0.1.0"
+description = "Google Analytics (GA4) through Google sign-in: accounts and properties, reports and realtime reports, dimensions and metrics, property setup, data streams, key events and custom definitions, for mesher.sh"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"] # cdylib for the component, rlib for host tests
+
+[dependencies]
+mesher-connectors-kit.workspace = true
+mesher-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mesher-connectors-kit = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

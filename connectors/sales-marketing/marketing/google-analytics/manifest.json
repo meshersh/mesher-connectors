@@ -1,0 +1,2488 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "google-analytics",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "title": "Google Analytics",
+  "version": "0.1.0",
+  "description": "Google Analytics 4 through Google sign-in: your accounts and properties, reports and realtime reports, dimensions and metrics, property setup and data retention, web data streams, key events and custom dimensions and metrics.",
+  "websiteUrl": "https://analytics.google.com",
+  "instructions": "Google Analytics 4 through Google sign-in, on the Data API and the Admin API (v1beta). Setup: in a Google Cloud project, enable the Google Analytics Data API and the Google Analytics Admin API, set up the OAuth consent screen with the analytics.readonly and analytics.edit scopes, create a Web application OAuth client, add mesher's redirect URI to it and store its client id and secret; each user then signs in with a Google account that has access to the Analytics properties. Optional input: property, the property calls use when they name none (an id or a name). Every tool takes property as an id or a display name and finds it in the same call; with neither, a user with one property gets it. Start with listProperties (accounts and properties) or getProperty (streams and measurement ids, key events, custom dimensions and metrics with their report names, retention, Google Ads links). runReport gives any report over date ranges (rows keyed by field name, metrics as numbers, totals, paging with offset); runRealtimeReport the last 30 minutes; listFields the dimensions and metrics to use and which go together. createProperty makes a property with a web stream, updateProperty changes settings and data retention and adds web streams, manageKeyEvents marks and unmarks key events (conversions), manageCustomDefinitions creates, changes and archives custom dimensions and metrics. Writes need the Editor role on the property. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://google-analytics/google-analytics/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export google-analytics); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRTM3NDAwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R29vZ2xlIEFuYWx5dGljczwvdGl0bGU+PHBhdGggZD0iTTIyLjg0IDIuOTk4MnYxNy45OTg3Yy4wMDg2IDEuNjQ3My0xLjMxOTcgMi45ODk3LTIuOTY3IDIuOTk4NGEyLjk4MDggMi45ODA4IDAgMDEtLjM2NzctLjAyMDhjLTEuNTI4LS4yMjYtMi42NDc3LTEuNTU1OC0yLjYxMDUtMy4xVjMuMTIwNGMtLjAzNjktMS41NDU4IDEuMDg1Ni0yLjg3NjIgMi42MTU3LTMuMSAxLjYzNjEtLjE5MTUgMy4xMTc4Ljk3OTYgMy4zMDkzIDIuNjE1OC4wMTQuMTIwMS4wMjA4LjI0MS4wMjAyLjM2MTl6TTQuMTMyNiAxOC4wNTQ4Yy0xLjY0MTcgMC0yLjk3MjYgMS4zMzEtMi45NzI2IDIuOTcyNkMxLjE2IDIyLjY2OTEgMi40OTA5IDI0IDQuMTMyNiAyNHMyLjk3MjYtMS4zMzA5IDIuOTcyNi0yLjk3MjYtMS4zMzEtMi45NzI2LTIuOTcyNi0yLjk3MjZ6bTcuODcyOC05LjAwOThjLS4wMTcxIDAtLjAzNDIgMC0uMDUxMy4wMDAzLTEuNjQ5NS4wOTA0LTIuOTI5MyAxLjQ3NC0yLjg5MSAzLjEyNTZ2Ny45ODQ2YzAgMi4xNjcuOTUzNSAzLjQ4MjUgMi4zNTA1IDMuNzYzIDEuNjExOC4zMjY2IDMuMTgzMi0uNzE1MiAzLjUwOTgtMi4zMjcuMDQtLjE5NzQuMDYtLjM5ODMuMDU5My0uNTk5OHYtOC45NTg1Yy4wMDMtMS42NDc0LTEuMzMtMi45ODUyLTIuOTc3My0yLjk4ODJ6Ii8+PC9zdmc+",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "listProperties",
+      "title": "List accounts and properties",
+      "description": "The Google Analytics accounts and GA4 properties you can reach, with ids, types and edit rights, optionally searched by name and with each property's time zone and currency.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "description": "Only accounts or properties whose name contains this (case ignored), or whose id is this"
+          },
+          "details": {
+            "type": "boolean",
+            "description": "Add each property's time zone, currency, service level and industry (one request each, at most 25)",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "search": "shop"
+          },
+          {
+            "search": "Acme Shop",
+            "details": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "accountId": {
+                  "type": "string"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "properties": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "propertyId": {
+                        "type": "string",
+                        "description": "Pass it as property"
+                      },
+                      "displayName": {
+                        "type": "string"
+                      },
+                      "propertyType": {
+                        "type": "string"
+                      },
+                      "parent": {
+                        "type": "string"
+                      },
+                      "canEdit": {
+                        "type": "boolean"
+                      },
+                      "timeZone": {
+                        "type": "string"
+                      },
+                      "currencyCode": {
+                        "type": "string"
+                      },
+                      "serviceLevel": {
+                        "type": "string"
+                      },
+                      "industryCategory": {
+                        "type": "string"
+                      },
+                      "createTime": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "propertyId"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "accountId",
+                "properties"
+              ]
+            }
+          }
+        },
+        "required": [
+          "accounts"
+        ],
+        "examples": [
+          {
+            "accounts": [
+              {
+                "accountId": "1000",
+                "displayName": "Acme",
+                "properties": [
+                  {
+                    "propertyId": "123456789",
+                    "displayName": "Acme Shop",
+                    "propertyType": "PROPERTY_TYPE_ORDINARY",
+                    "parent": "accounts/1000",
+                    "canEdit": true
+                  },
+                  {
+                    "propertyId": "987654321",
+                    "displayName": "Acme Shop (staging)",
+                    "propertyType": "PROPERTY_TYPE_ORDINARY",
+                    "parent": "accounts/1000",
+                    "canEdit": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getProperty",
+      "title": "Get a property's setup",
+      "description": "One property's settings with its data streams (measurement ids), key events, custom dimensions and metrics (with their report names), data retention and Google Ads links, in one call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "description": "The property: its id (123456789 or properties/123456789) or its display name, found among the properties you reach; else the property input; else your only property",
+            "examples": [
+              "123456789",
+              "Acme Shop"
+            ]
+          },
+          "include": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "dataStreams",
+                "keyEvents",
+                "customDimensions",
+                "customMetrics",
+                "dataRetention",
+                "googleAdsLinks"
+              ]
+            },
+            "description": "The sections to read; all by default"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "property": "Acme Shop"
+          },
+          {
+            "property": "123456789",
+            "include": [
+              "dataStreams",
+              "keyEvents"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "propertyId": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "timeZone": {
+            "type": "string"
+          },
+          "currencyCode": {
+            "type": "string"
+          },
+          "industryCategory": {
+            "type": "string"
+          },
+          "serviceLevel": {
+            "type": "string",
+            "description": "GOOGLE_ANALYTICS_STANDARD or GOOGLE_ANALYTICS_360"
+          },
+          "propertyType": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "createTime": {
+            "type": "string"
+          },
+          "updateTime": {
+            "type": "string"
+          },
+          "deleteTime": {
+            "type": "string"
+          },
+          "dataStreams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "streamId": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "WEB_DATA_STREAM, ANDROID_APP_DATA_STREAM or IOS_APP_DATA_STREAM"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "measurementId": {
+                  "type": "string",
+                  "description": "A web stream's G- id, for the Google tag"
+                },
+                "defaultUri": {
+                  "type": "string"
+                },
+                "packageName": {
+                  "type": "string"
+                },
+                "bundleId": {
+                  "type": "string"
+                },
+                "firebaseAppId": {
+                  "type": "string"
+                },
+                "createTime": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "streamId"
+              ]
+            }
+          },
+          "keyEvents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "eventName": {
+                  "type": "string"
+                },
+                "countingMethod": {
+                  "type": "string"
+                },
+                "defaultValue": {
+                  "type": "number"
+                },
+                "currencyCode": {
+                  "type": "string"
+                },
+                "custom": {
+                  "type": "boolean"
+                },
+                "deletable": {
+                  "type": "boolean"
+                },
+                "createTime": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "customDimensions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "parameterName": {
+                  "type": "string"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "scope": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "disallowAdsPersonalization": {
+                  "type": "boolean"
+                },
+                "apiName": {
+                  "type": "string",
+                  "description": "Its name in reports, such as customEvent:plan"
+                }
+              }
+            }
+          },
+          "customMetrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "parameterName": {
+                  "type": "string"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "scope": {
+                  "type": "string"
+                },
+                "measurementUnit": {
+                  "type": "string"
+                },
+                "restrictedMetricType": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": {
+                  "type": "string"
+                },
+                "apiName": {
+                  "type": "string",
+                  "description": "Its name in reports, such as customEvent:points"
+                }
+              }
+            }
+          },
+          "dataRetention": {
+            "type": "object",
+            "properties": {
+              "eventDataRetention": {
+                "type": "string"
+              },
+              "userDataRetention": {
+                "type": "string"
+              },
+              "resetUserDataOnNewActivity": {
+                "type": "boolean"
+              }
+            }
+          },
+          "googleAdsLinks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "customerId": {
+                  "type": "string"
+                },
+                "adsPersonalizationEnabled": {
+                  "type": "boolean"
+                },
+                "canManageClients": {
+                  "type": "boolean"
+                },
+                "createTime": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "propertyId"
+        ],
+        "examples": [
+          {
+            "propertyId": "123456789",
+            "displayName": "Acme Shop",
+            "timeZone": "Europe/Paris",
+            "currencyCode": "EUR",
+            "industryCategory": "SHOPPING",
+            "serviceLevel": "GOOGLE_ANALYTICS_STANDARD",
+            "propertyType": "PROPERTY_TYPE_ORDINARY",
+            "parent": "accounts/1000",
+            "createTime": "2024-03-04T09:12:44.512Z",
+            "updateTime": "2026-10-01T08:00:00Z",
+            "accountId": "1000",
+            "dataStreams": [
+              {
+                "streamId": "4567",
+                "type": "WEB_DATA_STREAM",
+                "displayName": "www.acme.example",
+                "measurementId": "G-1A2BCD345E",
+                "defaultUri": "https://www.acme.example",
+                "createTime": "2024-03-04T09:13:02Z"
+              }
+            ],
+            "keyEvents": [
+              {
+                "eventName": "purchase",
+                "countingMethod": "ONCE_PER_EVENT",
+                "custom": false,
+                "deletable": false,
+                "createTime": "2024-03-04T09:12:45Z"
+              },
+              {
+                "eventName": "sign_up",
+                "countingMethod": "ONCE_PER_SESSION",
+                "defaultValue": 5,
+                "currencyCode": "EUR",
+                "custom": true,
+                "deletable": true,
+                "createTime": "2025-01-10T10:00:00Z"
+              }
+            ],
+            "customDimensions": [
+              {
+                "parameterName": "plan",
+                "displayName": "Plan",
+                "scope": "USER",
+                "description": "Subscription plan",
+                "apiName": "customUser:plan",
+                "id": "3001"
+              }
+            ],
+            "customMetrics": [
+              {
+                "parameterName": "points",
+                "displayName": "Points",
+                "scope": "EVENT",
+                "measurementUnit": "STANDARD",
+                "apiName": "customEvent:points",
+                "id": "3002"
+              }
+            ],
+            "dataRetention": {
+              "eventDataRetention": "FOURTEEN_MONTHS",
+              "userDataRetention": "FOURTEEN_MONTHS",
+              "resetUserDataOnNewActivity": true
+            },
+            "googleAdsLinks": [
+              {
+                "customerId": "1234567890",
+                "adsPersonalizationEnabled": true,
+                "canManageClients": false,
+                "createTime": "2025-02-01T12:00:00Z"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "runReport",
+      "title": "Run a report",
+      "description": "A GA4 report of the dimensions and metrics you name over date ranges, with filters, order, totals and paging; rows come back as objects keyed by field name, metrics as numbers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "description": "The property: its id (123456789 or properties/123456789) or its display name, found among the properties you reach; else the property input; else your only property",
+            "examples": [
+              "123456789",
+              "Acme Shop"
+            ]
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 9,
+            "description": "Up to 9 dimensions, such as date, country, sessionDefaultChannelGroup, pagePath, eventName or customEvent:plan",
+            "examples": [
+              [
+                "date",
+                "country"
+              ]
+            ]
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "The metric, or the column name of a derived one"
+                    },
+                    "expression": {
+                      "type": "string",
+                      "description": "A derived metric, such as eventCount/totalUsers"
+                    },
+                    "invisible": {
+                      "type": "boolean",
+                      "description": "Use it to filter or order without a column"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "description": "1 to 10 metrics: API names such as activeUsers, sessions, screenPageViews, keyEvents, totalRevenue, or {name, expression}",
+            "examples": [
+              [
+                "activeUsers",
+                "sessions"
+              ]
+            ]
+          },
+          "startDate": {
+            "type": "string",
+            "description": "YYYY-MM-DD, today, yesterday or NdaysAgo, in the property's time zone",
+            "default": "28daysAgo",
+            "examples": [
+              "2026-11-01",
+              "30daysAgo"
+            ]
+          },
+          "endDate": {
+            "type": "string",
+            "description": "YYYY-MM-DD, today, yesterday or NdaysAgo",
+            "default": "yesterday"
+          },
+          "dateRanges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "startDate": {
+                  "type": "string"
+                },
+                "endDate": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Its value in the dateRange column"
+                }
+              },
+              "required": [
+                "startDate",
+                "endDate"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 4,
+            "description": "1 to 4 date ranges, instead of startDate and endDate; rows get a dateRange column"
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "description": "Dimension shorthand: each key a dimension, each value an exact value or a list of values; joined with AND (and with dimensionFilter)",
+            "examples": [
+              {
+                "country": "France",
+                "deviceCategory": [
+                  "mobile",
+                  "tablet"
+                ]
+              }
+            ]
+          },
+          "dimensionFilter": {
+            "type": "object",
+            "description": "The Data API's FilterExpression: {filter: {fieldName, stringFilter: {matchType, value, caseSensitive} | inListFilter: {values} | numericFilter: {operation, value: {int64Value | doubleValue}} | betweenFilter: {fromValue, toValue} | emptyFilter: {}}}, andGroup/orGroup: {expressions: [...]}, notExpression"
+          },
+          "metricFilter": {
+            "type": "object",
+            "description": "Like dimensionFilter, on metrics, applied after aggregation (as SQL HAVING)"
+          },
+          "orderBy": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object"
+                }
+              ]
+            },
+            "description": "Order: field names, - first for descending (a metric of the report sorts by value, any other name by dimension), or the API's OrderBy objects",
+            "examples": [
+              [
+                "-sessions"
+              ],
+              [
+                "date"
+              ]
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Rows to return, 1 to 250000",
+            "minimum": 1,
+            "maximum": 250000,
+            "default": 1000
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The first row to return, from 0: the nextOffset of the previous page",
+            "minimum": 0
+          },
+          "totals": {
+            "type": "boolean",
+            "description": "Add a totals row per date range",
+            "default": false
+          },
+          "keepEmptyRows": {
+            "type": "boolean",
+            "description": "Keep rows whose metrics are all 0"
+          },
+          "currencyCode": {
+            "type": "string",
+            "description": "ISO 4217 currency for money metrics; the property's by default"
+          },
+          "comparisons": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The API's comparisons: {name, dimensionFilter} or {comparison: comparisons/<id>}"
+          },
+          "quota": {
+            "type": "boolean",
+            "description": "Add the property's quota state (tokens per hour and day)",
+            "default": false
+          }
+        },
+        "required": [
+          "metrics"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "property": "Acme Shop",
+            "dimensions": [
+              "sessionDefaultChannelGroup"
+            ],
+            "metrics": [
+              "sessions",
+              "activeUsers",
+              "keyEvents",
+              "totalRevenue"
+            ],
+            "startDate": "2026-11-01",
+            "endDate": "2026-11-30",
+            "orderBy": [
+              "-sessions"
+            ],
+            "limit": 3,
+            "totals": true
+          },
+          {
+            "property": "123456789",
+            "dimensions": [
+              "pagePath"
+            ],
+            "metrics": [
+              "screenPageViews"
+            ],
+            "dateRanges": [
+              {
+                "startDate": "7daysAgo",
+                "endDate": "yesterday",
+                "name": "this_week"
+              },
+              {
+                "startDate": "14daysAgo",
+                "endDate": "8daysAgo",
+                "name": "last_week"
+              }
+            ],
+            "filters": {
+              "country": "France"
+            },
+            "dimensionFilter": {
+              "filter": {
+                "fieldName": "pagePath",
+                "stringFilter": {
+                  "matchType": "BEGINS_WITH",
+                  "value": "/blog/"
+                }
+              }
+            },
+            "orderBy": [
+              "-screenPageViews"
+            ],
+            "limit": 10
+          },
+          {
+            "metrics": [
+              {
+                "name": "eventsPerUser",
+                "expression": "eventCount/totalUsers"
+              }
+            ],
+            "dimensions": [
+              "eventName"
+            ],
+            "metricFilter": {
+              "filter": {
+                "fieldName": "eventCount",
+                "numericFilter": {
+                  "operation": "GREATER_THAN",
+                  "value": {
+                    "int64Value": "100"
+                  }
+                }
+              }
+            },
+            "offset": 1000
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "propertyId": {
+            "type": "string"
+          },
+          "rowCount": {
+            "type": "integer",
+            "description": "Every row the report matched, beyond limit"
+          },
+          "nextOffset": {
+            "type": "integer",
+            "description": "Pass as offset for the next rows; absent on the last page"
+          },
+          "metricTypes": {
+            "type": "object",
+            "description": "Each metric's type: TYPE_INTEGER, TYPE_FLOAT, TYPE_SECONDS, TYPE_CURRENCY…"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A row: each dimension's value as text, each metric's as a number, keyed by name"
+            }
+          },
+          "totals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A row: each dimension's value as text, each metric's as a number, keyed by name"
+            }
+          },
+          "currencyCode": {
+            "type": "string"
+          },
+          "timeZone": {
+            "type": "string"
+          },
+          "emptyReason": {
+            "type": "string"
+          },
+          "subjectToThresholding": {
+            "type": "boolean",
+            "description": "Rows under Google's privacy thresholds were withheld"
+          },
+          "dataLossFromOtherRow": {
+            "type": "boolean",
+            "description": "Some rows were rolled into (other)"
+          },
+          "samplingMetadatas": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "dataTruncationReasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "quota": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "propertyId",
+          "rowCount",
+          "rows"
+        ],
+        "examples": [
+          {
+            "propertyId": "123456789",
+            "rowCount": 7,
+            "nextOffset": 3,
+            "metricTypes": {
+              "sessions": "TYPE_INTEGER",
+              "activeUsers": "TYPE_INTEGER",
+              "keyEvents": "TYPE_FLOAT",
+              "totalRevenue": "TYPE_CURRENCY"
+            },
+            "rows": [
+              {
+                "sessionDefaultChannelGroup": "Organic Search",
+                "sessions": 18234,
+                "activeUsers": 14102,
+                "keyEvents": 512.0,
+                "totalRevenue": 23110.4
+              },
+              {
+                "sessionDefaultChannelGroup": "Direct",
+                "sessions": 9120,
+                "activeUsers": 7311,
+                "keyEvents": 301.0,
+                "totalRevenue": 15820.0
+              },
+              {
+                "sessionDefaultChannelGroup": "Paid Search",
+                "sessions": 4410,
+                "activeUsers": 3890,
+                "keyEvents": 188.0,
+                "totalRevenue": 9312.75
+              }
+            ],
+            "totals": [
+              {
+                "sessionDefaultChannelGroup": "RESERVED_TOTAL",
+                "sessions": 36650,
+                "activeUsers": 28140,
+                "keyEvents": 1102.0,
+                "totalRevenue": 54020.15
+              }
+            ],
+            "currencyCode": "EUR",
+            "timeZone": "Europe/Paris"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "runRealtimeReport",
+      "title": "Run a realtime report",
+      "description": "What is happening on a GA4 property right now: the dimensions and metrics you name over the last minutes (30 by default; 60 on Analytics 360).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "description": "The property: its id (123456789 or properties/123456789) or its display name, found among the properties you reach; else the property input; else your only property",
+            "examples": [
+              "123456789",
+              "Acme Shop"
+            ]
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 9,
+            "description": "Up to 9 realtime dimensions, such as country, city, deviceCategory, unifiedScreenName, eventName, minutesAgo, platform",
+            "examples": [
+              [
+                "date",
+                "country"
+              ]
+            ]
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "The metric, or the column name of a derived one"
+                    },
+                    "expression": {
+                      "type": "string",
+                      "description": "A derived metric, such as eventCount/totalUsers"
+                    },
+                    "invisible": {
+                      "type": "boolean",
+                      "description": "Use it to filter or order without a column"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "description": "1 to 10 realtime metrics: activeUsers, eventCount, screenPageViews, keyEvents",
+            "examples": [
+              [
+                "activeUsers",
+                "sessions"
+              ]
+            ]
+          },
+          "lastMinutes": {
+            "type": "integer",
+            "description": "The last N minutes, 1 to 60 (standard properties keep 30)",
+            "minimum": 1,
+            "maximum": 60,
+            "default": 30
+          },
+          "minuteRanges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "startMinutesAgo": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 59
+                },
+                "endMinutesAgo": {
+                  "type": "integer",
+                  "description": "0 (now) by default",
+                  "minimum": 0,
+                  "maximum": 59
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "startMinutesAgo"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "description": "1 or 2 minute ranges, instead of lastMinutes"
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "description": "Dimension shorthand: each key a dimension, each value an exact value or a list of values; joined with AND (and with dimensionFilter)",
+            "examples": [
+              {
+                "country": "France",
+                "deviceCategory": [
+                  "mobile",
+                  "tablet"
+                ]
+              }
+            ]
+          },
+          "dimensionFilter": {
+            "type": "object",
+            "description": "The Data API's FilterExpression: {filter: {fieldName, stringFilter: {matchType, value, caseSensitive} | inListFilter: {values} | numericFilter: {operation, value: {int64Value | doubleValue}} | betweenFilter: {fromValue, toValue} | emptyFilter: {}}}, andGroup/orGroup: {expressions: [...]}, notExpression"
+          },
+          "metricFilter": {
+            "type": "object",
+            "description": "Like dimensionFilter, on metrics"
+          },
+          "orderBy": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object"
+                }
+              ]
+            },
+            "description": "Order: field names, - first for descending (a metric of the report sorts by value, any other name by dimension), or the API's OrderBy objects",
+            "examples": [
+              [
+                "-sessions"
+              ],
+              [
+                "date"
+              ]
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Rows to return, 1 to 250000",
+            "minimum": 1,
+            "maximum": 250000,
+            "default": 1000
+          },
+          "totals": {
+            "type": "boolean",
+            "description": "Add a totals row per date range",
+            "default": false
+          },
+          "quota": {
+            "type": "boolean",
+            "description": "Add the property's quota state (tokens per hour and day)",
+            "default": false
+          }
+        },
+        "required": [
+          "metrics"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "property": "Acme Shop",
+            "dimensions": [
+              "country"
+            ],
+            "metrics": [
+              "activeUsers"
+            ],
+            "orderBy": [
+              "-activeUsers"
+            ],
+            "limit": 3
+          },
+          {
+            "dimensions": [
+              "unifiedScreenName"
+            ],
+            "metrics": [
+              "screenPageViews"
+            ],
+            "lastMinutes": 5
+          },
+          {
+            "metrics": [
+              "activeUsers"
+            ],
+            "minuteRanges": [
+              {
+                "startMinutesAgo": 4,
+                "name": "now"
+              },
+              {
+                "startMinutesAgo": 29,
+                "endMinutesAgo": 25,
+                "name": "before"
+              }
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "propertyId": {
+            "type": "string"
+          },
+          "rowCount": {
+            "type": "integer",
+            "description": "Every row the report matched, beyond limit"
+          },
+          "metricTypes": {
+            "type": "object",
+            "description": "Each metric's type: TYPE_INTEGER, TYPE_FLOAT, TYPE_SECONDS, TYPE_CURRENCY…"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A row: each dimension's value as text, each metric's as a number, keyed by name"
+            }
+          },
+          "totals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A row: each dimension's value as text, each metric's as a number, keyed by name"
+            }
+          },
+          "quota": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "propertyId",
+          "rowCount",
+          "rows"
+        ],
+        "examples": [
+          {
+            "propertyId": "123456789",
+            "rowCount": 12,
+            "metricTypes": {
+              "activeUsers": "TYPE_INTEGER"
+            },
+            "rows": [
+              {
+                "country": "France",
+                "activeUsers": 41
+              },
+              {
+                "country": "Belgium",
+                "activeUsers": 9
+              },
+              {
+                "country": "Germany",
+                "activeUsers": 6
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listFields",
+      "title": "List dimensions and metrics",
+      "description": "The dimensions and metrics a property can report, its custom ones included, searched by name; given a report's fields, which others it can still take.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "description": "The property; without one (and no property input), the fields every property has",
+            "examples": [
+              "123456789",
+              "Acme Shop"
+            ]
+          },
+          "search": {
+            "type": "string",
+            "description": "Only fields whose API name, UI name, category or description contains this (case ignored)"
+          },
+          "kind": {
+            "type": "string",
+            "description": "Only dimensions or only metrics",
+            "enum": [
+              "dimensions",
+              "metrics"
+            ]
+          },
+          "customOnly": {
+            "type": "boolean",
+            "description": "Only the property's custom dimensions and metrics",
+            "default": false
+          },
+          "descriptions": {
+            "type": "boolean",
+            "description": "Add each field's description (long)",
+            "default": false
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A report's dimensions: check what is compatible with them"
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A report's metrics: check what is compatible with them"
+          },
+          "compatibleOnly": {
+            "type": "boolean",
+            "description": "With dimensions or metrics: only the compatible fields",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "property": "Acme Shop",
+            "search": "revenue",
+            "kind": "metrics"
+          },
+          {
+            "property": "Acme Shop",
+            "dimensions": [
+              "pagePath"
+            ],
+            "metrics": [
+              "sessions"
+            ],
+            "search": "item",
+            "compatibleOnly": true
+          },
+          {
+            "customOnly": true,
+            "property": "123456789"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "propertyId": {
+            "type": "string",
+            "description": "0 for the fields every property has"
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "apiName": {
+                  "type": "string"
+                },
+                "uiName": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "expression": {
+                  "type": "string"
+                },
+                "customDefinition": {
+                  "type": "boolean"
+                },
+                "deprecatedApiNames": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "blockedReasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": {
+                  "type": "string"
+                },
+                "compatible": {
+                  "type": "boolean",
+                  "description": "With a compatibility check: whether the report can take it"
+                }
+              },
+              "required": [
+                "apiName"
+              ]
+            }
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "apiName": {
+                  "type": "string"
+                },
+                "uiName": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "expression": {
+                  "type": "string"
+                },
+                "customDefinition": {
+                  "type": "boolean"
+                },
+                "deprecatedApiNames": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "blockedReasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": {
+                  "type": "string"
+                },
+                "compatible": {
+                  "type": "boolean",
+                  "description": "With a compatibility check: whether the report can take it"
+                }
+              },
+              "required": [
+                "apiName"
+              ]
+            }
+          }
+        },
+        "required": [
+          "propertyId",
+          "dimensions",
+          "metrics"
+        ],
+        "examples": [
+          {
+            "propertyId": "123456789",
+            "dimensions": [],
+            "metrics": [
+              {
+                "apiName": "totalRevenue",
+                "uiName": "Total revenue",
+                "category": "Revenue",
+                "type": "TYPE_CURRENCY"
+              },
+              {
+                "apiName": "purchaseRevenue",
+                "uiName": "Purchase revenue",
+                "category": "Ecommerce",
+                "type": "TYPE_CURRENCY"
+              },
+              {
+                "apiName": "averagePurchaseRevenue",
+                "uiName": "Average purchase revenue",
+                "category": "Ecommerce",
+                "type": "TYPE_CURRENCY",
+                "expression": "purchaseRevenue/totalPurchasers"
+              }
+            ]
+          },
+          {
+            "propertyId": "123456789",
+            "dimensions": [],
+            "metrics": [
+              {
+                "apiName": "itemsViewed",
+                "uiName": "Items viewed",
+                "category": "Ecommerce",
+                "type": "TYPE_INTEGER",
+                "compatible": true
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createProperty",
+      "title": "Create a property",
+      "description": "A new GA4 property in an account, with a web data stream and its measurement id when you give a website.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "The account: its id (1000 or accounts/1000) or name; else your only account"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "The property's name, 1 to 100 characters"
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "The reporting time zone, IANA, such as Europe/Paris",
+            "examples": [
+              "Europe/Paris",
+              "America/New_York"
+            ]
+          },
+          "currencyCode": {
+            "type": "string",
+            "description": "ISO 4217 reporting currency, such as EUR; USD by default"
+          },
+          "industryCategory": {
+            "type": "string",
+            "description": "Such as SHOPPING, TECHNOLOGY, TRAVEL, FINANCE, HEALTHCARE, OTHER"
+          },
+          "websiteUrl": {
+            "type": "string",
+            "description": "A website: adds a web data stream for it"
+          },
+          "streamName": {
+            "type": "string",
+            "description": "The web stream's name; the site's host by default"
+          }
+        },
+        "required": [
+          "displayName",
+          "timeZone"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "account": "Acme",
+            "displayName": "Acme Blog",
+            "timeZone": "Europe/Paris",
+            "currencyCode": "EUR",
+            "industryCategory": "SHOPPING",
+            "websiteUrl": "https://blog.acme.example"
+          },
+          {
+            "displayName": "Acme App",
+            "timeZone": "America/New_York"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "propertyId": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "timeZone": {
+            "type": "string"
+          },
+          "currencyCode": {
+            "type": "string"
+          },
+          "industryCategory": {
+            "type": "string"
+          },
+          "serviceLevel": {
+            "type": "string",
+            "description": "GOOGLE_ANALYTICS_STANDARD or GOOGLE_ANALYTICS_360"
+          },
+          "propertyType": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "createTime": {
+            "type": "string"
+          },
+          "updateTime": {
+            "type": "string"
+          },
+          "deleteTime": {
+            "type": "string"
+          },
+          "dataStream": {
+            "type": "object",
+            "properties": {
+              "streamId": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "description": "WEB_DATA_STREAM, ANDROID_APP_DATA_STREAM or IOS_APP_DATA_STREAM"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "measurementId": {
+                "type": "string",
+                "description": "A web stream's G- id, for the Google tag"
+              },
+              "defaultUri": {
+                "type": "string"
+              },
+              "packageName": {
+                "type": "string"
+              },
+              "bundleId": {
+                "type": "string"
+              },
+              "firebaseAppId": {
+                "type": "string"
+              },
+              "createTime": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "streamId"
+            ]
+          },
+          "streamError": {
+            "type": "string",
+            "description": "Why the web stream was refused; the property was created"
+          }
+        },
+        "required": [
+          "propertyId"
+        ],
+        "examples": [
+          {
+            "propertyId": "555000111",
+            "displayName": "Acme Blog",
+            "timeZone": "Europe/Paris",
+            "currencyCode": "EUR",
+            "industryCategory": "SHOPPING",
+            "serviceLevel": "GOOGLE_ANALYTICS_STANDARD",
+            "propertyType": "PROPERTY_TYPE_ORDINARY",
+            "parent": "accounts/1000",
+            "createTime": "2026-12-19T06:00:00Z",
+            "updateTime": "2026-12-19T06:00:00Z",
+            "accountId": "1000",
+            "dataStream": {
+              "streamId": "7788",
+              "type": "WEB_DATA_STREAM",
+              "displayName": "blog.acme.example",
+              "measurementId": "G-9Z8YXW765V",
+              "defaultUri": "https://blog.acme.example",
+              "createTime": "2026-12-19T06:00:01Z"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "updateProperty",
+      "title": "Update a property",
+      "description": "Changes a property's name, time zone, currency or industry, its data retention, and adds a web data stream, in one call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "description": "The property: its id (123456789 or properties/123456789) or its display name, found among the properties you reach; else the property input; else your only property",
+            "examples": [
+              "123456789",
+              "Acme Shop"
+            ]
+          },
+          "displayName": {
+            "type": "string",
+            "description": "1 to 100 characters"
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "IANA, such as Europe/Paris: applies to data from now on"
+          },
+          "currencyCode": {
+            "type": "string",
+            "description": "ISO 4217"
+          },
+          "industryCategory": {
+            "type": "string"
+          },
+          "eventDataRetention": {
+            "type": "string",
+            "description": "How long event-level data is kept (standard properties: TWO_MONTHS or FOURTEEN_MONTHS); a shorter one deletes older data",
+            "enum": [
+              "TWO_MONTHS",
+              "FOURTEEN_MONTHS",
+              "TWENTY_SIX_MONTHS",
+              "THIRTY_EIGHT_MONTHS",
+              "FIFTY_MONTHS"
+            ]
+          },
+          "userDataRetention": {
+            "type": "string",
+            "description": "How long user-level data is kept",
+            "enum": [
+              "TWO_MONTHS",
+              "FOURTEEN_MONTHS",
+              "TWENTY_SIX_MONTHS",
+              "THIRTY_EIGHT_MONTHS",
+              "FIFTY_MONTHS"
+            ]
+          },
+          "resetUserDataOnNewActivity": {
+            "type": "boolean",
+            "description": "Restart a user's retention period at each of their events"
+          },
+          "addWebStream": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "The website, http or https"
+              },
+              "name": {
+                "type": "string",
+                "description": "The stream's name; the site's host by default"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "additionalProperties": false,
+            "description": "A web data stream to add"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "property": "Acme Shop",
+            "eventDataRetention": "FOURTEEN_MONTHS",
+            "userDataRetention": "FOURTEEN_MONTHS",
+            "addWebStream": {
+              "url": "https://shop.acme.example",
+              "name": "Shop"
+            }
+          },
+          {
+            "property": "123456789",
+            "displayName": "Acme Shop (EU)",
+            "currencyCode": "EUR",
+            "timeZone": "Europe/Berlin"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "propertyId": {
+            "type": "string"
+          },
+          "property": {
+            "type": "object",
+            "properties": {
+              "propertyId": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "timeZone": {
+                "type": "string"
+              },
+              "currencyCode": {
+                "type": "string"
+              },
+              "industryCategory": {
+                "type": "string"
+              },
+              "serviceLevel": {
+                "type": "string",
+                "description": "GOOGLE_ANALYTICS_STANDARD or GOOGLE_ANALYTICS_360"
+              },
+              "propertyType": {
+                "type": "string"
+              },
+              "parent": {
+                "type": "string"
+              },
+              "accountId": {
+                "type": "string"
+              },
+              "createTime": {
+                "type": "string"
+              },
+              "updateTime": {
+                "type": "string"
+              },
+              "deleteTime": {
+                "type": "string"
+              }
+            }
+          },
+          "dataRetention": {
+            "type": "object",
+            "properties": {
+              "eventDataRetention": {
+                "type": "string"
+              },
+              "userDataRetention": {
+                "type": "string"
+              },
+              "resetUserDataOnNewActivity": {
+                "type": "boolean"
+              }
+            }
+          },
+          "dataStream": {
+            "type": "object",
+            "properties": {
+              "streamId": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "description": "WEB_DATA_STREAM, ANDROID_APP_DATA_STREAM or IOS_APP_DATA_STREAM"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "measurementId": {
+                "type": "string",
+                "description": "A web stream's G- id, for the Google tag"
+              },
+              "defaultUri": {
+                "type": "string"
+              },
+              "packageName": {
+                "type": "string"
+              },
+              "bundleId": {
+                "type": "string"
+              },
+              "firebaseAppId": {
+                "type": "string"
+              },
+              "createTime": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "streamId"
+            ]
+          },
+          "streamError": {
+            "type": "string",
+            "description": "Why the web stream was refused; the other changes were made"
+          }
+        },
+        "required": [
+          "propertyId"
+        ],
+        "examples": [
+          {
+            "propertyId": "123456789",
+            "dataRetention": {
+              "eventDataRetention": "FOURTEEN_MONTHS",
+              "userDataRetention": "FOURTEEN_MONTHS",
+              "resetUserDataOnNewActivity": true
+            },
+            "dataStream": {
+              "streamId": "4590",
+              "type": "WEB_DATA_STREAM",
+              "displayName": "Shop",
+              "measurementId": "G-5K4J3H2G1F",
+              "defaultUri": "https://shop.acme.example",
+              "createTime": "2026-12-19T06:05:00Z"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageKeyEvents",
+      "title": "Manage key events",
+      "description": "Marks events as key events (conversions), changes how they count and their default value, and unmarks them, by event name; each change is reported on its own.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "description": "The property: its id (123456789 or properties/123456789) or its display name, found among the properties you reach; else the property input; else your only property",
+            "examples": [
+              "123456789",
+              "Acme Shop"
+            ]
+          },
+          "add": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "eventName": {
+                  "type": "string",
+                  "description": "The event, such as purchase or generate_lead"
+                },
+                "countingMethod": {
+                  "type": "string",
+                  "description": "ONCE_PER_EVENT by default",
+                  "enum": [
+                    "ONCE_PER_EVENT",
+                    "ONCE_PER_SESSION"
+                  ]
+                },
+                "defaultValue": {
+                  "type": "number",
+                  "description": "The value an occurrence without one gets; with currencyCode"
+                },
+                "currencyCode": {
+                  "type": "string",
+                  "description": "ISO 4217; with defaultValue"
+                }
+              },
+              "required": [
+                "eventName"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Events to mark as key events"
+          },
+          "update": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "eventName": {
+                  "type": "string"
+                },
+                "countingMethod": {
+                  "type": "string",
+                  "enum": [
+                    "ONCE_PER_EVENT",
+                    "ONCE_PER_SESSION"
+                  ]
+                },
+                "defaultValue": {
+                  "type": "number"
+                },
+                "currencyCode": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "eventName"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Key events to change: countingMethod, or defaultValue with currencyCode"
+          },
+          "remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Event names to stop counting as key events"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "property": "Acme Shop",
+            "add": [
+              {
+                "eventName": "generate_lead",
+                "countingMethod": "ONCE_PER_SESSION",
+                "defaultValue": 20,
+                "currencyCode": "EUR"
+              }
+            ],
+            "remove": [
+              "sign_up",
+              "newsletter"
+            ]
+          },
+          {
+            "property": "123456789",
+            "update": [
+              {
+                "eventName": "purchase",
+                "countingMethod": "ONCE_PER_EVENT"
+              }
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "propertyId": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "add",
+                    "update",
+                    "remove"
+                  ]
+                },
+                "eventName": {
+                  "type": "string"
+                },
+                "keyEvent": {
+                  "type": "object",
+                  "properties": {
+                    "eventName": {
+                      "type": "string"
+                    },
+                    "countingMethod": {
+                      "type": "string"
+                    },
+                    "defaultValue": {
+                      "type": "number"
+                    },
+                    "currencyCode": {
+                      "type": "string"
+                    },
+                    "custom": {
+                      "type": "boolean"
+                    },
+                    "deletable": {
+                      "type": "boolean"
+                    },
+                    "createTime": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "error": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "eventName"
+              ]
+            }
+          },
+          "failed": {
+            "type": "integer",
+            "description": "How many changes failed"
+          }
+        },
+        "required": [
+          "propertyId",
+          "results",
+          "failed"
+        ],
+        "examples": [
+          {
+            "propertyId": "123456789",
+            "results": [
+              {
+                "action": "add",
+                "eventName": "generate_lead",
+                "keyEvent": {
+                  "eventName": "generate_lead",
+                  "countingMethod": "ONCE_PER_SESSION",
+                  "defaultValue": 20,
+                  "currencyCode": "EUR",
+                  "custom": true,
+                  "deletable": true,
+                  "createTime": "2026-12-19T06:10:00Z"
+                }
+              },
+              {
+                "action": "remove",
+                "eventName": "sign_up"
+              },
+              {
+                "action": "remove",
+                "eventName": "newsletter",
+                "error": "newsletter is not a key event"
+              }
+            ],
+            "failed": 1
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageCustomDefinitions",
+      "title": "Manage custom dimensions and metrics",
+      "description": "Creates, changes and archives custom dimensions and metrics, found by parameter name or report name; each change is reported on its own.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "description": "The property: its id (123456789 or properties/123456789) or its display name, found among the properties you reach; else the property input; else your only property",
+            "examples": [
+              "123456789",
+              "Acme Shop"
+            ]
+          },
+          "dimensions": {
+            "type": "object",
+            "properties": {
+              "create": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "parameterName": {
+                      "type": "string",
+                      "description": "The event parameter, user property or item parameter: a letter, then letters, digits or _ (40 characters, 24 for USER)"
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "description": "A letter, then letters, digits, spaces or _, at most 82 characters"
+                    },
+                    "scope": {
+                      "type": "string",
+                      "enum": [
+                        "EVENT",
+                        "USER",
+                        "ITEM"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "At most 150 characters"
+                    },
+                    "disallowAdsPersonalization": {
+                      "type": "boolean",
+                      "description": "USER scope only: keep it out of ads personalization"
+                    }
+                  },
+                  "required": [
+                    "parameterName",
+                    "displayName",
+                    "scope"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "update": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Its parameterName or apiName (customUser:plan)"
+                    },
+                    "displayName": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "disallowAdsPersonalization": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "archive": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "parameterNames or apiNames; archiving frees a slot and cannot be undone"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Custom dimension changes"
+          },
+          "metrics": {
+            "type": "object",
+            "properties": {
+              "create": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "parameterName": {
+                      "type": "string",
+                      "description": "The event parameter: a letter, then letters, digits or _, at most 40 characters"
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "description": "A letter, then letters, digits, spaces or _, at most 82 characters"
+                    },
+                    "measurementUnit": {
+                      "type": "string",
+                      "enum": [
+                        "STANDARD",
+                        "CURRENCY",
+                        "FEET",
+                        "METERS",
+                        "KILOMETERS",
+                        "MILES",
+                        "MILLISECONDS",
+                        "SECONDS",
+                        "MINUTES",
+                        "HOURS"
+                      ]
+                    },
+                    "restrictedMetricType": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "COST_DATA",
+                          "REVENUE_DATA"
+                        ]
+                      },
+                      "description": "Required for CURRENCY, none for other units"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "At most 150 characters"
+                    }
+                  },
+                  "required": [
+                    "parameterName",
+                    "displayName",
+                    "measurementUnit"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "update": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Its parameterName or apiName"
+                    },
+                    "displayName": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "measurementUnit": {
+                      "type": "string",
+                      "enum": [
+                        "STANDARD",
+                        "CURRENCY",
+                        "FEET",
+                        "METERS",
+                        "KILOMETERS",
+                        "MILES",
+                        "MILLISECONDS",
+                        "SECONDS",
+                        "MINUTES",
+                        "HOURS"
+                      ]
+                    },
+                    "restrictedMetricType": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "COST_DATA",
+                          "REVENUE_DATA"
+                        ]
+                      },
+                      "description": "With measurementUnit"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "archive": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "parameterNames or apiNames; cannot be undone"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Custom metric changes"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "property": "Acme Shop",
+            "dimensions": {
+              "create": [
+                {
+                  "parameterName": "author",
+                  "displayName": "Author",
+                  "scope": "EVENT",
+                  "description": "Blog post author"
+                }
+              ],
+              "archive": [
+                "customUser:plan"
+              ]
+            },
+            "metrics": {
+              "create": [
+                {
+                  "parameterName": "discount",
+                  "displayName": "Discount",
+                  "measurementUnit": "CURRENCY",
+                  "restrictedMetricType": [
+                    "REVENUE_DATA"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "property": "123456789",
+            "dimensions": {
+              "update": [
+                {
+                  "name": "author",
+                  "displayName": "Post author"
+                }
+              ]
+            },
+            "metrics": {
+              "archive": [
+                "points"
+              ]
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "propertyId": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "create",
+                    "update",
+                    "archive"
+                  ]
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "custom dimension",
+                    "custom metric"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "definition": {
+                  "type": "object"
+                },
+                "error": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "kind",
+                "name"
+              ]
+            }
+          },
+          "failed": {
+            "type": "integer",
+            "description": "How many changes failed"
+          }
+        },
+        "required": [
+          "propertyId",
+          "results",
+          "failed"
+        ],
+        "examples": [
+          {
+            "propertyId": "123456789",
+            "results": [
+              {
+                "action": "create",
+                "kind": "custom dimension",
+                "name": "author",
+                "definition": {
+                  "parameterName": "author",
+                  "displayName": "Author",
+                  "scope": "EVENT",
+                  "description": "Blog post author",
+                  "apiName": "customEvent:author",
+                  "id": "3010"
+                }
+              },
+              {
+                "action": "create",
+                "kind": "custom metric",
+                "name": "discount",
+                "definition": {
+                  "parameterName": "discount",
+                  "displayName": "Discount",
+                  "scope": "EVENT",
+                  "measurementUnit": "CURRENCY",
+                  "restrictedMetricType": [
+                    "REVENUE_DATA"
+                  ],
+                  "apiName": "customEvent:discount",
+                  "id": "3011"
+                }
+              },
+              {
+                "action": "archive",
+                "kind": "custom dimension",
+                "name": "customUser:plan"
+              }
+            ],
+            "failed": 0
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "oauth2",
+        "grants": [
+          "authorization_code"
+        ],
+        "authorizationUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+        "tokenUrl": "https://oauth2.googleapis.com/token",
+        "scopes": [
+          {
+            "name": "https://www.googleapis.com/auth/analytics.readonly",
+            "description": "See your Google Analytics data: accounts, properties, their setup and reports (every read and report)"
+          },
+          {
+            "name": "https://www.googleapis.com/auth/analytics.edit",
+            "description": "Edit Google Analytics management entities: create and update properties, add web streams, change data retention, key events and custom dimensions and metrics"
+          }
+        ],
+        "pkce": true,
+        "clientSecretRequired": true,
+        "extraAuthParams": {
+          "access_type": "offline",
+          "prompt": "consent"
+        }
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "property",
+      "title": "Default property",
+      "description": "The property calls use when they name none: its id (123456789) or name (listProperties lists them)",
+      "type": "string"
+    },
+    {
+      "name": "base_url",
+      "title": "Data API base URL",
+      "description": "Where the Google Analytics Data API is; it must be allowed below",
+      "type": "string",
+      "default": "https://analyticsdata.googleapis.com"
+    },
+    {
+      "name": "admin_base_url",
+      "title": "Admin API base URL",
+      "description": "Where the Google Analytics Admin API is; it must be allowed below",
+      "type": "string",
+      "default": "https://analyticsadmin.googleapis.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://analyticsdata.googleapis.com",
+        "https://analyticsadmin.googleapis.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  }
+}
