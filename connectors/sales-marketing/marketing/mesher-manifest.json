@@ -8,6 +8,7 @@
     { "manifest": "connectors/sales-marketing/marketing/facebook-lead-ads/manifest.json" },
     { "manifest": "connectors/sales-marketing/marketing/google-ads/manifest.json" },
     { "manifest": "connectors/sales-marketing/marketing/google-analytics/manifest.json" },
+    { "manifest": "connectors/sales-marketing/marketing/google-search-console/manifest.json" },
     { "manifest": "connectors/sales-marketing/marketing/linkedin-ads/manifest.json" }
   ],
   "remotes": [
