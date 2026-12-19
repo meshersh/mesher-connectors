@@ -1,0 +1,27 @@
+{
+  "url": "https://sqladmin.googleapis.com/mcp",
+  "group": "software",
+  "category": "databases",
+  "name": "google-cloud-sql",
+  "title": "Google Cloud SQL",
+  "description": "Google's Cloud SQL MCP server, for MySQL, PostgreSQL and SQL Server instances: list, create, clone and update instances; back up, restore and import data; manage database users; run SQL, read-only or read-write; follow operations and check PostgreSQL major upgrades. Needs a Google OAuth client (Google Cloud console: a Web application client with \"Use this client for an AI-powered agent\" ticked and mesher's callback, <your mesher address>/oauth/callback, as its redirect URI) in a project with the Cloud SQL Admin API enabled, and a signed-in account with roles/mcp.toolUser plus a Cloud SQL role (roles/cloudsql.viewer to read, roles/cloudsql.studioUser or roles/cloudsql.admin to run SQL). To run SQL, the instance must allow Data API access (data_api_access ALLOW_DATA_API) and you sign in to the database with IAM database authentication (MySQL and PostgreSQL) or as a built-in user whose password is in a Secret Manager secret in the instance's region (the only way for SQL Server). Narrower servers, by URL in Advanced mode: https://sqladmin.googleapis.com/mcp/readonly, /mcp/instance_manage and /mcp/query_execution.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/databases/google-cloud-sql/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "oauth": {
+    "scopes": [
+      "https://www.googleapis.com/auth/cloud-platform"
+    ],
+    "extraAuthParams": {
+      "access_type": "offline",
+      "prompt": "consent"
+    },
+    "clientSecretRequired": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://mcp.facebook.com/ads",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "name": "meta-ads",
+  "title": "Meta Ads",
+  "description": "Meta's own hosted Ads MCP server for Facebook and Instagram advertising: performance reports and insights; create and manage campaigns, ad sets, ads and creatives; product catalogs; signals and datasets; A/B tests and conversion lift studies; activity logs and Help Center answers. Meta registers only the AI clients it lists and refuses mesher's registration, so bring a Meta app of your own: at developers.facebook.com/apps create or open an app, add the use case \"Create & manage ads with ads MCP server\", add mesher's callback (<your mesher address>/oauth/callback) as a valid OAuth redirect URI in its Facebook Login for Business settings, then give mesher the app ID as the OAuth client ID (no secret: the sign-in uses PKCE). It asks for ads_mcp_management, ads_read, ads_management, catalog_management, business_management, pages_show_list and instagram_basic. Meta issues no refresh token: sign in again when the access token expires.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/sales-marketing/marketing/meta-ads/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "oauth": {
+    "scopes": [
+      "ads_mcp_management",
+      "ads_read",
+      "ads_management",
+      "catalog_management",
+      "business_management",
+      "pages_show_list",
+      "instagram_basic"
+    ]
+  }
+}

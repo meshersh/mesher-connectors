@@ -1,0 +1,17 @@
+{
+  "url": "https://aws-mcp.ap-northeast-1.api.aws/mcp?oauth=initialize",
+  "group": "software",
+  "category": "cloud-platforms",
+  "name": "aws-ap-northeast-1",
+  "title": "AWS MCP Server, Asia Pacific (Tokyo)",
+  "description": "AWS's own hosted MCP server, its Asia Pacific (Tokyo) endpoint (ap-northeast-1). One server for all of AWS: it calls any AWS API in your account through a script tool (CloudWatch metrics and logs, Amazon Connect, the Redshift Data API and every other service), and searches and reads AWS documentation, skills and regional availability. The endpoint's region does not limit the regions it works in; pick one near you (the other seven are entries of their own). Works with a local mesher only: AWS Sign-in registers clients on the fly for loopback callbacks (127.0.0.1 or localhost) and the AI clients it approves, and refuses a hosted mesher's callback. The IAM identity that signs in needs the managed policy AWSMCPSignInOAuthAccessPolicy (signin:AuthorizeOAuth2Access and signin:CreateOAuth2Token) and permissions for the calls it makes. Access tokens last an hour and refresh tokens at most 12 hours, so sign in again at least every 12 hours.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/cloud-platforms/aws-ap-northeast-1/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

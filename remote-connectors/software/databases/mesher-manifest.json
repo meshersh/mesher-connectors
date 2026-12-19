@@ -15,6 +15,7 @@
     { "file": "remote-connectors/software/databases/coupler-io/remote-connector.json" },
     { "file": "remote-connectors/software/databases/datahub/remote-connector.json" },
     { "file": "remote-connectors/software/databases/geckoboard/remote-connector.json" },
+    { "file": "remote-connectors/software/databases/google-cloud-sql/remote-connector.json" },
     { "file": "remote-connectors/software/databases/jedify/remote-connector.json" },
     { "file": "remote-connectors/software/databases/meko/remote-connector.json" },
     { "file": "remote-connectors/software/databases/millentic/remote-connector.json" },

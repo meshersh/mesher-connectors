@@ -58,6 +58,7 @@
     { "file": "remote-connectors/sales-marketing/marketing/local-falcon/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/mailchimp/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/mailerlite/remote-connector.json" },
+    { "file": "remote-connectors/sales-marketing/marketing/meta-ads/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/metricool-social-media-management/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/migma/remote-connector.json" },
     { "file": "remote-connectors/sales-marketing/marketing/motion-creative-analytics/remote-connector.json" },
