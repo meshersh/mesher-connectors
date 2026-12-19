@@ -4,7 +4,8 @@
   "group": "productivity",
   "category": "email",
   "connectors": [
-    { "manifest": "connectors/productivity/email/google-gmail/manifest.json" }
+    { "manifest": "connectors/productivity/email/google-gmail/manifest.json" },
+    { "manifest": "connectors/productivity/email/sendgrid/manifest.json" }
   ],
   "remotes": [
     { "file": "remote-connectors/productivity/email/agentmail/remote-connector.json" },

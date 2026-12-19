@@ -1,0 +1,24 @@
+[package]
+name = "sendgrid"
+version = "0.1.0"
+description = "Twilio SendGrid for mesher.sh: send email with dynamic templates, Marketing contacts and lists, Single Sends, suppressions and email stats"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"] # cdylib for the component, rlib for host tests
+
+[dependencies]
+mesher-connectors-kit.workspace = true
+mesher-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mesher-connectors-kit = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true
