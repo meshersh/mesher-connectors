@@ -8,7 +8,7 @@ use serde_json::json;
 
 use super::{FORM, PAGE, PAGE_TOKEN, call, error_of, param, path, refused, structured_of};
 use crate::ConnectorError;
-use crate::leads::{LEAD_FIELDS, parse_time};
+use crate::leads::LEAD_FIELDS;
 
 const LEADS_1: &str = r#"{"data":[
   {"id":"11","created_time":"2026-12-17T09:30:12+0000","form_id":"987654321098765","ad_id":"21","ad_name":"Winter test drive",
@@ -261,53 +261,4 @@ fn get_lead_passes_on_a_refusal() {
         error_of(&answer),
         "Facebook answered 400: Unsupported get request (code 100, subcode 33)"
     );
-}
-
-#[test]
-fn times_parse_as_unix_seconds_or_iso_8601() {
-    let good = [
-        ("1796083200", 1_796_083_200),
-        ("2026-12-01", 1_796_083_200),
-        ("2024-02-29", 1_709_164_800),
-        ("1969-12-31", -86_400),
-        ("2000-03-01", 951_868_800),
-        ("2026-12-01T09:30", 1_796_117_400),
-        ("2026-12-01t09:30:15Z", 1_796_117_415),
-        ("2026-12-01 09:30:15.250z", 1_796_117_415),
-        ("2026-12-01T10:30:15+01:00", 1_796_117_415),
-        ("2026-12-01T04:00:15-0530", 1_796_117_415),
-    ];
-    for (text, seconds) in good {
-        assert_eq!(parse_time(text), Some(seconds), "{text}");
-    }
-    let bad = [
-        "",
-        "2026-12",
-        "2026-13-01",
-        "2026-00-01",
-        "2026-02-29",
-        "2026-04-31",
-        "2026-12-32",
-        "2026-12-1x",
-        "2026-1x-01",
-        "2026/12/01",
-        "2026-12-01X09:30",
-        "2026-12-01T9:30",
-        "2026-12-01T09",
-        "2026-12-01T09:3x",
-        "2026-12-01T24:00",
-        "2026-12-01T09:60",
-        "2026-12-01T09:30:61",
-        "2026-12-01T09:30:5",
-        "2026-12-01T09:30:15:00",
-        "2026-12-01T09:30:15.x",
-        "2026-12-01T09:30+1",
-        "2026-12-01T09:30+01:6",
-        "2026-12-01T09:30+24:00",
-        "2026-12-01T09:30+01:60",
-        "99999999999999999999",
-    ];
-    for text in bad {
-        assert_eq!(parse_time(text), None, "{text}");
-    }
 }

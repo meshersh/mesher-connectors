@@ -21,6 +21,7 @@ use serde_json::Value;
 #[cfg(any(test, feature = "test-util"))]
 pub mod fake;
 pub mod media;
+pub mod time;
 
 /// The most characters of an API's error text a tool error repeats.
 pub const MAX_ERROR_CHARS: usize = 1000;
