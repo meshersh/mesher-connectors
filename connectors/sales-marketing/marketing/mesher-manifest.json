@@ -6,7 +6,8 @@
   "connectors": [
     { "manifest": "connectors/sales-marketing/marketing/campaign-monitor/manifest.json" },
     { "manifest": "connectors/sales-marketing/marketing/facebook-lead-ads/manifest.json" },
-    { "manifest": "connectors/sales-marketing/marketing/google-ads/manifest.json" }
+    { "manifest": "connectors/sales-marketing/marketing/google-ads/manifest.json" },
+    { "manifest": "connectors/sales-marketing/marketing/linkedin-ads/manifest.json" }
   ],
   "remotes": [
     { "file": "remote-connectors/sales-marketing/marketing/abency/remote-connector.json" },
