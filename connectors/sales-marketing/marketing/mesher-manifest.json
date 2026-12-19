@@ -10,7 +10,8 @@
     { "manifest": "connectors/sales-marketing/marketing/google-adsense/manifest.json" },
     { "manifest": "connectors/sales-marketing/marketing/google-analytics/manifest.json" },
     { "manifest": "connectors/sales-marketing/marketing/google-search-console/manifest.json" },
-    { "manifest": "connectors/sales-marketing/marketing/linkedin-ads/manifest.json" }
+    { "manifest": "connectors/sales-marketing/marketing/linkedin-ads/manifest.json" },
+    { "manifest": "connectors/sales-marketing/marketing/matomo/manifest.json" }
   ],
   "remotes": [
     { "file": "remote-connectors/sales-marketing/marketing/abency/remote-connector.json" },
