@@ -1,0 +1,2403 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "zendesk-qa",
+  "group": "productivity",
+  "category": "customer-support",
+  "title": "Zendesk QA",
+  "version": "0.1.0",
+  "description": "Zendesk QA (formerly Klaus) through a custom integration's API token: reviews and the IQS by agent, reviewer, scorecard or workspace, disputes, calibration, CSAT, AutoQA ratings, quizzes, users and scorecards, and importing conversations from any help desk.",
+  "websiteUrl": "https://support.zendesk.com/hc/en-us/articles/7043669282714-Setting-up-a-custom-integration-in-Zendesk-QA",
+  "instructions": "Zendesk QA (formerly Klaus) through its public Export and Import APIs at https://<subdomain>.zendesk.com/qa/api. Setup: an admin opens Zendesk QA > Settings > Connections, adds a custom integration (Add custom integration) and copies its API token; mesher zendesk-qa auth login takes the token and your Zendesk subdomain (the acme of acme.zendesk.com), and mesher sends the token as Authorization: Bearer <token>. It is not a Zendesk Support API token. Use: listWorkspaces first for workspace ids, users and scorecards (findUsers finds a person by name or email). reviewStats gives the IQS (average review score), pass rate and score range for a date window, overall and per agent, reviewer, scorecard or workspace; listReviews lists the reviews themselves with their conversations, filtered by agent, reviewer, scorecard, pass/fail or score; listDisputes, listCalibrationSessions, listCsat and listAutoqa (AutoQA reviews or per-category ratings) cover the rest; searchConversations finds a customer's conversations by email; getQuizzes gives quizzes and the leaderboard. importTickets brings conversations (with comments) and agents from a help desk Zendesk QA has no integration for into the custom integration; getImportedTicket and deleteImportedTickets read and remove them. Dates are 2026-11-01 or RFC 3339; a window is at most 366 days. Ids are strings of digits. Errors quote Zendesk QA. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://zendesk-qa/quality-reviews/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export zendesk-qa); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDMzNjNEIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+WmVuZGVzazwvdGl0bGU+PHBhdGggZD0iTTEyLjkxNCAyLjkwNFYxNi4yOUwyNCAyLjkwNUgxMi45MTR6TTAgMi45MDZDMCA1Ljk2NiAyLjQ4MyA4LjQ1IDUuNTQzIDguNDVzNS41NDItMi40ODQgNS41NDMtNS41NDRIMHptMTEuMDg2IDQuODA3TDAgMjEuMDk2aDExLjA4NlY3LjcxM3ptNy4zNyA3Ljg0Yy0zLjA2MyAwLTUuNTQyIDIuNDgtNS41NDIgNS41NDNIMjRjMC0zLjA2LTIuNDgtNS41NDMtNS41NDMtNS41NDN6Ii8+PC9zdmc+",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "bearer"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "subdomain",
+      "title": "Zendesk subdomain",
+      "description": "The acme of acme.zendesk.com, where your Zendesk QA is",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the API is (requests go to <base>/qa/api); {subdomain} stands for the subdomain input, and it must be allowed below",
+      "type": "string",
+      "default": "https://{subdomain}.zendesk.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://*.zendesk.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "listWorkspaces",
+      "title": "List workspaces, their users and scorecards",
+      "description": "The account's workspaces (or one), each with its users and scorecards (categories, weights and rating scales) when asked: the ids the other tools take.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspaceId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Only this workspace",
+            "examples": [
+              "12345"
+            ]
+          },
+          "include": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "users",
+                "scorecards"
+              ]
+            },
+            "description": "Add each workspace's users, scorecards or both (one request each per workspace)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "workspaceId": "12345",
+            "include": [
+              "users",
+              "scorecards"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "workspaces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "users": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "email"
+                    ]
+                  }
+                },
+                "scorecards": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "scoringMode": {
+                        "type": "string",
+                        "description": "WEIGHTED or ADDITIVE"
+                      },
+                      "passThreshold": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "basePoints": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "minTotalPoints": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "createdAt": {
+                        "type": "string"
+                      },
+                      "updatedAt": {
+                        "type": "string"
+                      },
+                      "groups": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        }
+                      },
+                      "categories": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "ratingCategoryId": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "position": {
+                              "type": "integer"
+                            },
+                            "weight": {
+                              "type": "number"
+                            },
+                            "scale": {
+                              "type": "string",
+                              "description": "Such as SCALE_101, SCALE_4 or SCALE_POINTS"
+                            },
+                            "skippable": {
+                              "type": "boolean"
+                            },
+                            "ratingOptions": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "rating": {
+                                    "type": "number"
+                                  },
+                                  "points": {
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "note": {
+            "type": "string",
+            "description": "Why the answer is cut short, and what to do"
+          }
+        },
+        "required": [
+          "workspaces"
+        ],
+        "examples": [
+          {
+            "workspaces": [
+              {
+                "id": "12345",
+                "name": "Support Team"
+              },
+              {
+                "id": "12346",
+                "name": "Sales Team"
+              }
+            ]
+          },
+          {
+            "workspaces": [
+              {
+                "id": "12345",
+                "name": "Support Team",
+                "users": [
+                  {
+                    "id": "1001",
+                    "name": "Jane Agent",
+                    "email": "jane@acme.example"
+                  }
+                ],
+                "scorecards": [
+                  {
+                    "id": "111",
+                    "name": "Support Quality",
+                    "scoringMode": "WEIGHTED",
+                    "passThreshold": 80,
+                    "basePoints": null,
+                    "minTotalPoints": null,
+                    "createdAt": "2026-01-01T00:00:00Z",
+                    "updatedAt": "2026-10-15T12:00:00Z",
+                    "groups": [],
+                    "categories": [
+                      {
+                        "ratingCategoryId": "5002",
+                        "name": "Resolution accuracy",
+                        "position": 0,
+                        "weight": 2,
+                        "scale": "SCALE_4",
+                        "skippable": false,
+                        "ratingOptions": [
+                          {
+                            "label": "1",
+                            "rating": 0
+                          },
+                          {
+                            "label": "2",
+                            "rating": 33
+                          },
+                          {
+                            "label": "3",
+                            "rating": 67
+                          },
+                          {
+                            "label": "4",
+                            "rating": 100
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findUsers",
+      "title": "Find users",
+      "description": "The account's users, or a workspace's, whose name or email contains the query (ignoring case); all of them without one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Part of a name or email",
+            "examples": [
+              "jane"
+            ]
+          },
+          "workspaceId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Only this workspace's users",
+            "examples": [
+              "12345"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "query": "jane"
+          },
+          {
+            "workspaceId": "12345"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "email"
+              ]
+            }
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "users",
+          "count"
+        ],
+        "examples": [
+          {
+            "users": [
+              {
+                "id": "1001",
+                "name": "Jane Agent",
+                "email": "jane@acme.example"
+              }
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listReviews",
+      "title": "List reviews",
+      "description": "Manual reviews created or updated in a date window, each with its score, pass/fail, reviewer, reviewee, scorecard and conversation, filtered by agent, reviewer, scorecard, pass/fail or score.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromDate": {
+            "type": "string",
+            "description": "Start of the window: a date (2026-11-01, from its first second, UTC) or an RFC 3339 timestamp",
+            "examples": [
+              "2026-11-01",
+              "2026-11-01T00:00:00Z"
+            ]
+          },
+          "toDate": {
+            "type": "string",
+            "description": "End of the window (inclusive): a date (to its last second) or an RFC 3339 timestamp; now when unset. At most 366 days after fromDate",
+            "examples": [
+              "2026-11-30"
+            ]
+          },
+          "workspaceId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "A workspace id from listWorkspaces; unset means every workspace",
+            "examples": [
+              "12345"
+            ]
+          },
+          "reviewee": {
+            "type": "string",
+            "description": "Only reviews of this agent: email or name (exact, any case)",
+            "examples": [
+              "jane@acme.example"
+            ]
+          },
+          "reviewer": {
+            "type": "string",
+            "description": "Only reviews by this reviewer: email or name"
+          },
+          "scorecard": {
+            "type": "string",
+            "description": "Only reviews on this scorecard: id or name"
+          },
+          "passed": {
+            "type": "boolean",
+            "description": "Only passed (true) or failed (false) reviews"
+          },
+          "minScore": {
+            "type": "number",
+            "description": "Only reviews scoring at least this (0 to 100)"
+          },
+          "maxScore": {
+            "type": "number",
+            "description": "Only reviews scoring at most this (0 to 100)",
+            "examples": [
+              70
+            ]
+          },
+          "includeComments": {
+            "type": "boolean",
+            "description": "Add each conversation's review comments"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The most items to return, 1 to 2000 (100 by default)",
+            "minimum": 1,
+            "maximum": 2000
+          }
+        },
+        "required": [
+          "fromDate"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "fromDate": "2026-11-01",
+            "toDate": "2026-11-30"
+          },
+          {
+            "fromDate": "2026-11-01",
+            "reviewee": "jane@acme.example",
+            "maxScore": 70,
+            "limit": 20
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The review's id"
+                },
+                "score": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "The review score, 0 to 100 (null when every category was N/A)"
+                },
+                "passed": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "Pass or fail, on scorecards with a pass threshold"
+                },
+                "points": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Points, on additive scorecards"
+                },
+                "scoringMode": {
+                  "type": "string",
+                  "description": "WEIGHTED or ADDITIVE"
+                },
+                "received": {
+                  "type": "boolean",
+                  "description": "Whether the reviewee has seen it"
+                },
+                "reviewer": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "reviewee": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "scorecard": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "created": {
+                  "type": "string"
+                },
+                "updated": {
+                  "type": "string"
+                },
+                "conversation": {
+                  "type": "object",
+                  "properties": {
+                    "externalId": {
+                      "type": "string",
+                      "description": "The ticket or conversation id in the help desk"
+                    },
+                    "externalUrl": {
+                      "type": "string",
+                      "description": "Its link in the help desk"
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "Its link in Zendesk QA"
+                    },
+                    "sourceType": {
+                      "type": "string",
+                      "description": "The help desk, such as zendesk or intercom"
+                    },
+                    "workspaceId": {
+                      "type": "string"
+                    },
+                    "workspaceName": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "comments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "With includeComments: the conversation's review comments as Zendesk QA exports them"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "conversation"
+              ]
+            }
+          },
+          "count": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More matched than were returned: narrow the window, name a workspace or raise limit"
+          },
+          "note": {
+            "type": "string",
+            "description": "Why the answer is cut short, and what to do"
+          }
+        },
+        "required": [
+          "reviews",
+          "count",
+          "truncated"
+        ],
+        "examples": [
+          {
+            "reviews": [
+              {
+                "id": "98765",
+                "score": 62.5,
+                "passed": false,
+                "points": null,
+                "scoringMode": "WEIGHTED",
+                "received": true,
+                "reviewer": {
+                  "email": "lee@acme.example",
+                  "name": "Lee Manager"
+                },
+                "reviewee": {
+                  "email": "jane@acme.example",
+                  "name": "Jane Agent"
+                },
+                "scorecard": {
+                  "id": "111",
+                  "name": "Support Quality"
+                },
+                "created": "2026-11-16T09:00:00Z",
+                "updated": "2026-11-16T09:30:00Z",
+                "conversation": {
+                  "externalId": "48213",
+                  "externalUrl": "https://acme.zendesk.com/agent/tickets/48213",
+                  "url": "https://acme.zendesk.com/qa/conversations/48213",
+                  "sourceType": "zendesk",
+                  "workspaceId": "12345",
+                  "workspaceName": "Support Team",
+                  "createdAt": "2026-11-15T10:30:00Z"
+                }
+              }
+            ],
+            "count": 1,
+            "truncated": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "reviewStats",
+      "title": "IQS and pass rate by agent, reviewer, scorecard or workspace",
+      "description": "The Internal Quality Score (average review score), pass rate, review count and score range for a date window, overall and per agent, reviewer, scorecard or workspace, best IQS first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromDate": {
+            "type": "string",
+            "description": "Start of the window: a date (2026-11-01, from its first second, UTC) or an RFC 3339 timestamp",
+            "examples": [
+              "2026-11-01",
+              "2026-11-01T00:00:00Z"
+            ]
+          },
+          "toDate": {
+            "type": "string",
+            "description": "End of the window (inclusive): a date (to its last second) or an RFC 3339 timestamp; now when unset. At most 366 days after fromDate",
+            "examples": [
+              "2026-11-30"
+            ]
+          },
+          "workspaceId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "A workspace id from listWorkspaces; unset means every workspace",
+            "examples": [
+              "12345"
+            ]
+          },
+          "groupBy": {
+            "type": "string",
+            "enum": [
+              "reviewee",
+              "reviewer",
+              "scorecard",
+              "workspace"
+            ],
+            "description": "What each group is (reviewee, the agent reviewed, by default)"
+          },
+          "reviewee": {
+            "type": "string",
+            "description": "Only reviews of this agent: email or name"
+          },
+          "reviewer": {
+            "type": "string",
+            "description": "Only reviews by this reviewer: email or name"
+          },
+          "scorecard": {
+            "type": "string",
+            "description": "Only reviews on this scorecard: id or name"
+          }
+        },
+        "required": [
+          "fromDate"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "fromDate": "2026-11-01",
+            "toDate": "2026-11-30"
+          },
+          {
+            "fromDate": "2026-10-01",
+            "toDate": "2026-12-31",
+            "groupBy": "scorecard",
+            "workspaceId": "12345"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "fromDate": {
+            "type": "string"
+          },
+          "toDate": {
+            "type": "string"
+          },
+          "groupBy": {
+            "type": "string"
+          },
+          "overall": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The group: the reviewee's or reviewer's email, the scorecard's id or the workspace's id (none when the review has none)"
+              },
+              "name": {
+                "type": "string"
+              },
+              "reviews": {
+                "type": "integer",
+                "description": "Reviews counted"
+              },
+              "scored": {
+                "type": "integer",
+                "description": "Reviews with a score"
+              },
+              "iqs": {
+                "type": "number",
+                "description": "Internal Quality Score: the average score of the scored reviews, 0 to 100"
+              },
+              "passRate": {
+                "type": "number",
+                "description": "Percent of pass/fail reviews that passed"
+              },
+              "lowest": {
+                "type": "number"
+              },
+              "highest": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "reviews",
+              "scored"
+            ]
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The group: the reviewee's or reviewer's email, the scorecard's id or the workspace's id (none when the review has none)"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "reviews": {
+                  "type": "integer",
+                  "description": "Reviews counted"
+                },
+                "scored": {
+                  "type": "integer",
+                  "description": "Reviews with a score"
+                },
+                "iqs": {
+                  "type": "number",
+                  "description": "Internal Quality Score: the average score of the scored reviews, 0 to 100"
+                },
+                "passRate": {
+                  "type": "number",
+                  "description": "Percent of pass/fail reviews that passed"
+                },
+                "lowest": {
+                  "type": "number"
+                },
+                "highest": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "reviews",
+                "scored"
+              ]
+            }
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Only part of the window was read"
+          },
+          "note": {
+            "type": "string",
+            "description": "Why the answer is cut short, and what to do"
+          }
+        },
+        "required": [
+          "fromDate",
+          "groupBy",
+          "overall",
+          "groups",
+          "truncated"
+        ],
+        "examples": [
+          {
+            "fromDate": "2026-11-01T00:00:00Z",
+            "toDate": "2026-11-30T23:59:59Z",
+            "groupBy": "reviewee",
+            "overall": {
+              "reviews": 3,
+              "scored": 3,
+              "iqs": 80.83,
+              "passRate": 66.67,
+              "lowest": 62.5,
+              "highest": 95
+            },
+            "groups": [
+              {
+                "id": "sam@acme.example",
+                "name": "Sam Agent",
+                "reviews": 1,
+                "scored": 1,
+                "iqs": 95,
+                "passRate": 100,
+                "lowest": 95,
+                "highest": 95
+              },
+              {
+                "id": "jane@acme.example",
+                "name": "Jane Agent",
+                "reviews": 2,
+                "scored": 2,
+                "iqs": 73.75,
+                "passRate": 50,
+                "lowest": 62.5,
+                "highest": 85
+              }
+            ],
+            "truncated": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listDisputes",
+      "title": "List disputes",
+      "description": "Disputes agents raised on their reviews, in a workspace or all of them, optionally in a date window or of one status, with counts by status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspaceId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "A workspace id from listWorkspaces; unset means every workspace",
+            "examples": [
+              "12345"
+            ]
+          },
+          "fromDate": {
+            "type": "string",
+            "description": "Start of the window: a date or an RFC 3339 timestamp; all time when unset",
+            "examples": [
+              "2026-11-01"
+            ]
+          },
+          "toDate": {
+            "type": "string",
+            "description": "End of the window (inclusive): a date (to its last second) or an RFC 3339 timestamp; now when unset. At most 366 days after fromDate",
+            "examples": [
+              "2026-11-30"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "Only disputes in this status, such as open",
+            "examples": [
+              "open"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The most items to return, 1 to 2000 (100 by default)",
+            "minimum": 1,
+            "maximum": 2000
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "status": "open"
+          },
+          {
+            "workspaceId": "12345",
+            "fromDate": "2026-11-01"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "disputes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "disputeId": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "Such as open or resolved"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "Such as rating_disagreement"
+                },
+                "reviewId": {
+                  "type": "string"
+                },
+                "conversationId": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "passed": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "points": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "scoringMode": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "createdBy": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "avatar": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "connectionId": {
+                  "type": "string"
+                },
+                "workspaceId": {
+                  "type": "string"
+                },
+                "workspaceName": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "disputeId",
+                "workspaceId"
+              ]
+            }
+          },
+          "count": {
+            "type": "integer"
+          },
+          "byStatus": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "How many of the returned disputes are in each status"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More matched than were returned: narrow the window, name a workspace or raise limit"
+          },
+          "note": {
+            "type": "string",
+            "description": "Why the answer is cut short, and what to do"
+          }
+        },
+        "required": [
+          "disputes",
+          "count",
+          "byStatus",
+          "truncated"
+        ],
+        "examples": [
+          {
+            "disputes": [
+              {
+                "disputeId": "8812",
+                "status": "open",
+                "type": "rating_disagreement",
+                "reviewId": "98765",
+                "conversationId": "48213",
+                "score": 62.5,
+                "passed": false,
+                "points": null,
+                "scoringMode": "WEIGHTED",
+                "createdAt": "2026-11-17T10:00:00Z",
+                "createdBy": {
+                  "id": "1001",
+                  "name": "Jane Agent",
+                  "avatar": "https://acme.example/jane.png"
+                },
+                "connectionId": "5001",
+                "workspaceId": "12345",
+                "workspaceName": "Support Team"
+              }
+            ],
+            "count": 1,
+            "byStatus": {
+              "open": 1
+            },
+            "truncated": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listCalibrationSessions",
+      "title": "List calibration sessions",
+      "description": "Calibration sessions created in a date window, each conversation with every reviewer's review and how far their scores spread.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromDate": {
+            "type": "string",
+            "description": "Start of the window: a date (2026-11-01, from its first second, UTC) or an RFC 3339 timestamp",
+            "examples": [
+              "2026-11-01",
+              "2026-11-01T00:00:00Z"
+            ]
+          },
+          "toDate": {
+            "type": "string",
+            "description": "End of the window (inclusive): a date (to its last second) or an RFC 3339 timestamp; now when unset. At most 366 days after fromDate",
+            "examples": [
+              "2026-11-30"
+            ]
+          },
+          "workspaceId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "A workspace id from listWorkspaces; unset means every workspace",
+            "examples": [
+              "12345"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The most items to return, 1 to 200 (20 by default)",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "fromDate"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "fromDate": "2026-10-01",
+            "workspaceId": "12345"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sessions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "createdBy": {
+                  "type": "string"
+                },
+                "dueAt": {
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "type": "string"
+                },
+                "workspaceId": {
+                  "type": "string"
+                },
+                "workspaceName": {
+                  "type": "string"
+                },
+                "conversations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "externalId": {
+                        "type": "string"
+                      },
+                      "createdAt": {
+                        "type": "string"
+                      },
+                      "createdBy": {
+                        "type": "string"
+                      },
+                      "reviews": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "score": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "passed": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
+                            },
+                            "points": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "comment": {
+                              "type": "string"
+                            },
+                            "scoringMode": {
+                              "type": "string"
+                            },
+                            "createdAt": {
+                              "type": "string"
+                            },
+                            "updatedAt": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "scores": {
+                        "type": "object",
+                        "properties": {
+                          "reviews": {
+                            "type": "integer"
+                          },
+                          "average": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "lowest": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "highest": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "reviews"
+                        ],
+                        "description": "The spread of the reviewers' scores"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "workspaceId",
+                "conversations"
+              ]
+            }
+          },
+          "count": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More matched than were returned: narrow the window, name a workspace or raise limit"
+          },
+          "note": {
+            "type": "string",
+            "description": "Why the answer is cut short, and what to do"
+          }
+        },
+        "required": [
+          "sessions",
+          "count",
+          "truncated"
+        ],
+        "examples": [
+          {
+            "sessions": [
+              {
+                "id": "301",
+                "title": "November calibration",
+                "createdAt": "2026-11-10T08:00:00Z",
+                "createdBy": "1003",
+                "dueAt": "2026-11-20T17:00:00Z",
+                "updatedAt": "2026-11-12T10:00:00Z",
+                "workspaceId": "12345",
+                "workspaceName": "Support Team",
+                "conversations": [
+                  {
+                    "externalId": "48213",
+                    "createdAt": "2026-11-10T09:00:00Z",
+                    "createdBy": "1003",
+                    "reviews": [
+                      {
+                        "id": "99001",
+                        "score": 90,
+                        "passed": null,
+                        "points": null,
+                        "comment": "Clear and kind",
+                        "scoringMode": "WEIGHTED"
+                      },
+                      {
+                        "id": "99002",
+                        "score": 70,
+                        "passed": null,
+                        "points": null,
+                        "comment": "Missed the refund policy",
+                        "scoringMode": "WEIGHTED"
+                      }
+                    ],
+                    "scores": {
+                      "reviews": 2,
+                      "average": 80,
+                      "lowest": 70,
+                      "highest": 90
+                    }
+                  }
+                ]
+              }
+            ],
+            "count": 1,
+            "truncated": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listCsat",
+      "title": "List CSAT answers",
+      "description": "Customer satisfaction (CSAT) answers on tickets created in a date window, with the agent and customer, their average score and the count of each score.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromDate": {
+            "type": "string",
+            "description": "Start of the window: a date (2026-11-01, from its first second, UTC) or an RFC 3339 timestamp",
+            "examples": [
+              "2026-11-01",
+              "2026-11-01T00:00:00Z"
+            ]
+          },
+          "toDate": {
+            "type": "string",
+            "description": "End of the window (inclusive): a date (to its last second) or an RFC 3339 timestamp; now when unset. At most 366 days after fromDate",
+            "examples": [
+              "2026-11-30"
+            ]
+          },
+          "workspaceId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Only this workspace's tickets",
+            "examples": [
+              "12345"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The most items to return, 1 to 5000 (200 by default)",
+            "minimum": 1,
+            "maximum": 5000
+          }
+        },
+        "required": [
+          "fromDate"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "fromDate": "2026-11-01",
+            "toDate": "2026-11-30"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tickets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "externalTicketId": {
+                  "type": "string"
+                },
+                "agentEmail": {
+                  "type": "string"
+                },
+                "agentName": {
+                  "type": "string"
+                },
+                "customerEmail": {
+                  "type": "string"
+                },
+                "customerName": {
+                  "type": "string"
+                },
+                "csatScore": {
+                  "type": "string",
+                  "description": "The score, as a string of its number"
+                },
+                "csatRawScore": {
+                  "type": "string",
+                  "description": "The answer as given, such as good"
+                },
+                "csatCreatedAt": {
+                  "type": "string"
+                },
+                "csatAnsweredAt": {
+                  "type": "string"
+                },
+                "ticketCreatedAt": {
+                  "type": "string"
+                },
+                "conversationSource": {
+                  "type": "string"
+                },
+                "conversationUrl": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "count": {
+            "type": "integer"
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "responses": {
+                "type": "integer"
+              },
+              "averageScore": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "byScore": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "responses",
+              "byScore"
+            ]
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More matched than were returned: narrow the window, name a workspace or raise limit"
+          },
+          "note": {
+            "type": "string",
+            "description": "Why the answer is cut short, and what to do"
+          }
+        },
+        "required": [
+          "tickets",
+          "count",
+          "summary",
+          "truncated"
+        ],
+        "examples": [
+          {
+            "tickets": [
+              {
+                "agentEmail": "jane@acme.example",
+                "agentName": "Jane Agent",
+                "conversationSource": "zendesk",
+                "conversationUrl": "https://acme.zendesk.com/qa/conversations/48213",
+                "csatAnsweredAt": "2026-11-15T14:05:00Z",
+                "csatCreatedAt": "2026-11-15T14:00:00Z",
+                "csatRawScore": "good",
+                "csatScore": "5",
+                "customerEmail": "alice@example.com",
+                "customerName": "Alice Customer",
+                "externalTicketId": "48213",
+                "ticketCreatedAt": "2026-11-15T10:30:00Z"
+              }
+            ],
+            "count": 1,
+            "summary": {
+              "responses": 1,
+              "averageScore": 5,
+              "byScore": {
+                "5": 1
+              }
+            },
+            "truncated": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listAutoqa",
+      "title": "List AutoQA reviews or ratings",
+      "description": "The reviews AutoQA generated for conversations created in a date window, or their per-category ratings with root causes and averages by category; pages on with nextCursor.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "reviews",
+              "ratings"
+            ],
+            "description": "reviews (one per conversation and agent, the default) or ratings (one per category of each review)"
+          },
+          "fromDate": {
+            "type": "string",
+            "description": "Start of the window on the conversation's creation: a date or an RFC 3339 timestamp",
+            "examples": [
+              "2026-11-01"
+            ]
+          },
+          "toDate": {
+            "type": "string",
+            "description": "End of the window (inclusive): a date (to its last second) or an RFC 3339 timestamp; now when unset. At most 366 days after fromDate",
+            "examples": [
+              "2026-11-30"
+            ]
+          },
+          "workspaceId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Only this workspace",
+            "examples": [
+              "12345"
+            ]
+          },
+          "connectionId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Only this help desk connection",
+            "examples": [
+              "12345"
+            ]
+          },
+          "revieweeExternalId": {
+            "type": "string",
+            "description": "Only this agent, by their id in the help desk"
+          },
+          "latestOnly": {
+            "type": "boolean",
+            "description": "Only the latest review of each conversation, workspace and agent"
+          },
+          "ratingCategoryId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "ratings: only this category",
+            "examples": [
+              "12345"
+            ]
+          },
+          "rootCauseCode": {
+            "type": "string",
+            "description": "ratings: only ratings with this root cause code"
+          },
+          "autoqaCategoryType": {
+            "type": "string",
+            "description": "ratings: only this AutoQA category type"
+          },
+          "cursor": {
+            "type": "string",
+            "description": "nextCursor of the previous answer, with the same other inputs, to read on"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The most items to return, 1 to 5000 (200 by default)",
+            "minimum": 1,
+            "maximum": 5000
+          }
+        },
+        "required": [
+          "fromDate"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "kind": "ratings",
+            "fromDate": "2026-11-01",
+            "toDate": "2026-11-30",
+            "latestOnly": true
+          },
+          {
+            "fromDate": "2026-11-01",
+            "revieweeExternalId": "381992"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A review (autoqaReviewId, conversationChannel, language, isBot, reviewee…, links) or a rating (autoqaRatingId, ratingCategoryName, score, ratingMax, weight, isCritical, evaluated, rootCauses, scorecardName…) as Zendesk QA exports it"
+            }
+          },
+          "count": {
+            "type": "integer"
+          },
+          "byCategory": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ratingCategoryId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ratings": {
+                  "type": "integer"
+                },
+                "evaluated": {
+                  "type": "integer"
+                },
+                "critical": {
+                  "type": "integer",
+                  "description": "Ratings on a critical category"
+                },
+                "averageScore": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Average score of the evaluated ratings"
+                },
+                "ratingMax": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Set when more rows follow: send it as cursor"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More rows follow"
+          }
+        },
+        "required": [
+          "kind",
+          "rows",
+          "count",
+          "truncated"
+        ],
+        "examples": [
+          {
+            "kind": "ratings",
+            "rows": [
+              {
+                "accountId": "100",
+                "autoqaRatingId": "550e8400-e29b-41d4-a716-446655440123",
+                "autoqaReviewId": "550e8400-e29b-41d4-a716-446655440456",
+                "categoryDisplayName": "Tone",
+                "connectionId": "300",
+                "conversationCreatedAt": "2026-11-15T14:20:00Z",
+                "createdAt": "2026-11-16T09:00:00Z",
+                "evaluated": true,
+                "externalTicketId": "48213",
+                "isCritical": false,
+                "ratingCategoryId": "10",
+                "ratingCategoryName": "Tone",
+                "ratingMax": 100,
+                "revieweeEmail": "jane@acme.example",
+                "revieweeExternalId": "381992",
+                "revieweeName": "Jane Agent",
+                "rootCauseCodes": [],
+                "rootCauses": [],
+                "score": 85,
+                "scorecardId": "50",
+                "scorecardName": "AutoQA",
+                "updatedAt": "2026-11-16T09:30:00Z",
+                "weight": 1,
+                "workspaceId": "12345",
+                "workspaceName": "Support Team"
+              }
+            ],
+            "count": 1,
+            "byCategory": [
+              {
+                "ratingCategoryId": "10",
+                "name": "Tone",
+                "ratings": 1,
+                "evaluated": 1,
+                "critical": 0,
+                "averageScore": 85,
+                "ratingMax": 100
+              }
+            ],
+            "truncated": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "searchConversations",
+      "title": "Find a customer's conversations",
+      "description": "The conversations Zendesk QA has with a customer, by the customer's email, with their links in the help desk.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customerEmail": {
+            "type": "string",
+            "description": "The customer's (end user's) email",
+            "examples": [
+              "alice@example.com"
+            ]
+          }
+        },
+        "required": [
+          "customerEmail"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "customerEmail": "alice@example.com"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "conversations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "externalId": {
+                  "type": "string"
+                },
+                "externalLink": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "conversations",
+          "count"
+        ],
+        "examples": [
+          {
+            "count": 1,
+            "conversations": [
+              {
+                "externalId": "48213",
+                "externalLink": "https://acme.zendesk.com/agent/tickets/48213"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getQuizzes",
+      "title": "Get quizzes and their results",
+      "description": "Every quiz with the leaderboard; or, with quizId, one quiz's overview and who took it with their scores; or, with responseId too, one answer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quizId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "One quiz",
+            "examples": [
+              "12345"
+            ]
+          },
+          "responseId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "One answer to quizId",
+            "examples": [
+              "12345"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "quizId": "5001"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "quizzes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "authorId": {
+                  "type": "string"
+                },
+                "authorName": {
+                  "type": "string"
+                },
+                "averageScorePercentage": {
+                  "type": "string"
+                },
+                "numberOfParticipants": {
+                  "type": "string"
+                },
+                "publishedDate": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "leaderboard": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ranking": {
+                  "type": "string"
+                },
+                "averageScorePercentage": {
+                  "type": "string"
+                },
+                "quizzesTaken": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "quiz": {
+            "type": "object",
+            "description": "The overview: id, name, description, status, createdAt, createdBy, publishedDate, responseCount, averageScorePercentage"
+          },
+          "responses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "responseId": {
+                  "type": "string"
+                },
+                "userId": {
+                  "type": "string"
+                },
+                "userName": {
+                  "type": "string"
+                },
+                "correctAnswerPercentage": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "response": {
+            "type": "object",
+            "description": "One answer: quizId, responseId, userId, userName, name, description, createdAt"
+          }
+        },
+        "examples": [
+          {
+            "quizzes": [
+              {
+                "authorId": "1003",
+                "authorName": "Lee Manager",
+                "averageScorePercentage": "78",
+                "id": "5001",
+                "name": "Refund policy",
+                "numberOfParticipants": "25",
+                "publishedDate": "2026-11-01T00:00:00Z",
+                "status": "PUBLISHED"
+              }
+            ],
+            "leaderboard": [
+              {
+                "averageScorePercentage": "92",
+                "id": "1001",
+                "name": "Jane Agent",
+                "quizzesTaken": "5",
+                "ranking": "1",
+                "requesterCanManageAnyQuiz": true
+              }
+            ]
+          },
+          {
+            "quiz": {
+              "averageScorePercentage": "78",
+              "createdAt": "2026-10-28T00:00:00Z",
+              "createdBy": "1003",
+              "description": "Know the refund rules",
+              "id": "5001",
+              "name": "Refund policy",
+              "publishedDate": "2026-11-01T00:00:00Z",
+              "responseCount": "25",
+              "status": "PUBLISHED"
+            },
+            "responses": [
+              {
+                "correctAnswerPercentage": "85",
+                "responseId": "7001",
+                "userId": "1001",
+                "userName": "Jane Agent"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "importTickets",
+      "title": "Import conversations and users",
+      "description": "Imports users and tickets with their comments from a help desk Zendesk QA has no integration for, in batches of 100, so they can be reviewed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "email"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Agents to add (up to 1000), imported before the tickets"
+          },
+          "tickets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The ticket's id in your help desk; importing it again replaces it"
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "assigneeEmail": {
+                  "type": "string",
+                  "description": "The agent the ticket is assigned to"
+                },
+                "assigneeName": {
+                  "type": "string"
+                },
+                "customerEmail": {
+                  "type": "string"
+                },
+                "customerName": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "Such as open or solved"
+                },
+                "created": {
+                  "type": "string",
+                  "description": "RFC 3339 timestamp"
+                },
+                "updated": {
+                  "type": "string",
+                  "description": "RFC 3339 timestamp"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "The ticket's link in your help desk"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ticketFields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  },
+                  "description": "Custom fields, as objects"
+                },
+                "comments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "The comment's id in your help desk"
+                      },
+                      "comment": {
+                        "type": "string",
+                        "description": "Its text"
+                      },
+                      "authorEmail": {
+                        "type": "string"
+                      },
+                      "authorName": {
+                        "type": "string"
+                      },
+                      "authorIsNotClient": {
+                        "type": "boolean",
+                        "description": "true when an agent (not the customer) wrote it"
+                      },
+                      "public": {
+                        "type": "boolean",
+                        "description": "false for an internal note"
+                      },
+                      "created": {
+                        "type": "string",
+                        "description": "RFC 3339 timestamp"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "comment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "Up to 5000 (Zendesk QA's limits page says 500)"
+                }
+              },
+              "required": [
+                "id",
+                "subject",
+                "assigneeEmail"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Tickets to import (up to 500)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "users": [
+              {
+                "email": "jane@acme.example",
+                "name": "Jane Agent"
+              }
+            ],
+            "tickets": [
+              {
+                "id": "HD-1042",
+                "subject": "Refund for a double charge",
+                "assigneeEmail": "jane@acme.example",
+                "assigneeName": "Jane Agent",
+                "customerEmail": "alice@example.com",
+                "customerName": "Alice Customer",
+                "status": "solved",
+                "created": "2026-11-15T10:30:00Z",
+                "updated": "2026-11-15T14:20:00Z",
+                "url": "https://help.acme.example/tickets/1042",
+                "tags": [
+                  "billing"
+                ],
+                "comments": [
+                  {
+                    "id": "c1",
+                    "comment": "I was charged twice.",
+                    "authorEmail": "alice@example.com",
+                    "authorName": "Alice Customer",
+                    "authorIsNotClient": false,
+                    "public": true,
+                    "created": "2026-11-15T10:30:00Z"
+                  },
+                  {
+                    "id": "c2",
+                    "comment": "Refunded the second charge, sorry!",
+                    "authorEmail": "jane@acme.example",
+                    "authorName": "Jane Agent",
+                    "authorIsNotClient": true,
+                    "public": true,
+                    "created": "2026-11-15T14:20:00Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "importedUsers": {
+            "type": "integer"
+          },
+          "importedTickets": {
+            "type": "integer"
+          },
+          "ticketIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requests": {
+            "type": "integer",
+            "description": "Requests sent"
+          }
+        },
+        "required": [
+          "importedUsers",
+          "importedTickets",
+          "ticketIds",
+          "requests"
+        ],
+        "examples": [
+          {
+            "importedUsers": 1,
+            "importedTickets": 1,
+            "ticketIds": [
+              "HD-1042"
+            ],
+            "requests": 2
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getImportedTicket",
+      "title": "Get an imported ticket",
+      "description": "A ticket imported with importTickets, with its comments and Zendesk QA's internal id, by the id it was imported with.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "description": "The id the ticket was imported with",
+            "examples": [
+              "HD-1042"
+            ]
+          }
+        },
+        "required": [
+          "externalId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "externalId": "HD-1042"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string"
+          },
+          "found": {
+            "type": "boolean"
+          },
+          "ticket": {
+            "type": "object",
+            "description": "The ticket: externalId, internalId, subject, assigneeEmail, status, comments…"
+          }
+        },
+        "required": [
+          "externalId",
+          "found"
+        ],
+        "examples": [
+          {
+            "externalId": "HD-1042",
+            "found": true,
+            "ticket": {
+              "assigneeEmail": "jane@acme.example",
+              "assigneeName": "Jane Agent",
+              "comments": [
+                {
+                  "authorEmail": "alice@example.com",
+                  "authorName": "Alice Customer",
+                  "comment": "I was charged twice.",
+                  "created": "2026-11-15T10:30:00Z",
+                  "externalId": "c1",
+                  "imported": "2026-11-16T08:00:00Z",
+                  "internalId": 0,
+                  "public": true
+                }
+              ],
+              "created": "2026-11-15T10:30:00Z",
+              "customerEmail": "alice@example.com",
+              "customerName": "Alice Customer",
+              "externalId": "HD-1042",
+              "imported": "2026-11-16T08:00:00Z",
+              "internalId": 98765,
+              "status": "solved",
+              "subject": "Refund for a double charge",
+              "tags": [
+                "billing"
+              ],
+              "updated": "2026-11-15T14:20:00Z",
+              "url": "https://help.acme.example/tickets/1042"
+            }
+          },
+          {
+            "externalId": "HD-9999",
+            "found": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "deleteImportedTickets",
+      "title": "Delete imported tickets",
+      "description": "Deletes up to 100 tickets imported with importTickets, by the ids they were imported with.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "externalIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The ids the tickets were imported with, 1 to 100",
+            "minItems": 1,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "externalIds"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "externalIds": [
+              "HD-1042",
+              "HD-1043"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "deleted",
+          "count"
+        ],
+        "examples": [
+          {
+            "deleted": [
+              "HD-1042",
+              "HD-1043"
+            ],
+            "count": 2
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

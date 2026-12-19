@@ -257,7 +257,7 @@ for (const dir of connectors) {
     const baseUrl = manifest.inputs?.find((input) => input.name === 'base_url')?.default
     assert.ok(baseUrl, 'a base_url input with a default')
     assert.ok(
-      manifest.permissions.http.allow.some((origin) => baseUrl.startsWith(origin)),
+      manifest.permissions.http.allow.some((origin) => allows(origin, baseUrl)),
       'the default base URL is allowed'
     )
 
@@ -270,6 +270,19 @@ for (const dir of connectors) {
       }
     }
   })
+}
+
+/**
+ * Whether the allowlist entry `origin` lets `url` through: `url` starts with
+ * it, or `origin` is `<scheme>://*.<suffix>` (any subdomain, as the host's
+ * egress reads it) and `url`'s host is a subdomain of `<suffix>`, such as a
+ * default of `https://{subdomain}.zendesk.com` filled from an input.
+ */
+function allows (origin, url) {
+  if (url.startsWith(origin)) return true
+  const wild = origin.match(/^(https?):\/\/\*\.([^/]+)$/)
+  const target = url.match(/^(https?):\/\/([^/]+)/)
+  return Boolean(wild && target && wild[1] === target[1] && target[2].endsWith(`.${wild[2]}`))
 }
 
 /** The packages a Cargo.toml depends on, in any dependency table, renames resolved. */

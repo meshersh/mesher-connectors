@@ -139,6 +139,10 @@ and durable: add an entry only when a future session needs to know it.
 - Every source file starts with the notice: `Copyright 2026 Contextual, Inc.
   https://mesher.sh`, `This notice may not be modified or removed.` and
   `SPDX-License-Identifier: Apache-2.0`.
+- An API on a per-account host (`zendesk-qa`): a required `subdomain`
+  input, `permissions.http.allow` `https://*.<domain>` (any subdomain), and
+  a `base_url` default of `https://{subdomain}.<domain>`, filled in by the
+  connector. The repository test reads a `*.` entry as any subdomain.
 - A connector depends on the kit and on outside crates, never on another
   connector (the repository test checks it): CI checks a connector's change
   on that connector alone (`scripts/affected.mjs`). Code two connectors share
