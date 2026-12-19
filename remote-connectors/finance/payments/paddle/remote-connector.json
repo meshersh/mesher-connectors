@@ -1,0 +1,25 @@
+{
+  "url": "https://mcp.paddle.com/mcp",
+  "group": "finance",
+  "category": "payments",
+  "name": "paddle",
+  "title": "Paddle",
+  "description": "Paddle's own hosted MCP server for a live Paddle Billing account: search the Paddle API and run calls on products, prices, customers, subscriptions (upgrades, pauses, cancellations), transactions, reports, webhooks and metrics charts (MRR, revenue, active subscribers). It does not reach standalone ProfitWell Metrics. A sign-in starts read-only: grant write access in Paddle under Connectors › MCPs. Or connect with a live API key, which has the permissions chosen when it was made (metrics need metrics.read). Sandbox accounts use https://sandbox-mcp.paddle.com/mcp, with a sandbox API key.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/payments/paddle/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "oauth": {},
+  "apiKey": {
+    "header": "Authorization",
+    "prefix": "Bearer ",
+    "label": "Paddle live API key",
+    "help": "Paddle › My account › Settings › Authentication, in your live account (keys with live_ in them), with the least permissions that work; a read-only key is enough to look.",
+    "docsUrl": "https://developer.paddle.com/api-reference/about/authentication"
+  }
+}

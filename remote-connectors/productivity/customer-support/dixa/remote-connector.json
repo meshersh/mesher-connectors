@@ -1,0 +1,27 @@
+{
+  "url": "https://dixa-mcp-public.fastmcp.app/mcp",
+  "group": "productivity",
+  "category": "customer-support",
+  "name": "dixa",
+  "title": "Dixa",
+  "description": "Dixa's MCP server, published in Dixa's developer docs and hosted on FastMCP Cloud: search, read and update conversations (notes, status, assignment, transfers, tags), end users, agents and teams, queues, tags, the knowledge base, analytics and settings such as channels and business hours. It is a beta, provided as is and not supported by Dixa's support channels. Connects with a Dixa API token, which only a Dixa administrator can make: every token reads all of the organization's data, and its permissions limit only what it can change.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/productivity/customer-support/dixa/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "apiKey": {
+    "header": "Authorization",
+    "prefix": "Bearer ",
+    "label": "Dixa API token",
+    "help": "Settings › Manage › Integrations › API Tokens › Add API token, with the Dixa API version; only an administrator can make one. Its permissions limit only writes.",
+    "docsUrl": "https://docs.dixa.io/docs/tutorial-create-an-api-token",
+    "check": {
+      "tool": "fetch_organization_details"
+    }
+  }
+}

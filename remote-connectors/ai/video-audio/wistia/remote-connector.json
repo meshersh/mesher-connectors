@@ -1,0 +1,25 @@
+{
+  "url": "https://api.wistia.com/mcp/api",
+  "group": "ai",
+  "category": "video-audio",
+  "name": "wistia",
+  "title": "Wistia",
+  "description": "Wistia's own hosted MCP server: find and update media, read transcripts, upload from a URL, and work with folders, channels, webinars, captions, tags, customizations, sharing, stats and analytics, and account settings. Captions, dubbing and Remix spend Wistia credits. Anyone on a Wistia account can sign in and sees only what they can see in Wistia; or connect with an API token, which only the Account Owner can make and which acts as the account. For a read-only connection, add https://api.wistia.com/mcp/api?read_only=true by URL.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/ai/video-audio/wistia/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "oauth": {},
+  "apiKey": {
+    "header": "Authorization",
+    "prefix": "Bearer ",
+    "label": "Wistia API token",
+    "help": "Account Settings › API › New token, with the least permissions that work. Only the Account Owner can make one, and it is shown only once.",
+    "docsUrl": "https://docs.wistia.com/docs/making-api-requests"
+  }
+}

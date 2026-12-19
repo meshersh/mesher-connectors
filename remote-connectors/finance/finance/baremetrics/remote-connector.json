@@ -1,0 +1,25 @@
+{
+  "url": "https://app.baremetrics.com/mcp",
+  "group": "finance",
+  "category": "finance",
+  "name": "baremetrics",
+  "title": "Baremetrics",
+  "description": "Baremetrics' own hosted MCP server: subscription metrics, customers and revenue data, plus chart annotations, goals, custom metrics and segments, which only a sign-in can save. On trial and paid accounts. Sign in with your Baremetrics account, or connect with an API key, which only reads.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/finance/finance/baremetrics/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ],
+  "oauth": {},
+  "apiKey": {
+    "header": "Authorization",
+    "prefix": "Bearer ",
+    "label": "Baremetrics API key",
+    "help": "Settings › API › Create key. Anyone on the team can make a Read only key; a connection with a key only reads, so sign in to make changes.",
+    "docsUrl": "https://help.baremetrics.com/integration-guides/api-keys"
+  }
+}

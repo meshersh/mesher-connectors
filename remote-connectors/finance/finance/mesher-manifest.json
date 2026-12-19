@@ -14,6 +14,7 @@
     { "file": "remote-connectors/finance/finance/angellist/remote-connector.json" },
     { "file": "remote-connectors/finance/finance/anrok/remote-connector.json" },
     { "file": "remote-connectors/finance/finance/arag-spain-insurance-products/remote-connector.json" },
+    { "file": "remote-connectors/finance/finance/baremetrics/remote-connector.json" },
     { "file": "remote-connectors/finance/finance/billingmart/remote-connector.json" },
     { "file": "remote-connectors/finance/finance/brex/remote-connector.json" },
     { "file": "remote-connectors/finance/finance/bwg-global-research/remote-connector.json" },
