@@ -1,0 +1,2147 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "campaign-monitor",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "title": "Campaign Monitor",
+  "version": "0.1.0",
+  "description": "Campaign Monitor through OAuth sign-in or an API key: clients, subscriber lists with their stats, segments and custom fields, subscribers added, updated, found and unsubscribed, campaigns created from HTML or templates, previewed, sent or scheduled with their reports, and transactional smart and classic email.",
+  "websiteUrl": "https://www.campaignmonitor.com/api/v3-3/",
+  "instructions": "Campaign Monitor through its v3.3 API at api.createsend.com. Sign in with OAuth: in Campaign Monitor open Integrations > OAuth Registration (an admin of the account), register an app with mesher's redirect URI and store its client id and secret as the OAuth client; the sign-in asks for ViewReports, ManageLists, CreateCampaigns, ImportSubscribers, SendCampaigns, ViewSubscribersInReports, ManageTemplates, ViewTransactional and SendTransactional, and the token is refreshed as it expires. Or paste an API key instead (Account settings > API keys; a client's own key works for that client only), Base64-encoded with :x after it (printf '%s:x' KEY | base64), which mesher sends as Authorization: Basic. An agency account has several clients: getClient lists them and calls that act on a client take clientId; an account with one client needs none. Start with getClient (the client's time zone, lists with their segments, templates). getList gives a list's stats, custom fields and segments; createList and createSegment make them. findSubscribers looks up an email (in a list with its history, or across lists) or pages a list or segment by state; saveSubscriber adds or updates one with custom fields and consent; removeSubscriber unsubscribes or deletes. listCampaigns lists sent, draft and scheduled campaigns; createCampaign makes a draft from HTML at a public URL or a template; sendCampaign previews, sends now, schedules (client time zone) or unschedules: confirm with the user before sending. getCampaignReport gives a campaign's numbers with rates and who opened, clicked, bounced or unsubscribed. sendTransactionalEmail sends a smart email with its data or a classic email; getTransactionalEmails lists smart emails (with the variables they need), groups, delivery stats and recent messages. Errors quote Campaign Monitor with its error code. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://campaign-monitor/email-campaigns/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export campaign-monitor); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHRpdGxlPkNhbXBhaWduIE1vbml0b3I8L3RpdGxlPjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjI0IiBmaWxsPSIjMTExMzI0Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIgMTIpIj48cGF0aCBmaWxsPSIjRkZGIiBkPSJNMjMuODM2IDQuMjdjLS4yOS0uNDEzLS44Ni0uNTE1LTEuMjczLS4yMjZMLjE2MyAxOS43M2MuMTY3LjIzNS40MzcuMzkuNzQ3LjM5aDIyLjE4Yy41MDMgMCAuOTEtLjQxLjkxLS45MTRWNC43OGMtLjAwNC0uMTc2LS4wNTgtLjM1Mi0uMTY0LS41MXptLTIyLjQtLjIyNmMtLjQxMy0uMjktLjk4Mi0uMTktMS4yNzIuMjI2LS4xMDcuMTU0LS4xNjIuMzMyLS4xNjQuNTF2MTQuNDVsMTAuNjY0LTguNzM2LTkuMjI3LTYuNDV2LS4wMDJ6Ii8+PC9nPjwvc3ZnPg==",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "getClient",
+      "title": "Get a client with its lists",
+      "description": "Lists the account's clients and gives one (named, or the only one) with its time zone, subscriber lists with their segments, and templates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "The client (an agency account has several; getClient lists them). Leave out when the account has one client",
+            "examples": [
+              "4a397ccaaa55eb4e6aa1221e1e2d7122"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "clientId": "4a397ccaaa55eb4e6aa1221e1e2d7122"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "clients": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "ClientID and Name of each client (null when clientId was given)"
+          },
+          "client": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true,
+            "description": "ClientID, CompanyName, Country, TimeZone, PrimaryContactName, PrimaryContactEmail, Lists (ListID, Name, Segments) and Templates (TemplateID, Name, PreviewURL, ScreenshotURL); null when the account has several clients and none was named"
+          },
+          "note": {
+            "type": "string",
+            "description": "Why client is null"
+          }
+        },
+        "required": [
+          "clients",
+          "client"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "clients": [
+              {
+                "ClientID": "4a397ccaaa55eb4e6aa1221e1e2d7122",
+                "Name": "Acme Coffee"
+              }
+            ],
+            "client": {
+              "ClientID": "4a397ccaaa55eb4e6aa1221e1e2d7122",
+              "CompanyName": "Acme Coffee",
+              "Country": "Australia",
+              "TimeZone": "(GMT+10:00) Canberra, Melbourne, Sydney",
+              "PrimaryContactName": "Grace Hopper",
+              "PrimaryContactEmail": "grace@acme.example",
+              "Lists": [
+                {
+                  "ListID": "a58ee1d3039b8bec838e6d1482a8a965",
+                  "Name": "Newsletter",
+                  "Segments": [
+                    {
+                      "SegmentID": "46aa5e01fd43381863d4e42cf277d3a9",
+                      "Title": "Pro plan"
+                    }
+                  ]
+                },
+                {
+                  "ListID": "99bc35084a5739127a8ab81eae5bd305",
+                  "Name": "Customers",
+                  "Segments": []
+                }
+              ],
+              "Templates": [
+                {
+                  "TemplateID": "5cac213cf061dd4e008de5a82b7a3621",
+                  "Name": "Monthly news",
+                  "PreviewURL": "https://preview.createsend.com/createsend/templates/previewTemplate.aspx?ID=01AF532CD8889B33",
+                  "ScreenshotURL": "https://preview.createsend.com/ts/r/14/833/263/14833263.jpg"
+                }
+              ]
+            }
+          },
+          {
+            "clients": [
+              {
+                "ClientID": "4a397ccaaa55eb4e6aa1221e1e2d7122",
+                "Name": "Acme Coffee"
+              },
+              {
+                "ClientID": "a206def0582eec7dae47d937a4109cb2",
+                "Name": "Bolt Bikes"
+              }
+            ],
+            "client": null,
+            "note": "an agency account with 2 clients: call again with one's clientId (Acme Coffee (4a397ccaaa55eb4e6aa1221e1e2d7122), Bolt Bikes (a206def0582eec7dae47d937a4109cb2))"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getList",
+      "title": "Get a list with its stats",
+      "description": "Gives a subscriber list's settings, subscriber counts (active, new, unsubscribed, bounced, deleted today, this week, month and year), custom fields and segments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "listId": {
+            "type": "string",
+            "description": "The list",
+            "examples": [
+              "a58ee1d3039b8bec838e6d1482a8a965"
+            ]
+          }
+        },
+        "required": [
+          "listId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "ListID, Title, ConfirmedOptIn, UnsubscribePage, UnsubscribeSetting, ConfirmationSuccessPage"
+          },
+          "stats": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "TotalActiveSubscribers, NewActiveSubscribersToday/Yesterday/ThisWeek/ThisMonth/ThisYear, and the same for Unsubscribes, Deleted and Bounces"
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "FieldName, Key ([name]), DataType, FieldOptions, VisibleInPreferenceCenter"
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "ListID, SegmentID, Title"
+          }
+        },
+        "required": [
+          "list",
+          "stats",
+          "customFields",
+          "segments"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "list": {
+              "ConfirmedOptIn": false,
+              "Title": "Newsletter",
+              "UnsubscribePage": "",
+              "UnsubscribeSetting": "AllClientLists",
+              "ListID": "a58ee1d3039b8bec838e6d1482a8a965",
+              "ConfirmationSuccessPage": ""
+            },
+            "stats": {
+              "TotalActiveSubscribers": 4210,
+              "NewActiveSubscribersToday": 3,
+              "NewActiveSubscribersYesterday": 12,
+              "NewActiveSubscribersThisWeek": 41,
+              "NewActiveSubscribersThisMonth": 160,
+              "NewActiveSubscribersThisYear": 2034,
+              "TotalUnsubscribes": 310,
+              "UnsubscribesToday": 0,
+              "UnsubscribesYesterday": 1,
+              "UnsubscribesThisWeek": 4,
+              "UnsubscribesThisMonth": 15,
+              "UnsubscribesThisYear": 120,
+              "TotalDeleted": 12,
+              "DeletedToday": 0,
+              "DeletedYesterday": 0,
+              "DeletedThisWeek": 0,
+              "DeletedThisMonth": 1,
+              "DeletedThisYear": 6,
+              "TotalBounces": 58,
+              "BouncesToday": 0,
+              "BouncesYesterday": 0,
+              "BouncesThisWeek": 2,
+              "BouncesThisMonth": 5,
+              "BouncesThisYear": 31
+            },
+            "customFields": [
+              {
+                "FieldName": "plan",
+                "Key": "[plan]",
+                "DataType": "Text",
+                "FieldOptions": [],
+                "VisibleInPreferenceCenter": true
+              },
+              {
+                "FieldName": "interests",
+                "Key": "[interests]",
+                "DataType": "MultiSelectMany",
+                "FieldOptions": [
+                  "news",
+                  "events",
+                  "offers"
+                ],
+                "VisibleInPreferenceCenter": true
+              }
+            ],
+            "segments": [
+              {
+                "ListID": "a58ee1d3039b8bec838e6d1482a8a965",
+                "SegmentID": "46aa5e01fd43381863d4e42cf277d3a9",
+                "Title": "Pro plan"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createList",
+      "title": "Create a subscriber list",
+      "description": "Creates a subscriber list for a client, with its custom fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "The client (an agency account has several; getClient lists them). Leave out when the account has one client",
+            "examples": [
+              "4a397ccaaa55eb4e6aa1221e1e2d7122"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "The list's name, unique within the client"
+          },
+          "confirmedOptIn": {
+            "type": "boolean",
+            "description": "Double opt-in: new subscribers must confirm by email",
+            "default": false
+          },
+          "unsubscribeSetting": {
+            "type": "string",
+            "description": "Whether unsubscribing leaves every list of the client or only this one",
+            "enum": [
+              "AllClientLists",
+              "OnlyThisList"
+            ],
+            "default": "AllClientLists"
+          },
+          "unsubscribePage": {
+            "type": "string",
+            "description": "A page to send people to after they unsubscribe (default: Campaign Monitor's)"
+          },
+          "confirmationSuccessPage": {
+            "type": "string",
+            "description": "With confirmedOptIn, a page to send people to once they confirm"
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The field's name; its key is [name] without spaces"
+                },
+                "dataType": {
+                  "type": "string",
+                  "description": "Its type",
+                  "enum": [
+                    "Text",
+                    "Number",
+                    "MultiSelectOne",
+                    "MultiSelectMany",
+                    "Date",
+                    "Country",
+                    "USState"
+                  ]
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The choices of a MultiSelectOne or MultiSelectMany field"
+                },
+                "visibleInPreferenceCenter": {
+                  "type": "boolean",
+                  "description": "Whether subscribers see it in their preference center",
+                  "default": true
+                }
+              },
+              "required": [
+                "name",
+                "dataType"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Custom fields to add to the new list"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "title": "Webinar attendees"
+          },
+          {
+            "clientId": "4a397ccaaa55eb4e6aa1221e1e2d7122",
+            "title": "Newsletter",
+            "confirmedOptIn": true,
+            "customFields": [
+              {
+                "name": "plan",
+                "dataType": "Text"
+              },
+              {
+                "name": "interests",
+                "dataType": "MultiSelectMany",
+                "options": [
+                  "news",
+                  "events",
+                  "offers"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "listId": {
+            "type": "string"
+          },
+          "clientId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "name and key of each field created"
+          }
+        },
+        "required": [
+          "listId",
+          "clientId",
+          "title",
+          "customFields"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "clientId": "4a397ccaaa55eb4e6aa1221e1e2d7122",
+            "title": "Newsletter",
+            "customFields": [
+              {
+                "name": "plan",
+                "key": "[plan]"
+              },
+              {
+                "name": "interests",
+                "key": "[interests]"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createSegment",
+      "title": "Create a segment",
+      "description": "Creates a segment of a list from rule groups: a subscriber is in it when every group has a rule that matches.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "listId": {
+            "type": "string",
+            "description": "The list the segment belongs to",
+            "examples": [
+              "a58ee1d3039b8bec838e6d1482a8a965"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "The segment's name, unique within the list"
+          },
+          "ruleGroups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rules": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ruleType": {
+                        "type": "string",
+                        "description": "What the rule tests: EmailAddress, Name, DateSubscribed, a custom field's key such as [plan], or a campaign engagement rule (CampaignOpened, CampaignClicked, ...)",
+                        "examples": [
+                          "[plan]"
+                        ]
+                      },
+                      "clause": {
+                        "type": "string",
+                        "description": "The test, such as EQUALS pro, CONTAINS @example.com, AFTER 2026-01-01, PROVIDED",
+                        "examples": [
+                          "EQUALS pro"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "ruleType",
+                      "clause"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "Rules of which any one may match",
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "rules"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Groups that must all match"
+          }
+        },
+        "required": [
+          "listId",
+          "title"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "title": "Pro plan",
+            "ruleGroups": [
+              {
+                "rules": [
+                  {
+                    "ruleType": "[plan]",
+                    "clause": "EQUALS pro"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "title": "Joined in 2026 from example.com",
+            "ruleGroups": [
+              {
+                "rules": [
+                  {
+                    "ruleType": "DateSubscribed",
+                    "clause": "AFTER 2025-12-31"
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "ruleType": "EmailAddress",
+                    "clause": "CONTAINS @example.com"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "segmentId": {
+            "type": "string"
+          },
+          "listId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "segmentId",
+          "listId",
+          "title"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "segmentId": "46aa5e01fd43381863d4e42cf277d3a9",
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "title": "Pro plan"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findSubscribers",
+      "title": "Find subscribers",
+      "description": "Finds one subscriber of a list by email (with the campaigns they opened and clicked), the lists of a client an email is on, or a page of a list's or a segment's subscribers by state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "listId": {
+            "type": "string",
+            "description": "The list to look in or page through",
+            "examples": [
+              "a58ee1d3039b8bec838e6d1482a8a965"
+            ]
+          },
+          "segmentId": {
+            "type": "string",
+            "description": "A segment to page through (its active subscribers)"
+          },
+          "email": {
+            "type": "string",
+            "description": "One subscriber's email: in listId, or without listId across the client's lists"
+          },
+          "clientId": {
+            "type": "string",
+            "description": "With email and no listId: the client whose lists to look in (leave out when the account has one)"
+          },
+          "history": {
+            "type": "boolean",
+            "description": "With email and listId: add the campaigns and journeys they got, with opens and clicks",
+            "default": false
+          },
+          "state": {
+            "type": "string",
+            "description": "The subscribers to page through",
+            "enum": [
+              "active",
+              "unconfirmed",
+              "unsubscribed",
+              "bounced",
+              "deleted"
+            ],
+            "default": "active"
+          },
+          "since": {
+            "type": "string",
+            "description": "Only those who got into that state on or after this date, YYYY-MM-DD"
+          },
+          "orderBy": {
+            "type": "string",
+            "description": "Order",
+            "enum": [
+              "email",
+              "name",
+              "date"
+            ],
+            "default": "date"
+          },
+          "descending": {
+            "type": "boolean",
+            "description": "Newest (or Z) first",
+            "default": false
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "description": "Page number, from 1 (nextPage of the previous answer)"
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 1000,
+            "default": 100
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "email": "ada@example.com",
+            "history": true
+          },
+          {
+            "email": "ada@example.com"
+          },
+          {
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "state": "unsubscribed",
+            "since": "2026-12-01",
+            "pageSize": 50
+          },
+          {
+            "segmentId": "46aa5e01fd43381863d4e42cf277d3a9"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "subscribers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "EmailAddress, Name, MobileNumber, ListJoinedDate, Date, State, CustomFields (Key, Value), ReadsEmailWith, ConsentToTrack, ConsentToSendSms"
+          },
+          "found": {
+            "type": "boolean",
+            "description": "With an email: whether it is in the list (or on any list)"
+          },
+          "listId": {
+            "type": "string"
+          },
+          "clientId": {
+            "type": "string"
+          },
+          "lists": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Without listId: ListID, ListName, SubscriberState and DateSubscriberAdded of each list the email is on"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "With history: ID, Type (Campaign or Journey), Name and Actions (Event, Date, IPAddress, Detail)"
+          },
+          "total": {
+            "type": "integer",
+            "description": "Records in all pages"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The page to ask for next; null on the last page"
+          }
+        },
+        "required": [
+          "subscribers"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "found": true,
+            "subscribers": [
+              {
+                "EmailAddress": "ada@example.com",
+                "Name": "Ada Lovelace",
+                "ListJoinedDate": "2026-11-02 10:28:00",
+                "Date": "2026-11-02 10:28:00",
+                "State": "Active",
+                "CustomFields": [
+                  {
+                    "Key": "[plan]",
+                    "Value": "pro"
+                  },
+                  {
+                    "Key": "[interests]",
+                    "Value": "news"
+                  },
+                  {
+                    "Key": "[interests]",
+                    "Value": "events"
+                  }
+                ],
+                "ReadsEmailWith": "Gmail",
+                "ConsentToTrack": "Yes"
+              }
+            ],
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "history": [
+              {
+                "ID": "fc0ce7105baeaf97f47c99be31d02a91",
+                "Type": "Campaign",
+                "Name": "December news",
+                "Actions": [
+                  {
+                    "Event": "Click",
+                    "Date": "2026-12-02 09:16:00",
+                    "IPAddress": "192.0.2.7",
+                    "Detail": "https://acme.example/beans"
+                  },
+                  {
+                    "Event": "Open",
+                    "Date": "2026-12-02 09:15:00",
+                    "IPAddress": "192.0.2.7",
+                    "Detail": ""
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "found": true,
+            "subscribers": [],
+            "clientId": "4a397ccaaa55eb4e6aa1221e1e2d7122",
+            "lists": [
+              {
+                "ListID": "a58ee1d3039b8bec838e6d1482a8a965",
+                "ListName": "Newsletter",
+                "SubscriberState": "Active",
+                "DateSubscriberAdded": "2026-11-02 10:28:00"
+              }
+            ]
+          },
+          {
+            "subscribers": [
+              {
+                "EmailAddress": "sam@example.com",
+                "Name": "Sam",
+                "ListJoinedDate": "2026-03-01 08:00:00",
+                "Date": "2026-12-04 17:40:00",
+                "State": "Unsubscribed",
+                "CustomFields": [],
+                "ReadsEmailWith": "",
+                "ConsentToTrack": "Yes"
+              }
+            ],
+            "total": 1,
+            "page": 1,
+            "pages": 1,
+            "nextPage": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveSubscriber",
+      "title": "Add or update a subscriber",
+      "description": "Adds a subscriber to a list, or updates the one there (name, mobile, custom fields, consent, and its email with newEmail).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "listId": {
+            "type": "string",
+            "description": "The list",
+            "examples": [
+              "a58ee1d3039b8bec838e6d1482a8a965"
+            ]
+          },
+          "email": {
+            "type": "string",
+            "description": "The subscriber's email (the current one, when newEmail changes it)",
+            "examples": [
+              "ada@example.com"
+            ]
+          },
+          "newEmail": {
+            "type": "string",
+            "description": "A new email for an existing subscriber"
+          },
+          "name": {
+            "type": "string",
+            "description": "Their name"
+          },
+          "mobileNumber": {
+            "type": "string",
+            "description": "Mobile number with country code, such as +61400111222; empty clears it"
+          },
+          "customFields": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Values by field key ([plan] or plan): text or a number; a list sets a multi-select's options; null or [] clears the field. Fields left out keep their values",
+            "examples": [
+              {
+                "plan": "pro",
+                "interests": [
+                  "news",
+                  "events"
+                ]
+              }
+            ]
+          },
+          "consentToTrack": {
+            "type": "string",
+            "enum": [
+              "Yes",
+              "No",
+              "Unchanged"
+            ],
+            "description": "Whether they agreed to have opens and clicks tracked; Unchanged keeps an existing subscriber's answer (a new one counts as Yes)"
+          },
+          "consentToSendSms": {
+            "type": "string",
+            "enum": [
+              "Yes",
+              "No",
+              "Unchanged"
+            ],
+            "description": "With mobileNumber: whether they agreed to SMS"
+          },
+          "resubscribe": {
+            "type": "boolean",
+            "description": "Add them back even if they unsubscribed, bounced or were deleted or suppressed",
+            "default": false
+          },
+          "restartAutoresponders": {
+            "type": "boolean",
+            "description": "With resubscribe: start the list's subscription-based autoresponders again",
+            "default": false
+          }
+        },
+        "required": [
+          "listId",
+          "email",
+          "consentToTrack"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "email": "ada@example.com",
+            "name": "Ada Lovelace",
+            "customFields": {
+              "plan": "pro",
+              "interests": [
+                "news",
+                "events"
+              ]
+            },
+            "consentToTrack": "Yes"
+          },
+          {
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "email": "ada@example.com",
+            "newEmail": "ada@lovelace.example",
+            "consentToTrack": "Unchanged"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "listId": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "description": "The subscriber's email now"
+          },
+          "previousEmail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The email before newEmail changed it"
+          }
+        },
+        "required": [
+          "listId",
+          "email",
+          "previousEmail"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "email": "ada@example.com",
+            "previousEmail": null
+          },
+          {
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "email": "ada@lovelace.example",
+            "previousEmail": "ada@example.com"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "removeSubscriber",
+      "title": "Unsubscribe or delete a subscriber",
+      "description": "Unsubscribes a subscriber from a list (and suppresses them where the list does), or deletes them from it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "listId": {
+            "type": "string",
+            "description": "The list",
+            "examples": [
+              "a58ee1d3039b8bec838e6d1482a8a965"
+            ]
+          },
+          "email": {
+            "type": "string",
+            "description": "The subscriber's email"
+          },
+          "delete": {
+            "type": "boolean",
+            "description": "Delete instead: the address is not suppressed and can be added again",
+            "default": false
+          }
+        },
+        "required": [
+          "listId",
+          "email"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "email": "sam@example.com"
+          },
+          {
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "email": "typo@exmaple.com",
+            "delete": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "listId": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "Unsubscribed",
+              "Deleted"
+            ]
+          }
+        },
+        "required": [
+          "listId",
+          "email",
+          "state"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "listId": "a58ee1d3039b8bec838e6d1482a8a965",
+            "email": "sam@example.com",
+            "state": "Unsubscribed"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listCampaigns",
+      "title": "List campaigns",
+      "description": "Lists a client's sent campaigns (newest first, a page at a time, by date or tags), drafts and scheduled campaigns.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "The client (an agency account has several; getClient lists them). Leave out when the account has one client",
+            "examples": [
+              "4a397ccaaa55eb4e6aa1221e1e2d7122"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "Which campaigns",
+            "enum": [
+              "all",
+              "sent",
+              "draft",
+              "scheduled"
+            ],
+            "default": "all"
+          },
+          "sentFrom": {
+            "type": "string",
+            "description": "Sent on or after this date, YYYY-MM-DD"
+          },
+          "sentTo": {
+            "type": "string",
+            "description": "Sent on or before this date, YYYY-MM-DD"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sent campaigns that have all these tags"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "description": "Page number, from 1 (nextPage of the previous answer)"
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 1000,
+            "default": 100
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "status": "sent",
+            "sentFrom": "2026-11-01",
+            "pageSize": 20
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string"
+          },
+          "sent": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "CampaignID, Name, Subject, FromName, FromEmail, ReplyTo, SentDate, TotalRecipients, WebVersionURL, WebVersionTextURL, Tags"
+          },
+          "drafts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "CampaignID, Name, Subject, FromName, FromEmail, ReplyTo, DateCreated, PreviewURL, PreviewTextURL, Tags"
+          },
+          "scheduled": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "As drafts, with DateScheduled and ScheduledTimeZone"
+          },
+          "total": {
+            "type": "integer",
+            "description": "Records in all pages"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The page to ask for next; null on the last page"
+          }
+        },
+        "required": [
+          "clientId"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "clientId": "4a397ccaaa55eb4e6aa1221e1e2d7122",
+            "sent": [
+              {
+                "CampaignID": "fc0ce7105baeaf97f47c99be31d02a91",
+                "Name": "December news",
+                "Subject": "Our winter blend is here",
+                "FromName": "Acme Coffee",
+                "FromEmail": "news@acme.example",
+                "ReplyTo": "hello@acme.example",
+                "SentDate": "2026-12-02 09:00:00",
+                "TotalRecipients": 4180,
+                "WebVersionURL": "https://createsend.com/t/r-765E86829575EE2C",
+                "WebVersionTextURL": "https://createsend.com/t/r-765E86829575EE2C/t",
+                "Tags": [
+                  "newsletter"
+                ]
+              }
+            ],
+            "total": 1,
+            "page": 1,
+            "pages": 1,
+            "nextPage": null,
+            "drafts": [
+              {
+                "CampaignID": "7c7424792065d92627139208c8c01db1",
+                "Name": "January news",
+                "Subject": "New year, new beans",
+                "FromName": "Acme Coffee",
+                "FromEmail": "news@acme.example",
+                "ReplyTo": "hello@acme.example",
+                "DateCreated": "2026-12-18 16:08:00",
+                "PreviewURL": "https://createsend.com/t/r-E97A7BB2E6983DA1",
+                "PreviewTextURL": "https://createsend.com/t/r-E97A7BB2E6983DA1/t",
+                "Tags": []
+              }
+            ],
+            "scheduled": []
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createCampaign",
+      "title": "Create a draft campaign",
+      "description": "Creates a draft campaign for lists or segments, from HTML at a public URL or from a template with the content of its editable areas.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "The client (an agency account has several; getClient lists them). Leave out when the account has one client",
+            "examples": [
+              "4a397ccaaa55eb4e6aa1221e1e2d7122"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The campaign's name, unique within the client"
+          },
+          "subject": {
+            "type": "string",
+            "description": "The email's subject"
+          },
+          "fromName": {
+            "type": "string",
+            "description": "The sender's name"
+          },
+          "fromEmail": {
+            "type": "string",
+            "description": "The sender's address"
+          },
+          "replyTo": {
+            "type": "string",
+            "description": "Where replies go (default: fromEmail)"
+          },
+          "listIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Lists it goes to"
+          },
+          "segmentIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Segments it goes to"
+          },
+          "htmlUrl": {
+            "type": "string",
+            "description": "A public URL Campaign Monitor downloads the HTML from; it must hold an unsubscribe link (<unsubscribe>…</unsubscribe>)"
+          },
+          "textUrl": {
+            "type": "string",
+            "description": "With htmlUrl: a URL of the text version (default: made from the HTML)"
+          },
+          "inlineCss": {
+            "type": "boolean",
+            "description": "With htmlUrl: move CSS inline",
+            "default": true
+          },
+          "templateId": {
+            "type": "string",
+            "description": "A template of the client (getClient), instead of htmlUrl"
+          },
+          "templateContent": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "With templateId: content for its editable areas in order, as Campaign Monitor takes it: Singlelines [{Content, Href}], Multilines [{Content}], Images [{Content (image URL), Alt, Href}], Repeaters [{Items: [{Layout, Singlelines, Multilines, Images}]}]"
+          }
+        },
+        "required": [
+          "name",
+          "subject",
+          "fromName",
+          "fromEmail"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "January news",
+            "subject": "New year, new beans",
+            "fromName": "Acme Coffee",
+            "fromEmail": "news@acme.example",
+            "replyTo": "hello@acme.example",
+            "listIds": [
+              "a58ee1d3039b8bec838e6d1482a8a965"
+            ],
+            "htmlUrl": "https://acme.example/email/january.html"
+          },
+          {
+            "clientId": "4a397ccaaa55eb4e6aa1221e1e2d7122",
+            "name": "Pro plan offer",
+            "subject": "20% off for pro members",
+            "fromName": "Acme Coffee",
+            "fromEmail": "news@acme.example",
+            "segmentIds": [
+              "46aa5e01fd43381863d4e42cf277d3a9"
+            ],
+            "templateId": "5cac213cf061dd4e008de5a82b7a3621",
+            "templateContent": {
+              "Singlelines": [
+                {
+                  "Content": "20% off this week",
+                  "Href": "https://acme.example/offer"
+                }
+              ],
+              "Multilines": [
+                {
+                  "Content": "<p>Thanks for being a pro member.</p>"
+                }
+              ],
+              "Images": [
+                {
+                  "Content": "https://acme.example/img/beans.jpg",
+                  "Alt": "Beans"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "campaignId": {
+            "type": "string"
+          },
+          "clientId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft"
+            ]
+          }
+        },
+        "required": [
+          "campaignId",
+          "clientId",
+          "name",
+          "status"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "campaignId": "7c7424792065d92627139208c8c01db1",
+            "clientId": "4a397ccaaa55eb4e6aa1221e1e2d7122",
+            "name": "January news",
+            "status": "draft"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "sendCampaign",
+      "title": "Send, schedule or preview a campaign",
+      "description": "Sends a draft campaign now or at a time, sends a preview of it to a few addresses, or unschedules a scheduled campaign back to a draft.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "campaignId": {
+            "type": "string",
+            "description": "The draft (or, to unschedule, the scheduled campaign)",
+            "examples": [
+              "7c7424792065d92627139208c8c01db1"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "description": "What to do",
+            "enum": [
+              "send",
+              "preview",
+              "unschedule"
+            ],
+            "default": "send"
+          },
+          "confirmationEmails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With send: 1 to 5 addresses that get a confirmation once it is sent",
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "sendAt": {
+            "type": "string",
+            "description": "With send: Immediately (the default), or YYYY-MM-DD HH:MM in the client's time zone (getClient's TimeZone)"
+          },
+          "previewTo": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With preview: the addresses the preview goes to"
+          }
+        },
+        "required": [
+          "campaignId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "campaignId": "7c7424792065d92627139208c8c01db1",
+            "action": "preview",
+            "previewTo": [
+              "grace@acme.example"
+            ]
+          },
+          {
+            "campaignId": "7c7424792065d92627139208c8c01db1",
+            "confirmationEmails": [
+              "grace@acme.example"
+            ],
+            "sendAt": "2027-01-05 09:00"
+          },
+          {
+            "campaignId": "7c7424792065d92627139208c8c01db1",
+            "action": "unschedule"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "campaignId": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "send",
+              "preview",
+              "unschedule"
+            ]
+          },
+          "sendDate": {
+            "type": "string",
+            "description": "With send: Immediately or the time it is scheduled for"
+          },
+          "confirmationEmails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With send"
+          },
+          "previewTo": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With preview"
+          },
+          "status": {
+            "type": "string",
+            "description": "With unschedule: draft"
+          }
+        },
+        "required": [
+          "campaignId",
+          "action"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "campaignId": "7c7424792065d92627139208c8c01db1",
+            "action": "preview",
+            "previewTo": [
+              "grace@acme.example"
+            ]
+          },
+          {
+            "campaignId": "7c7424792065d92627139208c8c01db1",
+            "action": "send",
+            "sendDate": "2027-01-05 09:00",
+            "confirmationEmails": [
+              "grace@acme.example"
+            ]
+          },
+          {
+            "campaignId": "7c7424792065d92627139208c8c01db1",
+            "action": "unschedule",
+            "status": "draft"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getCampaignReport",
+      "title": "Get a campaign's report",
+      "description": "Gives a sent campaign's summary (recipients, opens, clicks, bounces, unsubscribes, spam complaints) with rates, the lists and segments it went to, and a page of who opened, clicked, bounced, unsubscribed or complained.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "campaignId": {
+            "type": "string",
+            "description": "A sent campaign (listCampaigns)",
+            "examples": [
+              "fc0ce7105baeaf97f47c99be31d02a91"
+            ]
+          },
+          "details": {
+            "type": "string",
+            "description": "A per-recipient report to add",
+            "enum": [
+              "recipients",
+              "opens",
+              "clicks",
+              "bounces",
+              "unsubscribes",
+              "spam"
+            ]
+          },
+          "since": {
+            "type": "string",
+            "description": "With details (not recipients): events on or after YYYY-MM-DD or YYYY-MM-DD HH:MM"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "description": "Page number, from 1 (nextPage of the previous answer)"
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 1000,
+            "default": 100
+          }
+        },
+        "required": [
+          "campaignId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "campaignId": "fc0ce7105baeaf97f47c99be31d02a91"
+          },
+          {
+            "campaignId": "fc0ce7105baeaf97f47c99be31d02a91",
+            "details": "bounces",
+            "pageSize": 50
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "campaignId": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Name, Recipients, TotalOpened, UniqueOpened, Clicks, Unsubscribed, Bounced, SpamComplaints, Forwards, Likes, Mentions, WebVersionURL, WebVersionTextURL, WorldviewURL"
+          },
+          "rates": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "description": "Percent of recipients: uniqueOpenRate, clickRate, bounceRate, unsubscribeRate, spamComplaintRate (null with no recipients)"
+          },
+          "lists": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "ListID, Name"
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "ListID, SegmentID, Title"
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "kind, results (EmailAddress, ListID, Date and, by kind, IPAddress, City, CountryName, URL, BounceType, Reason), total, page, pages, nextPage"
+          }
+        },
+        "required": [
+          "campaignId",
+          "summary",
+          "rates",
+          "lists",
+          "segments"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "campaignId": "fc0ce7105baeaf97f47c99be31d02a91",
+            "summary": {
+              "Name": "December news",
+              "Recipients": 4180,
+              "TotalOpened": 2950,
+              "Clicks": 610,
+              "Unsubscribed": 9,
+              "Bounced": 21,
+              "UniqueOpened": 1985,
+              "SpamComplaints": 1,
+              "WebVersionURL": "https://createsend.com/t/r-765E86829575EE2C",
+              "WebVersionTextURL": "https://createsend.com/t/r-765E86829575EE2C/t",
+              "WorldviewURL": "https://acme.createsend.com/reports/wv/r/765E86829575EE2C",
+              "Forwards": 4,
+              "Likes": 0,
+              "Mentions": 0
+            },
+            "rates": {
+              "uniqueOpenRate": 47.49,
+              "clickRate": 14.59,
+              "bounceRate": 0.5,
+              "unsubscribeRate": 0.22,
+              "spamComplaintRate": 0.02
+            },
+            "lists": [
+              {
+                "ListID": "a58ee1d3039b8bec838e6d1482a8a965",
+                "Name": "Newsletter"
+              }
+            ],
+            "segments": [],
+            "details": {
+              "kind": "bounces",
+              "results": [
+                {
+                  "EmailAddress": "old@example.com",
+                  "ListID": "a58ee1d3039b8bec838e6d1482a8a965",
+                  "BounceType": "Hard",
+                  "Date": "2026-12-02 09:01:00",
+                  "Reason": "Hard Bounce"
+                }
+              ],
+              "total": 1,
+              "page": 1,
+              "pages": 1,
+              "nextPage": null
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "sendTransactionalEmail",
+      "title": "Send a transactional email",
+      "description": "Sends a smart email (a template designed in Campaign Monitor, filled with data) or a classic email (subject with HTML or text) to up to 25 recipients.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "smartEmailId": {
+            "type": "string",
+            "description": "The smart email to send (getTransactionalEmails); leave out for a classic email",
+            "examples": [
+              "1e654df2-f484-11e4-970c-6c4008bc7468"
+            ]
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Recipients: an email or Name <email>",
+            "minItems": 1,
+            "examples": [
+              [
+                "Ada Lovelace <ada@example.com>"
+              ]
+            ]
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Copied recipients"
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Blind-copied recipients"
+          },
+          "consentToTrack": {
+            "type": "string",
+            "enum": [
+              "Yes",
+              "No",
+              "Unchanged"
+            ],
+            "description": "Whether the recipients agreed to have opens and clicks tracked"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Smart email: values of its variables (getTransactionalEmails' EmailVariables), up to 100 KB"
+          },
+          "addRecipientsToList": {
+            "type": "boolean",
+            "description": "Smart email: also add the recipients to the list the smart email names (only with their permission)",
+            "default": false
+          },
+          "clientId": {
+            "type": "string",
+            "description": "Classic email: the client it is sent as (an agency account needs it)"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Classic email: the subject"
+          },
+          "from": {
+            "type": "string",
+            "description": "Classic email: the sender, email or Name <email>, on a domain the client has verified"
+          },
+          "replyTo": {
+            "type": "string",
+            "description": "Classic email: where replies go"
+          },
+          "html": {
+            "type": "string",
+            "description": "Classic email: the HTML body"
+          },
+          "text": {
+            "type": "string",
+            "description": "Classic email: the text body (default: made from the HTML)"
+          },
+          "group": {
+            "type": "string",
+            "description": "Classic email: a group name its reports are kept under, such as Password reset"
+          },
+          "trackOpens": {
+            "type": "boolean",
+            "description": "Classic email",
+            "default": true
+          },
+          "trackClicks": {
+            "type": "boolean",
+            "description": "Classic email",
+            "default": true
+          },
+          "inlineCss": {
+            "type": "boolean",
+            "description": "Classic email: move CSS inline",
+            "default": true
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "File name"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "MIME type"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "The file, Base64"
+                }
+              },
+              "required": [
+                "name",
+                "type",
+                "content"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Files to attach"
+          }
+        },
+        "required": [
+          "to",
+          "consentToTrack"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "smartEmailId": "1e654df2-f484-11e4-970c-6c4008bc7468",
+            "to": [
+              "Ada Lovelace <ada@example.com>"
+            ],
+            "data": {
+              "firstName": "Ada",
+              "orderNumber": "A-1042"
+            },
+            "consentToTrack": "Yes"
+          },
+          {
+            "clientId": "4a397ccaaa55eb4e6aa1221e1e2d7122",
+            "to": [
+              "ada@example.com"
+            ],
+            "subject": "Your password was reset",
+            "from": "Acme Coffee <no-reply@acme.example>",
+            "html": "<p>Your password was changed just now.</p>",
+            "group": "Password reset",
+            "consentToTrack": "No"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "smart",
+              "classic"
+            ]
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "One per recipient: Status (Received, Queued, …), MessageID, Recipient"
+          }
+        },
+        "required": [
+          "kind",
+          "messages"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "kind": "smart",
+            "messages": [
+              {
+                "Status": "Received",
+                "MessageID": "0cfe150d-d507-11e4-84a7-c31e5b59881d",
+                "Recipient": "Ada Lovelace <ada@example.com>"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getTransactionalEmails",
+      "title": "Get transactional emails and stats",
+      "description": "Lists smart emails and classic groups (or gives one smart email with the variables its data fills), with sent, delivered, opened, clicked and bounced counts for a window, and the latest messages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "smartEmailId": {
+            "type": "string",
+            "description": "One smart email: its details, variables and statistics"
+          },
+          "group": {
+            "type": "string",
+            "description": "One classic group: its statistics and messages"
+          },
+          "clientId": {
+            "type": "string",
+            "description": "The client (an agency account needs it)"
+          },
+          "from": {
+            "type": "string",
+            "description": "Statistics from this date, YYYY-MM-DD (default: 29 days ago)"
+          },
+          "to": {
+            "type": "string",
+            "description": "Statistics to this date, YYYY-MM-DD (default: today)"
+          },
+          "timezone": {
+            "type": "string",
+            "description": "Dates in the client's time zone or UTC",
+            "enum": [
+              "client",
+              "utc"
+            ],
+            "default": "client"
+          },
+          "messages": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200,
+            "default": 0,
+            "description": "How many of the latest messages to add"
+          },
+          "status": {
+            "type": "string",
+            "description": "With messages: which ones",
+            "enum": [
+              "all",
+              "delivered",
+              "bounced",
+              "spam"
+            ],
+            "default": "all"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "smartEmailId": "1e654df2-f484-11e4-970c-6c4008bc7468",
+            "from": "2026-12-01",
+            "messages": 20,
+            "status": "bounced"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "smartEmails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Without smartEmailId: ID, Name, CreatedAt, Status (Active or Draft)"
+          },
+          "classicGroups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Without smartEmailId: Group, CreatedAt"
+          },
+          "smartEmail": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "With smartEmailId: SmartEmailID, Name, Status, CreatedAt, AddRecipientsToList, Properties (From, ReplyTo, Subject, Content with EmailVariables, HtmlPreviewUrl, TextPreviewUrl)"
+          },
+          "statistics": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Query (the window), Sent, Bounces, Delivered, Opened, Clicked"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "MessageID, Status, SentAt, Recipient, From, Subject, TotalOpens, TotalClicks, CanBeResent, and SmartEmailID or Group"
+          }
+        },
+        "required": [
+          "statistics"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "smartEmails": [
+              {
+                "ID": "1e654df2-f484-11e4-970c-6c4008bc7468",
+                "Name": "Order confirmation",
+                "CreatedAt": "2026-05-15T16:09:19+10:00",
+                "Status": "Active"
+              }
+            ],
+            "classicGroups": [
+              {
+                "Group": "Password reset",
+                "CreatedAt": "2026-03-28T09:41:36+11:00"
+              }
+            ],
+            "statistics": {
+              "Query": {
+                "From": "2026-11-20",
+                "To": "2026-12-19",
+                "TimeZone": "(GMT+10:00) Canberra, Melbourne, Sydney"
+              },
+              "Sent": 1830,
+              "Bounces": 12,
+              "Delivered": 1818,
+              "Opened": 1204,
+              "Clicked": 233
+            }
+          },
+          {
+            "smartEmail": {
+              "SmartEmailID": "1e654df2-f484-11e4-970c-6c4008bc7468",
+              "Name": "Order confirmation",
+              "Status": "Active",
+              "CreatedAt": "2026-05-15T16:09:19+10:00",
+              "AddRecipientsToList": "a58ee1d3039b8bec838e6d1482a8a965",
+              "Properties": {
+                "From": "Acme Coffee <orders@acme.example>",
+                "ReplyTo": "hello@acme.example",
+                "Subject": "Order {{orderNumber}} confirmed",
+                "Content": {
+                  "Html": "<p>Hi {{firstName}}</p>",
+                  "Text": "",
+                  "EmailVariables": [
+                    "firstName",
+                    "orderNumber"
+                  ],
+                  "InlineCss": true
+                },
+                "TextPreviewUrl": "https://acme.createsend.com/t/x/1",
+                "HtmlPreviewUrl": "https://acme.createsend.com/t/x/2"
+              }
+            },
+            "statistics": {
+              "Query": {
+                "SmartEmailID": "1e654df2-f484-11e4-970c-6c4008bc7468",
+                "From": "2026-12-01",
+                "To": "2026-12-19",
+                "TimeZone": "(GMT+10:00) Canberra, Melbourne, Sydney"
+              },
+              "Sent": 640,
+              "Bounces": 3,
+              "Delivered": 637,
+              "Opened": 512,
+              "Clicked": 88
+            },
+            "messages": [
+              {
+                "MessageID": "0cfe150d-d507-11e4-84a7-c31e5b59881d",
+                "Status": "Bounced",
+                "SentAt": "2026-12-12T08:30:00+11:00",
+                "Recipient": "old@example.com",
+                "From": "Acme Coffee <orders@acme.example>",
+                "Subject": "Order A-1001 confirmed",
+                "TotalOpens": 0,
+                "TotalClicks": 0,
+                "CanBeResent": true,
+                "SmartEmailID": "1e654df2-f484-11e4-970c-6c4008bc7468",
+                "BounceType": "Hard",
+                "BounceCategory": "Hard"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "keyUrl": "https://www.campaignmonitor.com/api/v3-3/getting-started/",
+    "schemes": [
+      {
+        "type": "oauth2",
+        "grants": [
+          "authorization_code"
+        ],
+        "authorizationUrl": "https://api.createsend.com/oauth",
+        "tokenUrl": "https://api.createsend.com/oauth/token",
+        "scopes": [
+          {
+            "name": "ViewReports,ManageLists,CreateCampaigns,ImportSubscribers,SendCampaigns,ViewSubscribersInReports,ManageTemplates,ViewTransactional,SendTransactional",
+            "description": "View reports, manage lists, add subscribers, create and send campaigns, see subscribers in reports, manage templates, and view and send transactional email (Campaign Monitor takes its scopes comma-separated)"
+          }
+        ],
+        "clientSecretRequired": true,
+        "extraAuthParams": {
+          "type": "web_server"
+        }
+      },
+      {
+        "type": "header",
+        "name": "Authorization",
+        "prefix": "Basic "
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the API is (requests go to <base>/api/v3.3/...); it must be allowed below",
+      "type": "string",
+      "default": "https://api.createsend.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://api.createsend.com"
+      ]
+    }
+  }
+}
