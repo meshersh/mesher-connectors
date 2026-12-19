@@ -1,0 +1,2436 @@
+{
+ "listProjects": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 4,
+      "project": [
+       {
+        "id": "_Root",
+        "name": "<Root project>",
+        "archived": false,
+        "description": "Contains all other projects",
+        "webUrl": "https://acme.teamcity.com/project.html?projectId=_Root"
+       },
+       {
+        "id": "Shop",
+        "name": "Shop",
+        "parentProjectId": "_Root",
+        "archived": false,
+        "webUrl": "https://acme.teamcity.com/project.html?projectId=Shop"
+       },
+       {
+        "id": "Shop_Backend",
+        "name": "Backend",
+        "parentProjectId": "Shop",
+        "archived": false,
+        "description": "Java services",
+        "webUrl": "https://acme.teamcity.com/project.html?projectId=Shop_Backend"
+       },
+       {
+        "id": "Shop_Deploy",
+        "name": "Deploy",
+        "parentProjectId": "Shop",
+        "archived": false,
+        "webUrl": "https://acme.teamcity.com/project.html?projectId=Shop_Deploy"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "count": 4,
+      "buildType": [
+       {
+        "id": "Shop_Backend_Build",
+        "name": "Build",
+        "projectName": "Shop / Backend",
+        "projectId": "Shop_Backend",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Build?mode=builds",
+        "builds": {
+         "build": [
+          {
+           "id": 4108,
+           "number": "901",
+           "status": "SUCCESS",
+           "statusText": "Success",
+           "branchName": "main",
+           "finishDate": "20261219T091502+0000"
+          }
+         ]
+        }
+       },
+       {
+        "id": "Shop_Backend_Test",
+        "name": "Test",
+        "projectName": "Shop / Backend",
+        "projectId": "Shop_Backend",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test?mode=builds",
+        "builds": {
+         "build": [
+          {
+           "id": 4110,
+           "number": "815",
+           "status": "FAILURE",
+           "statusText": "Process exited with code 1",
+           "branchName": "main",
+           "finishDate": "20261219T093342+0000"
+          }
+         ]
+        }
+       },
+       {
+        "id": "Shop_Deploy_Production",
+        "name": "Deploy to production",
+        "projectName": "Shop / Deploy",
+        "projectId": "Shop_Deploy",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Deploy_Production?mode=builds",
+        "builds": {
+         "build": [
+          {
+           "id": 4090,
+           "number": "77",
+           "status": "SUCCESS",
+           "statusText": "Success",
+           "branchName": "main",
+           "finishDate": "20261218T170210+0000"
+          }
+         ]
+        }
+       },
+       {
+        "id": "Shop_Deploy_Staging",
+        "name": "Deploy to staging",
+        "projectName": "Shop / Deploy",
+        "projectId": "Shop_Deploy",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Deploy_Staging?mode=builds",
+        "paused": true,
+        "builds": {
+         "build": []
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/projects?locator=archived%3Afalse%2Ccount%3A1000&fields=count%2CnextHref%2Cproject%28id%2Cname%2CparentProjectId%2Carchived%2Cdescription%2CwebUrl%29"
+    },
+    {
+     "request": "GET app/rest/buildTypes?locator=count%3A1000&fields=count%2CnextHref%2CbuildType%28id%2Cname%2CprojectId%2CprojectName%2Cpaused%2CwebUrl%2Cbuilds%28%24locator%28count%3A1%29%2Cbuild%28id%2Cnumber%2Cstatus%2CstatusText%2CbranchName%2CfinishDate%29%29%29"
+    }
+   ],
+   "output": {
+    "projectCount": 4,
+    "configurationCount": 4,
+    "failing": [
+     "Shop_Backend_Test"
+    ],
+    "more": false,
+    "projects": [
+     {
+      "id": "_Root",
+      "name": "<Root project>",
+      "description": "Contains all other projects",
+      "webUrl": "https://acme.teamcity.com/project.html?projectId=_Root",
+      "configurations": []
+     },
+     {
+      "id": "Shop",
+      "name": "Shop",
+      "parentId": "_Root",
+      "webUrl": "https://acme.teamcity.com/project.html?projectId=Shop",
+      "configurations": []
+     },
+     {
+      "id": "Shop_Backend",
+      "name": "Backend",
+      "parentId": "Shop",
+      "description": "Java services",
+      "webUrl": "https://acme.teamcity.com/project.html?projectId=Shop_Backend",
+      "configurations": [
+       {
+        "id": "Shop_Backend_Build",
+        "name": "Build",
+        "lastBuild": {
+         "id": 4108,
+         "number": "901",
+         "status": "SUCCESS",
+         "statusText": "Success",
+         "branch": "main",
+         "finishedAt": "2026-12-19T09:15:02+00:00"
+        },
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Build?mode=builds"
+       },
+       {
+        "id": "Shop_Backend_Test",
+        "name": "Test",
+        "lastBuild": {
+         "id": 4110,
+         "number": "815",
+         "status": "FAILURE",
+         "statusText": "Process exited with code 1",
+         "branch": "main",
+         "finishedAt": "2026-12-19T09:33:42+00:00"
+        },
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test?mode=builds"
+       }
+      ]
+     },
+     {
+      "id": "Shop_Deploy",
+      "name": "Deploy",
+      "parentId": "Shop",
+      "webUrl": "https://acme.teamcity.com/project.html?projectId=Shop_Deploy",
+      "configurations": [
+       {
+        "id": "Shop_Deploy_Production",
+        "name": "Deploy to production",
+        "lastBuild": {
+         "id": 4090,
+         "number": "77",
+         "status": "SUCCESS",
+         "statusText": "Success",
+         "branch": "main",
+         "finishedAt": "2026-12-18T17:02:10+00:00"
+        },
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Deploy_Production?mode=builds"
+       },
+       {
+        "id": "Shop_Deploy_Staging",
+        "name": "Deploy to staging",
+        "paused": true,
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Deploy_Staging?mode=builds"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "project": "Shop",
+    "search": "test"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 2,
+      "project": [
+       {
+        "id": "Shop_Backend",
+        "name": "Backend",
+        "parentProjectId": "Shop",
+        "archived": false,
+        "description": "Java services",
+        "webUrl": "https://acme.teamcity.com/project.html?projectId=Shop_Backend"
+       },
+       {
+        "id": "Shop_Deploy",
+        "name": "Deploy",
+        "parentProjectId": "Shop",
+        "archived": false,
+        "webUrl": "https://acme.teamcity.com/project.html?projectId=Shop_Deploy"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "count": 5,
+      "buildType": [
+       {
+        "id": "Shop_Lint",
+        "name": "Lint",
+        "projectName": "Shop",
+        "projectId": "Shop",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Lint?mode=builds",
+        "builds": {
+         "build": [
+          {
+           "id": 4111,
+           "number": "320",
+           "status": "SUCCESS",
+           "statusText": "Success",
+           "branchName": "main",
+           "finishDate": "20261219T093001+0000"
+          }
+         ]
+        }
+       },
+       {
+        "id": "Shop_Backend_Build",
+        "name": "Build",
+        "projectName": "Shop / Backend",
+        "projectId": "Shop_Backend",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Build?mode=builds",
+        "builds": {
+         "build": [
+          {
+           "id": 4108,
+           "number": "901",
+           "status": "SUCCESS",
+           "statusText": "Success",
+           "branchName": "main",
+           "finishDate": "20261219T091502+0000"
+          }
+         ]
+        }
+       },
+       {
+        "id": "Shop_Backend_Test",
+        "name": "Test",
+        "projectName": "Shop / Backend",
+        "projectId": "Shop_Backend",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test?mode=builds",
+        "builds": {
+         "build": [
+          {
+           "id": 4110,
+           "number": "815",
+           "status": "FAILURE",
+           "statusText": "Process exited with code 1",
+           "branchName": "main",
+           "finishDate": "20261219T093342+0000"
+          }
+         ]
+        }
+       },
+       {
+        "id": "Shop_Deploy_Production",
+        "name": "Deploy to production",
+        "projectName": "Shop / Deploy",
+        "projectId": "Shop_Deploy",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Deploy_Production?mode=builds",
+        "builds": {
+         "build": [
+          {
+           "id": 4090,
+           "number": "77",
+           "status": "SUCCESS",
+           "statusText": "Success",
+           "branchName": "main",
+           "finishDate": "20261218T170210+0000"
+          }
+         ]
+        }
+       },
+       {
+        "id": "Shop_Deploy_Staging",
+        "name": "Deploy to staging",
+        "projectName": "Shop / Deploy",
+        "projectId": "Shop_Deploy",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Deploy_Staging?mode=builds",
+        "paused": true,
+        "builds": {
+         "build": []
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/projects?locator=affectedProject%3A%28id%3AShop%29%2Carchived%3Afalse%2Ccount%3A1000&fields=count%2CnextHref%2Cproject%28id%2Cname%2CparentProjectId%2Carchived%2Cdescription%2CwebUrl%29"
+    },
+    {
+     "request": "GET app/rest/buildTypes?locator=affectedProject%3A%28id%3AShop%29%2Ccount%3A1000&fields=count%2CnextHref%2CbuildType%28id%2Cname%2CprojectId%2CprojectName%2Cpaused%2CwebUrl%2Cbuilds%28%24locator%28count%3A1%29%2Cbuild%28id%2Cnumber%2Cstatus%2CstatusText%2CbranchName%2CfinishDate%29%29%29"
+    }
+   ],
+   "output": {
+    "projectCount": 1,
+    "configurationCount": 1,
+    "failing": [
+     "Shop_Backend_Test"
+    ],
+    "more": false,
+    "projects": [
+     {
+      "id": "Shop_Backend",
+      "name": "Backend",
+      "parentId": "Shop",
+      "description": "Java services",
+      "webUrl": "https://acme.teamcity.com/project.html?projectId=Shop_Backend",
+      "configurations": [
+       {
+        "id": "Shop_Backend_Test",
+        "name": "Test",
+        "lastBuild": {
+         "id": 4110,
+         "number": "815",
+         "status": "FAILURE",
+         "statusText": "Process exited with code 1",
+         "branch": "main",
+         "finishedAt": "2026-12-19T09:33:42+00:00"
+        },
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test?mode=builds"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "project": "Shop",
+    "includeArchived": true,
+    "lastBuilds": false
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 0,
+      "project": []
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "count": 1,
+      "buildType": [
+       {
+        "id": "Shop_Lint",
+        "name": "Lint",
+        "projectName": "Shop",
+        "projectId": "Shop",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Lint?mode=builds"
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/projects?locator=affectedProject%3A%28id%3AShop%29%2Carchived%3Aany%2Ccount%3A1000&fields=count%2CnextHref%2Cproject%28id%2Cname%2CparentProjectId%2Carchived%2Cdescription%2CwebUrl%29"
+    },
+    {
+     "request": "GET app/rest/buildTypes?locator=affectedProject%3A%28id%3AShop%29%2Ccount%3A1000&fields=count%2CnextHref%2CbuildType%28id%2Cname%2CprojectId%2CprojectName%2Cpaused%2CwebUrl%29"
+    }
+   ],
+   "output": {
+    "projectCount": 1,
+    "configurationCount": 1,
+    "failing": [],
+    "more": false,
+    "projects": [
+     {
+      "id": "Shop",
+      "name": "Shop",
+      "configurations": [
+       {
+        "id": "Shop_Lint",
+        "name": "Lint",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Lint?mode=builds"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "listBuilds": [
+  {
+   "input": {
+    "configuration": "Shop_Backend_Test",
+    "status": "failure",
+    "limit": 2
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 2,
+      "nextHref": "/app/rest/builds?locator=count:2,start:2",
+      "build": [
+       {
+        "id": 4110,
+        "buildTypeId": "Shop_Backend_Test",
+        "number": "815",
+        "status": "FAILURE",
+        "state": "finished",
+        "branchName": "main",
+        "defaultBranch": true,
+        "statusText": "Process exited with code 1",
+        "href": "/app/rest/builds/id:4110",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4110",
+        "buildType": {
+         "id": "Shop_Backend_Test",
+         "name": "Test",
+         "projectName": "Shop / Backend",
+         "projectId": "Shop_Backend"
+        },
+        "queuedDate": "20261219T093000+0000",
+        "startDate": "20261219T093011+0000",
+        "finishDate": "20261219T093342+0000",
+        "triggered": {
+         "type": "vcs",
+         "details": "jetbrains.git",
+         "date": "20261219T093000+0000"
+        },
+        "agent": {
+         "id": 12,
+         "name": "linux-agent-3"
+        }
+       },
+       {
+        "id": 4102,
+        "buildTypeId": "Shop_Backend_Test",
+        "number": "813",
+        "status": "FAILURE",
+        "state": "finished",
+        "branchName": "main",
+        "defaultBranch": true,
+        "statusText": "Tests failed: 2 (1 new), passed: 412",
+        "href": "/app/rest/builds/id:4102",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4102",
+        "buildType": {
+         "id": "Shop_Backend_Test",
+         "name": "Test",
+         "projectName": "Shop / Backend",
+         "projectId": "Shop_Backend"
+        },
+        "queuedDate": "20261219T081200+0000",
+        "startDate": "20261219T081230+0000",
+        "finishDate": "20261219T082011+0000",
+        "triggered": {
+         "type": "user",
+         "date": "20261219T081200+0000",
+         "user": {
+          "username": "jane",
+          "name": "Jane Doe"
+         }
+        },
+        "agent": {
+         "id": 12,
+         "name": "linux-agent-3"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/builds?locator=defaultFilter%3Afalse%2CbuildType%3A%28id%3AShop_Backend_Test%29%2Cbranch%3Adefault%3Aany%2Cstate%3Aany%2Cstatus%3AFAILURE%2Ccanceled%3Afalse%2Cpersonal%3Afalse%2Ccount%3A2&fields=count%2CnextHref%2Cbuild%28id%2CbuildTypeId%2Cnumber%2Cstatus%2Cstate%2CbranchName%2CdefaultBranch%2Cpersonal%2CfailedToStart%2CstatusText%2CwebUrl%2CqueuedDate%2CstartDate%2CfinishDate%2CpercentageComplete%2CwaitReason%2CbuildType%28name%2CprojectName%29%2Ctriggered%28type%2Cdetails%2Cuser%28username%2Cname%29%29%2Cagent%28id%2Cname%29%2CcanceledInfo%28text%2Ctimestamp%2Cuser%28username%2Cname%29%29%29"
+    }
+   ],
+   "output": {
+    "count": 2,
+    "more": true,
+    "builds": [
+     {
+      "id": 4110,
+      "number": "815",
+      "configurationId": "Shop_Backend_Test",
+      "configuration": "Shop / Backend / Test",
+      "branch": "main",
+      "defaultBranch": true,
+      "state": "finished",
+      "status": "FAILURE",
+      "statusText": "Process exited with code 1",
+      "queuedAt": "2026-12-19T09:30:00+00:00",
+      "startedAt": "2026-12-19T09:30:11+00:00",
+      "finishedAt": "2026-12-19T09:33:42+00:00",
+      "durationSeconds": 211,
+      "triggeredBy": "vcs jetbrains.git",
+      "agent": "linux-agent-3",
+      "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4110"
+     },
+     {
+      "id": 4102,
+      "number": "813",
+      "configurationId": "Shop_Backend_Test",
+      "configuration": "Shop / Backend / Test",
+      "branch": "main",
+      "defaultBranch": true,
+      "state": "finished",
+      "status": "FAILURE",
+      "statusText": "Tests failed: 2 (1 new), passed: 412",
+      "queuedAt": "2026-12-19T08:12:00+00:00",
+      "startedAt": "2026-12-19T08:12:30+00:00",
+      "finishedAt": "2026-12-19T08:20:11+00:00",
+      "durationSeconds": 461,
+      "triggeredBy": "user jane",
+      "agent": "linux-agent-3",
+      "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4102"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "state": "queued"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 2,
+      "build": [
+       {
+        "id": 4131,
+        "buildTypeId": "Shop_Deploy_Production",
+        "state": "queued",
+        "branchName": "main",
+        "defaultBranch": true,
+        "href": "/app/rest/builds/id:4131",
+        "webUrl": "https://acme.teamcity.com/build/4131",
+        "buildType": {
+         "id": "Shop_Deploy_Production",
+         "name": "Deploy to production",
+         "projectName": "Shop / Deploy",
+         "projectId": "Shop_Deploy"
+        },
+        "queuedDate": "20261219T094401+0000",
+        "triggered": {
+         "type": "user",
+         "date": "20261219T094401+0000",
+         "user": {
+          "username": "jane",
+          "name": "Jane Doe"
+         }
+        },
+        "waitReason": "Build dependencies have not been built yet"
+       },
+       {
+        "id": 4132,
+        "buildTypeId": "Shop_Backend_Test",
+        "state": "queued",
+        "branchName": "feature/checkout",
+        "href": "/app/rest/builds/id:4132",
+        "webUrl": "https://acme.teamcity.com/build/4132",
+        "buildType": {
+         "id": "Shop_Backend_Test",
+         "name": "Test",
+         "projectName": "Shop / Backend",
+         "projectId": "Shop_Backend"
+        },
+        "queuedDate": "20261219T094512+0000",
+        "triggered": {
+         "type": "vcs",
+         "details": "jetbrains.git",
+         "date": "20261219T094512+0000"
+        },
+        "waitReason": "There are no idle compatible agents which can run this build"
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/builds?locator=defaultFilter%3Afalse%2Cbranch%3Adefault%3Aany%2Cstate%3Aqueued%2Ccanceled%3Afalse%2Cpersonal%3Afalse%2Ccount%3A20&fields=count%2CnextHref%2Cbuild%28id%2CbuildTypeId%2Cnumber%2Cstatus%2Cstate%2CbranchName%2CdefaultBranch%2Cpersonal%2CfailedToStart%2CstatusText%2CwebUrl%2CqueuedDate%2CstartDate%2CfinishDate%2CpercentageComplete%2CwaitReason%2CbuildType%28name%2CprojectName%29%2Ctriggered%28type%2Cdetails%2Cuser%28username%2Cname%29%29%2Cagent%28id%2Cname%29%2CcanceledInfo%28text%2Ctimestamp%2Cuser%28username%2Cname%29%29%29"
+    }
+   ],
+   "output": {
+    "count": 2,
+    "more": false,
+    "builds": [
+     {
+      "id": 4131,
+      "configurationId": "Shop_Deploy_Production",
+      "configuration": "Shop / Deploy / Deploy to production",
+      "branch": "main",
+      "defaultBranch": true,
+      "state": "queued",
+      "waitReason": "Build dependencies have not been built yet",
+      "queuedAt": "2026-12-19T09:44:01+00:00",
+      "triggeredBy": "user jane",
+      "webUrl": "https://acme.teamcity.com/build/4131"
+     },
+     {
+      "id": 4132,
+      "configurationId": "Shop_Backend_Test",
+      "configuration": "Shop / Backend / Test",
+      "branch": "feature/checkout",
+      "state": "queued",
+      "waitReason": "There are no idle compatible agents which can run this build",
+      "queuedAt": "2026-12-19T09:45:12+00:00",
+      "triggeredBy": "vcs jetbrains.git",
+      "webUrl": "https://acme.teamcity.com/build/4132"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "project": "Shop",
+    "branch": "feature/checkout",
+    "user": "jane",
+    "since": "2026-12-18",
+    "includeCanceled": true,
+    "includePersonal": true
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 1,
+      "build": [
+       {
+        "id": 4120,
+        "buildTypeId": "Shop_Backend_Test",
+        "number": "42",
+        "status": "FAILURE",
+        "state": "finished",
+        "branchName": "feature/checkout",
+        "statusText": "Canceled",
+        "href": "/app/rest/builds/id:4120",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4120",
+        "buildType": {
+         "id": "Shop_Backend_Test",
+         "name": "Test",
+         "projectName": "Shop / Backend",
+         "projectId": "Shop_Backend"
+        },
+        "queuedDate": "20261218T150000+0000",
+        "startDate": "20261218T150020+0000",
+        "finishDate": "20261218T150301+0000",
+        "triggered": {
+         "type": "user",
+         "date": "20261218T150000+0000",
+         "user": {
+          "username": "jane",
+          "name": "Jane Doe"
+         }
+        },
+        "agent": {
+         "id": 12,
+         "name": "linux-agent-3"
+        },
+        "personal": true,
+        "canceledInfo": {
+         "text": "Superseded by a newer commit",
+         "timestamp": "20261218T150301+0000",
+         "user": {
+          "username": "jane",
+          "name": "Jane Doe"
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/builds?locator=defaultFilter%3Afalse%2CaffectedProject%3A%28id%3AShop%29%2Cbranch%3Afeature%2Fcheckout%2Cstate%3Aany%2Cuser%3A%28username%3Ajane%29%2CqueuedDate%3A%28date%3A20261218T000000%2B0000%2Ccondition%3Aafter%29%2Ccanceled%3Aany%2Cpersonal%3Aany%2Ccount%3A20&fields=count%2CnextHref%2Cbuild%28id%2CbuildTypeId%2Cnumber%2Cstatus%2Cstate%2CbranchName%2CdefaultBranch%2Cpersonal%2CfailedToStart%2CstatusText%2CwebUrl%2CqueuedDate%2CstartDate%2CfinishDate%2CpercentageComplete%2CwaitReason%2CbuildType%28name%2CprojectName%29%2Ctriggered%28type%2Cdetails%2Cuser%28username%2Cname%29%29%2Cagent%28id%2Cname%29%2CcanceledInfo%28text%2Ctimestamp%2Cuser%28username%2Cname%29%29%29"
+    }
+   ],
+   "output": {
+    "count": 1,
+    "more": false,
+    "builds": [
+     {
+      "id": 4120,
+      "number": "42",
+      "configurationId": "Shop_Backend_Test",
+      "configuration": "Shop / Backend / Test",
+      "branch": "feature/checkout",
+      "state": "finished",
+      "status": "FAILURE",
+      "statusText": "Canceled",
+      "personal": true,
+      "queuedAt": "2026-12-18T15:00:00+00:00",
+      "startedAt": "2026-12-18T15:00:20+00:00",
+      "finishedAt": "2026-12-18T15:03:01+00:00",
+      "durationSeconds": 161,
+      "triggeredBy": "user jane",
+      "agent": "linux-agent-3",
+      "canceled": {
+       "by": "jane",
+       "comment": "Superseded by a newer commit",
+       "at": "2026-12-18T15:03:01+00:00"
+      },
+      "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4120"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "state": "running",
+    "agent": "linux-agent-3",
+    "tag": "release"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 1,
+      "build": [
+       {
+        "id": 4130,
+        "buildTypeId": "Shop_Backend_Test",
+        "number": "816",
+        "status": "SUCCESS",
+        "state": "running",
+        "branchName": "main",
+        "defaultBranch": true,
+        "statusText": "Step 2/3: Test (Gradle)",
+        "href": "/app/rest/builds/id:4130",
+        "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4130",
+        "buildType": {
+         "id": "Shop_Backend_Test",
+         "name": "Test",
+         "projectName": "Shop / Backend",
+         "projectId": "Shop_Backend"
+        },
+        "queuedDate": "20261219T094001+0000",
+        "startDate": "20261219T094015+0000",
+        "triggered": {
+         "type": "vcs",
+         "details": "jetbrains.git",
+         "date": "20261219T094001+0000"
+        },
+        "agent": {
+         "id": 12,
+         "name": "linux-agent-3"
+        },
+        "percentageComplete": 46
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/builds?locator=defaultFilter%3Afalse%2Cbranch%3Adefault%3Aany%2Cstate%3Arunning%2Cagent%3A%28name%3Alinux-agent-3%29%2Ctag%3Arelease%2Ccanceled%3Afalse%2Cpersonal%3Afalse%2Ccount%3A20&fields=count%2CnextHref%2Cbuild%28id%2CbuildTypeId%2Cnumber%2Cstatus%2Cstate%2CbranchName%2CdefaultBranch%2Cpersonal%2CfailedToStart%2CstatusText%2CwebUrl%2CqueuedDate%2CstartDate%2CfinishDate%2CpercentageComplete%2CwaitReason%2CbuildType%28name%2CprojectName%29%2Ctriggered%28type%2Cdetails%2Cuser%28username%2Cname%29%29%2Cagent%28id%2Cname%29%2CcanceledInfo%28text%2Ctimestamp%2Cuser%28username%2Cname%29%29%29"
+    }
+   ],
+   "output": {
+    "count": 1,
+    "more": false,
+    "builds": [
+     {
+      "id": 4130,
+      "number": "816",
+      "configurationId": "Shop_Backend_Test",
+      "configuration": "Shop / Backend / Test",
+      "branch": "main",
+      "defaultBranch": true,
+      "state": "running",
+      "status": "SUCCESS",
+      "statusText": "Step 2/3: Test (Gradle)",
+      "percentComplete": 46,
+      "queuedAt": "2026-12-19T09:40:01+00:00",
+      "startedAt": "2026-12-19T09:40:15+00:00",
+      "triggeredBy": "vcs jetbrains.git",
+      "agent": "linux-agent-3",
+      "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4130"
+     }
+    ]
+   }
+  }
+ ],
+ "getBuild": [
+  {
+   "input": {
+    "buildId": 4102
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 4102,
+      "buildTypeId": "Shop_Backend_Test",
+      "number": "813",
+      "status": "FAILURE",
+      "state": "finished",
+      "branchName": "main",
+      "defaultBranch": true,
+      "statusText": "Tests failed: 2 (1 new), passed: 412",
+      "href": "/app/rest/builds/id:4102",
+      "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4102",
+      "buildType": {
+       "id": "Shop_Backend_Test",
+       "name": "Test",
+       "projectName": "Shop / Backend",
+       "projectId": "Shop_Backend"
+      },
+      "queuedDate": "20261219T081200+0000",
+      "startDate": "20261219T081230+0000",
+      "finishDate": "20261219T082011+0000",
+      "triggered": {
+       "type": "user",
+       "date": "20261219T081200+0000",
+       "user": {
+        "username": "jane",
+        "name": "Jane Doe"
+       }
+      },
+      "agent": {
+       "id": 12,
+       "name": "linux-agent-3"
+      },
+      "tags": {
+       "count": 1,
+       "tag": [
+        {
+         "name": "nightly"
+        }
+       ]
+      },
+      "pinned": false,
+      "revisions": {
+       "count": 1,
+       "revision": [
+        {
+         "version": "9f2c4e1b7a0d3c5e8f1a2b4c6d8e0f1a3b5c7d9e",
+         "vcsBranchName": "refs/heads/main"
+        }
+       ]
+      },
+      "testOccurrences": {
+       "count": 414,
+       "passed": 412,
+       "failed": 2,
+       "newFailed": 1
+      },
+      "problemOccurrences": {
+       "count": 2,
+       "newFailed": 1
+      },
+      "changes": {
+       "count": 2
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "count": 2,
+      "testOccurrence": [
+       {
+        "name": "shop.checkout.CartTest.appliesCouponOnce",
+        "duration": 1437,
+        "newFailure": true,
+        "muted": false,
+        "currentlyInvestigated": false,
+        "details": "java.lang.AssertionError: expected:<90.00> but was:<81.00>\n\tat shop.checkout.CartTest.appliesCouponOnce(CartTest.java:88)\n"
+       },
+       {
+        "name": "shop.orders.RefundTest.refundsShipping",
+        "duration": 822,
+        "newFailure": false,
+        "muted": false,
+        "currentlyInvestigated": true,
+        "details": "java.lang.IllegalStateException: refund already issued\n\tat shop.orders.Refunds.issue(Refunds.java:41)"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "count": 2,
+      "problemOccurrence": [
+       {
+        "type": "TC_EXIT_CODE",
+        "identity": "gradle-runnerRUNNER_12",
+        "details": "Process exited with code 1 (Step: Test)",
+        "newFailure": true,
+        "muted": false,
+        "currentlyInvestigated": false
+       },
+       {
+        "type": "TC_FAILED_TESTS",
+        "identity": "TC_FAILED_TESTS_Shop_Backend_Test",
+        "details": "2 failed tests detected",
+        "newFailure": false,
+        "muted": false,
+        "currentlyInvestigated": false
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "count": 2,
+      "change": [
+       {
+        "version": "9f2c4e1b7a0d3c5e8f1a2b4c6d8e0f1a3b5c7d9e",
+        "username": "jane",
+        "date": "20261219T080511+0000",
+        "comment": "Apply coupons per cart, not per line\n",
+        "webUrl": "https://acme.teamcity.com/change/5521?personal=false"
+       },
+       {
+        "version": "1b3d5f7a9c2e4b6d8f0a1c3e5b7d9f2a4c6e8b0d",
+        "username": "omar",
+        "date": "20261218T171902+0000",
+        "comment": "Refund shipping on full returns\n",
+        "webUrl": "https://acme.teamcity.com/change/5519?personal=false"
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/builds/id%3A4102?fields=id%2CbuildTypeId%2Cnumber%2Cstatus%2Cstate%2CbranchName%2CdefaultBranch%2Cpersonal%2CfailedToStart%2CstatusText%2CwebUrl%2CqueuedDate%2CstartDate%2CfinishDate%2CpercentageComplete%2CwaitReason%2CbuildType%28name%2CprojectName%29%2Ctriggered%28type%2Cdetails%2Cuser%28username%2Cname%29%29%2Cagent%28id%2Cname%29%2CcanceledInfo%28text%2Ctimestamp%2Cuser%28username%2Cname%29%29%2Ccomment%28text%29%2Ctags%28tag%28name%29%29%2Cpinned%2Crevisions%28revision%28version%2CvcsBranchName%29%29%2CtestOccurrences%28count%2Cpassed%2Cfailed%2CnewFailed%2Cignored%2Cmuted%29%2CproblemOccurrences%28count%2CnewFailed%29%2Cchanges%28count%29"
+    },
+    {
+     "request": "GET app/rest/testOccurrences?locator=build%3A%28id%3A4102%29%2Cstatus%3AFAILURE%2Ccount%3A20&fields=count%2CnextHref%2CtestOccurrence%28name%2Cduration%2CnewFailure%2Cmuted%2CcurrentlyInvestigated%2Cdetails%29"
+    },
+    {
+     "request": "GET app/rest/problemOccurrences?locator=build%3A%28id%3A4102%29%2Ccount%3A20&fields=count%2CnextHref%2CproblemOccurrence%28type%2Cidentity%2Cdetails%2CnewFailure%2Cmuted%2CcurrentlyInvestigated%29"
+    },
+    {
+     "request": "GET app/rest/changes?locator=build%3A%28id%3A4102%29%2Ccount%3A20&fields=count%2CnextHref%2Cchange%28version%2Cusername%2Cdate%2Ccomment%2CwebUrl%29"
+    }
+   ],
+   "output": {
+    "build": {
+     "id": 4102,
+     "number": "813",
+     "configurationId": "Shop_Backend_Test",
+     "configuration": "Shop / Backend / Test",
+     "branch": "main",
+     "defaultBranch": true,
+     "state": "finished",
+     "status": "FAILURE",
+     "statusText": "Tests failed: 2 (1 new), passed: 412",
+     "queuedAt": "2026-12-19T08:12:00+00:00",
+     "startedAt": "2026-12-19T08:12:30+00:00",
+     "finishedAt": "2026-12-19T08:20:11+00:00",
+     "durationSeconds": 461,
+     "triggeredBy": "user jane",
+     "agent": "linux-agent-3",
+     "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4102",
+     "tags": [
+      "nightly"
+     ],
+     "revisions": [
+      {
+       "version": "9f2c4e1b7a0d3c5e8f1a2b4c6d8e0f1a3b5c7d9e",
+       "branch": "refs/heads/main"
+      }
+     ],
+     "tests": {
+      "total": 414,
+      "passed": 412,
+      "failed": 2,
+      "newFailed": 1
+     },
+     "problemCount": 2,
+     "changeCount": 2
+    },
+    "failedTests": [
+     {
+      "name": "shop.checkout.CartTest.appliesCouponOnce",
+      "newFailure": true,
+      "durationMs": 1437,
+      "details": "java.lang.AssertionError: expected:<90.00> but was:<81.00>\n\tat shop.checkout.CartTest.appliesCouponOnce(CartTest.java:88)"
+     },
+     {
+      "name": "shop.orders.RefundTest.refundsShipping",
+      "investigated": true,
+      "durationMs": 822,
+      "details": "java.lang.IllegalStateException: refund already issued\n\tat shop.orders.Refunds.issue(Refunds.java:41)"
+     }
+    ],
+    "problems": [
+     {
+      "type": "TC_EXIT_CODE",
+      "identity": "gradle-runnerRUNNER_12",
+      "details": "Process exited with code 1 (Step: Test)",
+      "newFailure": true
+     },
+     {
+      "type": "TC_FAILED_TESTS",
+      "identity": "TC_FAILED_TESTS_Shop_Backend_Test",
+      "details": "2 failed tests detected"
+     }
+    ],
+    "changes": [
+     {
+      "version": "9f2c4e1b7a0d3c5e8f1a2b4c6d8e0f1a3b5c7d9e",
+      "author": "jane",
+      "date": "2026-12-19T08:05:11+00:00",
+      "comment": "Apply coupons per cart, not per line",
+      "webUrl": "https://acme.teamcity.com/change/5521?personal=false"
+     },
+     {
+      "version": "1b3d5f7a9c2e4b6d8f0a1c3e5b7d9f2a4c6e8b0d",
+      "author": "omar",
+      "date": "2026-12-18T17:19:02+00:00",
+      "comment": "Refund shipping on full returns",
+      "webUrl": "https://acme.teamcity.com/change/5519?personal=false"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "configuration": "Shop_Backend_Test",
+    "include": [
+     "problems",
+     "log"
+    ],
+    "logLines": 5
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 4110,
+      "buildTypeId": "Shop_Backend_Test",
+      "number": "815",
+      "status": "FAILURE",
+      "state": "finished",
+      "branchName": "main",
+      "defaultBranch": true,
+      "statusText": "Process exited with code 1",
+      "href": "/app/rest/builds/id:4110",
+      "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4110",
+      "buildType": {
+       "id": "Shop_Backend_Test",
+       "name": "Test",
+       "projectName": "Shop / Backend",
+       "projectId": "Shop_Backend"
+      },
+      "queuedDate": "20261219T093000+0000",
+      "startDate": "20261219T093011+0000",
+      "finishDate": "20261219T093342+0000",
+      "triggered": {
+       "type": "vcs",
+       "details": "jetbrains.git",
+       "date": "20261219T093000+0000"
+      },
+      "agent": {
+       "id": 12,
+       "name": "linux-agent-3"
+      },
+      "pinned": false,
+      "problemOccurrences": {
+       "count": 1,
+       "newFailed": 1
+      },
+      "changes": {
+       "count": 1
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "count": 1,
+      "problemOccurrence": [
+       {
+        "type": "TC_EXIT_CODE",
+        "identity": "gradle-runnerRUNNER_12",
+        "details": "Process exited with code 1 (Step: Test)",
+        "newFailure": true,
+        "muted": false,
+        "currentlyInvestigated": false
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "messages": [
+       {
+        "id": 801,
+        "parentId": 790,
+        "containsMessages": false,
+        "text": "> Task :compileJava",
+        "status": 1,
+        "level": 2,
+        "timestamp": "2026-12-19T09:33:30.112+0000",
+        "flowId": 1
+       },
+       {
+        "id": 802,
+        "parentId": 790,
+        "containsMessages": false,
+        "text": "error: cannot find symbol Coupon.apply(Cart)",
+        "status": 4,
+        "level": 3,
+        "timestamp": "2026-12-19T09:33:31.054+0000",
+        "flowId": 1
+       },
+       {
+        "id": 803,
+        "parentId": 790,
+        "containsMessages": false,
+        "text": "warning: [deprecation] Money(double) is deprecated",
+        "status": 2,
+        "level": 3,
+        "timestamp": "2026-12-19T09:33:31.060+0000",
+        "flowId": 1
+       },
+       {
+        "id": 804,
+        "parentId": 0,
+        "containsMessages": false,
+        "text": "",
+        "status": 1,
+        "level": 1,
+        "timestamp": "2026-12-19T09:33:41.000+0000",
+        "flowId": 1
+       },
+       {
+        "id": 805,
+        "parentId": 0,
+        "containsMessages": false,
+        "text": "Process exited with code 1",
+        "status": 4,
+        "level": 1,
+        "timestamp": "2026-12-19T09:33:41.880+0000",
+        "flowId": 1
+       }
+      ],
+      "focusIndex": 0,
+      "lastMessageIndex": 805,
+      "lastMessageIncluded": true
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/builds/buildType%3A%28id%3AShop_Backend_Test%29%2Cbranch%3Adefault%3Atrue?fields=id%2CbuildTypeId%2Cnumber%2Cstatus%2Cstate%2CbranchName%2CdefaultBranch%2Cpersonal%2CfailedToStart%2CstatusText%2CwebUrl%2CqueuedDate%2CstartDate%2CfinishDate%2CpercentageComplete%2CwaitReason%2CbuildType%28name%2CprojectName%29%2Ctriggered%28type%2Cdetails%2Cuser%28username%2Cname%29%29%2Cagent%28id%2Cname%29%2CcanceledInfo%28text%2Ctimestamp%2Cuser%28username%2Cname%29%29%2Ccomment%28text%29%2Ctags%28tag%28name%29%29%2Cpinned%2Crevisions%28revision%28version%2CvcsBranchName%29%29%2CtestOccurrences%28count%2Cpassed%2Cfailed%2CnewFailed%2Cignored%2Cmuted%29%2CproblemOccurrences%28count%2CnewFailed%29%2Cchanges%28count%29"
+    },
+    {
+     "request": "GET app/rest/problemOccurrences?locator=build%3A%28id%3A4110%29%2Ccount%3A20&fields=count%2CnextHref%2CproblemOccurrence%28type%2Cidentity%2Cdetails%2CnewFailure%2Cmuted%2CcurrentlyInvestigated%29"
+    },
+    {
+     "request": "GET app/messages?buildId=4110&messagesCount=0%2C-5&target=tail&expandAll=true"
+    }
+   ],
+   "output": {
+    "build": {
+     "id": 4110,
+     "number": "815",
+     "configurationId": "Shop_Backend_Test",
+     "configuration": "Shop / Backend / Test",
+     "branch": "main",
+     "defaultBranch": true,
+     "state": "finished",
+     "status": "FAILURE",
+     "statusText": "Process exited with code 1",
+     "queuedAt": "2026-12-19T09:30:00+00:00",
+     "startedAt": "2026-12-19T09:30:11+00:00",
+     "finishedAt": "2026-12-19T09:33:42+00:00",
+     "durationSeconds": 211,
+     "triggeredBy": "vcs jetbrains.git",
+     "agent": "linux-agent-3",
+     "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4110",
+     "problemCount": 1,
+     "changeCount": 1
+    },
+    "problems": [
+     {
+      "type": "TC_EXIT_CODE",
+      "identity": "gradle-runnerRUNNER_12",
+      "details": "Process exited with code 1 (Step: Test)",
+      "newFailure": true
+     }
+    ],
+    "log": [
+     "  [09:33:30] > Task :compileJava",
+     "    [09:33:31] ERROR: error: cannot find symbol Coupon.apply(Cart)",
+     "    [09:33:31] WARNING: warning: [deprecation] Money(double) is deprecated",
+     "[09:33:41] ERROR: Process exited with code 1"
+    ]
+   }
+  },
+  {
+   "input": {
+    "configuration": "Shop_Backend_Test",
+    "number": "812"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 4098,
+      "buildTypeId": "Shop_Backend_Test",
+      "number": "812",
+      "status": "SUCCESS",
+      "state": "finished",
+      "branchName": "main",
+      "defaultBranch": true,
+      "statusText": "Tests passed: 414",
+      "href": "/app/rest/builds/id:4098",
+      "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4098",
+      "buildType": {
+       "id": "Shop_Backend_Test",
+       "name": "Test",
+       "projectName": "Shop / Backend",
+       "projectId": "Shop_Backend"
+      },
+      "queuedDate": "20261218T221500+0000",
+      "startDate": "20261218T221512+0000",
+      "finishDate": "20261218T222340+0000",
+      "triggered": {
+       "type": "vcs",
+       "details": "jetbrains.git",
+       "date": "20261218T221500+0000"
+      },
+      "agent": {
+       "id": 12,
+       "name": "linux-agent-3"
+      },
+      "pinned": true,
+      "tags": {
+       "count": 0,
+       "tag": []
+      },
+      "testOccurrences": {
+       "count": 414,
+       "passed": 414
+      },
+      "changes": {
+       "count": 0
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/builds/buildType%3A%28id%3AShop_Backend_Test%29%2Cnumber%3A812%2CdefaultFilter%3Afalse?fields=id%2CbuildTypeId%2Cnumber%2Cstatus%2Cstate%2CbranchName%2CdefaultBranch%2Cpersonal%2CfailedToStart%2CstatusText%2CwebUrl%2CqueuedDate%2CstartDate%2CfinishDate%2CpercentageComplete%2CwaitReason%2CbuildType%28name%2CprojectName%29%2Ctriggered%28type%2Cdetails%2Cuser%28username%2Cname%29%29%2Cagent%28id%2Cname%29%2CcanceledInfo%28text%2Ctimestamp%2Cuser%28username%2Cname%29%29%2Ccomment%28text%29%2Ctags%28tag%28name%29%29%2Cpinned%2Crevisions%28revision%28version%2CvcsBranchName%29%29%2CtestOccurrences%28count%2Cpassed%2Cfailed%2CnewFailed%2Cignored%2Cmuted%29%2CproblemOccurrences%28count%2CnewFailed%29%2Cchanges%28count%29"
+    }
+   ],
+   "output": {
+    "build": {
+     "id": 4098,
+     "number": "812",
+     "configurationId": "Shop_Backend_Test",
+     "configuration": "Shop / Backend / Test",
+     "branch": "main",
+     "defaultBranch": true,
+     "state": "finished",
+     "status": "SUCCESS",
+     "statusText": "Tests passed: 414",
+     "queuedAt": "2026-12-18T22:15:00+00:00",
+     "startedAt": "2026-12-18T22:15:12+00:00",
+     "finishedAt": "2026-12-18T22:23:40+00:00",
+     "durationSeconds": 508,
+     "triggeredBy": "vcs jetbrains.git",
+     "agent": "linux-agent-3",
+     "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4098",
+     "pinned": true,
+     "tests": {
+      "total": 414,
+      "passed": 414
+     },
+     "changeCount": 0
+    }
+   }
+  }
+ ],
+ "triggerBuild": [
+  {
+   "input": {
+    "configuration": "Shop_Backend_Test",
+    "branch": "feature/checkout",
+    "comment": "Retry after fixing the DB fixture",
+    "parameters": {
+     "env.LOG_LEVEL": "debug",
+     "test.retries": 2,
+     "skipSlowTests": true
+    },
+    "tags": [
+     "retry"
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 4133,
+      "buildTypeId": "Shop_Backend_Test",
+      "state": "queued",
+      "branchName": "feature/checkout",
+      "href": "/app/rest/builds/id:4133",
+      "webUrl": "https://acme.teamcity.com/build/4133",
+      "buildType": {
+       "id": "Shop_Backend_Test",
+       "name": "Test",
+       "projectName": "Shop / Backend",
+       "projectId": "Shop_Backend"
+      },
+      "queuedDate": "20261219T094800+0000",
+      "triggered": {
+       "type": "user",
+       "date": "20261219T094800+0000",
+       "user": {
+        "username": "jane",
+        "name": "Jane Doe"
+       }
+      },
+      "comment": {
+       "text": "Retry after fixing the DB fixture"
+      },
+      "waitReason": "Waiting for the build queue to distribute the build"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST app/rest/buildQueue",
+     "body": {
+      "buildType": {
+       "id": "Shop_Backend_Test"
+      },
+      "branchName": "feature/checkout",
+      "comment": {
+       "text": "Retry after fixing the DB fixture"
+      },
+      "properties": {
+       "property": [
+        {
+         "name": "env.LOG_LEVEL",
+         "value": "debug"
+        },
+        {
+         "name": "test.retries",
+         "value": "2"
+        },
+        {
+         "name": "skipSlowTests",
+         "value": "true"
+        }
+       ]
+      },
+      "tags": {
+       "tag": [
+        {
+         "name": "retry"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "output": {
+    "build": {
+     "id": 4133,
+     "configurationId": "Shop_Backend_Test",
+     "configuration": "Shop / Backend / Test",
+     "branch": "feature/checkout",
+     "state": "queued",
+     "waitReason": "Waiting for the build queue to distribute the build",
+     "queuedAt": "2026-12-19T09:48:00+00:00",
+     "triggeredBy": "user jane",
+     "webUrl": "https://acme.teamcity.com/build/4133"
+    }
+   }
+  },
+  {
+   "input": {
+    "configuration": "Shop_Deploy_Production",
+    "agentId": 12,
+    "cleanSources": true,
+    "rebuildDependencies": true,
+    "queueAtTop": true,
+    "personal": true
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 4134,
+      "buildTypeId": "Shop_Deploy_Production",
+      "state": "queued",
+      "branchName": "main",
+      "defaultBranch": true,
+      "href": "/app/rest/builds/id:4134",
+      "webUrl": "https://acme.teamcity.com/build/4134",
+      "buildType": {
+       "id": "Shop_Deploy_Production",
+       "name": "Deploy to production",
+       "projectName": "Shop / Deploy",
+       "projectId": "Shop_Deploy"
+      },
+      "queuedDate": "20261219T095000+0000",
+      "triggered": {
+       "type": "user",
+       "date": "20261219T095000+0000",
+       "user": {
+        "username": "jane",
+        "name": "Jane Doe"
+       }
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST app/rest/buildQueue",
+     "body": {
+      "buildType": {
+       "id": "Shop_Deploy_Production"
+      },
+      "personal": true,
+      "agent": {
+       "id": 12
+      },
+      "triggeringOptions": {
+       "cleanSources": true,
+       "rebuildAllDependencies": true,
+       "queueAtTop": true
+      }
+     }
+    }
+   ],
+   "output": {
+    "build": {
+     "id": 4134,
+     "configurationId": "Shop_Deploy_Production",
+     "configuration": "Shop / Deploy / Deploy to production",
+     "branch": "main",
+     "defaultBranch": true,
+     "state": "queued",
+     "queuedAt": "2026-12-19T09:50:00+00:00",
+     "triggeredBy": "user jane",
+     "webUrl": "https://acme.teamcity.com/build/4134"
+    }
+   }
+  }
+ ],
+ "cancelBuild": [
+  {
+   "input": {
+    "buildId": 4130,
+    "comment": "Started by mistake"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 4130,
+      "state": "running",
+      "status": "SUCCESS"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 4130,
+      "buildTypeId": "Shop_Backend_Test",
+      "number": "816",
+      "status": "UNKNOWN",
+      "state": "running",
+      "branchName": "main",
+      "defaultBranch": true,
+      "statusText": "Canceling",
+      "href": "/app/rest/builds/id:4130",
+      "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4130",
+      "buildType": {
+       "id": "Shop_Backend_Test",
+       "name": "Test",
+       "projectName": "Shop / Backend",
+       "projectId": "Shop_Backend"
+      },
+      "queuedDate": "20261219T094001+0000",
+      "startDate": "20261219T094015+0000",
+      "triggered": {
+       "type": "vcs",
+       "details": "jetbrains.git",
+       "date": "20261219T094001+0000"
+      },
+      "agent": {
+       "id": 12,
+       "name": "linux-agent-3"
+      },
+      "percentageComplete": 46,
+      "canceledInfo": {
+       "text": "Started by mistake",
+       "timestamp": "20261219T094710+0000",
+       "user": {
+        "username": "jane",
+        "name": "Jane Doe"
+       }
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/builds/id:4130?fields=id%2Cstate%2Cstatus"
+    },
+    {
+     "request": "POST app/rest/builds/id:4130",
+     "body": {
+      "comment": "Started by mistake",
+      "readdIntoQueue": false
+     }
+    }
+   ],
+   "output": {
+    "canceled": 4130,
+    "wasState": "running",
+    "requeued": false,
+    "build": {
+     "id": 4130,
+     "number": "816",
+     "configurationId": "Shop_Backend_Test",
+     "configuration": "Shop / Backend / Test",
+     "branch": "main",
+     "defaultBranch": true,
+     "state": "running",
+     "status": "UNKNOWN",
+     "statusText": "Canceling",
+     "percentComplete": 46,
+     "queuedAt": "2026-12-19T09:40:01+00:00",
+     "startedAt": "2026-12-19T09:40:15+00:00",
+     "triggeredBy": "vcs jetbrains.git",
+     "agent": "linux-agent-3",
+     "canceled": {
+      "by": "jane",
+      "comment": "Started by mistake",
+      "at": "2026-12-19T09:47:10+00:00"
+     },
+     "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4130"
+    }
+   }
+  },
+  {
+   "input": {
+    "buildId": "4131"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 4131,
+      "state": "queued"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 4131,
+      "buildTypeId": "Shop_Deploy_Production",
+      "state": "finished",
+      "branchName": "main",
+      "defaultBranch": true,
+      "href": "/app/rest/builds/id:4131",
+      "webUrl": "https://acme.teamcity.com/build/4131",
+      "buildType": {
+       "id": "Shop_Deploy_Production",
+       "name": "Deploy to production",
+       "projectName": "Shop / Deploy",
+       "projectId": "Shop_Deploy"
+      },
+      "queuedDate": "20261219T094401+0000",
+      "triggered": {
+       "type": "user",
+       "date": "20261219T094401+0000",
+       "user": {
+        "username": "jane",
+        "name": "Jane Doe"
+       }
+      },
+      "status": "UNKNOWN",
+      "statusText": "Canceled",
+      "finishDate": "20261219T094720+0000",
+      "canceledInfo": {
+       "timestamp": "20261219T094720+0000",
+       "user": {
+        "username": "jane",
+        "name": "Jane Doe"
+       }
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/builds/id:4131?fields=id%2Cstate%2Cstatus"
+    },
+    {
+     "request": "POST app/rest/buildQueue/id:4131",
+     "body": {
+      "comment": "",
+      "readdIntoQueue": false
+     }
+    }
+   ],
+   "output": {
+    "canceled": 4131,
+    "wasState": "queued",
+    "requeued": false,
+    "build": {
+     "id": 4131,
+     "configurationId": "Shop_Deploy_Production",
+     "configuration": "Shop / Deploy / Deploy to production",
+     "branch": "main",
+     "defaultBranch": true,
+     "state": "finished",
+     "status": "UNKNOWN",
+     "statusText": "Canceled",
+     "queuedAt": "2026-12-19T09:44:01+00:00",
+     "finishedAt": "2026-12-19T09:47:20+00:00",
+     "triggeredBy": "user jane",
+     "canceled": {
+      "by": "jane",
+      "at": "2026-12-19T09:47:20+00:00"
+     },
+     "webUrl": "https://acme.teamcity.com/build/4131"
+    }
+   }
+  },
+  {
+   "input": {
+    "buildId": 4130,
+    "requeue": true
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 4130,
+      "state": "running",
+      "status": "FAILURE"
+     }
+    },
+    {
+     "status": 200,
+     "body": null
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/builds/id:4130?fields=id%2Cstate%2Cstatus"
+    },
+    {
+     "request": "POST app/rest/builds/id:4130",
+     "body": {
+      "comment": "",
+      "readdIntoQueue": true
+     }
+    }
+   ],
+   "output": {
+    "canceled": 4130,
+    "wasState": "running",
+    "requeued": true
+   }
+  }
+ ],
+ "listFailures": [
+  {
+   "input": {
+    "project": "Shop"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 2,
+      "nextHref": "/app/rest/testOccurrences?locator=affectedProject:(id:Shop),currentlyFailing:true,count:50,start:50",
+      "testOccurrence": [
+       {
+        "name": "shop.checkout.CartTest.appliesCouponOnce",
+        "newFailure": true,
+        "muted": false,
+        "currentlyInvestigated": false,
+        "build": {
+         "id": 4110,
+         "number": "815",
+         "buildTypeId": "Shop_Backend_Test",
+         "branchName": "main",
+         "finishDate": "20261219T093342+0000"
+        }
+       },
+       {
+        "name": "shop.search.IndexTest.reindexesDeletedProducts",
+        "newFailure": false,
+        "muted": true,
+        "currentlyInvestigated": true,
+        "build": {
+         "id": 4095,
+         "number": "210",
+         "buildTypeId": "Shop_Search_Test",
+         "branchName": "main",
+         "finishDate": "20261218T190011+0000"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "count": 1,
+      "problemOccurrence": [
+       {
+        "type": "TC_EXIT_CODE",
+        "identity": "gradle-runnerRUNNER_12",
+        "details": "Process exited with code 1 (Step: Test)",
+        "newFailure": true,
+        "muted": false,
+        "currentlyInvestigated": false,
+        "build": {
+         "id": 4110,
+         "number": "815",
+         "buildTypeId": "Shop_Backend_Test",
+         "branchName": "main",
+         "finishDate": "20261219T093342+0000"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/testOccurrences?locator=affectedProject%3A%28id%3AShop%29%2CcurrentlyFailing%3Atrue%2Ccount%3A50&fields=count%2CnextHref%2CtestOccurrence%28name%2CnewFailure%2Cmuted%2CcurrentlyInvestigated%2Cbuild%28id%2Cnumber%2CbuildTypeId%2CbranchName%2CfinishDate%29%29"
+    },
+    {
+     "request": "GET app/rest/problemOccurrences?locator=affectedProject%3A%28id%3AShop%29%2CcurrentlyFailing%3Atrue%2Ccount%3A50&fields=count%2CnextHref%2CproblemOccurrence%28type%2Cidentity%2Cdetails%2CnewFailure%2Cmuted%2CcurrentlyInvestigated%2Cbuild%28id%2Cnumber%2CbuildTypeId%2CbranchName%2CfinishDate%29%29"
+    }
+   ],
+   "output": {
+    "project": "Shop",
+    "testsCount": 2,
+    "tests": [
+     {
+      "name": "shop.checkout.CartTest.appliesCouponOnce",
+      "newFailure": true,
+      "build": {
+       "id": 4110,
+       "number": "815",
+       "configurationId": "Shop_Backend_Test",
+       "branch": "main",
+       "finishedAt": "2026-12-19T09:33:42+00:00"
+      }
+     },
+     {
+      "name": "shop.search.IndexTest.reindexesDeletedProducts",
+      "muted": true,
+      "investigated": true,
+      "build": {
+       "id": 4095,
+       "number": "210",
+       "configurationId": "Shop_Search_Test",
+       "branch": "main",
+       "finishedAt": "2026-12-18T19:00:11+00:00"
+      }
+     }
+    ],
+    "moreTests": true,
+    "problemsCount": 1,
+    "problems": [
+     {
+      "type": "TC_EXIT_CODE",
+      "identity": "gradle-runnerRUNNER_12",
+      "details": "Process exited with code 1 (Step: Test)",
+      "newFailure": true,
+      "build": {
+       "id": 4110,
+       "number": "815",
+       "configurationId": "Shop_Backend_Test",
+       "branch": "main",
+       "finishedAt": "2026-12-19T09:33:42+00:00"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "configuration": "Shop_Backend_Test",
+    "include": [
+     "tests"
+    ],
+    "limit": 20
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 2,
+      "testOccurrence": [
+       {
+        "name": "shop.checkout.CartTest.appliesCouponOnce",
+        "newFailure": true,
+        "muted": false,
+        "currentlyInvestigated": false,
+        "build": {
+         "id": 4110,
+         "number": "815",
+         "buildTypeId": "Shop_Backend_Test",
+         "branchName": "main",
+         "finishDate": "20261219T093342+0000"
+        }
+       },
+       {
+        "name": "shop.search.IndexTest.reindexesDeletedProducts",
+        "newFailure": false,
+        "muted": true,
+        "currentlyInvestigated": true,
+        "build": {
+         "id": 4095,
+         "number": "210",
+         "buildTypeId": "Shop_Search_Test",
+         "branchName": "main",
+         "finishDate": "20261218T190011+0000"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/testOccurrences?locator=affectedProject%3A%28id%3A_Root%29%2CcurrentlyFailing%3Atrue%2Ccount%3A20&fields=count%2CnextHref%2CtestOccurrence%28name%2CnewFailure%2Cmuted%2CcurrentlyInvestigated%2Cbuild%28id%2Cnumber%2CbuildTypeId%2CbranchName%2CfinishDate%29%29"
+    }
+   ],
+   "output": {
+    "project": "_Root",
+    "testsCount": 1,
+    "tests": [
+     {
+      "name": "shop.checkout.CartTest.appliesCouponOnce",
+      "newFailure": true,
+      "build": {
+       "id": 4110,
+       "number": "815",
+       "configurationId": "Shop_Backend_Test",
+       "branch": "main",
+       "finishedAt": "2026-12-19T09:33:42+00:00"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "listAgents": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 4,
+      "agent": [
+       {
+        "id": 12,
+        "name": "linux-agent-3",
+        "connected": true,
+        "enabled": true,
+        "authorized": true,
+        "ip": "10.0.4.13",
+        "version": "268456",
+        "pool": {
+         "id": 2,
+         "name": "Linux"
+        },
+        "build": {
+         "id": 4130,
+         "number": "816",
+         "buildTypeId": "Shop_Backend_Test",
+         "branchName": "main",
+         "percentageComplete": 46,
+         "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4130"
+        },
+        "webUrl": "https://acme.teamcity.com/agentDetails.html?id=12"
+       },
+       {
+        "id": 13,
+        "name": "linux-agent-4",
+        "connected": true,
+        "enabled": true,
+        "authorized": true,
+        "ip": "10.0.4.14",
+        "version": "268456",
+        "pool": {
+         "id": 2,
+         "name": "Linux"
+        },
+        "webUrl": "https://acme.teamcity.com/agentDetails.html?id=13"
+       },
+       {
+        "id": 14,
+        "name": "mac-agent-1",
+        "connected": false,
+        "enabled": false,
+        "authorized": true,
+        "ip": "10.0.5.21",
+        "version": "268401",
+        "pool": {
+         "id": 3,
+         "name": "macOS"
+        },
+        "enabledInfo": {
+         "comment": {
+          "text": "Xcode upgrade",
+          "timestamp": "20261218T120000+0000",
+          "user": {
+           "username": "omar",
+           "name": "Omar Haddad"
+          }
+         }
+        },
+        "webUrl": "https://acme.teamcity.com/agentDetails.html?id=14"
+       },
+       {
+        "id": 15,
+        "name": "win-agent-1",
+        "connected": true,
+        "enabled": true,
+        "authorized": false,
+        "ip": "10.0.6.30",
+        "version": "268456",
+        "pool": {
+         "id": 0,
+         "name": "Default"
+        },
+        "webUrl": "https://acme.teamcity.com/agentDetails.html?id=15"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "count": 3
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/agents?locator=authorized%3Aany%2Ccount%3A100&fields=count%2CnextHref%2Cagent%28id%2Cname%2Cconnected%2Cenabled%2Cauthorized%2Cip%2Cversion%2Cpool%28id%2Cname%29%2Cbuild%28id%2Cnumber%2CbuildTypeId%2CbranchName%2CpercentageComplete%2CwebUrl%29%2CenabledInfo%28comment%28text%2Ctimestamp%2Cuser%28username%2Cname%29%29%29%2CwebUrl%29"
+    },
+    {
+     "request": "GET app/rest/buildQueue?fields=count"
+    }
+   ],
+   "output": {
+    "summary": {
+     "total": 4,
+     "connected": 3,
+     "disconnected": 1,
+     "enabled": 3,
+     "disabled": 1,
+     "unauthorized": 1,
+     "busy": 1,
+     "idle": 1
+    },
+    "queuedBuilds": 3,
+    "more": false,
+    "agents": [
+     {
+      "id": 12,
+      "name": "linux-agent-3",
+      "connected": true,
+      "enabled": true,
+      "authorized": true,
+      "pool": "Linux",
+      "ip": "10.0.4.13",
+      "version": "268456",
+      "build": {
+       "id": 4130,
+       "number": "816",
+       "configurationId": "Shop_Backend_Test",
+       "branch": "main",
+       "percentComplete": 46,
+       "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4130"
+      },
+      "webUrl": "https://acme.teamcity.com/agentDetails.html?id=12"
+     },
+     {
+      "id": 13,
+      "name": "linux-agent-4",
+      "connected": true,
+      "enabled": true,
+      "authorized": true,
+      "pool": "Linux",
+      "ip": "10.0.4.14",
+      "version": "268456",
+      "webUrl": "https://acme.teamcity.com/agentDetails.html?id=13"
+     },
+     {
+      "id": 14,
+      "name": "mac-agent-1",
+      "connected": false,
+      "enabled": false,
+      "authorized": true,
+      "pool": "macOS",
+      "ip": "10.0.5.21",
+      "version": "268401",
+      "enabledComment": {
+       "text": "Xcode upgrade",
+       "by": "omar",
+       "at": "2026-12-18T12:00:00+00:00"
+      },
+      "webUrl": "https://acme.teamcity.com/agentDetails.html?id=14"
+     },
+     {
+      "id": 15,
+      "name": "win-agent-1",
+      "connected": true,
+      "enabled": true,
+      "authorized": false,
+      "pool": "Default",
+      "ip": "10.0.6.30",
+      "version": "268456",
+      "webUrl": "https://acme.teamcity.com/agentDetails.html?id=15"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "pool": "Linux",
+    "connected": true,
+    "enabled": true,
+    "authorized": true,
+    "search": "agent-4"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 2,
+      "agent": [
+       {
+        "id": 12,
+        "name": "linux-agent-3",
+        "connected": true,
+        "enabled": true,
+        "authorized": true,
+        "ip": "10.0.4.13",
+        "version": "268456",
+        "pool": {
+         "id": 2,
+         "name": "Linux"
+        },
+        "build": {
+         "id": 4130,
+         "number": "816",
+         "buildTypeId": "Shop_Backend_Test",
+         "branchName": "main",
+         "percentageComplete": 46,
+         "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4130"
+        },
+        "webUrl": "https://acme.teamcity.com/agentDetails.html?id=12"
+       },
+       {
+        "id": 13,
+        "name": "linux-agent-4",
+        "connected": true,
+        "enabled": true,
+        "authorized": true,
+        "ip": "10.0.4.14",
+        "version": "268456",
+        "pool": {
+         "id": 2,
+         "name": "Linux"
+        },
+        "webUrl": "https://acme.teamcity.com/agentDetails.html?id=13"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "count": 3
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/agents?locator=authorized%3Atrue%2Cconnected%3Atrue%2Cenabled%3Atrue%2Cpool%3A%28name%3ALinux%29%2Ccount%3A100&fields=count%2CnextHref%2Cagent%28id%2Cname%2Cconnected%2Cenabled%2Cauthorized%2Cip%2Cversion%2Cpool%28id%2Cname%29%2Cbuild%28id%2Cnumber%2CbuildTypeId%2CbranchName%2CpercentageComplete%2CwebUrl%29%2CenabledInfo%28comment%28text%2Ctimestamp%2Cuser%28username%2Cname%29%29%29%2CwebUrl%29"
+    },
+    {
+     "request": "GET app/rest/buildQueue?fields=count"
+    }
+   ],
+   "output": {
+    "summary": {
+     "total": 1,
+     "connected": 1,
+     "disconnected": 0,
+     "enabled": 1,
+     "disabled": 0,
+     "unauthorized": 0,
+     "busy": 0,
+     "idle": 1
+    },
+    "queuedBuilds": 3,
+    "more": false,
+    "agents": [
+     {
+      "id": 13,
+      "name": "linux-agent-4",
+      "connected": true,
+      "enabled": true,
+      "authorized": true,
+      "pool": "Linux",
+      "ip": "10.0.4.14",
+      "version": "268456",
+      "webUrl": "https://acme.teamcity.com/agentDetails.html?id=13"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "pool": "3",
+    "connected": false,
+    "limit": 10
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "count": 1,
+      "agent": [
+       {
+        "id": 14,
+        "name": "mac-agent-1",
+        "connected": false,
+        "enabled": false,
+        "authorized": true,
+        "ip": "10.0.5.21",
+        "version": "268401",
+        "pool": {
+         "id": 3,
+         "name": "macOS"
+        },
+        "enabledInfo": {
+         "comment": {
+          "text": "Xcode upgrade",
+          "timestamp": "20261218T120000+0000",
+          "user": {
+           "username": "omar",
+           "name": "Omar Haddad"
+          }
+         }
+        },
+        "webUrl": "https://acme.teamcity.com/agentDetails.html?id=14"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "count": 0
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET app/rest/agents?locator=authorized%3Aany%2Cconnected%3Afalse%2Cpool%3A%28id%3A3%29%2Ccount%3A10&fields=count%2CnextHref%2Cagent%28id%2Cname%2Cconnected%2Cenabled%2Cauthorized%2Cip%2Cversion%2Cpool%28id%2Cname%29%2Cbuild%28id%2Cnumber%2CbuildTypeId%2CbranchName%2CpercentageComplete%2CwebUrl%29%2CenabledInfo%28comment%28text%2Ctimestamp%2Cuser%28username%2Cname%29%29%29%2CwebUrl%29"
+    },
+    {
+     "request": "GET app/rest/buildQueue?fields=count"
+    }
+   ],
+   "output": {
+    "summary": {
+     "total": 1,
+     "connected": 0,
+     "disconnected": 1,
+     "enabled": 0,
+     "disabled": 1,
+     "unauthorized": 0,
+     "busy": 0,
+     "idle": 0
+    },
+    "queuedBuilds": 0,
+    "more": false,
+    "agents": [
+     {
+      "id": 14,
+      "name": "mac-agent-1",
+      "connected": false,
+      "enabled": false,
+      "authorized": true,
+      "pool": "macOS",
+      "ip": "10.0.5.21",
+      "version": "268401",
+      "enabledComment": {
+       "text": "Xcode upgrade",
+       "by": "omar",
+       "at": "2026-12-18T12:00:00+00:00"
+      },
+      "webUrl": "https://acme.teamcity.com/agentDetails.html?id=14"
+     }
+    ]
+   }
+  }
+ ],
+ "updateAgent": [
+  {
+   "input": {
+    "agentId": 12,
+    "enabled": false,
+    "comment": "Disk full, cleaning up"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "status": false,
+      "comment": {
+       "text": "Disk full, cleaning up"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 12,
+      "name": "linux-agent-3",
+      "connected": true,
+      "enabled": false,
+      "authorized": true,
+      "ip": "10.0.4.13",
+      "version": "268456",
+      "pool": {
+       "id": 2,
+       "name": "Linux"
+      },
+      "build": {
+       "id": 4130,
+       "number": "816",
+       "buildTypeId": "Shop_Backend_Test",
+       "branchName": "main",
+       "percentageComplete": 46,
+       "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4130"
+      },
+      "webUrl": "https://acme.teamcity.com/agentDetails.html?id=12",
+      "enabledInfo": {
+       "comment": {
+        "text": "Disk full, cleaning up",
+        "timestamp": "20261219T095500+0000",
+        "user": {
+         "username": "jane",
+         "name": "Jane Doe"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT app/rest/agents/id%3A12/enabledInfo",
+     "body": {
+      "status": false,
+      "comment": {
+       "text": "Disk full, cleaning up"
+      }
+     }
+    },
+    {
+     "request": "GET app/rest/agents/id%3A12?fields=id%2Cname%2Cconnected%2Cenabled%2Cauthorized%2Cip%2Cversion%2Cpool%28id%2Cname%29%2Cbuild%28id%2Cnumber%2CbuildTypeId%2CbranchName%2CpercentageComplete%2CwebUrl%29%2CenabledInfo%28comment%28text%2Ctimestamp%2Cuser%28username%2Cname%29%29%29%2CwebUrl"
+    }
+   ],
+   "output": {
+    "agent": {
+     "id": 12,
+     "name": "linux-agent-3",
+     "connected": true,
+     "enabled": false,
+     "authorized": true,
+     "pool": "Linux",
+     "ip": "10.0.4.13",
+     "version": "268456",
+     "build": {
+      "id": 4130,
+      "number": "816",
+      "configurationId": "Shop_Backend_Test",
+      "branch": "main",
+      "percentComplete": 46,
+      "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4130"
+     },
+     "enabledComment": {
+      "text": "Disk full, cleaning up",
+      "by": "jane",
+      "at": "2026-12-19T09:55:00+00:00"
+     },
+     "webUrl": "https://acme.teamcity.com/agentDetails.html?id=12"
+    }
+   }
+  },
+  {
+   "input": {
+    "name": "win-agent-1",
+    "enabled": true,
+    "authorized": true
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "status": true
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "status": true
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 15,
+      "name": "win-agent-1",
+      "connected": true,
+      "enabled": true,
+      "authorized": true,
+      "ip": "10.0.6.30",
+      "version": "268456",
+      "pool": {
+       "id": 0,
+       "name": "Default"
+      },
+      "webUrl": "https://acme.teamcity.com/agentDetails.html?id=15"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT app/rest/agents/name%3Awin-agent-1/enabledInfo",
+     "body": {
+      "status": true
+     }
+    },
+    {
+     "request": "PUT app/rest/agents/name%3Awin-agent-1/authorizedInfo",
+     "body": {
+      "status": true
+     }
+    },
+    {
+     "request": "GET app/rest/agents/name%3Awin-agent-1?fields=id%2Cname%2Cconnected%2Cenabled%2Cauthorized%2Cip%2Cversion%2Cpool%28id%2Cname%29%2Cbuild%28id%2Cnumber%2CbuildTypeId%2CbranchName%2CpercentageComplete%2CwebUrl%29%2CenabledInfo%28comment%28text%2Ctimestamp%2Cuser%28username%2Cname%29%29%29%2CwebUrl"
+    }
+   ],
+   "output": {
+    "agent": {
+     "id": 15,
+     "name": "win-agent-1",
+     "connected": true,
+     "enabled": true,
+     "authorized": true,
+     "pool": "Default",
+     "ip": "10.0.6.30",
+     "version": "268456",
+     "webUrl": "https://acme.teamcity.com/agentDetails.html?id=15"
+    }
+   }
+  }
+ ]
+}

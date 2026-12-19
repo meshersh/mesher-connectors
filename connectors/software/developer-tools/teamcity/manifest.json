@@ -1,0 +1,2396 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "teamcity",
+  "group": "software",
+  "category": "developer-tools",
+  "title": "TeamCity",
+  "version": "0.1.0",
+  "description": "TeamCity CI/CD (Cloud or self-hosted) through an access token: projects and build configurations with their last build, builds (list, open with failed tests, problems, changes and the log tail, trigger, cancel), the tests and problems failing now, and build agents (list, enable, disable, authorize) with the queue's length.",
+  "instructions": "TeamCity (TeamCity Cloud or a self-hosted TeamCity server) through its REST API. Setup: in TeamCity open your profile > Access Tokens, create a token (Same as current user, or limited to a project; reading needs View project, triggerBuild Run build, cancelBuild Cancel build, updateAgent the agent permissions) and copy it; mesher teamcity auth login takes the token and your server (server: https://acme.teamcity.com, just acme, or a self-hosted https address such as https://ci.example.com or https://example.com/teamcity), and mesher sends the token as Authorization: Bearer <token>. Start with listProjects: projects, their build configurations (the ids other tools take) and each one's last build, with failing listing the red ones. listBuilds lists queued, running and finished builds by configuration, project, branch, state, status, user, agent, tag or time; getBuild opens one build (by id, by a configuration's build number, or a configuration's latest) with its failed tests and their stack traces, build problems, the commits it built and, with logLines, the end of its log. listFailures lists the tests and problems failing now under a project. triggerBuild queues a build (branch, parameters, comment, tags, agent, clean sources, rebuilt dependencies); cancelBuild stops a queued or running build (requeue starts it again). listAgents shows the agents, what each runs, why one is disabled and the queue's length; updateAgent enables, disables or authorizes one. A build id (4102) is not its build number (813). Branches are named as TeamCity shows them; <default> is the default branch. Errors quote TeamCity. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://teamcity/teamcity/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export teamcity); read it before the first call.",
+  "websiteUrl": "https://www.jetbrains.com/help/teamcity/rest/teamcity-rest-api-documentation.html",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDAwMDAwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+VGVhbUNpdHk8L3RpdGxlPjxwYXRoIGQ9Im0wIDB2MjRoMjR2LTI0em0yLjY2NCAyLjk2NGg3LjQ4djEuODMyaC0yLjc0OHY3LjE5NmgtMS45ODR2LTcuMTk2aC0yLjc0OHptOS4zMjggMThoLTl2LTEuNWg5em01LjU2MzkxLTkuMjE4MjZhNC42MiA0LjYyIDAgMCAxIC0yLjAzNTkxLjM3NDI2IDQuNTU2IDQuNTU2IDAgMCAxIC00LjYyOC00LjYxNnYtLjAyNGE0LjU4NCA0LjU4NCAwIDAgMSA0LjcwOC00LjY2OCA0LjY1NTYxIDQuNjU1NjEgMCAwIDEgMy41NiAxLjM4OGwtMS4yNjQgMS40NTZhMy4zMzU5NCAzLjMzNTk0IDAgMCAwIC0yLjMxMi0xLjAyIDIuNjcxMTYgMi42NzExNiAwIDAgMCAtMi42MTYgMi44di4wMjhhMi42ODA1OCAyLjY4MDU4IDAgMCAwIDIuNjE2IDIuODM2IDMuMjI2MDYgMy4yMjYwNiAwIDAgMCAyLjM3Ni0xLjA1NmwxLjI2NCAxLjI3NmE0LjYxOTQ3IDQuNjE5NDcgMCAwIDEgLTEuNjY4MDkgMS4yMjU3M3oiLz48L3N2Zz4=",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "bearer"
+      }
+    ],
+    "keyUrl": "https://www.jetbrains.com/help/teamcity/configuring-your-user-profile.html#Managing+Access+Tokens"
+  },
+  "inputs": [
+    {
+      "name": "server",
+      "title": "TeamCity server",
+      "description": "Your TeamCity: https://acme.teamcity.com, acme (for acme.teamcity.com), or a self-hosted https address such as https://ci.example.com or https://example.com/teamcity",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "base_url",
+      "title": "Server base URL",
+      "description": "Where TeamCity is (requests go to <base>/app/rest); {server} stands for a TeamCity Cloud name in the server input, and it must be allowed below",
+      "type": "string",
+      "default": "https://{server}.teamcity.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://*.teamcity.com",
+        "https://*.com",
+        "https://*.net",
+        "https://*.org",
+        "https://*.io",
+        "https://*.co",
+        "https://*.info",
+        "https://*.biz",
+        "https://*.app",
+        "https://*.dev",
+        "https://*.cloud",
+        "https://*.tech",
+        "https://*.online",
+        "https://*.site",
+        "https://*.eu",
+        "https://*.de",
+        "https://*.fr",
+        "https://*.uk",
+        "https://*.nl",
+        "https://*.be",
+        "https://*.ch",
+        "https://*.at",
+        "https://*.it",
+        "https://*.es",
+        "https://*.pt",
+        "https://*.ie",
+        "https://*.lu",
+        "https://*.se",
+        "https://*.no",
+        "https://*.dk",
+        "https://*.fi",
+        "https://*.is",
+        "https://*.pl",
+        "https://*.cz",
+        "https://*.sk",
+        "https://*.hu",
+        "https://*.ro",
+        "https://*.bg",
+        "https://*.gr",
+        "https://*.si",
+        "https://*.hr",
+        "https://*.ee",
+        "https://*.lv",
+        "https://*.lt",
+        "https://*.ca",
+        "https://*.us",
+        "https://*.mx",
+        "https://*.br",
+        "https://*.ar",
+        "https://*.cl",
+        "https://*.au",
+        "https://*.nz",
+        "https://*.jp",
+        "https://*.in",
+        "https://*.sg",
+        "https://*.hk",
+        "https://*.tw",
+        "https://*.kr",
+        "https://*.za",
+        "https://*.il",
+        "https://*.tr",
+        "https://*.ua",
+        "https://*.edu",
+        "https://*.gov"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "listProjects",
+      "title": "List projects and build configurations",
+      "description": "Projects with their build configurations and each one's last finished build on its default branch, so failing ones stand out.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Only the projects and configurations under this project id",
+            "examples": [
+              "Shop"
+            ]
+          },
+          "search": {
+            "type": "string",
+            "description": "Only projects, or configurations, whose id or name contains this (case ignored)",
+            "examples": [
+              "deploy"
+            ]
+          },
+          "includeArchived": {
+            "type": "boolean",
+            "description": "Also list archived projects (default false)"
+          },
+          "lastBuilds": {
+            "type": "boolean",
+            "description": "Show each configuration's last build (default true)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "project": "Shop",
+            "search": "test"
+          },
+          {
+            "project": "Shop",
+            "includeArchived": true,
+            "lastBuilds": false
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "projectCount": {
+            "type": "integer"
+          },
+          "configurationCount": {
+            "type": "integer"
+          },
+          "failing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Configurations whose last build failed"
+          },
+          "more": {
+            "type": "boolean",
+            "description": "More than 1000 projects or configurations: narrow with project"
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "parentId": {
+                  "type": "string"
+                },
+                "archived": {
+                  "type": "boolean"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "webUrl": {
+                  "type": "string"
+                },
+                "configurations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "paused": {
+                        "type": "boolean"
+                      },
+                      "webUrl": {
+                        "type": "string"
+                      },
+                      "lastBuild": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "number": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "statusText": {
+                            "type": "string"
+                          },
+                          "branch": {
+                            "type": "string"
+                          },
+                          "finishedAt": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "projectCount",
+          "configurationCount",
+          "failing",
+          "more",
+          "projects"
+        ],
+        "examples": [
+          {
+            "projectCount": 4,
+            "configurationCount": 4,
+            "failing": [
+              "Shop_Backend_Test"
+            ],
+            "more": false,
+            "projects": [
+              {
+                "id": "_Root",
+                "name": "<Root project>",
+                "description": "Contains all other projects",
+                "webUrl": "https://acme.teamcity.com/project.html?projectId=_Root",
+                "configurations": []
+              },
+              {
+                "id": "Shop",
+                "name": "Shop",
+                "parentId": "_Root",
+                "webUrl": "https://acme.teamcity.com/project.html?projectId=Shop",
+                "configurations": []
+              },
+              {
+                "id": "Shop_Backend",
+                "name": "Backend",
+                "parentId": "Shop",
+                "description": "Java services",
+                "webUrl": "https://acme.teamcity.com/project.html?projectId=Shop_Backend",
+                "configurations": [
+                  {
+                    "id": "Shop_Backend_Build",
+                    "name": "Build",
+                    "lastBuild": {
+                      "id": 4108,
+                      "number": "901",
+                      "status": "SUCCESS",
+                      "statusText": "Success",
+                      "branch": "main",
+                      "finishedAt": "2026-12-19T09:15:02+00:00"
+                    },
+                    "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Build?mode=builds"
+                  },
+                  {
+                    "id": "Shop_Backend_Test",
+                    "name": "Test",
+                    "lastBuild": {
+                      "id": 4110,
+                      "number": "815",
+                      "status": "FAILURE",
+                      "statusText": "Process exited with code 1",
+                      "branch": "main",
+                      "finishedAt": "2026-12-19T09:33:42+00:00"
+                    },
+                    "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test?mode=builds"
+                  }
+                ]
+              },
+              {
+                "id": "Shop_Deploy",
+                "name": "Deploy",
+                "parentId": "Shop",
+                "webUrl": "https://acme.teamcity.com/project.html?projectId=Shop_Deploy",
+                "configurations": [
+                  {
+                    "id": "Shop_Deploy_Production",
+                    "name": "Deploy to production",
+                    "lastBuild": {
+                      "id": 4090,
+                      "number": "77",
+                      "status": "SUCCESS",
+                      "statusText": "Success",
+                      "branch": "main",
+                      "finishedAt": "2026-12-18T17:02:10+00:00"
+                    },
+                    "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Deploy_Production?mode=builds"
+                  },
+                  {
+                    "id": "Shop_Deploy_Staging",
+                    "name": "Deploy to staging",
+                    "paused": true,
+                    "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Deploy_Staging?mode=builds"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "projectCount": 1,
+            "configurationCount": 1,
+            "failing": [
+              "Shop_Backend_Test"
+            ],
+            "more": false,
+            "projects": [
+              {
+                "id": "Shop_Backend",
+                "name": "Backend",
+                "parentId": "Shop",
+                "description": "Java services",
+                "webUrl": "https://acme.teamcity.com/project.html?projectId=Shop_Backend",
+                "configurations": [
+                  {
+                    "id": "Shop_Backend_Test",
+                    "name": "Test",
+                    "lastBuild": {
+                      "id": 4110,
+                      "number": "815",
+                      "status": "FAILURE",
+                      "statusText": "Process exited with code 1",
+                      "branch": "main",
+                      "finishedAt": "2026-12-19T09:33:42+00:00"
+                    },
+                    "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test?mode=builds"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "projectCount": 1,
+            "configurationCount": 1,
+            "failing": [],
+            "more": false,
+            "projects": [
+              {
+                "id": "Shop",
+                "name": "Shop",
+                "configurations": [
+                  {
+                    "id": "Shop_Lint",
+                    "name": "Lint",
+                    "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Lint?mode=builds"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listBuilds",
+      "title": "List builds",
+      "description": "Builds newest first: queued, running and finished, filtered by configuration, project, branch, state, status, user, agent, tag or time.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "configuration": {
+            "type": "string",
+            "description": "A build configuration id (listProjects gives them)",
+            "examples": [
+              "Shop_Backend_Test"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "description": "Only builds of configurations under this project id",
+            "examples": [
+              "Shop"
+            ]
+          },
+          "branch": {
+            "type": "string",
+            "description": "A branch name as TeamCity shows it, or <default> for the default branch; every branch when left out",
+            "examples": [
+              "feature/checkout",
+              "<default>"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "finished",
+              "any"
+            ],
+            "description": "Default any"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "success",
+              "failure",
+              "unknown"
+            ]
+          },
+          "user": {
+            "type": "string",
+            "description": "Only builds this username started"
+          },
+          "agent": {
+            "type": "string",
+            "description": "Only builds that ran on the agent with this name"
+          },
+          "tag": {
+            "type": "string",
+            "description": "Only builds with this tag"
+          },
+          "since": {
+            "type": "string",
+            "description": "Only builds queued after this: an ISO 8601 date or date-time, Unix seconds, today, yesterday, NdaysAgo or NhoursAgo",
+            "examples": [
+              "2026-12-18",
+              "6hoursAgo"
+            ]
+          },
+          "includeCanceled": {
+            "type": "boolean",
+            "description": "Also list canceled builds (default false)"
+          },
+          "includePersonal": {
+            "type": "boolean",
+            "description": "Also list personal builds (default false)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "The most to list (default 20)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "configuration": "Shop_Backend_Test",
+            "status": "failure",
+            "limit": 2
+          },
+          {
+            "state": "queued"
+          },
+          {
+            "project": "Shop",
+            "branch": "feature/checkout",
+            "user": "jane",
+            "since": "2026-12-18",
+            "includeCanceled": true,
+            "includePersonal": true
+          },
+          {
+            "state": "running",
+            "agent": "linux-agent-3",
+            "tag": "release"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "more": {
+            "type": "boolean",
+            "description": "More builds match: raise limit or narrow the filters"
+          },
+          "builds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A build. Times are ISO 8601; fields a build does not have are left out.",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "description": "The build id other tools take (not the build number)"
+                },
+                "number": {
+                  "type": "string"
+                },
+                "configurationId": {
+                  "type": "string"
+                },
+                "configuration": {
+                  "type": "string",
+                  "description": "Project / configuration name"
+                },
+                "branch": {
+                  "type": "string"
+                },
+                "defaultBranch": {
+                  "type": "boolean"
+                },
+                "state": {
+                  "type": "string",
+                  "description": "queued, running or finished"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "SUCCESS, FAILURE or UNKNOWN (a running build: how it goes so far)"
+                },
+                "statusText": {
+                  "type": "string"
+                },
+                "personal": {
+                  "type": "boolean"
+                },
+                "failedToStart": {
+                  "type": "boolean"
+                },
+                "percentComplete": {
+                  "type": "integer"
+                },
+                "waitReason": {
+                  "type": "string",
+                  "description": "Why a queued build waits"
+                },
+                "queuedAt": {
+                  "type": "string"
+                },
+                "startedAt": {
+                  "type": "string"
+                },
+                "finishedAt": {
+                  "type": "string"
+                },
+                "durationSeconds": {
+                  "type": "integer"
+                },
+                "triggeredBy": {
+                  "type": "string",
+                  "description": "user <name>, vcs <root>, schedule, ..."
+                },
+                "agent": {
+                  "type": "string"
+                },
+                "canceled": {
+                  "type": "object",
+                  "properties": {
+                    "by": {
+                      "type": "string"
+                    },
+                    "comment": {
+                      "type": "string"
+                    },
+                    "at": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "webUrl": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "count",
+          "more",
+          "builds"
+        ],
+        "examples": [
+          {
+            "count": 2,
+            "more": true,
+            "builds": [
+              {
+                "id": 4110,
+                "number": "815",
+                "configurationId": "Shop_Backend_Test",
+                "configuration": "Shop / Backend / Test",
+                "branch": "main",
+                "defaultBranch": true,
+                "state": "finished",
+                "status": "FAILURE",
+                "statusText": "Process exited with code 1",
+                "queuedAt": "2026-12-19T09:30:00+00:00",
+                "startedAt": "2026-12-19T09:30:11+00:00",
+                "finishedAt": "2026-12-19T09:33:42+00:00",
+                "durationSeconds": 211,
+                "triggeredBy": "vcs jetbrains.git",
+                "agent": "linux-agent-3",
+                "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4110"
+              },
+              {
+                "id": 4102,
+                "number": "813",
+                "configurationId": "Shop_Backend_Test",
+                "configuration": "Shop / Backend / Test",
+                "branch": "main",
+                "defaultBranch": true,
+                "state": "finished",
+                "status": "FAILURE",
+                "statusText": "Tests failed: 2 (1 new), passed: 412",
+                "queuedAt": "2026-12-19T08:12:00+00:00",
+                "startedAt": "2026-12-19T08:12:30+00:00",
+                "finishedAt": "2026-12-19T08:20:11+00:00",
+                "durationSeconds": 461,
+                "triggeredBy": "user jane",
+                "agent": "linux-agent-3",
+                "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4102"
+              }
+            ]
+          },
+          {
+            "count": 2,
+            "more": false,
+            "builds": [
+              {
+                "id": 4131,
+                "configurationId": "Shop_Deploy_Production",
+                "configuration": "Shop / Deploy / Deploy to production",
+                "branch": "main",
+                "defaultBranch": true,
+                "state": "queued",
+                "waitReason": "Build dependencies have not been built yet",
+                "queuedAt": "2026-12-19T09:44:01+00:00",
+                "triggeredBy": "user jane",
+                "webUrl": "https://acme.teamcity.com/build/4131"
+              },
+              {
+                "id": 4132,
+                "configurationId": "Shop_Backend_Test",
+                "configuration": "Shop / Backend / Test",
+                "branch": "feature/checkout",
+                "state": "queued",
+                "waitReason": "There are no idle compatible agents which can run this build",
+                "queuedAt": "2026-12-19T09:45:12+00:00",
+                "triggeredBy": "vcs jetbrains.git",
+                "webUrl": "https://acme.teamcity.com/build/4132"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "more": false,
+            "builds": [
+              {
+                "id": 4120,
+                "number": "42",
+                "configurationId": "Shop_Backend_Test",
+                "configuration": "Shop / Backend / Test",
+                "branch": "feature/checkout",
+                "state": "finished",
+                "status": "FAILURE",
+                "statusText": "Canceled",
+                "personal": true,
+                "queuedAt": "2026-12-18T15:00:00+00:00",
+                "startedAt": "2026-12-18T15:00:20+00:00",
+                "finishedAt": "2026-12-18T15:03:01+00:00",
+                "durationSeconds": 161,
+                "triggeredBy": "user jane",
+                "agent": "linux-agent-3",
+                "canceled": {
+                  "by": "jane",
+                  "comment": "Superseded by a newer commit",
+                  "at": "2026-12-18T15:03:01+00:00"
+                },
+                "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4120"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "more": false,
+            "builds": [
+              {
+                "id": 4130,
+                "number": "816",
+                "configurationId": "Shop_Backend_Test",
+                "configuration": "Shop / Backend / Test",
+                "branch": "main",
+                "defaultBranch": true,
+                "state": "running",
+                "status": "SUCCESS",
+                "statusText": "Step 2/3: Test (Gradle)",
+                "percentComplete": 46,
+                "queuedAt": "2026-12-19T09:40:01+00:00",
+                "startedAt": "2026-12-19T09:40:15+00:00",
+                "triggeredBy": "vcs jetbrains.git",
+                "agent": "linux-agent-3",
+                "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4130"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getBuild",
+      "title": "Get a build and why it failed",
+      "description": "One build (by id, by a configuration's build number, or a configuration's latest finished build) with its failed tests, build problems, changes and, on request, the end of its log.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "buildId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The build id (listBuilds gives it; not the build number)",
+            "examples": [
+              4102
+            ]
+          },
+          "configuration": {
+            "type": "string",
+            "description": "A build configuration id, with number, or alone for its latest finished build",
+            "examples": [
+              "Shop_Backend_Test"
+            ]
+          },
+          "number": {
+            "type": "string",
+            "description": "The build number shown in TeamCity (with configuration)",
+            "examples": [
+              "812"
+            ]
+          },
+          "branch": {
+            "type": "string",
+            "description": "For the latest build: a branch name, or <default> (the default)",
+            "examples": [
+              "feature/checkout"
+            ]
+          },
+          "include": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "tests",
+                "problems",
+                "changes",
+                "log"
+              ]
+            },
+            "description": "What to add (default tests, problems and changes, and log when logLines is given)"
+          },
+          "logLines": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "How many of the last log lines to show (default 50)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "The most failed tests, problems and changes to show (default 20)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "buildId": 4102
+          },
+          {
+            "configuration": "Shop_Backend_Test",
+            "include": [
+              "problems",
+              "log"
+            ],
+            "logLines": 5
+          },
+          {
+            "configuration": "Shop_Backend_Test",
+            "number": "812"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "build": {
+            "type": "object",
+            "description": "As listBuilds shows it, with comment, tags, pinned, revisions, tests (total, passed, failed, newFailed, ignored, muted), problemCount and changeCount",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "The build id other tools take (not the build number)"
+              },
+              "number": {
+                "type": "string"
+              },
+              "configurationId": {
+                "type": "string"
+              },
+              "configuration": {
+                "type": "string",
+                "description": "Project / configuration name"
+              },
+              "branch": {
+                "type": "string"
+              },
+              "defaultBranch": {
+                "type": "boolean"
+              },
+              "state": {
+                "type": "string",
+                "description": "queued, running or finished"
+              },
+              "status": {
+                "type": "string",
+                "description": "SUCCESS, FAILURE or UNKNOWN (a running build: how it goes so far)"
+              },
+              "statusText": {
+                "type": "string"
+              },
+              "personal": {
+                "type": "boolean"
+              },
+              "failedToStart": {
+                "type": "boolean"
+              },
+              "percentComplete": {
+                "type": "integer"
+              },
+              "waitReason": {
+                "type": "string",
+                "description": "Why a queued build waits"
+              },
+              "queuedAt": {
+                "type": "string"
+              },
+              "startedAt": {
+                "type": "string"
+              },
+              "finishedAt": {
+                "type": "string"
+              },
+              "durationSeconds": {
+                "type": "integer"
+              },
+              "triggeredBy": {
+                "type": "string",
+                "description": "user <name>, vcs <root>, schedule, ..."
+              },
+              "agent": {
+                "type": "string"
+              },
+              "canceled": {
+                "type": "object",
+                "properties": {
+                  "by": {
+                    "type": "string"
+                  },
+                  "comment": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string"
+                  }
+                }
+              },
+              "webUrl": {
+                "type": "string"
+              },
+              "comment": {
+                "type": "string"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "pinned": {
+                "type": "boolean"
+              },
+              "revisions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "string"
+                    },
+                    "branch": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "tests": {
+                "type": "object",
+                "properties": {
+                  "total": {
+                    "type": "integer"
+                  },
+                  "passed": {
+                    "type": "integer"
+                  },
+                  "failed": {
+                    "type": "integer"
+                  },
+                  "newFailed": {
+                    "type": "integer"
+                  },
+                  "ignored": {
+                    "type": "integer"
+                  },
+                  "muted": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "problemCount": {
+                "type": "integer"
+              },
+              "changeCount": {
+                "type": "integer"
+              }
+            }
+          },
+          "failedTests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "newFailure": {
+                  "type": "boolean"
+                },
+                "muted": {
+                  "type": "boolean"
+                },
+                "investigated": {
+                  "type": "boolean"
+                },
+                "durationMs": {
+                  "type": "integer"
+                },
+                "details": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "moreFailedTests": {
+            "type": "boolean"
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "identity": {
+                  "type": "string"
+                },
+                "details": {
+                  "type": "string"
+                },
+                "newFailure": {
+                  "type": "boolean"
+                },
+                "muted": {
+                  "type": "boolean"
+                },
+                "investigated": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                },
+                "webUrl": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "log": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The last log lines: [time] ERROR:/WARNING: text, indented by depth"
+          }
+        },
+        "required": [
+          "build"
+        ],
+        "examples": [
+          {
+            "build": {
+              "id": 4102,
+              "number": "813",
+              "configurationId": "Shop_Backend_Test",
+              "configuration": "Shop / Backend / Test",
+              "branch": "main",
+              "defaultBranch": true,
+              "state": "finished",
+              "status": "FAILURE",
+              "statusText": "Tests failed: 2 (1 new), passed: 412",
+              "queuedAt": "2026-12-19T08:12:00+00:00",
+              "startedAt": "2026-12-19T08:12:30+00:00",
+              "finishedAt": "2026-12-19T08:20:11+00:00",
+              "durationSeconds": 461,
+              "triggeredBy": "user jane",
+              "agent": "linux-agent-3",
+              "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4102",
+              "tags": [
+                "nightly"
+              ],
+              "revisions": [
+                {
+                  "version": "9f2c4e1b7a0d3c5e8f1a2b4c6d8e0f1a3b5c7d9e",
+                  "branch": "refs/heads/main"
+                }
+              ],
+              "tests": {
+                "total": 414,
+                "passed": 412,
+                "failed": 2,
+                "newFailed": 1
+              },
+              "problemCount": 2,
+              "changeCount": 2
+            },
+            "failedTests": [
+              {
+                "name": "shop.checkout.CartTest.appliesCouponOnce",
+                "newFailure": true,
+                "durationMs": 1437,
+                "details": "java.lang.AssertionError: expected:<90.00> but was:<81.00>\n\tat shop.checkout.CartTest.appliesCouponOnce(CartTest.java:88)"
+              },
+              {
+                "name": "shop.orders.RefundTest.refundsShipping",
+                "investigated": true,
+                "durationMs": 822,
+                "details": "java.lang.IllegalStateException: refund already issued\n\tat shop.orders.Refunds.issue(Refunds.java:41)"
+              }
+            ],
+            "problems": [
+              {
+                "type": "TC_EXIT_CODE",
+                "identity": "gradle-runnerRUNNER_12",
+                "details": "Process exited with code 1 (Step: Test)",
+                "newFailure": true
+              },
+              {
+                "type": "TC_FAILED_TESTS",
+                "identity": "TC_FAILED_TESTS_Shop_Backend_Test",
+                "details": "2 failed tests detected"
+              }
+            ],
+            "changes": [
+              {
+                "version": "9f2c4e1b7a0d3c5e8f1a2b4c6d8e0f1a3b5c7d9e",
+                "author": "jane",
+                "date": "2026-12-19T08:05:11+00:00",
+                "comment": "Apply coupons per cart, not per line",
+                "webUrl": "https://acme.teamcity.com/change/5521?personal=false"
+              },
+              {
+                "version": "1b3d5f7a9c2e4b6d8f0a1c3e5b7d9f2a4c6e8b0d",
+                "author": "omar",
+                "date": "2026-12-18T17:19:02+00:00",
+                "comment": "Refund shipping on full returns",
+                "webUrl": "https://acme.teamcity.com/change/5519?personal=false"
+              }
+            ]
+          },
+          {
+            "build": {
+              "id": 4110,
+              "number": "815",
+              "configurationId": "Shop_Backend_Test",
+              "configuration": "Shop / Backend / Test",
+              "branch": "main",
+              "defaultBranch": true,
+              "state": "finished",
+              "status": "FAILURE",
+              "statusText": "Process exited with code 1",
+              "queuedAt": "2026-12-19T09:30:00+00:00",
+              "startedAt": "2026-12-19T09:30:11+00:00",
+              "finishedAt": "2026-12-19T09:33:42+00:00",
+              "durationSeconds": 211,
+              "triggeredBy": "vcs jetbrains.git",
+              "agent": "linux-agent-3",
+              "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4110",
+              "problemCount": 1,
+              "changeCount": 1
+            },
+            "problems": [
+              {
+                "type": "TC_EXIT_CODE",
+                "identity": "gradle-runnerRUNNER_12",
+                "details": "Process exited with code 1 (Step: Test)",
+                "newFailure": true
+              }
+            ],
+            "log": [
+              "  [09:33:30] > Task :compileJava",
+              "    [09:33:31] ERROR: error: cannot find symbol Coupon.apply(Cart)",
+              "    [09:33:31] WARNING: warning: [deprecation] Money(double) is deprecated",
+              "[09:33:41] ERROR: Process exited with code 1"
+            ]
+          },
+          {
+            "build": {
+              "id": 4098,
+              "number": "812",
+              "configurationId": "Shop_Backend_Test",
+              "configuration": "Shop / Backend / Test",
+              "branch": "main",
+              "defaultBranch": true,
+              "state": "finished",
+              "status": "SUCCESS",
+              "statusText": "Tests passed: 414",
+              "queuedAt": "2026-12-18T22:15:00+00:00",
+              "startedAt": "2026-12-18T22:15:12+00:00",
+              "finishedAt": "2026-12-18T22:23:40+00:00",
+              "durationSeconds": 508,
+              "triggeredBy": "vcs jetbrains.git",
+              "agent": "linux-agent-3",
+              "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4098",
+              "pinned": true,
+              "tests": {
+                "total": 414,
+                "passed": 414
+              },
+              "changeCount": 0
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "triggerBuild",
+      "title": "Run a build",
+      "description": "Puts a build of a configuration in the queue: on a branch, with parameters, a comment, tags, a chosen agent, clean sources or rebuilt dependencies.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "configuration": {
+            "type": "string",
+            "description": "The build configuration id (listProjects gives them)",
+            "examples": [
+              "Shop_Backend_Test"
+            ]
+          },
+          "branch": {
+            "type": "string",
+            "description": "The branch name as TeamCity shows it (default: the default branch)",
+            "examples": [
+              "feature/checkout"
+            ]
+          },
+          "comment": {
+            "type": "string",
+            "description": "Why the build runs, shown on it"
+          },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            },
+            "description": "Build parameters to set: name to value (env.NAME for an environment variable, system.name for a system property)",
+            "examples": [
+              {
+                "env.LOG_LEVEL": "debug"
+              }
+            ]
+          },
+          "personal": {
+            "type": "boolean",
+            "description": "Run as a personal build (default false)"
+          },
+          "agentId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Run on this agent (listAgents gives ids)"
+          },
+          "cleanSources": {
+            "type": "boolean",
+            "description": "Delete the checkout directory first (default false)"
+          },
+          "rebuildDependencies": {
+            "type": "boolean",
+            "description": "Rebuild every snapshot dependency instead of reusing builds (default false)"
+          },
+          "queueAtTop": {
+            "type": "boolean",
+            "description": "Put it first in the queue (default false; needs the permission to reorder)"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tags to put on the build"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "configuration"
+        ],
+        "examples": [
+          {
+            "configuration": "Shop_Backend_Test",
+            "branch": "feature/checkout",
+            "comment": "Retry after fixing the DB fixture",
+            "parameters": {
+              "env.LOG_LEVEL": "debug",
+              "test.retries": 2,
+              "skipSlowTests": true
+            },
+            "tags": [
+              "retry"
+            ]
+          },
+          {
+            "configuration": "Shop_Deploy_Production",
+            "agentId": 12,
+            "cleanSources": true,
+            "rebuildDependencies": true,
+            "queueAtTop": true,
+            "personal": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "build": {
+            "type": "object",
+            "description": "A build. Times are ISO 8601; fields a build does not have are left out.",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "The build id other tools take (not the build number)"
+              },
+              "number": {
+                "type": "string"
+              },
+              "configurationId": {
+                "type": "string"
+              },
+              "configuration": {
+                "type": "string",
+                "description": "Project / configuration name"
+              },
+              "branch": {
+                "type": "string"
+              },
+              "defaultBranch": {
+                "type": "boolean"
+              },
+              "state": {
+                "type": "string",
+                "description": "queued, running or finished"
+              },
+              "status": {
+                "type": "string",
+                "description": "SUCCESS, FAILURE or UNKNOWN (a running build: how it goes so far)"
+              },
+              "statusText": {
+                "type": "string"
+              },
+              "personal": {
+                "type": "boolean"
+              },
+              "failedToStart": {
+                "type": "boolean"
+              },
+              "percentComplete": {
+                "type": "integer"
+              },
+              "waitReason": {
+                "type": "string",
+                "description": "Why a queued build waits"
+              },
+              "queuedAt": {
+                "type": "string"
+              },
+              "startedAt": {
+                "type": "string"
+              },
+              "finishedAt": {
+                "type": "string"
+              },
+              "durationSeconds": {
+                "type": "integer"
+              },
+              "triggeredBy": {
+                "type": "string",
+                "description": "user <name>, vcs <root>, schedule, ..."
+              },
+              "agent": {
+                "type": "string"
+              },
+              "canceled": {
+                "type": "object",
+                "properties": {
+                  "by": {
+                    "type": "string"
+                  },
+                  "comment": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string"
+                  }
+                }
+              },
+              "webUrl": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "build"
+        ],
+        "examples": [
+          {
+            "build": {
+              "id": 4133,
+              "configurationId": "Shop_Backend_Test",
+              "configuration": "Shop / Backend / Test",
+              "branch": "feature/checkout",
+              "state": "queued",
+              "waitReason": "Waiting for the build queue to distribute the build",
+              "queuedAt": "2026-12-19T09:48:00+00:00",
+              "triggeredBy": "user jane",
+              "webUrl": "https://acme.teamcity.com/build/4133"
+            }
+          },
+          {
+            "build": {
+              "id": 4134,
+              "configurationId": "Shop_Deploy_Production",
+              "configuration": "Shop / Deploy / Deploy to production",
+              "branch": "main",
+              "defaultBranch": true,
+              "state": "queued",
+              "queuedAt": "2026-12-19T09:50:00+00:00",
+              "triggeredBy": "user jane",
+              "webUrl": "https://acme.teamcity.com/build/4134"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cancelBuild",
+      "title": "Cancel a build",
+      "description": "Cancels a queued or running build (a running one can go back in the queue to start again); a finished build is left alone.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "buildId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The build id (listBuilds gives it)",
+            "examples": [
+              4130
+            ]
+          },
+          "comment": {
+            "type": "string",
+            "description": "Why, shown on the canceled build"
+          },
+          "requeue": {
+            "type": "boolean",
+            "description": "Put a running build back in the queue to start again (default false)"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "buildId"
+        ],
+        "examples": [
+          {
+            "buildId": 4130,
+            "comment": "Started by mistake"
+          },
+          {
+            "buildId": "4131"
+          },
+          {
+            "buildId": 4130,
+            "requeue": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "canceled": {
+            "type": "integer"
+          },
+          "wasState": {
+            "type": "string",
+            "description": "queued or running"
+          },
+          "requeued": {
+            "type": "boolean"
+          },
+          "build": {
+            "type": "object",
+            "description": "A build. Times are ISO 8601; fields a build does not have are left out.",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "The build id other tools take (not the build number)"
+              },
+              "number": {
+                "type": "string"
+              },
+              "configurationId": {
+                "type": "string"
+              },
+              "configuration": {
+                "type": "string",
+                "description": "Project / configuration name"
+              },
+              "branch": {
+                "type": "string"
+              },
+              "defaultBranch": {
+                "type": "boolean"
+              },
+              "state": {
+                "type": "string",
+                "description": "queued, running or finished"
+              },
+              "status": {
+                "type": "string",
+                "description": "SUCCESS, FAILURE or UNKNOWN (a running build: how it goes so far)"
+              },
+              "statusText": {
+                "type": "string"
+              },
+              "personal": {
+                "type": "boolean"
+              },
+              "failedToStart": {
+                "type": "boolean"
+              },
+              "percentComplete": {
+                "type": "integer"
+              },
+              "waitReason": {
+                "type": "string",
+                "description": "Why a queued build waits"
+              },
+              "queuedAt": {
+                "type": "string"
+              },
+              "startedAt": {
+                "type": "string"
+              },
+              "finishedAt": {
+                "type": "string"
+              },
+              "durationSeconds": {
+                "type": "integer"
+              },
+              "triggeredBy": {
+                "type": "string",
+                "description": "user <name>, vcs <root>, schedule, ..."
+              },
+              "agent": {
+                "type": "string"
+              },
+              "canceled": {
+                "type": "object",
+                "properties": {
+                  "by": {
+                    "type": "string"
+                  },
+                  "comment": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string"
+                  }
+                }
+              },
+              "webUrl": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "canceled",
+          "wasState",
+          "requeued"
+        ],
+        "examples": [
+          {
+            "canceled": 4130,
+            "wasState": "running",
+            "requeued": false,
+            "build": {
+              "id": 4130,
+              "number": "816",
+              "configurationId": "Shop_Backend_Test",
+              "configuration": "Shop / Backend / Test",
+              "branch": "main",
+              "defaultBranch": true,
+              "state": "running",
+              "status": "UNKNOWN",
+              "statusText": "Canceling",
+              "percentComplete": 46,
+              "queuedAt": "2026-12-19T09:40:01+00:00",
+              "startedAt": "2026-12-19T09:40:15+00:00",
+              "triggeredBy": "vcs jetbrains.git",
+              "agent": "linux-agent-3",
+              "canceled": {
+                "by": "jane",
+                "comment": "Started by mistake",
+                "at": "2026-12-19T09:47:10+00:00"
+              },
+              "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4130"
+            }
+          },
+          {
+            "canceled": 4131,
+            "wasState": "queued",
+            "requeued": false,
+            "build": {
+              "id": 4131,
+              "configurationId": "Shop_Deploy_Production",
+              "configuration": "Shop / Deploy / Deploy to production",
+              "branch": "main",
+              "defaultBranch": true,
+              "state": "finished",
+              "status": "UNKNOWN",
+              "statusText": "Canceled",
+              "queuedAt": "2026-12-19T09:44:01+00:00",
+              "finishedAt": "2026-12-19T09:47:20+00:00",
+              "triggeredBy": "user jane",
+              "canceled": {
+                "by": "jane",
+                "at": "2026-12-19T09:47:20+00:00"
+              },
+              "webUrl": "https://acme.teamcity.com/build/4131"
+            }
+          },
+          {
+            "canceled": 4130,
+            "wasState": "running",
+            "requeued": true
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listFailures",
+      "title": "List what is failing now",
+      "description": "The tests and build problems failing now under a project (the whole server by default), each with the build it last failed in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "A project id (default: every project)",
+            "examples": [
+              "Shop"
+            ]
+          },
+          "configuration": {
+            "type": "string",
+            "description": "Only failures of this build configuration id",
+            "examples": [
+              "Shop_Backend_Test"
+            ]
+          },
+          "include": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "tests",
+                "problems"
+              ]
+            },
+            "description": "Default both"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "The most of each to read (default 50); configuration filters what was read"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "project": "Shop"
+          },
+          {
+            "configuration": "Shop_Backend_Test",
+            "include": [
+              "tests"
+            ],
+            "limit": 20
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "testsCount": {
+            "type": "integer"
+          },
+          "problemsCount": {
+            "type": "integer"
+          },
+          "moreTests": {
+            "type": "boolean"
+          },
+          "moreProblems": {
+            "type": "boolean"
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "newFailure": {
+                  "type": "boolean"
+                },
+                "muted": {
+                  "type": "boolean"
+                },
+                "investigated": {
+                  "type": "boolean"
+                },
+                "build": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "number": {
+                      "type": "string"
+                    },
+                    "configurationId": {
+                      "type": "string"
+                    },
+                    "branch": {
+                      "type": "string"
+                    },
+                    "finishedAt": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "identity": {
+                  "type": "string"
+                },
+                "details": {
+                  "type": "string"
+                },
+                "newFailure": {
+                  "type": "boolean"
+                },
+                "muted": {
+                  "type": "boolean"
+                },
+                "investigated": {
+                  "type": "boolean"
+                },
+                "build": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "number": {
+                      "type": "string"
+                    },
+                    "configurationId": {
+                      "type": "string"
+                    },
+                    "branch": {
+                      "type": "string"
+                    },
+                    "finishedAt": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "examples": [
+          {
+            "project": "Shop",
+            "testsCount": 2,
+            "tests": [
+              {
+                "name": "shop.checkout.CartTest.appliesCouponOnce",
+                "newFailure": true,
+                "build": {
+                  "id": 4110,
+                  "number": "815",
+                  "configurationId": "Shop_Backend_Test",
+                  "branch": "main",
+                  "finishedAt": "2026-12-19T09:33:42+00:00"
+                }
+              },
+              {
+                "name": "shop.search.IndexTest.reindexesDeletedProducts",
+                "muted": true,
+                "investigated": true,
+                "build": {
+                  "id": 4095,
+                  "number": "210",
+                  "configurationId": "Shop_Search_Test",
+                  "branch": "main",
+                  "finishedAt": "2026-12-18T19:00:11+00:00"
+                }
+              }
+            ],
+            "moreTests": true,
+            "problemsCount": 1,
+            "problems": [
+              {
+                "type": "TC_EXIT_CODE",
+                "identity": "gradle-runnerRUNNER_12",
+                "details": "Process exited with code 1 (Step: Test)",
+                "newFailure": true,
+                "build": {
+                  "id": 4110,
+                  "number": "815",
+                  "configurationId": "Shop_Backend_Test",
+                  "branch": "main",
+                  "finishedAt": "2026-12-19T09:33:42+00:00"
+                }
+              }
+            ]
+          },
+          {
+            "project": "_Root",
+            "testsCount": 1,
+            "tests": [
+              {
+                "name": "shop.checkout.CartTest.appliesCouponOnce",
+                "newFailure": true,
+                "build": {
+                  "id": 4110,
+                  "number": "815",
+                  "configurationId": "Shop_Backend_Test",
+                  "branch": "main",
+                  "finishedAt": "2026-12-19T09:33:42+00:00"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listAgents",
+      "title": "List build agents",
+      "description": "Build agents with what each runs now, why one is disabled, counts by state (busy, idle, disconnected, unauthorized) and how many builds wait in the queue.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "description": "Only agents whose name contains this (case ignored)",
+            "examples": [
+              "linux"
+            ]
+          },
+          "pool": {
+            "type": "string",
+            "description": "Only agents of this pool (name or id)",
+            "examples": [
+              "Linux"
+            ]
+          },
+          "connected": {
+            "type": "boolean"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "authorized": {
+            "type": "boolean",
+            "description": "Default: authorized or not"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "The most to list (default 100)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "pool": "Linux",
+            "connected": true,
+            "enabled": true,
+            "authorized": true,
+            "search": "agent-4"
+          },
+          {
+            "pool": "3",
+            "connected": false,
+            "limit": 10
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              },
+              "connected": {
+                "type": "integer"
+              },
+              "disconnected": {
+                "type": "integer"
+              },
+              "enabled": {
+                "type": "integer"
+              },
+              "disabled": {
+                "type": "integer"
+              },
+              "unauthorized": {
+                "type": "integer"
+              },
+              "busy": {
+                "type": "integer"
+              },
+              "idle": {
+                "type": "integer"
+              }
+            }
+          },
+          "queuedBuilds": {
+            "type": "integer"
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "agents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "connected": {
+                  "type": "boolean"
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "authorized": {
+                  "type": "boolean"
+                },
+                "pool": {
+                  "type": "string"
+                },
+                "ip": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "build": {
+                  "type": "object",
+                  "description": "The build it runs now",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "number": {
+                      "type": "string"
+                    },
+                    "configurationId": {
+                      "type": "string"
+                    },
+                    "branch": {
+                      "type": "string"
+                    },
+                    "percentComplete": {
+                      "type": "integer"
+                    },
+                    "webUrl": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "enabledComment": {
+                  "type": "object",
+                  "description": "Why it was last enabled or disabled",
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    },
+                    "by": {
+                      "type": "string"
+                    },
+                    "at": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "webUrl": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "summary",
+          "queuedBuilds",
+          "more",
+          "agents"
+        ],
+        "examples": [
+          {
+            "summary": {
+              "total": 4,
+              "connected": 3,
+              "disconnected": 1,
+              "enabled": 3,
+              "disabled": 1,
+              "unauthorized": 1,
+              "busy": 1,
+              "idle": 1
+            },
+            "queuedBuilds": 3,
+            "more": false,
+            "agents": [
+              {
+                "id": 12,
+                "name": "linux-agent-3",
+                "connected": true,
+                "enabled": true,
+                "authorized": true,
+                "pool": "Linux",
+                "ip": "10.0.4.13",
+                "version": "268456",
+                "build": {
+                  "id": 4130,
+                  "number": "816",
+                  "configurationId": "Shop_Backend_Test",
+                  "branch": "main",
+                  "percentComplete": 46,
+                  "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4130"
+                },
+                "webUrl": "https://acme.teamcity.com/agentDetails.html?id=12"
+              },
+              {
+                "id": 13,
+                "name": "linux-agent-4",
+                "connected": true,
+                "enabled": true,
+                "authorized": true,
+                "pool": "Linux",
+                "ip": "10.0.4.14",
+                "version": "268456",
+                "webUrl": "https://acme.teamcity.com/agentDetails.html?id=13"
+              },
+              {
+                "id": 14,
+                "name": "mac-agent-1",
+                "connected": false,
+                "enabled": false,
+                "authorized": true,
+                "pool": "macOS",
+                "ip": "10.0.5.21",
+                "version": "268401",
+                "enabledComment": {
+                  "text": "Xcode upgrade",
+                  "by": "omar",
+                  "at": "2026-12-18T12:00:00+00:00"
+                },
+                "webUrl": "https://acme.teamcity.com/agentDetails.html?id=14"
+              },
+              {
+                "id": 15,
+                "name": "win-agent-1",
+                "connected": true,
+                "enabled": true,
+                "authorized": false,
+                "pool": "Default",
+                "ip": "10.0.6.30",
+                "version": "268456",
+                "webUrl": "https://acme.teamcity.com/agentDetails.html?id=15"
+              }
+            ]
+          },
+          {
+            "summary": {
+              "total": 1,
+              "connected": 1,
+              "disconnected": 0,
+              "enabled": 1,
+              "disabled": 0,
+              "unauthorized": 0,
+              "busy": 0,
+              "idle": 1
+            },
+            "queuedBuilds": 3,
+            "more": false,
+            "agents": [
+              {
+                "id": 13,
+                "name": "linux-agent-4",
+                "connected": true,
+                "enabled": true,
+                "authorized": true,
+                "pool": "Linux",
+                "ip": "10.0.4.14",
+                "version": "268456",
+                "webUrl": "https://acme.teamcity.com/agentDetails.html?id=13"
+              }
+            ]
+          },
+          {
+            "summary": {
+              "total": 1,
+              "connected": 0,
+              "disconnected": 1,
+              "enabled": 0,
+              "disabled": 1,
+              "unauthorized": 0,
+              "busy": 0,
+              "idle": 0
+            },
+            "queuedBuilds": 0,
+            "more": false,
+            "agents": [
+              {
+                "id": 14,
+                "name": "mac-agent-1",
+                "connected": false,
+                "enabled": false,
+                "authorized": true,
+                "pool": "macOS",
+                "ip": "10.0.5.21",
+                "version": "268401",
+                "enabledComment": {
+                  "text": "Xcode upgrade",
+                  "by": "omar",
+                  "at": "2026-12-18T12:00:00+00:00"
+                },
+                "webUrl": "https://acme.teamcity.com/agentDetails.html?id=14"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "updateAgent",
+      "title": "Enable, disable or authorize an agent",
+      "description": "Enables or disables a build agent (a disabled one takes no new builds), or authorizes or unauthorizes it, with a comment, then shows it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The agent id (listAgents gives it)",
+            "examples": [
+              12
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Or the agent name",
+            "examples": [
+              "win-agent-1"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "authorized": {
+            "type": "boolean"
+          },
+          "comment": {
+            "type": "string",
+            "description": "Why, shown on the agent"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "agentId": 12,
+            "enabled": false,
+            "comment": "Disk full, cleaning up"
+          },
+          {
+            "name": "win-agent-1",
+            "enabled": true,
+            "authorized": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "connected": {
+                "type": "boolean"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "authorized": {
+                "type": "boolean"
+              },
+              "pool": {
+                "type": "string"
+              },
+              "ip": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "build": {
+                "type": "object",
+                "description": "The build it runs now",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "number": {
+                    "type": "string"
+                  },
+                  "configurationId": {
+                    "type": "string"
+                  },
+                  "branch": {
+                    "type": "string"
+                  },
+                  "percentComplete": {
+                    "type": "integer"
+                  },
+                  "webUrl": {
+                    "type": "string"
+                  }
+                }
+              },
+              "enabledComment": {
+                "type": "object",
+                "description": "Why it was last enabled or disabled",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "by": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string"
+                  }
+                }
+              },
+              "webUrl": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "agent"
+        ],
+        "examples": [
+          {
+            "agent": {
+              "id": 12,
+              "name": "linux-agent-3",
+              "connected": true,
+              "enabled": false,
+              "authorized": true,
+              "pool": "Linux",
+              "ip": "10.0.4.13",
+              "version": "268456",
+              "build": {
+                "id": 4130,
+                "number": "816",
+                "configurationId": "Shop_Backend_Test",
+                "branch": "main",
+                "percentComplete": 46,
+                "webUrl": "https://acme.teamcity.com/buildConfiguration/Shop_Backend_Test/4130"
+              },
+              "enabledComment": {
+                "text": "Disk full, cleaning up",
+                "by": "jane",
+                "at": "2026-12-19T09:55:00+00:00"
+              },
+              "webUrl": "https://acme.teamcity.com/agentDetails.html?id=12"
+            }
+          },
+          {
+            "agent": {
+              "id": 15,
+              "name": "win-agent-1",
+              "connected": true,
+              "enabled": true,
+              "authorized": true,
+              "pool": "Default",
+              "ip": "10.0.6.30",
+              "version": "268456",
+              "webUrl": "https://acme.teamcity.com/agentDetails.html?id=15"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
