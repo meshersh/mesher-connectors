@@ -1,0 +1,1465 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "google-search-console",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "title": "Google Search Console",
+  "version": "0.1.0",
+  "description": "Google Search Console through Google sign-in: your properties, search performance (clicks, impressions, CTR and position by query, page, country, device and date, with totals and period comparisons), sitemaps and URL inspection.",
+  "websiteUrl": "https://search.google.com/search-console",
+  "instructions": "Google Search Console through Google sign-in, on the Search Console API (webmasters/v3 and v1). Setup: in a Google Cloud project, enable the Google Search Console API, set up the OAuth consent screen with the webmasters.readonly and webmasters scopes, create a Web application OAuth client, add mesher's redirect URI to it and store its client id and secret; each user then signs in with a Google account that has access to the properties in Search Console. Optional input: site, the property calls use when they name none. Every tool takes site as Search Console writes it (sc-domain:example.com, https://www.example.com/) or loosely (example.com) and finds it in the same call; with neither, a user with one property gets it. Start with listSites (properties and permission levels). querySearchAnalytics gives clicks, impressions, CTR and position by query, page, country, device, date, search appearance or hour, with filters, totals and a comparison with the previous period or year; listSitemaps and manageSitemaps read, submit and delete sitemaps; inspectUrls tells whether pages are indexed and why; manageSites adds and removes properties. Writes need the Owner or Full permission on the property. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://google-search-console/google-search-console/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export google-search-console); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNDU4Q0Y1IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R29vZ2xlIFNlYXJjaCBDb25zb2xlPC90aXRsZT48cGF0aCBkPSJNOC41NDggMS4xNTZMNi44MzIgMi44NzJ2MS42ODJoMS43MTZ6bTAgMy4zOTh2LjAzNUg2LjgzMnYtLjAzNUgzLjM4NkwwIDcuODQ0djMuNTc3aDIuODI2VjguOTRjMC0uNTI1LjQyOS0uOTU0Ljk1NC0uOTU0aDE2LjQ3NmMuNTI1IDAgLjk1NC40My45NTQuOTU0djIuNDhoMi43NTRWNy44NDRsLTMuMzg2LTMuMjlIMTcuM3YuMDM1aC0xLjcxN3YtLjAzNXptNy4wMzUgMEgxNy4zVjIuODcybC0xLjcxNy0xLjcxNnpNOC42NzkgMS4xODhWMi44NGg2Ljc3M1YxLjE4OHptMTEuNDcxIDcuMDdhLjgzNC44MzQgMCAwMC0uMTMyLjAxbC0uNTQzLjAwMmMtNS4yMTYuMDE0LTEwLjQzMi0uMDA4LTE1LjY0OC4wMS0uNDM1LS4wNjMtLjc5NC40MzYtLjcxNi44ODN2Mi4yNjRoMTcuODEyYy0uMDE2LS44ODguMDQ1LTEuNzgyLS4wMzQtMi42NjYtLjEwNC0uMzQyLS40MjctLjUwMi0uNzM5LS41MDJ6bS0xNS40MjIuNjM0YS42ODkuNjk4IDAgMDEuNjg5LjY5OC42ODkuNjk4IDAgMDEtLjY4OS42OTcuNjg5LjY5OCAwIDAxLS42ODgtLjY5Ny42ODkuNjk4IDAgMDEuNjg4LS42OTh6bTIuMTM0IDBhLjY4OS42OTggMCAwMS42ODkuNjk4LjY4OS42OTggMCAwMS0uNjg5LjY5Ny42ODkuNjk4IDAgMDEtLjY4OC0uNjk3LjY4OS42OTggMCAwMS42ODgtLjY5OHpNLjAzNiAxMS42NDV2OS4xNTZjMCAxLjA1Ljg1OCAxLjkwOCAxLjkwNyAxLjkwOGguODgzVjExLjY0NXptMjEuMTc0IDB2MTEuMDY0aC44ODJjMS4wNSAwIDEuOTA4LS44NTggMS45MDgtMS45MDh2LTkuMTU2ek00LjA1NyAxMy4xMzN2Ni44NWg2LjEzN3YtNi44NXptMTMuMjQzLjAyMXYzLjc3N2wtMS43MDguOTc3LTEuNzA4LS45Nzd2LTMuNzU4YTQuMDA2IDQuMDA2IDAgMDAwIDcuMjN2Mi40NDFoMy40NTd2LTIuNDQyYTQuMDA2IDQuMDA2IDAgMDAtLjA0MS03LjI0OHptLTEzLjI0MyA4LjI2djEuNDNoNy45MjV2LTEuNDN6Ii8+PC9zdmc+",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "listSites",
+      "title": "List properties",
+      "description": "The Search Console properties (sites) you can reach, with your permission level, optionally searched by address.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "description": "Only properties whose address contains this (case ignored)",
+            "examples": [
+              "example.com"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "search": "example.com"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "siteUrl": {
+                  "type": "string",
+                  "description": "Pass it as site"
+                },
+                "permissionLevel": {
+                  "type": "string",
+                  "description": "Your access",
+                  "enum": [
+                    "SITE_OWNER",
+                    "SITE_FULL_USER",
+                    "SITE_RESTRICTED_USER",
+                    "SITE_UNVERIFIED_USER"
+                  ]
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "domain (sc-domain:, every protocol and subdomain), urlPrefix, or platform (a creator profile)",
+                  "enum": [
+                    "domain",
+                    "urlPrefix",
+                    "platform"
+                  ]
+                },
+                "platform": {
+                  "type": "string",
+                  "description": "For a platform property: YOUTUBE, INSTAGRAM, TIKTOK or X"
+                },
+                "handle": {
+                  "type": "string",
+                  "description": "For a platform property: the profile handle"
+                }
+              },
+              "required": [
+                "siteUrl",
+                "permissionLevel",
+                "kind"
+              ]
+            }
+          }
+        },
+        "required": [
+          "sites"
+        ],
+        "examples": [
+          {
+            "sites": [
+              {
+                "siteUrl": "sc-domain:example.com",
+                "permissionLevel": "SITE_OWNER",
+                "kind": "domain"
+              },
+              {
+                "siteUrl": "https://shop.example.com/",
+                "permissionLevel": "SITE_FULL_USER",
+                "kind": "urlPrefix"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageSites",
+      "title": "Add or remove properties",
+      "description": "Adds properties to your Search Console account and removes them, each on its own, then lists your properties as they are now.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "description": "Properties to add: example.com (a Domain property), sc-domain:example.com or https://www.example.com/ (URL prefix); verify ownership in Search Console to see data",
+            "examples": [
+              [
+                "example.org"
+              ]
+            ]
+          },
+          "remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "description": "Properties to remove from your account, written the same ways (this deletes nothing on the site)",
+            "examples": [
+              [
+                "https://old.example.com/"
+              ]
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "add": [
+              "https://www.example.net/"
+            ]
+          },
+          {
+            "add": [
+              "example.org"
+            ],
+            "remove": [
+              "https://old.example.com/"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "siteUrl": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string",
+                  "description": "What was done",
+                  "enum": [
+                    "added",
+                    "removed"
+                  ]
+                },
+                "ok": {
+                  "type": "boolean"
+                },
+                "error": {
+                  "type": "string",
+                  "description": "What Google answered, when it refused"
+                },
+                "permissionLevel": {
+                  "type": "string",
+                  "description": "Your access to an added property now"
+                }
+              },
+              "required": [
+                "siteUrl",
+                "action",
+                "ok"
+              ]
+            }
+          },
+          "failed": {
+            "type": "integer",
+            "description": "How many changes failed"
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "siteUrl": {
+                  "type": "string",
+                  "description": "Pass it as site"
+                },
+                "permissionLevel": {
+                  "type": "string",
+                  "description": "Your access",
+                  "enum": [
+                    "SITE_OWNER",
+                    "SITE_FULL_USER",
+                    "SITE_RESTRICTED_USER",
+                    "SITE_UNVERIFIED_USER"
+                  ]
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "domain (sc-domain:, every protocol and subdomain), urlPrefix, or platform (a creator profile)",
+                  "enum": [
+                    "domain",
+                    "urlPrefix",
+                    "platform"
+                  ]
+                },
+                "platform": {
+                  "type": "string",
+                  "description": "For a platform property: YOUTUBE, INSTAGRAM, TIKTOK or X"
+                },
+                "handle": {
+                  "type": "string",
+                  "description": "For a platform property: the profile handle"
+                }
+              },
+              "required": [
+                "siteUrl",
+                "permissionLevel",
+                "kind"
+              ]
+            },
+            "description": "Your properties after the changes"
+          }
+        },
+        "required": [
+          "results",
+          "failed",
+          "sites"
+        ],
+        "examples": [
+          {
+            "results": [
+              {
+                "siteUrl": "sc-domain:example.org",
+                "action": "added",
+                "ok": true,
+                "permissionLevel": "SITE_OWNER"
+              },
+              {
+                "siteUrl": "https://old.example.com/",
+                "action": "removed",
+                "ok": true
+              }
+            ],
+            "failed": 0,
+            "sites": [
+              {
+                "siteUrl": "sc-domain:example.com",
+                "permissionLevel": "SITE_OWNER",
+                "kind": "domain"
+              },
+              {
+                "siteUrl": "sc-domain:example.org",
+                "permissionLevel": "SITE_OWNER",
+                "kind": "domain"
+              },
+              {
+                "siteUrl": "https://shop.example.com/",
+                "permissionLevel": "SITE_FULL_USER",
+                "kind": "urlPrefix"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "querySearchAnalytics",
+      "title": "Query search performance",
+      "description": "Clicks, impressions, CTR and average position in Google Search, Discover or News over dates, grouped by query, page, country, device, date and more, filtered, with the period's totals and an optional comparison with the period or year before.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "description": "The property: as Search Console writes it (sc-domain:example.com, https://www.example.com/) or loosely (example.com, www.example.com); default the site input, else your only property",
+            "examples": [
+              "sc-domain:example.com",
+              "https://www.example.com/",
+              "example.com"
+            ]
+          },
+          "startDate": {
+            "type": "string",
+            "description": "First day, YYYY-MM-DD, today, yesterday or NdaysAgo, in Pacific Time (default 28daysAgo); data goes back 16 months",
+            "examples": [
+              "2026-11-01",
+              "90daysAgo"
+            ]
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Last day, included (default yesterday); the last 2-3 days are partial and appear only with dataState all",
+            "examples": [
+              "2026-11-30",
+              "yesterday"
+            ]
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "query",
+                "page",
+                "country",
+                "device",
+                "date",
+                "searchAppearance",
+                "hour",
+                "brandedClassification"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "What rows are grouped by, in this order; none gives one row of totals. hour covers the last 10 days"
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dimension": {
+                  "type": "string",
+                  "description": "What to filter on",
+                  "enum": [
+                    "query",
+                    "page",
+                    "country",
+                    "device",
+                    "searchAppearance",
+                    "brandedClassification"
+                  ]
+                },
+                "operator": {
+                  "type": "string",
+                  "description": "How to compare with expression (default equals; case ignored; regexes are RE2)",
+                  "enum": [
+                    "equals",
+                    "notEquals",
+                    "contains",
+                    "notContains",
+                    "includingRegex",
+                    "excludingRegex"
+                  ]
+                },
+                "expression": {
+                  "type": "string",
+                  "description": "The value to compare with: a query text, a page URL, a country code (fra), a device (MOBILE)…"
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 1000,
+                  "description": "Instead of expression, for country or device: rows equal to any of these (usa, can)"
+                }
+              },
+              "required": [
+                "dimension"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Conditions every row meets (AND); a dimension can be filtered without grouping by it"
+          },
+          "searchType": {
+            "type": "string",
+            "description": "Where the results were shown (default web)",
+            "enum": [
+              "web",
+              "image",
+              "video",
+              "news",
+              "discover",
+              "googleNews",
+              "webMultimodal"
+            ]
+          },
+          "aggregationType": {
+            "type": "string",
+            "description": "auto (default); byProperty counts a site once per search, byPage each page (byProperty cannot group or filter by page)",
+            "enum": [
+              "auto",
+              "byProperty",
+              "byPage",
+              "byNewsShowcasePanel"
+            ]
+          },
+          "dataState": {
+            "type": "string",
+            "description": "final (default) leaves out partial recent data; all includes it; hourlyAll is needed (and set) for hour",
+            "enum": [
+              "final",
+              "all",
+              "hourlyAll"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "description": "overall (default) or generativeAi: performance in generative AI features only",
+            "enum": [
+              "overall",
+              "generativeAi"
+            ]
+          },
+          "rowLimit": {
+            "type": "integer",
+            "description": "Rows to return, 1 to 25,000 (default 1000), ordered by clicks",
+            "minimum": 1,
+            "maximum": 25000
+          },
+          "startRow": {
+            "type": "integer",
+            "description": "Row to start at, for the next page (nextStartRow)",
+            "minimum": 0
+          },
+          "totals": {
+            "type": "boolean",
+            "description": "Add the period's totals (one more request; default true when grouping); totals count anonymized queries that rows leave out",
+            "default": true
+          },
+          "compareTo": {
+            "type": "string",
+            "description": "Also query the same length of time just before (previousPeriod) or the same dates a year before (previousYear), and give each row and the totals previous and change; not with date or hour",
+            "enum": [
+              "previousPeriod",
+              "previousYear"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "dimensions": [
+              "query"
+            ],
+            "rowLimit": 10
+          },
+          {
+            "site": "example.com",
+            "startDate": "2026-11-01",
+            "endDate": "2026-11-30",
+            "dimensions": [
+              "date"
+            ]
+          },
+          {
+            "site": "example.com",
+            "dimensions": [
+              "page"
+            ],
+            "filters": [
+              {
+                "dimension": "query",
+                "operator": "contains",
+                "expression": "shoes"
+              },
+              {
+                "dimension": "country",
+                "values": [
+                  "usa",
+                  "can"
+                ]
+              }
+            ],
+            "searchType": "web",
+            "rowLimit": 100
+          },
+          {
+            "site": "example.com",
+            "dimensions": [
+              "query"
+            ],
+            "filters": [
+              {
+                "dimension": "page",
+                "expression": "https://www.example.com/pricing"
+              }
+            ],
+            "startDate": "28daysAgo",
+            "endDate": "yesterday",
+            "rowLimit": 3,
+            "compareTo": "previousPeriod"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string"
+          },
+          "startDate": {
+            "type": "string"
+          },
+          "endDate": {
+            "type": "string"
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The row keys, in order"
+          },
+          "rowCount": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "device": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "searchAppearance": {
+                  "type": "string"
+                },
+                "hour": {
+                  "type": "string"
+                },
+                "brandedClassification": {
+                  "type": "string"
+                },
+                "clicks": {
+                  "type": "number"
+                },
+                "impressions": {
+                  "type": "number"
+                },
+                "ctr": {
+                  "type": "number",
+                  "description": "Clicks per impression, 0 to 1"
+                },
+                "position": {
+                  "type": "number",
+                  "description": "Average position, 1 is the top"
+                },
+                "previous": {
+                  "type": "object",
+                  "properties": {
+                    "clicks": {
+                      "type": "number"
+                    },
+                    "impressions": {
+                      "type": "number"
+                    },
+                    "ctr": {
+                      "type": "number",
+                      "description": "Clicks per impression, 0 to 1"
+                    },
+                    "position": {
+                      "type": "number",
+                      "description": "Average position, 1 is the top"
+                    }
+                  },
+                  "description": "The same metrics in comparedWith (absent when the row had none there)"
+                },
+                "change": {
+                  "type": "object",
+                  "properties": {
+                    "clicks": {
+                      "type": "number"
+                    },
+                    "impressions": {
+                      "type": "number"
+                    },
+                    "ctr": {
+                      "type": "number",
+                      "description": "Clicks per impression, 0 to 1"
+                    },
+                    "position": {
+                      "type": "number",
+                      "description": "Average position, 1 is the top"
+                    }
+                  },
+                  "description": "This period minus the previous one: a negative position change moved up"
+                }
+              },
+              "required": [
+                "clicks",
+                "impressions"
+              ]
+            },
+            "description": "One per combination of dimension values: those values by dimension name, then the metrics"
+          },
+          "nextStartRow": {
+            "type": "integer",
+            "description": "When the page was full: startRow for the next one"
+          },
+          "totals": {
+            "type": "object",
+            "properties": {
+              "clicks": {
+                "type": "number"
+              },
+              "impressions": {
+                "type": "number"
+              },
+              "ctr": {
+                "type": "number",
+                "description": "Clicks per impression, 0 to 1"
+              },
+              "position": {
+                "type": "number",
+                "description": "Average position, 1 is the top"
+              },
+              "previous": {
+                "type": "object",
+                "properties": {
+                  "clicks": {
+                    "type": "number"
+                  },
+                  "impressions": {
+                    "type": "number"
+                  },
+                  "ctr": {
+                    "type": "number",
+                    "description": "Clicks per impression, 0 to 1"
+                  },
+                  "position": {
+                    "type": "number",
+                    "description": "Average position, 1 is the top"
+                  }
+                },
+                "description": "The same metrics in comparedWith (absent when the row had none there)"
+              },
+              "change": {
+                "type": "object",
+                "properties": {
+                  "clicks": {
+                    "type": "number"
+                  },
+                  "impressions": {
+                    "type": "number"
+                  },
+                  "ctr": {
+                    "type": "number",
+                    "description": "Clicks per impression, 0 to 1"
+                  },
+                  "position": {
+                    "type": "number",
+                    "description": "Average position, 1 is the top"
+                  }
+                },
+                "description": "This period minus the previous one: a negative position change moved up"
+              }
+            },
+            "description": "The whole period, filters applied"
+          },
+          "comparedWith": {
+            "type": "object",
+            "properties": {
+              "startDate": {
+                "type": "string"
+              },
+              "endDate": {
+                "type": "string"
+              }
+            },
+            "description": "The period previous and change refer to"
+          },
+          "aggregation": {
+            "type": "string",
+            "description": "How Google aggregated the rows"
+          },
+          "firstIncompleteDate": {
+            "type": "string",
+            "description": "With dataState all and date: data from this day on is still changing"
+          },
+          "firstIncompleteHour": {
+            "type": "string",
+            "description": "With hour: data from this hour on is still changing"
+          }
+        },
+        "required": [
+          "site",
+          "startDate",
+          "endDate",
+          "dimensions",
+          "rowCount",
+          "rows"
+        ],
+        "examples": [
+          {
+            "site": "sc-domain:example.com",
+            "startDate": "2026-11-21",
+            "endDate": "2026-12-18",
+            "dimensions": [
+              "query"
+            ],
+            "rowCount": 3,
+            "rows": [
+              {
+                "query": "example pricing",
+                "clicks": 412,
+                "impressions": 3180,
+                "ctr": 0.12956,
+                "position": 2.4,
+                "previous": {
+                  "clicks": 380,
+                  "impressions": 3010,
+                  "ctr": 0.126246,
+                  "position": 2.6
+                },
+                "change": {
+                  "clicks": 32,
+                  "impressions": 170,
+                  "ctr": 0.003314,
+                  "position": -0.2
+                }
+              },
+              {
+                "query": "example plans",
+                "clicks": 95,
+                "impressions": 1220,
+                "ctr": 0.077869,
+                "position": 4.1,
+                "previous": {
+                  "clicks": 101,
+                  "impressions": 1180,
+                  "ctr": 0.085593,
+                  "position": 3.9
+                },
+                "change": {
+                  "clicks": -6,
+                  "impressions": 40,
+                  "ctr": -0.007724,
+                  "position": 0.2
+                }
+              },
+              {
+                "query": "example enterprise price",
+                "clicks": 22,
+                "impressions": 640,
+                "ctr": 0.034375,
+                "position": 7.8
+              }
+            ],
+            "nextStartRow": 3,
+            "totals": {
+              "clicks": 1204,
+              "impressions": 15830,
+              "ctr": 0.076058,
+              "position": 5.3,
+              "previous": {
+                "clicks": 1150,
+                "impressions": 15010,
+                "ctr": 0.076616,
+                "position": 5.6
+              },
+              "change": {
+                "clicks": 54,
+                "impressions": 820,
+                "ctr": -0.000558,
+                "position": -0.3
+              }
+            },
+            "comparedWith": {
+              "startDate": "2026-10-24",
+              "endDate": "2026-11-20"
+            },
+            "aggregation": "byProperty"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listSitemaps",
+      "title": "List sitemaps",
+      "description": "A property's submitted sitemaps, or those in one sitemap index, with when Google last read them, their errors and warnings and the URLs they list by type.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "description": "The property: as Search Console writes it (sc-domain:example.com, https://www.example.com/) or loosely (example.com, www.example.com); default the site input, else your only property",
+            "examples": [
+              "sc-domain:example.com",
+              "https://www.example.com/",
+              "example.com"
+            ]
+          },
+          "sitemapIndex": {
+            "type": "string",
+            "description": "Only the sitemaps listed in this sitemap index",
+            "examples": [
+              "https://www.example.com/sitemap.xml"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "site": "example.com"
+          },
+          {
+            "site": "sc-domain:example.com",
+            "sitemapIndex": "https://www.example.com/sitemap.xml"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string"
+          },
+          "sitemaps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "The sitemap's URL"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "SITEMAP, URL_LIST, RSS_FEED, ATOM_FEED, NOT_SITEMAP…"
+                },
+                "isSitemapsIndex": {
+                  "type": "boolean",
+                  "description": "A sitemap index: list its sitemaps with sitemapIndex"
+                },
+                "isPending": {
+                  "type": "boolean",
+                  "description": "Not processed yet"
+                },
+                "lastSubmitted": {
+                  "type": "string"
+                },
+                "lastDownloaded": {
+                  "type": "string"
+                },
+                "errors": {
+                  "type": "integer",
+                  "description": "Problems with the sitemap itself"
+                },
+                "warnings": {
+                  "type": "integer",
+                  "description": "Problems with URLs in it"
+                },
+                "contents": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "WEB, IMAGE, VIDEO, NEWS…"
+                      },
+                      "submitted": {
+                        "type": "integer",
+                        "description": "URLs of that type in the sitemap"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "path"
+              ]
+            }
+          }
+        },
+        "required": [
+          "site",
+          "sitemaps"
+        ],
+        "examples": [
+          {
+            "site": "sc-domain:example.com",
+            "sitemaps": [
+              {
+                "path": "https://www.example.com/sitemap.xml",
+                "type": "SITEMAP",
+                "isSitemapsIndex": true,
+                "isPending": false,
+                "lastSubmitted": "2026-12-01T09:12:00.000Z",
+                "lastDownloaded": "2026-12-18T02:40:11.000Z",
+                "errors": 0,
+                "warnings": 2,
+                "contents": [
+                  {
+                    "type": "WEB",
+                    "submitted": 1840
+                  },
+                  {
+                    "type": "IMAGE",
+                    "submitted": 512
+                  }
+                ]
+              },
+              {
+                "path": "https://www.example.com/news-sitemap.xml",
+                "type": "SITEMAP",
+                "isSitemapsIndex": false,
+                "isPending": true,
+                "lastSubmitted": "2026-12-19T06:20:00.000Z",
+                "errors": 0,
+                "warnings": 0
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageSitemaps",
+      "title": "Submit or delete sitemaps",
+      "description": "Submits sitemaps to Google for a property (or resubmits them after a change) and deletes them, each on its own, then lists the property's sitemaps as they are now.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "description": "The property: as Search Console writes it (sc-domain:example.com, https://www.example.com/) or loosely (example.com, www.example.com); default the site input, else your only property",
+            "examples": [
+              "sc-domain:example.com",
+              "https://www.example.com/",
+              "example.com"
+            ]
+          },
+          "submit": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "description": "Sitemap URLs to submit or resubmit, on the property's site",
+            "examples": [
+              [
+                "https://www.example.com/news-sitemap.xml"
+              ]
+            ]
+          },
+          "delete": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "description": "Sitemap URLs to remove from Search Console (Google may still read a sitemap robots.txt names)",
+            "examples": [
+              [
+                "https://www.example.com/old-sitemap.xml"
+              ]
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "site": "example.com",
+            "submit": [
+              "https://www.example.com/sitemap.xml"
+            ]
+          },
+          {
+            "site": "example.com",
+            "submit": [
+              "https://www.example.com/news-sitemap.xml"
+            ],
+            "delete": [
+              "https://www.example.com/old-sitemap.xml"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sitemap": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string",
+                  "description": "What was done",
+                  "enum": [
+                    "submitted",
+                    "deleted"
+                  ]
+                },
+                "ok": {
+                  "type": "boolean"
+                },
+                "error": {
+                  "type": "string",
+                  "description": "What Google answered, when it refused"
+                }
+              },
+              "required": [
+                "sitemap",
+                "action",
+                "ok"
+              ]
+            }
+          },
+          "failed": {
+            "type": "integer",
+            "description": "How many changes failed"
+          },
+          "sitemaps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "The sitemap's URL"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "SITEMAP, URL_LIST, RSS_FEED, ATOM_FEED, NOT_SITEMAP…"
+                },
+                "isSitemapsIndex": {
+                  "type": "boolean",
+                  "description": "A sitemap index: list its sitemaps with sitemapIndex"
+                },
+                "isPending": {
+                  "type": "boolean",
+                  "description": "Not processed yet"
+                },
+                "lastSubmitted": {
+                  "type": "string"
+                },
+                "lastDownloaded": {
+                  "type": "string"
+                },
+                "errors": {
+                  "type": "integer",
+                  "description": "Problems with the sitemap itself"
+                },
+                "warnings": {
+                  "type": "integer",
+                  "description": "Problems with URLs in it"
+                },
+                "contents": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "WEB, IMAGE, VIDEO, NEWS…"
+                      },
+                      "submitted": {
+                        "type": "integer",
+                        "description": "URLs of that type in the sitemap"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "path"
+              ]
+            },
+            "description": "The property's sitemaps after the changes"
+          }
+        },
+        "required": [
+          "site",
+          "results",
+          "failed",
+          "sitemaps"
+        ],
+        "examples": [
+          {
+            "site": "sc-domain:example.com",
+            "results": [
+              {
+                "sitemap": "https://www.example.com/news-sitemap.xml",
+                "action": "submitted",
+                "ok": true
+              },
+              {
+                "sitemap": "https://www.example.com/old-sitemap.xml",
+                "action": "deleted",
+                "ok": true
+              }
+            ],
+            "failed": 0,
+            "sitemaps": [
+              {
+                "path": "https://www.example.com/sitemap.xml",
+                "type": "SITEMAP",
+                "isSitemapsIndex": true,
+                "isPending": false,
+                "lastSubmitted": "2026-12-01T09:12:00.000Z",
+                "lastDownloaded": "2026-12-18T02:40:11.000Z",
+                "errors": 0,
+                "warnings": 2,
+                "contents": [
+                  {
+                    "type": "WEB",
+                    "submitted": 1840
+                  },
+                  {
+                    "type": "IMAGE",
+                    "submitted": 512
+                  }
+                ]
+              },
+              {
+                "path": "https://www.example.com/news-sitemap.xml",
+                "type": "SITEMAP",
+                "isSitemapsIndex": false,
+                "isPending": true,
+                "lastSubmitted": "2026-12-19T06:20:00.000Z",
+                "errors": 0,
+                "warnings": 0
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "inspectUrls",
+      "title": "Inspect URLs",
+      "description": "What Google's index knows about up to 20 URLs: indexed or not and why, last crawl, robots.txt and fetch state, Google's and your canonical, sitemaps and rich results; the property covering each URL is found for you.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "description": "Full URLs of pages on your properties",
+            "examples": [
+              [
+                "https://www.example.com/pricing"
+              ]
+            ]
+          },
+          "site": {
+            "type": "string",
+            "description": "The property to inspect them in (default: the site input, else for each URL the verified property that covers it)",
+            "examples": [
+              "sc-domain:example.com"
+            ]
+          },
+          "languageCode": {
+            "type": "string",
+            "description": "Language of the issue messages, BCP-47 (default en-US)",
+            "examples": [
+              "de-CH"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "urls": [
+              "https://www.example.com/pricing"
+            ]
+          },
+          {
+            "urls": [
+              "https://www.example.com/pricing",
+              "https://www.example.com/old-page"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "site": {
+                  "type": "string",
+                  "description": "The property it was inspected in"
+                },
+                "verdict": {
+                  "type": "string",
+                  "description": "PASS (indexed), NEUTRAL (excluded), FAIL (error)"
+                },
+                "coverageState": {
+                  "type": "string",
+                  "description": "Search Console's words: Submitted and indexed, Crawled - currently not indexed, Page with redirect…"
+                },
+                "indexingState": {
+                  "type": "string",
+                  "description": "INDEXING_ALLOWED, BLOCKED_BY_META_TAG, BLOCKED_BY_HTTP_HEADER, BLOCKED_BY_ROBOTS_TXT"
+                },
+                "pageFetchState": {
+                  "type": "string",
+                  "description": "SUCCESSFUL, SOFT_404, NOT_FOUND, SERVER_ERROR, REDIRECT_ERROR, ACCESS_DENIED…"
+                },
+                "robotsTxtState": {
+                  "type": "string",
+                  "description": "ALLOWED or DISALLOWED"
+                },
+                "crawledAs": {
+                  "type": "string",
+                  "description": "MOBILE or DESKTOP"
+                },
+                "lastCrawlTime": {
+                  "type": "string"
+                },
+                "googleCanonical": {
+                  "type": "string"
+                },
+                "userCanonical": {
+                  "type": "string"
+                },
+                "sitemaps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "referringUrls": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "richResults": {
+                  "type": "object",
+                  "description": "Rich results found: verdict and detectedItems[] with richResultType, items and issues"
+                },
+                "amp": {
+                  "type": "object",
+                  "description": "For an AMP page: its verdict, state and issues"
+                },
+                "mobileUsability": {
+                  "type": "object",
+                  "description": "Mobile usability, when Google still reports it"
+                },
+                "link": {
+                  "type": "string",
+                  "description": "The inspection in Search Console"
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Why this URL could not be inspected"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          },
+          "failed": {
+            "type": "integer",
+            "description": "How many URLs could not be inspected"
+          }
+        },
+        "required": [
+          "results",
+          "failed"
+        ],
+        "examples": [
+          {
+            "results": [
+              {
+                "url": "https://www.example.com/pricing",
+                "site": "sc-domain:example.com",
+                "verdict": "PASS",
+                "coverageState": "Submitted and indexed",
+                "indexingState": "INDEXING_ALLOWED",
+                "pageFetchState": "SUCCESSFUL",
+                "robotsTxtState": "ALLOWED",
+                "crawledAs": "MOBILE",
+                "lastCrawlTime": "2026-12-16T11:02:45Z",
+                "googleCanonical": "https://www.example.com/pricing",
+                "userCanonical": "https://www.example.com/pricing",
+                "sitemaps": [
+                  "https://www.example.com/sitemap.xml"
+                ],
+                "richResults": {
+                  "verdict": "PASS",
+                  "detectedItems": [
+                    {
+                      "richResultType": "Breadcrumbs",
+                      "items": [
+                        {
+                          "name": "Unnamed item",
+                          "issues": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:example.com&id=abc"
+              },
+              {
+                "url": "https://www.example.com/old-page",
+                "site": "sc-domain:example.com",
+                "verdict": "NEUTRAL",
+                "coverageState": "Page with redirect",
+                "indexingState": "INDEXING_ALLOWED",
+                "pageFetchState": "SUCCESSFUL",
+                "robotsTxtState": "ALLOWED",
+                "crawledAs": "MOBILE",
+                "lastCrawlTime": "2026-12-02T08:15:00Z",
+                "googleCanonical": "https://www.example.com/new-page",
+                "link": "https://search.google.com/search-console/inspect?resource_id=sc-domain:example.com&id=def"
+              }
+            ],
+            "failed": 0
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "oauth2",
+        "grants": [
+          "authorization_code"
+        ],
+        "authorizationUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+        "tokenUrl": "https://oauth2.googleapis.com/token",
+        "scopes": [
+          {
+            "name": "https://www.googleapis.com/auth/webmasters.readonly",
+            "description": "View Search Console data for your verified sites: properties, search performance, sitemaps and URL inspection"
+          },
+          {
+            "name": "https://www.googleapis.com/auth/webmasters",
+            "description": "View and manage Search Console data for your verified sites: add and remove properties, submit and delete sitemaps"
+          }
+        ],
+        "pkce": true,
+        "clientSecretRequired": true,
+        "extraAuthParams": {
+          "access_type": "offline",
+          "prompt": "consent"
+        }
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "site",
+      "title": "Default property",
+      "description": "The property calls use when they name none: sc-domain:example.com, https://www.example.com/ or example.com (listSites lists them)",
+      "type": "string"
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the Search Console API is; it must be allowed below",
+      "type": "string",
+      "default": "https://searchconsole.googleapis.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://searchconsole.googleapis.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  }
+}
