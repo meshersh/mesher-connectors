@@ -1,0 +1,2288 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "youtube",
+  "group": "social-media",
+  "category": "social-media",
+  "title": "YouTube",
+  "version": "0.1.0",
+  "description": "YouTube through Google sign-in: your channel, videos (list them, edit titles, descriptions, tags, privacy and schedules), playlists, comments (read, reply, moderate), search and YouTube Analytics reports, with what each call costs of the daily quota.",
+  "websiteUrl": "https://www.youtube.com",
+  "instructions": "YouTube through Google sign-in, on the YouTube Data API v3 (youtube.googleapis.com) and the YouTube Analytics API v2 (youtubeanalytics.googleapis.com). Setup: in a Google Cloud project, enable the YouTube Data API v3 and the YouTube Analytics API, set up the OAuth consent screen with the youtube.readonly, youtube.force-ssl and yt-analytics.readonly scopes (add yourself as a test user while it is unverified: Google reviews these scopes before a public app may use them), create a Web application OAuth client, add mesher's redirect URI to it and store its client id and secret; then sign in with the Google account that owns or manages the channel (for a Brand Account channel, pick that channel when Google asks). Quota: the Data API gives a project 10,000 units a day, reset at midnight Pacific Time (reads cost 1, writes 50), and search.list has a bucket of its own of 100 calls a day; every tool says what it spent in quotaUnits. Start with listChannels (your channel and its numbers). listVideos lists your uploads (private and scheduled ones too), a playlist's videos or videos by id or link, with views, likes and comments; updateVideo changes a title, description, tags, category, privacy or schedule and keeps what you leave out; listPlaylists and managePlaylist read, create, edit and delete playlists and add or remove videos; listComments reads comments on a video or the whole channel (also those held for review) and manageComments replies, comments, edits, deletes and moderates; searchYouTube searches YouTube (or only your videos); queryAnalytics gives YouTube Analytics reports (views, watch time, subscribers, traffic sources, audience…) by day, video, country and more. Videos are named by id or link. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://youtube/youtube/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export youtube); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkYwMDAwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+WW91VHViZTwvdGl0bGU+PHBhdGggZD0iTTIzLjQ5OCA2LjE4NmEzLjAxNiAzLjAxNiAwIDAgMC0yLjEyMi0yLjEzNkMxOS41MDUgMy41NDUgMTIgMy41NDUgMTIgMy41NDVzLTcuNTA1IDAtOS4zNzcuNTA1QTMuMDE3IDMuMDE3IDAgMCAwIC41MDIgNi4xODZDMCA4LjA3IDAgMTIgMCAxMnMwIDMuOTMuNTAyIDUuODE0YTMuMDE2IDMuMDE2IDAgMCAwIDIuMTIyIDIuMTM2YzEuODcxLjUwNSA5LjM3Ni41MDUgOS4zNzYuNTA1czcuNTA1IDAgOS4zNzctLjUwNWEzLjAxNSAzLjAxNSAwIDAgMCAyLjEyMi0yLjEzNkMyNCAxNS45MyAyNCAxMiAyNCAxMnMwLTMuOTMtLjUwMi01LjgxNHpNOS41NDUgMTUuNTY4VjguNDMyTDE1LjgxOCAxMmwtNi4yNzMgMy41Njh6Ii8+PC9zdmc+",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "oauth2",
+        "grants": [
+          "authorization_code"
+        ],
+        "authorizationUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+        "tokenUrl": "https://oauth2.googleapis.com/token",
+        "scopes": [
+          {
+            "name": "https://www.googleapis.com/auth/youtube.readonly",
+            "description": "View your YouTube account: channel, videos, playlists; YouTube Analytics reports need it too"
+          },
+          {
+            "name": "https://www.googleapis.com/auth/youtube.force-ssl",
+            "description": "See, edit and delete your YouTube videos, playlists and comments: update videos, manage playlists, read, post and moderate comments"
+          },
+          {
+            "name": "https://www.googleapis.com/auth/yt-analytics.readonly",
+            "description": "View YouTube Analytics reports for your channel"
+          }
+        ],
+        "pkce": true,
+        "clientSecretRequired": true,
+        "extraAuthParams": {
+          "access_type": "offline",
+          "prompt": "consent"
+        }
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "base_url",
+      "title": "Data API base URL",
+      "description": "Where the YouTube Data API is; it must be allowed below",
+      "type": "string",
+      "default": "https://youtube.googleapis.com"
+    },
+    {
+      "name": "analytics_base_url",
+      "title": "Analytics API base URL",
+      "description": "Where the YouTube Analytics API is; it must be allowed below",
+      "type": "string",
+      "default": "https://youtubeanalytics.googleapis.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://youtube.googleapis.com",
+        "https://youtubeanalytics.googleapis.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "listChannels",
+      "title": "Get channels",
+      "description": "Your YouTube channel (or any channel by id, @handle or link): subscribers, views, video count and uploads playlist; costs 1 quota unit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "A channel: its id (UC…), @handle or link; yours when left out",
+            "examples": [
+              "@mesherdemo",
+              "UCx8bZ3mesherDemo0000001"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "channel": "@mesherdemo"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "channels": {
+            "type": "array",
+            "description": "The channels found (yours: the signed-in account's)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Channel id (UC…)"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Name"
+                },
+                "handle": {
+                  "type": "string",
+                  "description": "@handle"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Description"
+                },
+                "country": {
+                  "type": "string",
+                  "description": "Country"
+                },
+                "publishedAt": {
+                  "type": "string",
+                  "description": "When it was created"
+                },
+                "subscriberCount": {
+                  "type": "integer",
+                  "description": "Subscribers, rounded down to three significant figures"
+                },
+                "hiddenSubscriberCount": {
+                  "type": "boolean",
+                  "description": "Whether the subscriber count is hidden"
+                },
+                "viewCount": {
+                  "type": "integer",
+                  "description": "Views of all its videos"
+                },
+                "videoCount": {
+                  "type": "integer",
+                  "description": "Public videos"
+                },
+                "uploadsPlaylistId": {
+                  "type": "string",
+                  "description": "The playlist of all its uploads"
+                },
+                "privacyStatus": {
+                  "type": "string",
+                  "description": "public, unlisted or private"
+                },
+                "madeForKids": {
+                  "type": "boolean",
+                  "description": "Whether it is made for kids"
+                },
+                "thumbnail": {
+                  "type": "string",
+                  "description": "Avatar URL"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Channel link"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          },
+          "quotaUnits": {
+            "type": "integer",
+            "description": "Data API quota units this call spent, of the project's 10,000 a day (Google's cost table: reads 1, writes 50)"
+          }
+        },
+        "required": [
+          "channels",
+          "quotaUnits"
+        ],
+        "examples": [
+          {
+            "channels": [
+              {
+                "id": "UCx8bZ3mesherDemo0000001",
+                "title": "Mesher Demo",
+                "handle": "@mesherdemo",
+                "description": "Short tutorials on wiring tools into agents.",
+                "country": "US",
+                "publishedAt": "2021-03-14T09:26:53Z",
+                "hiddenSubscriberCount": false,
+                "uploadsPlaylistId": "UUx8bZ3mesherDemo0000001",
+                "privacyStatus": "public",
+                "madeForKids": false,
+                "subscriberCount": 12400,
+                "viewCount": 1830554,
+                "videoCount": 87,
+                "thumbnail": "https://yt3.ggpht.com/mesher-demo=s800",
+                "url": "https://www.youtube.com/channel/UCx8bZ3mesherDemo0000001"
+              }
+            ],
+            "quotaUnits": 1
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listVideos",
+      "title": "List videos",
+      "description": "A page of a channel's uploads (yours by default) or a playlist's videos, or videos by id or link, with views, likes, comments, privacy and schedule; costs 1 to 3 quota units.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "videos": {
+            "type": "array",
+            "description": "Videos by id or link (watch, youtu.be, shorts), at most 50; alone",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "aBcDeFgHiJ1",
+                "https://youtu.be/kLmNoPqRsT2"
+              ]
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "description": "A channel: its id (UC…), @handle or link; yours when left out",
+            "examples": [
+              "@mesherdemo",
+              "UCx8bZ3mesherDemo0000001"
+            ]
+          },
+          "playlist": {
+            "type": "string",
+            "description": "A playlist's id or link, instead of a channel's uploads",
+            "examples": [
+              "PLmesherDemoTutorials01"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Videos per page, 1 to 50 (default 25)",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "nextPageToken of the previous answer, for the next page"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "limit": 2
+          },
+          {
+            "videos": [
+              "aBcDeFgHiJ1",
+              "https://youtu.be/kLmNoPqRsT2"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "videos": {
+            "type": "array",
+            "description": "Newest first for uploads; in playlist order for a playlist",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Video id"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Title"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Description"
+                },
+                "publishedAt": {
+                  "type": "string",
+                  "description": "When it was published (or uploaded, while private)"
+                },
+                "channelId": {
+                  "type": "string",
+                  "description": "Its channel"
+                },
+                "channelTitle": {
+                  "type": "string",
+                  "description": "Its channel's name"
+                },
+                "tags": {
+                  "type": "array",
+                  "description": "Keyword tags",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "categoryId": {
+                  "type": "string",
+                  "description": "Video category id (22 People & Blogs, 27 Education, 28 Science & Technology…)"
+                },
+                "defaultLanguage": {
+                  "type": "string",
+                  "description": "Language of the title and description"
+                },
+                "liveBroadcastContent": {
+                  "type": "string",
+                  "description": "live, upcoming or none"
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "ISO 8601 duration: PT4M13S"
+                },
+                "definition": {
+                  "type": "string",
+                  "description": "hd or sd"
+                },
+                "caption": {
+                  "type": "string",
+                  "description": "\"true\" when it has captions"
+                },
+                "privacyStatus": {
+                  "type": "string",
+                  "description": "Who can watch it",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ]
+                },
+                "publishAt": {
+                  "type": "string",
+                  "description": "When a private video is scheduled to go public"
+                },
+                "uploadStatus": {
+                  "type": "string",
+                  "description": "uploaded, processed, failed, rejected or deleted"
+                },
+                "madeForKids": {
+                  "type": "boolean",
+                  "description": "Whether it is made for kids"
+                },
+                "embeddable": {
+                  "type": "boolean",
+                  "description": "Whether other sites can embed it"
+                },
+                "license": {
+                  "type": "string",
+                  "description": "youtube or creativeCommon"
+                },
+                "viewCount": {
+                  "type": "integer",
+                  "description": "Views"
+                },
+                "likeCount": {
+                  "type": "integer",
+                  "description": "Likes"
+                },
+                "commentCount": {
+                  "type": "integer",
+                  "description": "Comments"
+                },
+                "thumbnail": {
+                  "type": "string",
+                  "description": "Largest thumbnail's URL"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Watch link"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          },
+          "playlistId": {
+            "type": "string",
+            "description": "The playlist listed (uploads are a playlist)"
+          },
+          "totalResults": {
+            "type": "integer",
+            "description": "Videos in the playlist"
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "Pass as pageToken for the next page; absent on the last one"
+          },
+          "quotaUnits": {
+            "type": "integer",
+            "description": "Data API quota units this call spent, of the project's 10,000 a day (Google's cost table: reads 1, writes 50)"
+          }
+        },
+        "required": [
+          "videos",
+          "quotaUnits"
+        ],
+        "examples": [
+          {
+            "playlistId": "UUx8bZ3mesherDemo0000001",
+            "videos": [
+              {
+                "id": "aBcDeFgHiJ1",
+                "title": "Connect a CRM to your agent",
+                "description": "In this video: connecting a CRM to an agent in five minutes.",
+                "publishedAt": "2026-12-10T15:00:00Z",
+                "channelId": "UCx8bZ3mesherDemo0000001",
+                "channelTitle": "Mesher Demo",
+                "tags": [
+                  "agents",
+                  "tutorial"
+                ],
+                "categoryId": "28",
+                "liveBroadcastContent": "none",
+                "duration": "PT6M41S",
+                "definition": "hd",
+                "caption": "false",
+                "privacyStatus": "public",
+                "uploadStatus": "processed",
+                "madeForKids": false,
+                "embeddable": true,
+                "license": "youtube",
+                "viewCount": 15230,
+                "likeCount": 841,
+                "commentCount": 96,
+                "thumbnail": "https://i.ytimg.com/vi/aBcDeFgHiJ1/maxresdefault.jpg",
+                "url": "https://www.youtube.com/watch?v=aBcDeFgHiJ1"
+              },
+              {
+                "id": "kLmNoPqRsT2",
+                "title": "Agents and spreadsheets",
+                "description": "In this video: connecting a CRM to an agent in five minutes.",
+                "publishedAt": "2026-12-18T11:02:40Z",
+                "channelId": "UCx8bZ3mesherDemo0000001",
+                "channelTitle": "Mesher Demo",
+                "tags": [
+                  "agents",
+                  "tutorial"
+                ],
+                "categoryId": "28",
+                "liveBroadcastContent": "none",
+                "duration": "PT6M41S",
+                "definition": "hd",
+                "caption": "false",
+                "privacyStatus": "private",
+                "uploadStatus": "processed",
+                "madeForKids": false,
+                "embeddable": true,
+                "license": "youtube",
+                "publishAt": "2026-12-24T09:00:00Z",
+                "viewCount": 0,
+                "likeCount": 0,
+                "commentCount": 0,
+                "thumbnail": "https://i.ytimg.com/vi/kLmNoPqRsT2/maxresdefault.jpg",
+                "url": "https://www.youtube.com/watch?v=kLmNoPqRsT2"
+              }
+            ],
+            "totalResults": 87,
+            "nextPageToken": "EAAaBlBUOkNBSQ",
+            "quotaUnits": 3
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "updateVideo",
+      "title": "Update a video",
+      "description": "Changes a video's title, description, tags, category, privacy, schedule or settings, keeping every field you leave out; costs 51 quota units.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string",
+            "description": "The video's id or link",
+            "examples": [
+              "aBcDeFgHiJ1"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "New title, at most 100 characters, no < or >"
+          },
+          "description": {
+            "type": "string",
+            "description": "New description, at most 5,000 characters, no < or >; empty clears it"
+          },
+          "tags": {
+            "type": "array",
+            "description": "New tags, replacing the old (at most 500 characters in all)",
+            "items": {
+              "type": "string"
+            }
+          },
+          "categoryId": {
+            "type": "string",
+            "description": "Video category id (22 People & Blogs, 27 Education, 28 Science & Technology)",
+            "examples": [
+              "28"
+            ]
+          },
+          "defaultLanguage": {
+            "type": "string",
+            "description": "Language of the title and description (en, fr…)"
+          },
+          "privacyStatus": {
+            "type": "string",
+            "description": "Who can watch it",
+            "enum": [
+              "public",
+              "unlisted",
+              "private"
+            ]
+          },
+          "publishAt": {
+            "type": "string",
+            "description": "Schedule: when the (private) video goes public, as an ISO 8601 date-time",
+            "examples": [
+              "2026-12-24T09:00:00Z"
+            ]
+          },
+          "madeForKids": {
+            "type": "boolean",
+            "description": "Declare it made for kids (or not)"
+          },
+          "embeddable": {
+            "type": "boolean",
+            "description": "Allow other sites to embed it"
+          },
+          "publicStatsViewable": {
+            "type": "boolean",
+            "description": "Show its extended statistics on the watch page"
+          },
+          "license": {
+            "type": "string",
+            "description": "Its license",
+            "enum": [
+              "youtube",
+              "creativeCommon"
+            ]
+          },
+          "containsSyntheticMedia": {
+            "type": "boolean",
+            "description": "Declare altered or synthetic content"
+          }
+        },
+        "required": [
+          "video"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "video": "aBcDeFgHiJ1",
+            "title": "Connect a CRM to your agent in 5 minutes",
+            "tags": [
+              "agents",
+              "tutorial",
+              "crm"
+            ]
+          },
+          {
+            "video": "kLmNoPqRsT2",
+            "publishAt": "2026-12-24T09:00:00Z"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Video id"
+              },
+              "title": {
+                "type": "string",
+                "description": "Title"
+              },
+              "description": {
+                "type": "string",
+                "description": "Description"
+              },
+              "publishedAt": {
+                "type": "string",
+                "description": "When it was published (or uploaded, while private)"
+              },
+              "channelId": {
+                "type": "string",
+                "description": "Its channel"
+              },
+              "channelTitle": {
+                "type": "string",
+                "description": "Its channel's name"
+              },
+              "tags": {
+                "type": "array",
+                "description": "Keyword tags",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "categoryId": {
+                "type": "string",
+                "description": "Video category id (22 People & Blogs, 27 Education, 28 Science & Technology…)"
+              },
+              "defaultLanguage": {
+                "type": "string",
+                "description": "Language of the title and description"
+              },
+              "liveBroadcastContent": {
+                "type": "string",
+                "description": "live, upcoming or none"
+              },
+              "duration": {
+                "type": "string",
+                "description": "ISO 8601 duration: PT4M13S"
+              },
+              "definition": {
+                "type": "string",
+                "description": "hd or sd"
+              },
+              "caption": {
+                "type": "string",
+                "description": "\"true\" when it has captions"
+              },
+              "privacyStatus": {
+                "type": "string",
+                "description": "Who can watch it",
+                "enum": [
+                  "public",
+                  "unlisted",
+                  "private"
+                ]
+              },
+              "publishAt": {
+                "type": "string",
+                "description": "When a private video is scheduled to go public"
+              },
+              "uploadStatus": {
+                "type": "string",
+                "description": "uploaded, processed, failed, rejected or deleted"
+              },
+              "madeForKids": {
+                "type": "boolean",
+                "description": "Whether it is made for kids"
+              },
+              "embeddable": {
+                "type": "boolean",
+                "description": "Whether other sites can embed it"
+              },
+              "license": {
+                "type": "string",
+                "description": "youtube or creativeCommon"
+              },
+              "viewCount": {
+                "type": "integer",
+                "description": "Views"
+              },
+              "likeCount": {
+                "type": "integer",
+                "description": "Likes"
+              },
+              "commentCount": {
+                "type": "integer",
+                "description": "Comments"
+              },
+              "thumbnail": {
+                "type": "string",
+                "description": "Largest thumbnail's URL"
+              },
+              "url": {
+                "type": "string",
+                "description": "Watch link"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "changed": {
+            "type": "array",
+            "description": "The fields written (selfDeclaredMadeForKids for madeForKids)",
+            "items": {
+              "type": "string"
+            }
+          },
+          "quotaUnits": {
+            "type": "integer",
+            "description": "Data API quota units this call spent, of the project's 10,000 a day (Google's cost table: reads 1, writes 50)"
+          }
+        },
+        "required": [
+          "video",
+          "changed",
+          "quotaUnits"
+        ],
+        "examples": [
+          {
+            "video": {
+              "id": "aBcDeFgHiJ1",
+              "title": "Connect a CRM to your agent in 5 minutes",
+              "description": "In this video: connecting a CRM to an agent in five minutes.",
+              "publishedAt": "2026-12-10T15:00:00Z",
+              "channelId": "UCx8bZ3mesherDemo0000001",
+              "channelTitle": "Mesher Demo",
+              "tags": [
+                "agents",
+                "tutorial",
+                "crm"
+              ],
+              "categoryId": "28",
+              "liveBroadcastContent": "none",
+              "privacyStatus": "public",
+              "uploadStatus": "processed",
+              "madeForKids": false,
+              "embeddable": true,
+              "license": "youtube",
+              "thumbnail": "https://i.ytimg.com/vi/aBcDeFgHiJ1/maxresdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=aBcDeFgHiJ1"
+            },
+            "changed": [
+              "title",
+              "tags"
+            ],
+            "quotaUnits": 51
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listPlaylists",
+      "title": "List playlists",
+      "description": "A page of a channel's playlists (yours by default), or one playlist with a page of its videos; costs 1 or 2 quota units.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "playlist": {
+            "type": "string",
+            "description": "A playlist's id or link: that playlist and its videos",
+            "examples": [
+              "PLmesherDemoTutorials01"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "description": "A channel: its id (UC…), @handle or link; yours when left out",
+            "examples": [
+              "@mesherdemo",
+              "UCx8bZ3mesherDemo0000001"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Playlists (default 25) or videos (default 50) per page, 1 to 50",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "nextPageToken of the previous answer, for the next page"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "playlist": "PLmesherDemoTutorials01",
+            "limit": 1
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "playlists": {
+            "type": "array",
+            "description": "The playlists",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Playlist id: pass it as playlist"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Title"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Description"
+                },
+                "publishedAt": {
+                  "type": "string",
+                  "description": "When it was created"
+                },
+                "channelId": {
+                  "type": "string",
+                  "description": "Owner channel"
+                },
+                "channelTitle": {
+                  "type": "string",
+                  "description": "Owner channel's name"
+                },
+                "privacyStatus": {
+                  "type": "string",
+                  "description": "Who can see it",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ]
+                },
+                "itemCount": {
+                  "type": "integer",
+                  "description": "Videos in it"
+                },
+                "thumbnail": {
+                  "type": "string",
+                  "description": "Thumbnail URL"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Playlist link"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          },
+          "items": {
+            "type": "array",
+            "description": "With playlist: its videos, in order",
+            "items": {
+              "type": "object",
+              "properties": {
+                "itemId": {
+                  "type": "string",
+                  "description": "Playlist item id: removeVideos takes it"
+                },
+                "videoId": {
+                  "type": "string",
+                  "description": "Video id"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Video title (Private video or Deleted video when hidden)"
+                },
+                "position": {
+                  "type": "integer",
+                  "description": "Place in the playlist, from 0"
+                },
+                "addedAt": {
+                  "type": "string",
+                  "description": "When it was added"
+                },
+                "videoOwnerChannelId": {
+                  "type": "string",
+                  "description": "Channel that uploaded the video"
+                },
+                "videoOwnerChannelTitle": {
+                  "type": "string",
+                  "description": "That channel's name"
+                },
+                "videoPublishedAt": {
+                  "type": "string",
+                  "description": "When the video was published"
+                },
+                "note": {
+                  "type": "string",
+                  "description": "The playlist owner's note"
+                },
+                "privacyStatus": {
+                  "type": "string",
+                  "description": "The video's privacy"
+                },
+                "thumbnail": {
+                  "type": "string",
+                  "description": "Thumbnail URL"
+                }
+              },
+              "required": [
+                "itemId"
+              ]
+            }
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "Pass as pageToken for the next page; absent on the last one"
+          },
+          "quotaUnits": {
+            "type": "integer",
+            "description": "Data API quota units this call spent, of the project's 10,000 a day (Google's cost table: reads 1, writes 50)"
+          }
+        },
+        "required": [
+          "playlists",
+          "quotaUnits"
+        ],
+        "examples": [
+          {
+            "playlists": [
+              {
+                "id": "PLmesherDemoTutorials01",
+                "title": "Tutorials",
+                "description": "Every tutorial, newest first.",
+                "publishedAt": "2025-02-01T10:00:00Z",
+                "channelId": "UCx8bZ3mesherDemo0000001",
+                "channelTitle": "Mesher Demo",
+                "privacyStatus": "public",
+                "itemCount": 24,
+                "thumbnail": "https://i.ytimg.com/vi/aBcDeFgHiJ1/hqdefault.jpg",
+                "url": "https://www.youtube.com/playlist?list=PLmesherDemoTutorials01"
+              }
+            ],
+            "quotaUnits": 1
+          },
+          {
+            "playlists": [
+              {
+                "id": "PLmesherDemoTutorials01",
+                "title": "Tutorials",
+                "description": "Every tutorial, newest first.",
+                "publishedAt": "2025-02-01T10:00:00Z",
+                "channelId": "UCx8bZ3mesherDemo0000001",
+                "channelTitle": "Mesher Demo",
+                "privacyStatus": "public",
+                "itemCount": 24,
+                "thumbnail": "https://i.ytimg.com/vi/aBcDeFgHiJ1/hqdefault.jpg",
+                "url": "https://www.youtube.com/playlist?list=PLmesherDemoTutorials01"
+              }
+            ],
+            "items": [
+              {
+                "itemId": "UExtZXNoZXJEZW1vVHV0b3JpYWxzMDEuNTZCNDRGNkQxMDU1N0NDNg",
+                "videoId": "aBcDeFgHiJ1",
+                "title": "Connect a CRM to your agent",
+                "position": 0,
+                "addedAt": "2026-12-10T15:05:12Z",
+                "videoOwnerChannelId": "UCx8bZ3mesherDemo0000001",
+                "videoOwnerChannelTitle": "Mesher Demo",
+                "videoPublishedAt": "2026-12-10T15:00:00Z",
+                "privacyStatus": "public",
+                "thumbnail": "https://i.ytimg.com/vi/aBcDeFgHiJ1/hqdefault.jpg"
+              }
+            ],
+            "nextPageToken": "EAAaBlBUOkNESQ",
+            "quotaUnits": 2
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "managePlaylist",
+      "title": "Manage a playlist",
+      "description": "Creates, renames, re-describes or deletes a playlist, and adds videos to it or takes them out, reporting each change; costs 50 quota units a change.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "playlist": {
+            "type": "string",
+            "description": "The playlist to change: its id or link",
+            "examples": [
+              "PLmesherDemoTutorials01"
+            ]
+          },
+          "create": {
+            "type": "object",
+            "description": "Makes a new playlist (instead of playlist), then makes the other changes to it",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "Title, at most 150 characters"
+              },
+              "description": {
+                "type": "string",
+                "description": "Description, at most 5,000 characters"
+              },
+              "privacyStatus": {
+                "type": "string",
+                "description": "Who can see it (default private)",
+                "enum": [
+                  "public",
+                  "unlisted",
+                  "private"
+                ]
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false
+          },
+          "update": {
+            "type": "object",
+            "description": "New title, description or privacy; what you leave out stays",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "New title"
+              },
+              "description": {
+                "type": "string",
+                "description": "New description"
+              },
+              "privacyStatus": {
+                "type": "string",
+                "description": "Who can see it",
+                "enum": [
+                  "public",
+                  "unlisted",
+                  "private"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "addVideos": {
+            "type": "array",
+            "description": "Videos to add (ids or links), at the end or at position",
+            "items": {
+              "type": "string"
+            }
+          },
+          "position": {
+            "type": "integer",
+            "description": "Where the first added video goes, from 0 (the others follow)",
+            "minimum": 0
+          },
+          "removeVideos": {
+            "type": "array",
+            "description": "Videos (ids or links) or playlist item ids to take out",
+            "items": {
+              "type": "string"
+            }
+          },
+          "delete": {
+            "type": "boolean",
+            "description": "Delete the playlist (alone with playlist; its videos stay on YouTube)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "create": {
+              "title": "Best of 2026",
+              "description": "Our most watched videos this year.",
+              "privacyStatus": "unlisted"
+            },
+            "addVideos": [
+              "aBcDeFgHiJ1",
+              "uVwXyZaBcD3"
+            ]
+          },
+          {
+            "playlist": "PLmesherDemoTutorials01",
+            "removeVideos": [
+              "kLmNoPqRsT2"
+            ],
+            "update": {
+              "privacyStatus": "public"
+            }
+          },
+          {
+            "playlist": "PLmesherDemoOld",
+            "delete": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "playlist": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Playlist id: pass it as playlist"
+              },
+              "title": {
+                "type": "string",
+                "description": "Title"
+              },
+              "description": {
+                "type": "string",
+                "description": "Description"
+              },
+              "publishedAt": {
+                "type": "string",
+                "description": "When it was created"
+              },
+              "channelId": {
+                "type": "string",
+                "description": "Owner channel"
+              },
+              "channelTitle": {
+                "type": "string",
+                "description": "Owner channel's name"
+              },
+              "privacyStatus": {
+                "type": "string",
+                "description": "Who can see it",
+                "enum": [
+                  "public",
+                  "unlisted",
+                  "private"
+                ]
+              },
+              "itemCount": {
+                "type": "integer",
+                "description": "Videos in it"
+              },
+              "thumbnail": {
+                "type": "string",
+                "description": "Thumbnail URL"
+              },
+              "url": {
+                "type": "string",
+                "description": "Playlist link"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "results": {
+            "type": "array",
+            "description": "Each change: created, deleted, updated, added or removed",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "description": "What was done"
+                },
+                "target": {
+                  "type": "string",
+                  "description": "What it was done to"
+                },
+                "ok": {
+                  "type": "boolean",
+                  "description": "Whether it was done"
+                },
+                "error": {
+                  "type": "string",
+                  "description": "YouTube's refusal, when not"
+                }
+              },
+              "required": [
+                "action",
+                "target",
+                "ok"
+              ]
+            }
+          },
+          "failed": {
+            "type": "integer",
+            "description": "How many changes YouTube refused"
+          },
+          "quotaUnits": {
+            "type": "integer",
+            "description": "Data API quota units this call spent, of the project's 10,000 a day (Google's cost table: reads 1, writes 50)"
+          }
+        },
+        "required": [
+          "results",
+          "failed",
+          "quotaUnits"
+        ],
+        "examples": [
+          {
+            "playlist": {
+              "id": "PLmesherDemoBestOf2026",
+              "title": "Best of 2026",
+              "description": "Our most watched videos this year.",
+              "publishedAt": "2026-12-19T08:00:00Z",
+              "channelId": "UCx8bZ3mesherDemo0000001",
+              "channelTitle": "Mesher Demo",
+              "privacyStatus": "unlisted",
+              "itemCount": 2,
+              "thumbnail": "https://i.ytimg.com/vi/aBcDeFgHiJ1/hqdefault.jpg",
+              "url": "https://www.youtube.com/playlist?list=PLmesherDemoBestOf2026"
+            },
+            "results": [
+              {
+                "action": "created",
+                "target": "PLmesherDemoBestOf2026",
+                "ok": true
+              },
+              {
+                "action": "added",
+                "target": "aBcDeFgHiJ1",
+                "ok": true
+              },
+              {
+                "action": "added",
+                "target": "uVwXyZaBcD3",
+                "ok": true
+              }
+            ],
+            "failed": 0,
+            "quotaUnits": 151
+          },
+          {
+            "results": [
+              {
+                "action": "deleted",
+                "target": "PLmesherDemoOld",
+                "ok": true
+              }
+            ],
+            "failed": 0,
+            "quotaUnits": 50
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listComments",
+      "title": "List comments",
+      "description": "A page of comment threads on a video or across a channel (yours by default; also those held for review), or one thread with all its replies; costs 1 or 2 quota units.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string",
+            "description": "A video's id or link: its comments",
+            "examples": [
+              "aBcDeFgHiJ1"
+            ]
+          },
+          "thread": {
+            "type": "string",
+            "description": "A thread (top-level comment) id: it and a page of all its replies",
+            "examples": [
+              "UgzKp3wQ8mesher1AaABAg"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "description": "A channel's id, @handle or link: comments on all its videos (yours when nothing is given)"
+          },
+          "status": {
+            "type": "string",
+            "description": "Which comments (default published; others need you to own the channel)",
+            "enum": [
+              "published",
+              "heldForReview",
+              "likelySpam"
+            ]
+          },
+          "search": {
+            "type": "string",
+            "description": "Only threads containing this text"
+          },
+          "order": {
+            "type": "string",
+            "description": "time (default, newest first) or relevance",
+            "enum": [
+              "time",
+              "relevance"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Threads per page, 1 to 100 (default 20; replies of a thread: 100)",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "nextPageToken of the previous answer, for the next page"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "limit": 2
+          },
+          {
+            "video": "aBcDeFgHiJ1",
+            "status": "heldForReview"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "threads": {
+            "type": "array",
+            "description": "Threads, newest first",
+            "items": {
+              "type": "object",
+              "properties": {
+                "threadId": {
+                  "type": "string",
+                  "description": "Thread id (the top-level comment's id): reply to it, or pass it as thread for every reply"
+                },
+                "commentId": {
+                  "type": "string",
+                  "description": "Comment id"
+                },
+                "author": {
+                  "type": "string",
+                  "description": "Author's display name"
+                },
+                "authorChannelId": {
+                  "type": "string",
+                  "description": "Author's channel"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "Text (plain)"
+                },
+                "likeCount": {
+                  "type": "integer",
+                  "description": "Likes"
+                },
+                "publishedAt": {
+                  "type": "string",
+                  "description": "When it was posted"
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "description": "When it was last edited"
+                },
+                "moderationStatus": {
+                  "type": "string",
+                  "description": "heldForReview, likelySpam or rejected; absent when published"
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "For a reply: the top-level comment"
+                },
+                "videoId": {
+                  "type": "string",
+                  "description": "The video"
+                },
+                "replyCount": {
+                  "type": "integer",
+                  "description": "Replies in all"
+                },
+                "canReply": {
+                  "type": "boolean",
+                  "description": "Whether you can reply"
+                },
+                "replies": {
+                  "type": "array",
+                  "description": "Replies: up to 5 in a listing, a page of up to 100 when reading one thread",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "commentId": {
+                        "type": "string",
+                        "description": "Comment id"
+                      },
+                      "author": {
+                        "type": "string",
+                        "description": "Author's display name"
+                      },
+                      "authorChannelId": {
+                        "type": "string",
+                        "description": "Author's channel"
+                      },
+                      "text": {
+                        "type": "string",
+                        "description": "Text (plain)"
+                      },
+                      "likeCount": {
+                        "type": "integer",
+                        "description": "Likes"
+                      },
+                      "publishedAt": {
+                        "type": "string",
+                        "description": "When it was posted"
+                      },
+                      "updatedAt": {
+                        "type": "string",
+                        "description": "When it was last edited"
+                      },
+                      "moderationStatus": {
+                        "type": "string",
+                        "description": "heldForReview, likelySpam or rejected; absent when published"
+                      },
+                      "parentId": {
+                        "type": "string",
+                        "description": "For a reply: the top-level comment"
+                      },
+                      "videoId": {
+                        "type": "string",
+                        "description": "The video"
+                      }
+                    },
+                    "required": [
+                      "commentId"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "threadId",
+                "replies"
+              ]
+            }
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "Pass as pageToken for the next page; absent on the last one"
+          },
+          "quotaUnits": {
+            "type": "integer",
+            "description": "Data API quota units this call spent, of the project's 10,000 a day (Google's cost table: reads 1, writes 50)"
+          }
+        },
+        "required": [
+          "threads",
+          "quotaUnits"
+        ],
+        "examples": [
+          {
+            "threads": [
+              {
+                "threadId": "UgzKp3wQ8mesher1AaABAg",
+                "commentId": "UgzKp3wQ8mesher1AaABAg",
+                "author": "@ada",
+                "authorChannelId": "UCada0000000000000000001",
+                "text": "Does this work with self-hosted CRMs too?",
+                "likeCount": 4,
+                "publishedAt": "2026-12-11T08:12:00Z",
+                "updatedAt": "2026-12-11T08:12:00Z",
+                "videoId": "aBcDeFgHiJ1",
+                "replyCount": 1,
+                "canReply": true,
+                "replies": [
+                  {
+                    "commentId": "UgzKp3wQ8mesher1AaABAg.9xYz1mesherR1",
+                    "author": "@mesherdemo",
+                    "authorChannelId": "UCx8bZ3mesherDemo0000001",
+                    "text": "Yes: point base_url at your server.",
+                    "likeCount": 1,
+                    "publishedAt": "2026-12-11T09:00:00Z",
+                    "updatedAt": "2026-12-11T09:00:00Z",
+                    "parentId": "UgzKp3wQ8mesher1AaABAg"
+                  }
+                ]
+              },
+              {
+                "threadId": "UgwHeLd4ReViewMesh2AaABAg",
+                "commentId": "UgwHeLd4ReViewMesh2AaABAg",
+                "author": "@promo-bot",
+                "authorChannelId": "UCbot0000000000000000001",
+                "text": "Free followers at example.net",
+                "likeCount": 0,
+                "publishedAt": "2026-12-12T02:00:00Z",
+                "updatedAt": "2026-12-12T02:00:00Z",
+                "moderationStatus": "heldForReview",
+                "videoId": "aBcDeFgHiJ1",
+                "replyCount": 0,
+                "canReply": true,
+                "replies": []
+              }
+            ],
+            "nextPageToken": "QURTSl9pMk1mZXNoZXI",
+            "quotaUnits": 2
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageComments",
+      "title": "Manage comments",
+      "description": "Replies to comments, comments on videos, edits or deletes your comments, and publishes, holds or rejects comments (optionally banning their authors), reporting each action; costs 50 quota units an action.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actions": {
+            "type": "array",
+            "description": "Up to 20 actions, done in order",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "description": "What to do",
+                  "enum": [
+                    "reply",
+                    "comment",
+                    "edit",
+                    "delete",
+                    "publish",
+                    "hold",
+                    "reject"
+                  ]
+                },
+                "commentId": {
+                  "type": "string",
+                  "description": "reply: the top-level comment (thread id); edit, delete: your comment"
+                },
+                "video": {
+                  "type": "string",
+                  "description": "comment: the video's id or link"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "reply, comment, edit: the text, at most 10,000 characters"
+                },
+                "commentIds": {
+                  "type": "array",
+                  "description": "publish, hold, reject: up to 50 comment ids",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "banAuthor": {
+                  "type": "boolean",
+                  "description": "reject: also reject every later comment by these authors"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            }
+          }
+        },
+        "required": [
+          "actions"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "actions": [
+              {
+                "action": "reply",
+                "commentId": "UgzKp3wQ8mesher1AaABAg",
+                "text": "Yes: point base_url at your server."
+              },
+              {
+                "action": "reject",
+                "commentIds": [
+                  "UgwHeLd4ReViewMesh2AaABAg"
+                ],
+                "banAuthor": true
+              }
+            ]
+          },
+          {
+            "actions": [
+              {
+                "action": "publish",
+                "commentIds": [
+                  "UgwHeLd4ReViewMesh2AaABAg",
+                  "UgxAnother0000000000AaABAg"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "description": "Each action, in order",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "description": "The action"
+                },
+                "target": {
+                  "type": "string",
+                  "description": "The comment, video or comma-joined comments"
+                },
+                "ok": {
+                  "type": "boolean",
+                  "description": "Whether it was done"
+                },
+                "error": {
+                  "type": "string",
+                  "description": "YouTube's refusal, when not"
+                },
+                "comment": {
+                  "type": "object",
+                  "description": "reply, comment, edit: the comment as posted",
+                  "properties": {
+                    "commentId": {
+                      "type": "string",
+                      "description": "Comment id"
+                    },
+                    "author": {
+                      "type": "string",
+                      "description": "Author's display name"
+                    },
+                    "authorChannelId": {
+                      "type": "string",
+                      "description": "Author's channel"
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "Text (plain)"
+                    },
+                    "likeCount": {
+                      "type": "integer",
+                      "description": "Likes"
+                    },
+                    "publishedAt": {
+                      "type": "string",
+                      "description": "When it was posted"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "description": "When it was last edited"
+                    },
+                    "moderationStatus": {
+                      "type": "string",
+                      "description": "heldForReview, likelySpam or rejected; absent when published"
+                    },
+                    "parentId": {
+                      "type": "string",
+                      "description": "For a reply: the top-level comment"
+                    },
+                    "videoId": {
+                      "type": "string",
+                      "description": "The video"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "action",
+                "target",
+                "ok"
+              ]
+            }
+          },
+          "failed": {
+            "type": "integer",
+            "description": "How many actions YouTube refused"
+          },
+          "quotaUnits": {
+            "type": "integer",
+            "description": "Data API quota units this call spent, of the project's 10,000 a day (Google's cost table: reads 1, writes 50)"
+          }
+        },
+        "required": [
+          "results",
+          "failed",
+          "quotaUnits"
+        ],
+        "examples": [
+          {
+            "results": [
+              {
+                "action": "reply",
+                "target": "UgzKp3wQ8mesher1AaABAg",
+                "ok": true,
+                "comment": {
+                  "commentId": "UgzKp3wQ8mesher1AaABAg.9xYz1mesherR1",
+                  "author": "@mesherdemo",
+                  "authorChannelId": "UCx8bZ3mesherDemo0000001",
+                  "text": "Yes: point base_url at your server.",
+                  "likeCount": 0,
+                  "publishedAt": "2026-12-19T08:30:00Z",
+                  "updatedAt": "2026-12-19T08:30:00Z",
+                  "parentId": "UgzKp3wQ8mesher1AaABAg"
+                }
+              },
+              {
+                "action": "reject",
+                "target": "UgwHeLd4ReViewMesh2AaABAg",
+                "ok": true
+              }
+            ],
+            "failed": 0,
+            "quotaUnits": 100
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "searchYouTube",
+      "title": "Search YouTube",
+      "description": "Searches YouTube for videos, channels or playlists (or only your own videos, private ones included), with each video's views, likes and duration; uses 1 of the 100 searches a day plus 1 quota unit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What to look for",
+            "examples": [
+              "ai agents tutorial"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "description": "What to find (default video)",
+            "enum": [
+              "video",
+              "channel",
+              "playlist"
+            ]
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "Only your own videos, private and unlisted ones included"
+          },
+          "channel": {
+            "type": "string",
+            "description": "Only from this channel: its id, @handle or link"
+          },
+          "order": {
+            "type": "string",
+            "description": "relevance (default), date, viewCount, rating, title or videoCount",
+            "enum": [
+              "relevance",
+              "date",
+              "viewCount",
+              "rating",
+              "title",
+              "videoCount"
+            ]
+          },
+          "publishedAfter": {
+            "type": "string",
+            "description": "Only published after: a date or ISO 8601 date-time",
+            "examples": [
+              "2026-11-01"
+            ]
+          },
+          "publishedBefore": {
+            "type": "string",
+            "description": "Only published before"
+          },
+          "regionCode": {
+            "type": "string",
+            "description": "Results for this country (ISO 3166-1 alpha-2: US, DE)"
+          },
+          "relevanceLanguage": {
+            "type": "string",
+            "description": "Prefer results in this language (en, fr)"
+          },
+          "videoDuration": {
+            "type": "string",
+            "description": "short (< 4 min), medium (4-20), long (> 20) or any",
+            "enum": [
+              "any",
+              "short",
+              "medium",
+              "long"
+            ]
+          },
+          "eventType": {
+            "type": "string",
+            "description": "Only live broadcasts: live, upcoming or completed",
+            "enum": [
+              "live",
+              "upcoming",
+              "completed"
+            ]
+          },
+          "safeSearch": {
+            "type": "string",
+            "description": "Restricted content filter (default moderate)",
+            "enum": [
+              "none",
+              "moderate",
+              "strict"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Results, 1 to 50 (default 10)",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "nextPageToken of the previous answer, for the next page"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "query": "ai agents tutorial",
+            "order": "viewCount",
+            "publishedAfter": "2026-11-01",
+            "limit": 1
+          },
+          {
+            "query": "spreadsheets",
+            "mine": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "description": "What was found, best first",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "description": "video, channel or playlist"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Its id"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Title"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Description (cut)"
+                },
+                "channelId": {
+                  "type": "string",
+                  "description": "Its channel"
+                },
+                "channelTitle": {
+                  "type": "string",
+                  "description": "Its channel's name"
+                },
+                "publishedAt": {
+                  "type": "string",
+                  "description": "When it was published"
+                },
+                "liveBroadcastContent": {
+                  "type": "string",
+                  "description": "live, upcoming or none"
+                },
+                "thumbnail": {
+                  "type": "string",
+                  "description": "Thumbnail URL"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Link"
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "Videos: ISO 8601 duration"
+                },
+                "privacyStatus": {
+                  "type": "string",
+                  "description": "Videos: privacy"
+                },
+                "viewCount": {
+                  "type": "integer",
+                  "description": "Videos: views"
+                },
+                "likeCount": {
+                  "type": "integer",
+                  "description": "Videos: likes"
+                },
+                "commentCount": {
+                  "type": "integer",
+                  "description": "Videos: comments"
+                }
+              },
+              "required": [
+                "kind",
+                "id"
+              ]
+            }
+          },
+          "totalResults": {
+            "type": "integer",
+            "description": "YouTube's estimate of all matches"
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "Pass as pageToken for the next page; absent on the last one"
+          },
+          "searchCalls": {
+            "type": "integer",
+            "description": "search.list calls spent, of the 100 a day"
+          },
+          "quotaUnits": {
+            "type": "integer",
+            "description": "Data API quota units this call spent, of the project's 10,000 a day (Google's cost table: reads 1, writes 50)"
+          }
+        },
+        "required": [
+          "results",
+          "searchCalls",
+          "quotaUnits"
+        ],
+        "examples": [
+          {
+            "results": [
+              {
+                "kind": "video",
+                "id": "uVwXyZaBcD3",
+                "title": "Build an agent that answers support tickets",
+                "description": "A walk-through of a support agent…",
+                "channelId": "UCother000000000000000001",
+                "channelTitle": "Agent Lab",
+                "publishedAt": "2026-11-02T16:00:00Z",
+                "liveBroadcastContent": "none",
+                "thumbnail": "https://i.ytimg.com/vi/uVwXyZaBcD3/hqdefault.jpg",
+                "url": "https://www.youtube.com/watch?v=uVwXyZaBcD3",
+                "duration": "PT14M2S",
+                "privacyStatus": "public",
+                "viewCount": 48210,
+                "likeCount": 2210,
+                "commentCount": 188
+              }
+            ],
+            "totalResults": 1000000,
+            "nextPageToken": "CAEQAA",
+            "searchCalls": 1,
+            "quotaUnits": 1
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "queryAnalytics",
+      "title": "Query YouTube Analytics",
+      "description": "A YouTube Analytics report of your channel (views, watch time, subscribers, likes, shares, audience, traffic sources…) by day, month, video, country, device or other dimensions, with video titles; uses the Analytics API's own quota plus 1 Data API unit per 50 videos.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "metrics": {
+            "type": "array",
+            "description": "Metrics (default views, estimatedMinutesWatched, averageViewDuration, subscribersGained, subscribersLost)",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "views",
+                "estimatedMinutesWatched",
+                "subscribersGained"
+              ]
+            ]
+          },
+          "dimensions": {
+            "type": "array",
+            "description": "Group rows by: day, month, video, playlist, country, province, deviceType, operatingSystem, insightTrafficSourceType, insightPlaybackLocationType, ageGroup, gender, subscribedStatus, creatorContentType, liveOrOnDemand, sharingService…",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "day"
+              ],
+              [
+                "video"
+              ]
+            ]
+          },
+          "startDate": {
+            "type": "string",
+            "description": "First day: YYYY-MM-DD, today, yesterday or NdaysAgo (default 28daysAgo)",
+            "examples": [
+              "2026-11-01",
+              "28daysAgo"
+            ]
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Last day (default today; the newest 2-3 days are not in yet)"
+          },
+          "filters": {
+            "type": "object",
+            "description": "Only rows where a dimension has a value, or any of a list: {\"video\": [ids or links], \"country\": \"US\"}",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "examples": [
+              {
+                "video": [
+                  "aBcDeFgHiJ1"
+                ]
+              },
+              {
+                "country": "US",
+                "subscribedStatus": "UNSUBSCRIBED"
+              }
+            ]
+          },
+          "sort": {
+            "type": "array",
+            "description": "Sort keys, - for descending (by video or playlist, default -<first metric>)",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "-views"
+              ]
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Most rows (top videos or playlists: at most 200, default 10; traffic or playback details: 25)",
+            "minimum": 1
+          },
+          "startIndex": {
+            "type": "integer",
+            "description": "First row, from 1, for paging",
+            "minimum": 1
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency for revenue metrics (needs the monetary scope this connector does not ask for)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "metrics": [
+              "views",
+              "estimatedMinutesWatched",
+              "subscribersGained"
+            ],
+            "dimensions": [
+              "day"
+            ]
+          },
+          {
+            "metrics": [
+              "views",
+              "averageViewDuration",
+              "likes"
+            ],
+            "dimensions": [
+              "video"
+            ],
+            "startDate": "30daysAgo",
+            "limit": 2
+          },
+          {
+            "metrics": [
+              "views"
+            ],
+            "dimensions": [
+              "insightTrafficSourceType"
+            ],
+            "filters": {
+              "video": [
+                "aBcDeFgHiJ1"
+              ]
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "description": "First day reported"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Last day asked for"
+          },
+          "columns": {
+            "type": "array",
+            "description": "Dimensions then metrics",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Name"
+                },
+                "columnType": {
+                  "type": "string",
+                  "description": "DIMENSION or METRIC"
+                },
+                "dataType": {
+                  "type": "string",
+                  "description": "STRING, INTEGER or FLOAT"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "rows": {
+            "type": "array",
+            "description": "One object per row, keyed by column name; videoTitle added for video rows",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "quotaUnits": {
+            "type": "integer",
+            "description": "Data API quota units this call spent, of the project's 10,000 a day (Google's cost table: reads 1, writes 50)"
+          }
+        },
+        "required": [
+          "startDate",
+          "endDate",
+          "columns",
+          "rows",
+          "quotaUnits"
+        ],
+        "examples": [
+          {
+            "startDate": "2026-11-21",
+            "endDate": "2026-12-18",
+            "columns": [
+              {
+                "name": "day",
+                "columnType": "DIMENSION",
+                "dataType": "STRING"
+              },
+              {
+                "name": "views",
+                "columnType": "METRIC",
+                "dataType": "INTEGER"
+              },
+              {
+                "name": "estimatedMinutesWatched",
+                "columnType": "METRIC",
+                "dataType": "INTEGER"
+              },
+              {
+                "name": "subscribersGained",
+                "columnType": "METRIC",
+                "dataType": "INTEGER"
+              }
+            ],
+            "rows": [
+              {
+                "day": "2026-11-21",
+                "views": 1204,
+                "estimatedMinutesWatched": 5310,
+                "subscribersGained": 18
+              },
+              {
+                "day": "2026-11-22",
+                "views": 1388,
+                "estimatedMinutesWatched": 6022,
+                "subscribersGained": 25
+              }
+            ],
+            "quotaUnits": 0
+          },
+          {
+            "startDate": "2026-11-19",
+            "endDate": "2026-12-18",
+            "columns": [
+              {
+                "name": "video",
+                "columnType": "DIMENSION",
+                "dataType": "STRING"
+              },
+              {
+                "name": "views",
+                "columnType": "METRIC",
+                "dataType": "INTEGER"
+              },
+              {
+                "name": "averageViewDuration",
+                "columnType": "METRIC",
+                "dataType": "INTEGER"
+              },
+              {
+                "name": "likes",
+                "columnType": "METRIC",
+                "dataType": "INTEGER"
+              }
+            ],
+            "rows": [
+              {
+                "video": "aBcDeFgHiJ1",
+                "views": 15230,
+                "averageViewDuration": 212,
+                "likes": 841,
+                "videoTitle": "Connect a CRM to your agent"
+              },
+              {
+                "video": "uVwXyZaBcD3",
+                "views": 9012,
+                "averageViewDuration": 187,
+                "likes": 402,
+                "videoTitle": "Agents and email"
+              }
+            ],
+            "quotaUnits": 1
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

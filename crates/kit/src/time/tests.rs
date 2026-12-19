@@ -2,7 +2,11 @@
 // This notice may not be modified or removed.
 // SPDX-License-Identifier: Apache-2.0
 
-use super::parse_time;
+use super::*;
+
+/// 2026-12-19 in days since the epoch (Python:
+/// `calendar.timegm((2026,12,19,0,0,0)) // 86400`).
+const DEC_19_2026: i64 = 20_806;
 
 #[test]
 fn times_parse_as_unix_seconds_or_iso_8601() {
@@ -50,5 +54,51 @@ fn times_parse_as_unix_seconds_or_iso_8601() {
     ];
     for text in bad {
         assert_eq!(parse_time(text), None, "{text}");
+    }
+}
+
+#[test]
+fn today_is_the_pacific_day() {
+    // 2026-12-19T06:00:00Z is still 18 December in Pacific Time.
+    assert_eq!(pacific_today(1_797_660_000), DEC_19_2026 - 1);
+    // 2026-12-19T09:00:00Z is 19 December there.
+    assert_eq!(pacific_today(1_797_670_800), DEC_19_2026);
+}
+
+#[test]
+fn days_are_read_from_dates_and_relative_words() {
+    assert_eq!(relative_day("2026-12-19", 0), Some(DEC_19_2026));
+    assert_eq!(relative_day(" today ", DEC_19_2026), Some(DEC_19_2026));
+    assert_eq!(
+        relative_day("yesterday", DEC_19_2026),
+        Some(DEC_19_2026 - 1)
+    );
+    assert_eq!(
+        relative_day("28daysAgo", DEC_19_2026),
+        Some(DEC_19_2026 - 28)
+    );
+    for bad in [
+        "daysAgo",
+        "-1daysAgo",
+        "99999999999999999999daysAgo",
+        "2026-12-19T00:00",
+        "2026-13-01",
+        "1798156800",
+        "last week",
+    ] {
+        assert_eq!(relative_day(bad, DEC_19_2026), None, "{bad}");
+    }
+}
+
+#[test]
+fn days_are_formatted_and_split_into_dates() {
+    assert_eq!(format_day(DEC_19_2026), "2026-12-19");
+    assert_eq!(format_day(0), "1970-01-01");
+    assert_eq!(format_day(-1), "1969-12-31");
+    for date in ["2024-02-29", "2000-03-01", "1900-03-01", "2025-01-31"] {
+        let days = relative_day(date, 0).unwrap();
+        assert_eq!(format_day(days), date);
+        let (year, month, day) = civil_from_days(days);
+        assert_eq!(days_from_civil(year, month, day), days);
     }
 }
