@@ -1,0 +1,2035 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "sendgrid",
+  "group": "productivity",
+  "category": "email",
+  "title": "SendGrid",
+  "version": "0.1.0",
+  "description": "Twilio SendGrid through your API key: send email from text, HTML or dynamic templates, keep Marketing contacts and lists, create and schedule Single Sends (campaigns) with their stats, read email stats, and check and lift bounces, blocks, spam reports and unsubscribes.",
+  "websiteUrl": "https://www.twilio.com/docs/sendgrid/api-reference",
+  "instructions": "Twilio SendGrid through its v3 Web API at api.sendgrid.com (or api.eu.sendgrid.com). Setup: in SendGrid open Settings > API Keys and create a key (Full Access, or Restricted Access with Mail Send, Templates, Marketing, Stats and Suppressions as needed); mesher sendgrid auth login takes it and mesher sends it as Authorization: Bearer. An EU regional subuser sets the region input to eu in the connector's settings. Use: sendEmail sends text, HTML or a dynamic template (findTemplates gives its id and the variables its dynamicData needs) to up to 1000 recipients, together or one message each; the from address must be a verified sender. getMarketingSetup lists contact lists, segments, verified senders, unsubscribe groups and custom fields. saveContacts upserts contacts into lists by name (creating new ones) and custom fields by name; findContacts finds them by email or SGQL; removeContacts takes them off a list or deletes them; those run as jobs that getContactJob follows. createSingleSend creates a campaign (lists, segments, sender and unsubscribe group by name) and with sendAt sends or schedules it; scheduleSingleSend sends, schedules or unschedules one; listSingleSends gives campaigns with their stats. getEmailStats gives account or category stats with rates. findSuppressions says why an address gets no email; removeSuppression lifts it. Errors quote SendGrid (a 403 means the key lacks that permission). Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://sendgrid/sendgrid-email/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export sendgrid); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHRpdGxlPlNlbmRHcmlkPC90aXRsZT48Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIyNCIgZmlsbD0iI0ZGRiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExIDExKSBzY2FsZSgwLjEwMTU2MjUpIj48cGF0aCBmaWxsPSIjOTlFMUY0IiBkPSJNMjU2IDB2MTcwLjY2N2gtODUuMzMzVjI1NkgwVjg1LjMzM2g4NS4zMzNWMHoiLz48cGF0aCBmaWxsPSIjMUE4MkUyIiBkPSJNMCAyNTZoODUuMzMzdi04NS4zMzNIMHpNMTcwLjY2NyA4NS4zMzNIMjU2VjBoLTg1LjMzM3oiLz48cGF0aCBmaWxsPSIjMDBCM0UzIiBkPSJNMTcwLjY2NyAxNzAuNjY3SDI1NlY4NS4zMzNoLTg1LjMzM3pNODUuMzMzIDg1LjMzM2g4NS4zMzRWMEg4NS4zMzN6Ii8+PHBhdGggZmlsbD0iIzAwOUREOSIgZD0iTTg1LjMzMyAxNzAuNjY3aDg1LjMzNFY4NS4zMzNIODUuMzMzeiIvPjwvZz48L3N2Zz4=",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "keyUrl": "https://app.sendgrid.com/settings/api_keys",
+    "schemes": [
+      {
+        "type": "bearer"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "region",
+      "title": "Region",
+      "description": "global (api.sendgrid.com), or eu for an EU regional subuser (api.eu.sendgrid.com)",
+      "type": "string",
+      "default": "global"
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the API is (requests go to <base>/v3/...); it must be allowed below and wins over region when changed",
+      "type": "string",
+      "default": "https://api.sendgrid.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://api.sendgrid.com",
+        "https://api.eu.sendgrid.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "sendEmail",
+      "title": "Send an email",
+      "description": "Sends an email through Mail Send: text or HTML, or a dynamic template filled from data, to up to 1000 recipients at once or one message each, now or at a time up to 72 hours ahead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "oneOf": [
+              {
+                "type": "string",
+                "description": "An email"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false
+              }
+            ],
+            "description": "A verified sender (Settings > Sender Authentication)"
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "description": "Template data for this recipient only, over dynamicData (needs separately)"
+                    }
+                  },
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "description": "Recipients: emails or {email, name, data}",
+            "minItems": 1,
+            "maxItems": 1000
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "description": "An email"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "description": "An email"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "replyTo": {
+            "oneOf": [
+              {
+                "type": "string",
+                "description": "An email"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "description": "Required unless templateId's template has one"
+          },
+          "text": {
+            "type": "string",
+            "description": "Plain-text body"
+          },
+          "html": {
+            "type": "string",
+            "description": "HTML body"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "A dynamic template's id (d-…), from findTemplates",
+            "examples": [
+              "d-13b8f94fbcae4ec6b75270d6cb59f932"
+            ]
+          },
+          "dynamicData": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "The template's handlebars data, for every recipient",
+            "examples": [
+              {
+                "first_name": "Ada",
+                "order_id": "1042"
+              }
+            ]
+          },
+          "separately": {
+            "type": "boolean",
+            "description": "One message per to recipient, so none sees the others (no cc or bcc then)",
+            "default": false
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Up to 10, for stats",
+            "maxItems": 10
+          },
+          "sendAt": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "When to send, at most 72 hours ahead; unset: now"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "filename": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Base64"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "MIME type, such as application/pdf"
+                },
+                "disposition": {
+                  "type": "string",
+                  "enum": [
+                    "attachment",
+                    "inline"
+                  ]
+                },
+                "contentId": {
+                  "type": "string",
+                  "description": "For inline images: cid:<contentId> in the HTML"
+                }
+              },
+              "required": [
+                "filename",
+                "content"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Total message size stays under 30 MB"
+          },
+          "unsubscribeGroupId": {
+            "type": "integer",
+            "description": "An unsubscribe group (getMarketingSetup) whose members are skipped and whose link the email gets"
+          },
+          "sandbox": {
+            "type": "boolean",
+            "description": "Validate the request without sending anything",
+            "default": false
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "from": {
+              "email": "orders@example.com",
+              "name": "Example Store"
+            },
+            "to": [
+              "ada@example.com"
+            ],
+            "templateId": "d-13b8f94fbcae4ec6b75270d6cb59f932",
+            "dynamicData": {
+              "first_name": "Ada",
+              "order_id": "1042",
+              "total": "$84.00"
+            }
+          },
+          {
+            "from": "news@example.com",
+            "to": [
+              {
+                "email": "ada@example.com",
+                "name": "Ada",
+                "data": {
+                  "first_name": "Ada"
+                }
+              },
+              {
+                "email": "alan@example.com",
+                "data": {
+                  "first_name": "Alan"
+                }
+              }
+            ],
+            "templateId": "d-13b8f94fbcae4ec6b75270d6cb59f932",
+            "dynamicData": {
+              "month": "December"
+            },
+            "separately": true,
+            "categories": [
+              "newsletter"
+            ]
+          },
+          {
+            "from": "support@example.com",
+            "to": [
+              "ada@example.com"
+            ],
+            "cc": [
+              "team@example.com"
+            ],
+            "replyTo": "help@example.com",
+            "subject": "Your ticket #311",
+            "text": "Hi Ada, we fixed it.",
+            "html": "<p>Hi Ada, we fixed it.</p>",
+            "sendAt": "2026-12-22T09:00:00Z",
+            "sandbox": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          },
+          "messageId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "X-Message-Id: find the message in Email Activity by it"
+          },
+          "messages": {
+            "type": "integer",
+            "description": "Messages (personalizations) sent"
+          },
+          "recipients": {
+            "type": "integer"
+          },
+          "sandbox": {
+            "type": "boolean"
+          },
+          "sendAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The scheduled time in UTC, when scheduled"
+          }
+        },
+        "required": [
+          "accepted",
+          "messages",
+          "recipients",
+          "sandbox"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "accepted": true,
+            "messageId": "QMvR3bxYQ8-n2V-6m1gQyQ",
+            "messages": 1,
+            "recipients": 1,
+            "sandbox": false,
+            "sendAt": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findTemplates",
+      "title": "Find email templates",
+      "description": "Lists transactional templates (dynamic by default) with their versions, or reads one with its active version's subject, HTML, text and the variables its data needs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "templateId": {
+            "type": "string",
+            "description": "Read this template with its content and variables",
+            "examples": [
+              "d-13b8f94fbcae4ec6b75270d6cb59f932"
+            ]
+          },
+          "generation": {
+            "type": "string",
+            "description": "Which templates to list",
+            "enum": [
+              "dynamic",
+              "legacy",
+              "all"
+            ],
+            "default": "dynamic"
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "nextPageToken of the previous page"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "templateId": "d-13b8f94fbcae4ec6b75270d6cb59f932"
+          },
+          {
+            "generation": "all",
+            "pageSize": 100
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "templates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "generation": {
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "type": "string"
+                },
+                "activeVersion": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": true,
+                  "description": "id, name, subject, editor, updatedAt; with templateId also html, text and variables (the data names its handlebars use)"
+                },
+                "versions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "description": "id, name, active, subject, updatedAt"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "nextPageToken": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "templates"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "templates": [
+              {
+                "id": "d-13b8f94fbcae4ec6b75270d6cb59f932",
+                "name": "Order confirmation",
+                "generation": "dynamic",
+                "updatedAt": "2026-11-30 10:12:44",
+                "activeVersion": {
+                  "id": "8c5d1e2f-3a4b-4c5d-8e9f-0a1b2c3d4e5f",
+                  "name": "v2",
+                  "subject": "Order {{order_id}} confirmed",
+                  "editor": "code",
+                  "updatedAt": "2026-11-30 10:12:44",
+                  "html": "<p>Hi {{first_name}}, your total is {{total}}.</p>{{#each items}}<p>{{this.name}}</p>{{/each}}",
+                  "text": "",
+                  "variables": [
+                    "order_id",
+                    "first_name",
+                    "total",
+                    "items"
+                  ]
+                },
+                "versions": [
+                  {
+                    "id": "8c5d1e2f-3a4b-4c5d-8e9f-0a1b2c3d4e5f",
+                    "name": "v2",
+                    "active": true,
+                    "subject": "Order {{order_id}} confirmed",
+                    "updatedAt": "2026-11-30 10:12:44"
+                  },
+                  {
+                    "id": "1b2c3d4e-5f60-4718-9a0b-c1d2e3f4a5b6",
+                    "name": "v1",
+                    "active": false,
+                    "subject": "Thanks for your order",
+                    "updatedAt": "2026-10-02 08:00:00"
+                  }
+                ]
+              }
+            ],
+            "nextPageToken": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getMarketingSetup",
+      "title": "Get the marketing setup",
+      "description": "The contact lists, segments, verified senders, unsubscribe groups and custom contact fields, for targeting and sending.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "lists",
+                "segments",
+                "senders",
+                "unsubscribeGroups",
+                "customFields"
+              ]
+            },
+            "description": "The sections to give (one request each); all when unset",
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "include": [
+              "lists",
+              "senders"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "lists": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "id, name, contact_count (the first 1000 lists)"
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "id, name, contacts_count, parent_list_ids, status"
+          },
+          "senders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "id, nickname, from_email, from_name, reply_to, verified"
+          },
+          "unsubscribeGroups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "id, name, description, is_default, unsubscribes"
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "id, name, field_type"
+          },
+          "unavailable": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Sections the API key may not read (403), with SendGrid's answer"
+          }
+        },
+        "additionalProperties": true,
+        "examples": [
+          {
+            "lists": [
+              {
+                "id": "ca7a3796-e8a8-4029-9ccb-df8937940562",
+                "name": "Newsletter",
+                "contact_count": 1840
+              }
+            ],
+            "segments": [
+              {
+                "id": "c8c2b9b2-8f4c-4c3a-9e1a-2b6c7c4d5e6f",
+                "name": "Opened last 30 days",
+                "contacts_count": 612,
+                "parent_list_ids": [
+                  "ca7a3796-e8a8-4029-9ccb-df8937940562"
+                ],
+                "query_version": "2",
+                "status": {
+                  "query_validation": "VALID"
+                }
+              }
+            ],
+            "senders": [
+              {
+                "id": 1234,
+                "nickname": "Example News",
+                "from_email": "news@example.com",
+                "from_name": "Example News",
+                "reply_to": "hello@example.com",
+                "verified": true,
+                "locked": false
+              }
+            ],
+            "unsubscribeGroups": [
+              {
+                "id": 4521,
+                "name": "Newsletter",
+                "description": "Monthly news",
+                "is_default": true,
+                "unsubscribes": 87
+              }
+            ],
+            "customFields": [
+              {
+                "id": "e1_T",
+                "name": "plan",
+                "field_type": "Text"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveContacts",
+      "title": "Add or update contacts",
+      "description": "Adds or updates Marketing contacts (matched by email), into lists by name or id (a new name becomes a list), with custom fields by name; SendGrid applies it as a job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "SendGrid's contact fields: email (or phone_number_id, external_id, anonymous_id), first_name, last_name, alternate_emails, address_line_1, address_line_2, city, state_province_region, postal_code, country, custom_fields {name or id: value}"
+            },
+            "minItems": 1,
+            "maxItems": 30000
+          },
+          "lists": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Lists to add them to, by name or id; a name no list has is created"
+          }
+        },
+        "required": [
+          "contacts"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "contacts": [
+              {
+                "email": "ada@example.com",
+                "first_name": "Ada",
+                "last_name": "Lovelace",
+                "custom_fields": {
+                  "plan": "pro"
+                }
+              }
+            ],
+            "lists": [
+              "Newsletter"
+            ]
+          },
+          {
+            "contacts": [
+              {
+                "email": "alan@example.com",
+                "city": "Manchester"
+              },
+              {
+                "email": "grace@example.com",
+                "first_name": "Grace"
+              }
+            ],
+            "lists": [
+              "ca7a3796-e8a8-4029-9ccb-df8937940562",
+              "Webinar 2027"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Follow it with getContactJob"
+          },
+          "contacts": {
+            "type": "integer"
+          },
+          "lists": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "created": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "contacts",
+          "lists"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "jobId": "3f2a1b0c-9d8e-4f7a-b6c5-d4e3f2a1b0c9",
+            "contacts": 1,
+            "lists": [
+              {
+                "id": "ca7a3796-e8a8-4029-9ccb-df8937940562",
+                "name": "Newsletter",
+                "created": false
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findContacts",
+      "title": "Find contacts",
+      "description": "Finds Marketing contacts by email (primary or alternate, up to 100) or by an SGQL query (the first 50 matches).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100
+          },
+          "query": {
+            "type": "string",
+            "description": "SGQL, such as email LIKE '%@example.com' AND CONTAINS(list_ids, '<list id>')",
+            "examples": [
+              "CONTAINS(list_ids, 'ca7a3796-e8a8-4029-9ccb-df8937940562') AND city = 'London'"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "emails": [
+              "ada@example.com",
+              "nobody@example.com"
+            ]
+          },
+          {
+            "query": "email LIKE '%@example.com' AND CONTAINS(list_ids, 'ca7a3796-e8a8-4029-9ccb-df8937940562')"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "contacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "SendGrid's contact objects: id, email, names, address, list_ids, segment_ids, custom_fields, created_at, updated_at"
+          },
+          "total": {
+            "type": "integer",
+            "description": "Matches (a query's may exceed the 50 given)"
+          },
+          "notFound": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Emails no contact has"
+          }
+        },
+        "required": [
+          "contacts",
+          "total",
+          "notFound"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "contacts": [
+              {
+                "id": "7f3c9e2a-41d8-4b6a-9c0e-5d2f8a1b3c4d",
+                "email": "ada@example.com",
+                "first_name": "Ada",
+                "last_name": "Lovelace",
+                "alternate_emails": [],
+                "city": "London",
+                "country": "UK",
+                "list_ids": [
+                  "ca7a3796-e8a8-4029-9ccb-df8937940562"
+                ],
+                "segment_ids": [],
+                "custom_fields": {
+                  "plan": "pro"
+                },
+                "created_at": "2026-11-02T15:25:47Z",
+                "updated_at": "2026-12-18T09:02:11Z"
+              }
+            ],
+            "total": 1,
+            "notFound": [
+              "nobody@example.com"
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "removeContacts",
+      "title": "Remove contacts",
+      "description": "Takes contacts (by email or id) off one list, or with no list deletes them from Marketing Campaigns; SendGrid applies it as a job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100
+          },
+          "contactIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "list": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Only take them off this list (name or id); unset: delete the contacts"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "emails": [
+              "ada@example.com"
+            ],
+            "list": "Newsletter"
+          },
+          {
+            "contactIds": [
+              "7f3c9e2a-41d8-4b6a-9c0e-5d2f8a1b3c4d"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "description": "Follow it with getContactJob"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "removedFromList",
+              "deleted"
+            ]
+          },
+          "list": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "contactIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notFound": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "action",
+          "contactIds",
+          "notFound"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "jobId": "3f2a1b0c-9d8e-4f7a-b6c5-d4e3f2a1b0c9",
+            "action": "removedFromList",
+            "list": {
+              "id": "ca7a3796-e8a8-4029-9ccb-df8937940562",
+              "name": "Newsletter"
+            },
+            "contactIds": [
+              "7f3c9e2a-41d8-4b6a-9c0e-5d2f8a1b3c4d"
+            ],
+            "notFound": []
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getContactJob",
+      "title": "Get a contacts job",
+      "description": "How a contacts upsert or deletion job went: pending, completed, errored or failed, with its counts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string",
+            "description": "The jobId saveContacts or removeContacts gave",
+            "examples": [
+              "3f2a1b0c-9d8e-4f7a-b6c5-d4e3f2a1b0c9"
+            ]
+          }
+        },
+        "required": [
+          "jobId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "jobId": "3f2a1b0c-9d8e-4f7a-b6c5-d4e3f2a1b0c9"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "job_type": {
+            "type": "string"
+          },
+          "results": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "started_at": {
+            "type": "string"
+          },
+          "finished_at": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "examples": [
+          {
+            "id": "3f2a1b0c-9d8e-4f7a-b6c5-d4e3f2a1b0c9",
+            "status": "completed",
+            "job_type": "upsert",
+            "results": {
+              "requested_count": 1,
+              "created_count": 0,
+              "updated_count": 1,
+              "errored_count": 0
+            },
+            "started_at": "2026-12-19T03:30:00Z",
+            "finished_at": "2026-12-19T03:30:41Z"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createSingleSend",
+      "title": "Create a Single Send",
+      "description": "Creates a Marketing Single Send (a campaign) with lists, segments, sender and unsubscribe group by name, and with sendAt sends it now or schedules it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "subject": {
+            "type": "string"
+          },
+          "html": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "description": "Plain text; generated from the HTML when unset"
+          },
+          "designId": {
+            "type": "string",
+            "description": "A saved design instead of subject, html and text"
+          },
+          "sender": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "A verified sender: its id, from email or nickname"
+          },
+          "lists": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Lists by name or id",
+            "maxItems": 50
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Segments by name or id",
+            "maxItems": 10
+          },
+          "allContacts": {
+            "type": "boolean",
+            "default": false
+          },
+          "unsubscribeGroup": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "An unsubscribe group by name or id"
+          },
+          "customUnsubscribeUrl": {
+            "type": "string",
+            "description": "Your own unsubscribe page instead of a group"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10
+          },
+          "sendAt": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "\"now\", or a time (ISO 8601 or Unix seconds); unset: keep it a draft"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "December newsletter",
+            "subject": "What's new in December",
+            "html": "<h1>Hello {{first_name}}</h1><p>…</p><a href=\"{{{unsubscribe}}}\">Unsubscribe</a>",
+            "sender": "news@example.com",
+            "lists": [
+              "Newsletter"
+            ],
+            "unsubscribeGroup": "Newsletter",
+            "categories": [
+              "newsletter"
+            ],
+            "sendAt": "2026-12-22T09:00:00Z"
+          },
+          {
+            "name": "Webinar invite (draft)",
+            "designId": "e8a5b2c1-0d9e-4f3a-8b7c-6d5e4f3a2b1c",
+            "segments": [
+              "Opened last 30 days"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "singleSend": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "SendGrid's Single Send: id, name, status (draft, scheduled, triggered), send_at, send_to, email_config, warnings"
+          },
+          "scheduled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "singleSend",
+          "scheduled"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "singleSend": {
+              "id": "27c21bbf-a12c-440b-b8bf-c526975328ca",
+              "name": "December newsletter",
+              "status": "scheduled",
+              "categories": [
+                "newsletter"
+              ],
+              "send_at": "2026-12-22T09:00:00Z",
+              "send_to": {
+                "list_ids": [
+                  "ca7a3796-e8a8-4029-9ccb-df8937940562"
+                ],
+                "segment_ids": [],
+                "all": false
+              },
+              "updated_at": "2026-12-19T03:40:00Z",
+              "created_at": "2026-12-19T03:40:00Z",
+              "email_config": {
+                "subject": "What's new in December",
+                "html_content": "<h1>Hello {{first_name}}</h1><p>…</p><a href=\"{{{unsubscribe}}}\">Unsubscribe</a>",
+                "plain_content": "",
+                "generate_plain_content": true,
+                "editor": "code",
+                "suppression_group_id": 4521,
+                "custom_unsubscribe_url": null,
+                "sender_id": 1234,
+                "ip_pool": null
+              }
+            },
+            "scheduled": true
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "scheduleSingleSend",
+      "title": "Schedule or cancel a Single Send",
+      "description": "Sends a Single Send now, schedules it for a time, or with cancel takes a scheduled one back to a draft.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "examples": [
+              "27c21bbf-a12c-440b-b8bf-c526975328ca"
+            ]
+          },
+          "sendAt": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "\"now\", or ISO 8601 or Unix seconds"
+          },
+          "cancel": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "id": "27c21bbf-a12c-440b-b8bf-c526975328ca",
+            "sendAt": "now"
+          },
+          {
+            "id": "27c21bbf-a12c-440b-b8bf-c526975328ca",
+            "sendAt": "2026-12-22T09:00:00-05:00"
+          },
+          {
+            "id": "27c21bbf-a12c-440b-b8bf-c526975328ca",
+            "cancel": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "scheduled, or draft after cancel"
+          },
+          "sendAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "id": "27c21bbf-a12c-440b-b8bf-c526975328ca",
+            "status": "scheduled",
+            "sendAt": "2026-12-22T14:00:00Z"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listSingleSends",
+      "title": "List Single Sends with stats",
+      "description": "Lists Single Sends (campaigns) with their status and, once sent, their stats: requests, delivered, opens, clicks, bounces, spam reports and unsubscribes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 25
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "nextPageToken of the previous page"
+          },
+          "stats": {
+            "type": "boolean",
+            "description": "Add each one's stats (one more request)",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "pageSize": 10,
+            "stats": false
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "singleSends": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "id, name, status, categories, send_at, is_abtest, created_at, updated_at, and stats (null before it is sent)"
+            }
+          },
+          "nextPageToken": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "singleSends"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "singleSends": [
+              {
+                "id": "27c21bbf-a12c-440b-b8bf-c526975328ca",
+                "name": "December newsletter",
+                "abtest": null,
+                "status": "triggered",
+                "categories": [
+                  "newsletter"
+                ],
+                "send_at": "2026-12-01T09:00:00Z",
+                "is_abtest": false,
+                "updated_at": "2026-12-01T09:00:05Z",
+                "created_at": "2026-11-28T16:20:00Z",
+                "stats": {
+                  "bounce_drops": 0,
+                  "bounces": 12,
+                  "clicks": 640,
+                  "delivered": 9810,
+                  "invalid_emails": 3,
+                  "opens": 5210,
+                  "requests": 9840,
+                  "spam_report_drops": 0,
+                  "spam_reports": 2,
+                  "unique_clicks": 512,
+                  "unique_opens": 4021,
+                  "unsubscribes": 18
+                }
+              }
+            ],
+            "nextPageToken": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getEmailStats",
+      "title": "Get email stats",
+      "description": "The account's email stats (requests, delivered, opens, clicks, bounces, spam reports, unsubscribes) per day, week or month, with totals and rates; per category when categories are given.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "description": "YYYY-MM-DD",
+            "examples": [
+              "2026-12-01"
+            ]
+          },
+          "endDate": {
+            "type": "string",
+            "description": "YYYY-MM-DD; unset: today"
+          },
+          "aggregatedBy": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ],
+            "default": "day"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Up to 10 categories, to break the stats down by",
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "startDate"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "startDate": "2026-12-01",
+            "endDate": "2026-12-02"
+          },
+          {
+            "startDate": "2026-10-01",
+            "aggregatedBy": "month",
+            "categories": [
+              "newsletter",
+              "receipts"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string"
+          },
+          "endDate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "aggregatedBy": {
+            "type": "string"
+          },
+          "totals": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "SendGrid's metrics: requests, processed, delivered, deferred, bounces, bounce_drops, blocks, invalid_emails, opens, unique_opens, clicks, unique_clicks, spam_reports, spam_report_drops, unsubscribes, unsubscribe_drops"
+          },
+          "rates": {
+            "type": "object",
+            "properties": {
+              "delivery": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "bounce": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "uniqueOpen": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "uniqueClick": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "spamReport": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unsubscribe": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": true,
+            "description": "Fractions to 4 places, null with nothing to divide by: delivery and bounce of requests, the others of delivered"
+          },
+          "periods": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "metrics": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "description": "SendGrid's metrics: requests, processed, delivered, deferred, bounces, bounce_drops, blocks, invalid_emails, opens, unique_opens, clicks, unique_clicks, spam_reports, spam_report_drops, unsubscribes, unsubscribe_drops"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "byCategory": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "totals": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "description": "SendGrid's metrics: requests, processed, delivered, deferred, bounces, bounce_drops, blocks, invalid_emails, opens, unique_opens, clicks, unique_clicks, spam_reports, spam_report_drops, unsubscribes, unsubscribe_drops"
+                },
+                "rates": {
+                  "type": "object",
+                  "properties": {
+                    "delivery": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "bounce": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "uniqueOpen": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "uniqueClick": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "spamReport": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "unsubscribe": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": true,
+                  "description": "Fractions to 4 places, null with nothing to divide by: delivery and bounce of requests, the others of delivered"
+                }
+              },
+              "additionalProperties": true
+            },
+            "description": "With categories"
+          }
+        },
+        "required": [
+          "startDate",
+          "aggregatedBy",
+          "totals",
+          "rates",
+          "periods"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "startDate": "2026-12-01",
+            "endDate": "2026-12-02",
+            "aggregatedBy": "day",
+            "totals": {
+              "blocks": 2,
+              "bounce_drops": 0,
+              "bounces": 4,
+              "clicks": 180,
+              "deferred": 8,
+              "delivered": 2550,
+              "invalid_emails": 0,
+              "opens": 1220,
+              "processed": 2556,
+              "requests": 2556,
+              "spam_report_drops": 0,
+              "spam_reports": 0,
+              "unique_clicks": 142,
+              "unique_opens": 804,
+              "unsubscribe_drops": 0,
+              "unsubscribes": 2
+            },
+            "rates": {
+              "delivery": 0.9977,
+              "bounce": 0.0016,
+              "uniqueOpen": 0.3153,
+              "uniqueClick": 0.0557,
+              "spamReport": 0.0,
+              "unsubscribe": 0.0008
+            },
+            "periods": [
+              {
+                "date": "2026-12-01",
+                "metrics": {
+                  "blocks": 1,
+                  "bounce_drops": 0,
+                  "bounces": 2,
+                  "clicks": 90,
+                  "deferred": 4,
+                  "delivered": 1200,
+                  "invalid_emails": 0,
+                  "opens": 610,
+                  "processed": 1203,
+                  "requests": 1203,
+                  "spam_report_drops": 0,
+                  "spam_reports": 0,
+                  "unique_clicks": 71,
+                  "unique_opens": 402,
+                  "unsubscribe_drops": 0,
+                  "unsubscribes": 1
+                }
+              },
+              {
+                "date": "2026-12-02",
+                "metrics": {
+                  "blocks": 1,
+                  "bounce_drops": 0,
+                  "bounces": 2,
+                  "clicks": 90,
+                  "deferred": 4,
+                  "delivered": 1350,
+                  "invalid_emails": 0,
+                  "opens": 610,
+                  "processed": 1353,
+                  "requests": 1353,
+                  "spam_report_drops": 0,
+                  "spam_reports": 0,
+                  "unique_clicks": 71,
+                  "unique_opens": 402,
+                  "unsubscribe_drops": 0,
+                  "unsubscribes": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findSuppressions",
+      "title": "Find suppressions",
+      "description": "Why an address gets no email (bounces, blocks, invalid, spam reports, global and group unsubscribes), or the entries of one suppression list.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Check this address on every list"
+          },
+          "kind": {
+            "type": "string",
+            "description": "List this suppression list",
+            "enum": [
+              "bounces",
+              "blocks",
+              "invalidEmails",
+              "spamReports",
+              "unsubscribes"
+            ]
+          },
+          "since": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "ISO 8601 (2026-12-22T09:00:00Z, or with an offset) or Unix seconds"
+          },
+          "until": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "ISO 8601 (2026-12-22T09:00:00Z, or with an offset) or Unix seconds"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "search": {
+            "type": "string",
+            "description": "Only addresses that start with this, such as a name or @domain"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "email": "ada@example.com"
+          },
+          {
+            "kind": "bounces",
+            "since": "2026-12-01",
+            "limit": 100
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "suppressed": {
+            "type": "boolean"
+          },
+          "bounces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "created, email, reason, status"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "invalidEmails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "spamReports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "globalUnsubscribe": {
+            "type": "boolean"
+          },
+          "groupUnsubscribes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "kind": {
+            "type": "string"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "With kind: created (Unix seconds), email and the list's own fields"
+          },
+          "more": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true,
+        "description": "With email: suppressed and each list; with kind: entries and more",
+        "examples": [
+          {
+            "email": "ada@example.com",
+            "suppressed": true,
+            "bounces": [
+              {
+                "created": 1766130000,
+                "email": "ada@example.com",
+                "reason": "550 5.1.1 The email account that you tried to reach does not exist.",
+                "status": "5.1.1"
+              }
+            ],
+            "blocks": [],
+            "invalidEmails": [],
+            "spamReports": [],
+            "globalUnsubscribe": false,
+            "groupUnsubscribes": [
+              {
+                "id": 4521,
+                "name": "Newsletter"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "removeSuppression",
+      "title": "Remove a suppression",
+      "description": "Lets email reach an address again by taking it off the suppression lists and unsubscribe groups named; only when the recipient asked for it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "from": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "bounces",
+                "blocks",
+                "invalidEmails",
+                "spamReports",
+                "unsubscribes"
+              ]
+            },
+            "description": "Suppression lists to take it off"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Unsubscribe groups (name or id) to resubscribe it to"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "email": "ada@example.com",
+            "from": [
+              "bounces",
+              "blocks"
+            ]
+          },
+          {
+            "email": "alan@example.com",
+            "groups": [
+              "Newsletter"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "description": "A list's name, or {group, name}"
+            }
+          },
+          "notListed": {
+            "type": "array",
+            "items": {
+              "description": "Ones the address was not on"
+            }
+          }
+        },
+        "required": [
+          "email",
+          "removed",
+          "notListed"
+        ],
+        "additionalProperties": true,
+        "examples": [
+          {
+            "email": "ada@example.com",
+            "removed": [
+              "bounces"
+            ],
+            "notListed": [
+              "blocks"
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

@@ -31,6 +31,7 @@ nor `openai-decisions`).
 | [`zendesk-qa`](connectors/productivity/customer-support/zendesk-qa) | Custom integration API token (`Authorization: Bearer`) and your Zendesk subdomain | `listWorkspaces` (with users and scorecards), `findUsers`, `listReviews` (by agent, reviewer, scorecard, pass/fail, score), `reviewStats` (IQS, pass rate and score range per agent, reviewer, scorecard or workspace), `listDisputes`, `listCalibrationSessions` (score spread), `listCsat`, `listAutoqa` (reviews, or ratings with averages by category), `searchConversations` (by customer email), `getQuizzes` (with the leaderboard), `importTickets` (tickets with comments, and users), `getImportedTicket`, `deleteImportedTickets` |
 | [`google-forms`](connectors/productivity/documents/google-forms) | Google sign-in (OAuth 2.0) | `createForm` (with its questions; optionally published), `getForm`, `addQuestions`, `updateFormInfo`, `updateQuestion` and `deleteQuestion` (by id or title), `publishForm`, `getResponses` (answers by question title; `since` filter, pages) |
 | [`google-gmail`](connectors/productivity/email/google-gmail) | Google sign-in (OAuth 2.0, `gmail.modify`) | `searchEmails` (Gmail search, whole messages), `readThread`, `sendEmail` (HTML, attachments up to 35 MB), `replyToEmail` (reply all, threaded), `forwardEmail` (with attachments), `saveDraft`, `sendDraft`, `discardDraft`, `organizeEmail` (archive, trash, read, star, labels by id or search), `getAttachment`, `manageLabels`, `getProfile` |
+| [`sendgrid`](connectors/productivity/email/sendgrid) | API key (`Authorization: Bearer`); `region` `eu` for EU regional subusers | `sendEmail` (text, HTML or a dynamic template with its data; together or one message each; attachments, scheduling, sandbox), `findTemplates` (with the variables a template needs), `getMarketingSetup` (lists, segments, verified senders, unsubscribe groups, custom fields), `saveContacts` (upsert into lists by name, custom fields by name), `findContacts` (by email or SGQL), `removeContacts` (off a list, or deleted), `getContactJob`, `createSingleSend` (campaign by names; sends or schedules), `scheduleSingleSend` (now, later, cancel), `listSingleSends` (with stats), `getEmailStats` (per day, week, month or category, with rates), `findSuppressions` (why an address gets no email), `removeSuppression` |
 
 `google-gmail` calls the Gmail API itself, so it can send, reply and forward;
 Google's remote `gmail` server only drafts.
@@ -580,7 +581,7 @@ connectors/
     typesafe-jev/
   productivity/communication/discord/
   productivity/documents/google-forms/
-  productivity/email/google-gmail/
+  productivity/email/{google-gmail,sendgrid}/
   sales-marketing/marketing/{facebook-lead-ads,google-ads}/
 remote-connectors/
   productivity/cloud-storage/         group productivity, category cloud-storage
