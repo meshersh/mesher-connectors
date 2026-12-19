@@ -735,6 +735,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "rss-feeds"
+version = "0.1.0"
+dependencies = [
+ "encoding_rs",
+ "mesher-connectors-kit",
+ "mesher-sdk",
+ "serde",
+ "serde_json",
+ "url",
+]
+
+[[package]]
 name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
