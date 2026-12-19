@@ -1,0 +1,3191 @@
+{
+ "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+ "manifestVersion": 1,
+ "mcpVersion": "2026-07-28",
+ "name": "zendesk",
+ "group": "productivity",
+ "category": "customer-support",
+ "title": "Zendesk",
+ "version": "0.1.0",
+ "description": "Zendesk Support, Talk and Help Center with an agent's email and API token: find, read, create and update tickets (replies, internal notes, macros, tags, fields), users and organizations, help center articles, and phone stats and calls.",
+ "websiteUrl": "https://developer.zendesk.com/api-reference/ticketing/introduction/",
+ "instructions": "Zendesk Support (tickets, comments, users, organizations, macros, views), Talk and the Help Center through the API at https://<subdomain>.zendesk.com/api/v2. Setup: an admin turns on token access and adds an API token in Admin Center > Apps and integrations > APIs > Zendesk API; mesher zendesk auth login takes the agent's email, the token and your Zendesk subdomain (the acme of acme.zendesk.com), and mesher sends HTTP Basic <email>/token:<token>. The calls act as that agent, with their role's permissions. Zendesk labels API tokens deprecated in favour of OAuth, but they still work; OAuth cannot be used here because its URLs differ for every subdomain. Zendesk Chat is left out: its API takes OAuth tokens only. Use: findTickets (search or a view) and getTicket (with the conversation) to read; createTicket; updateTicket to reply, add an internal note, change status, assignee, tags or fields, or apply a macro by name, in one call; findUsers and saveUser for customers and agents; findOrganizations; searchArticles for help center answers to send; getTalkStats and findCalls for the phone channel. Ids are numbers. Errors quote Zendesk. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://zendesk/zendesk-support/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export zendesk); read it before the first call.",
+ "icons": [
+  {
+   "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDMzNjNEIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+WmVuZGVzazwvdGl0bGU+PHBhdGggZD0iTTEyLjkxNCAyLjkwNFYxNi4yOUwyNCAyLjkwNUgxMi45MTR6TTAgMi45MDZDMCA1Ljk2NiAyLjQ4MyA4LjQ1IDUuNTQzIDguNDVzNS41NDItMi40ODQgNS41NDMtNS41NDRIMHptMTEuMDg2IDQuODA3TDAgMjEuMDk2aDExLjA4NlY3LjcxM3ptNy4zNyA3Ljg0Yy0zLjA2MyAwLTUuNTQyIDIuNDgtNS41NDIgNS41NDNIMjRjMC0zLjA2LTIuNDgtNS41NDMtNS41NDMtNS41NDN6Ii8+PC9zdmc+",
+   "mimeType": "image/svg+xml",
+   "sizes": [
+    "any"
+   ]
+  }
+ ],
+ "skills": true,
+ "auth": {
+  "required": true,
+  "keyUrl": "https://support.zendesk.com/hc/en-us/articles/4408889192858",
+  "schemes": [
+   {
+    "type": "basic",
+    "usernameSuffix": "/token"
+   }
+  ]
+ },
+ "inputs": [
+  {
+   "name": "token",
+   "title": "Zendesk agent email",
+   "description": "The email of the agent the calls act as; mesher sends it as <email>/token",
+   "type": "string",
+   "secret": true
+  },
+  {
+   "name": "second_token",
+   "title": "API token",
+   "description": "An API token from Admin Center > Apps and integrations > APIs > Zendesk API",
+   "type": "string",
+   "secret": true
+  },
+  {
+   "name": "subdomain",
+   "title": "Zendesk subdomain",
+   "description": "The acme of acme.zendesk.com",
+   "type": "string",
+   "required": true
+  },
+  {
+   "name": "base_url",
+   "title": "API base URL",
+   "description": "Where Zendesk is (requests go to <base>/api/v2); {subdomain} stands for the subdomain input, and it must be allowed below",
+   "type": "string",
+   "default": "https://{subdomain}.zendesk.com"
+  }
+ ],
+ "permissions": {
+  "http": {
+   "allow": [
+    "https://*.zendesk.com"
+   ]
+  }
+ },
+ "limits": {
+  "timeoutMs": 120000,
+  "cli": {
+   "timeoutMs": 120000
+  }
+ },
+ "tools": [
+  {
+   "name": "findTickets",
+   "title": "Find tickets",
+   "description": "Finds tickets by words, status, priority, assignee, requester, organization, tags and dates (Zendesk search), or lists a view's tickets by view id or name; each with its requester and assignee named.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Words to find, or any Zendesk search syntax (subject:, description:, via:, custom fields…); type:ticket is added",
+      "examples": [
+       "duplicate charge",
+       "subject:\"password reset\""
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "new",
+       "open",
+       "pending",
+       "hold",
+       "solved",
+       "closed",
+       "unsolved"
+      ],
+      "description": "Only tickets with this status; unsolved is new, open, pending and on hold"
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "urgent",
+       "high",
+       "normal",
+       "low"
+      ]
+     },
+     "assignee": {
+      "type": "string",
+      "description": "me, none (unassigned), or an agent's email or name",
+      "examples": [
+       "me",
+       "none",
+       "tom@acme-support.com"
+      ]
+     },
+     "requester": {
+      "type": "string",
+      "description": "The requester's email or name"
+     },
+     "organization": {
+      "type": "string",
+      "description": "The requester organization's name"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Tickets with any of these tags"
+     },
+     "createdSince": {
+      "type": "string",
+      "description": "Created on or after: 2026-12-01, 2026-12-01T09:00:00Z, or a span back from now: 4hours, 2days, 1weeks",
+      "examples": [
+       "2026-12-01",
+       "2days"
+      ]
+     },
+     "updatedSince": {
+      "type": "string",
+      "description": "Updated on or after, as createdSince",
+      "examples": [
+       "24hours"
+      ]
+     },
+     "sortBy": {
+      "type": "string",
+      "enum": [
+       "updatedAt",
+       "createdAt",
+       "priority",
+       "status",
+       "relevance"
+      ],
+      "default": "updatedAt",
+      "description": "Order of search results, newest or highest first (views keep their own order)"
+     },
+     "view": {
+      "type": [
+       "integer",
+       "string"
+      ],
+      "description": "A view's id or name: its tickets, instead of a search",
+      "examples": [
+       360012,
+       "Unassigned billing"
+      ]
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 25,
+      "description": "Results per page (1 to 100)"
+     },
+     "page": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "Which page (from 1)"
+     }
+    },
+    "additionalProperties": false,
+    "examples": [
+     {
+      "status": "unsolved",
+      "assignee": "me",
+      "limit": 2
+     },
+     {
+      "query": "duplicate charge",
+      "requester": "maya.patel@brightlane.io",
+      "createdSince": "2026-12-01"
+     },
+     {
+      "view": "Unassigned billing"
+     }
+    ]
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "count": {
+      "type": "integer",
+      "description": "How many tickets match in all (search shows at most 1,000)"
+     },
+     "tickets": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer"
+        },
+        "subject": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "status": {
+         "type": "string",
+         "enum": [
+          "new",
+          "open",
+          "pending",
+          "hold",
+          "solved",
+          "closed"
+         ]
+        },
+        "priority": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "type": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "requester": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "integer"
+          },
+          "name": {
+           "type": "string"
+          },
+          "email": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id"
+         ],
+         "description": "A user: id, with name and email when Zendesk sent them"
+        },
+        "assignee": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "id": {
+           "type": "integer"
+          },
+          "name": {
+           "type": "string"
+          },
+          "email": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id"
+         ],
+         "description": "A user: id, with name and email when Zendesk sent them"
+        },
+        "groupId": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "organizationId": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "tags": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "createdAt": {
+         "type": "string"
+        },
+        "updatedAt": {
+         "type": "string"
+        },
+        "url": {
+         "type": "string",
+         "description": "The ticket in the agent workspace"
+        }
+       },
+       "required": [
+        "id",
+        "status",
+        "tags",
+        "url"
+       ]
+      }
+     },
+     "nextPage": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The page to ask for next, null when this is the last"
+     }
+    },
+    "required": [
+     "count",
+     "tickets",
+     "nextPage"
+    ],
+    "examples": [
+     {
+      "count": 14,
+      "tickets": [
+       {
+        "id": 4812,
+        "subject": "Refund for duplicate charge on invoice INV-2291",
+        "status": "open",
+        "priority": "high",
+        "type": "question",
+        "requester": {
+         "id": 9001,
+         "name": "Maya Patel",
+         "email": "maya.patel@brightlane.io"
+        },
+        "assignee": {
+         "id": 9002,
+         "name": "Tom Becker",
+         "email": "tom@acme-support.com"
+        },
+        "groupId": 301,
+        "organizationId": 801,
+        "tags": [
+         "billing",
+         "refund"
+        ],
+        "createdAt": "2026-12-17T09:12:44Z",
+        "updatedAt": "2026-12-18T15:03:10Z",
+        "url": "https://acme.zendesk.com/agent/tickets/4812"
+       },
+       {
+        "id": 4807,
+        "subject": "Cannot sign in after password reset",
+        "status": "pending",
+        "priority": "normal",
+        "type": "problem",
+        "requester": {
+         "id": 9004,
+         "name": "Jon Reyes",
+         "email": "jon.reyes@northwind.example"
+        },
+        "assignee": {
+         "id": 9002,
+         "name": "Tom Becker",
+         "email": "tom@acme-support.com"
+        },
+        "groupId": 302,
+        "organizationId": 802,
+        "tags": [
+         "login"
+        ],
+        "createdAt": "2026-12-16T18:25:03Z",
+        "updatedAt": "2026-12-18T11:47:52Z",
+        "url": "https://acme.zendesk.com/agent/tickets/4807"
+       }
+      ],
+      "nextPage": 2
+     },
+     {
+      "count": 1,
+      "tickets": [
+       {
+        "id": 4812,
+        "subject": "Refund for duplicate charge on invoice INV-2291",
+        "status": "open",
+        "priority": "high",
+        "type": "question",
+        "requester": {
+         "id": 9001,
+         "name": "Maya Patel",
+         "email": "maya.patel@brightlane.io"
+        },
+        "assignee": {
+         "id": 9002,
+         "name": "Tom Becker",
+         "email": "tom@acme-support.com"
+        },
+        "groupId": 301,
+        "organizationId": 801,
+        "tags": [
+         "billing",
+         "refund"
+        ],
+        "createdAt": "2026-12-17T09:12:44Z",
+        "updatedAt": "2026-12-18T15:03:10Z",
+        "url": "https://acme.zendesk.com/agent/tickets/4812"
+       }
+      ],
+      "nextPage": null
+     },
+     {
+      "count": 1,
+      "tickets": [
+       {
+        "id": 4815,
+        "subject": "Invoice shows an old billing address",
+        "status": "new",
+        "priority": null,
+        "type": null,
+        "requester": {
+         "id": 9004,
+         "name": "Jon Reyes",
+         "email": "jon.reyes@northwind.example"
+        },
+        "assignee": null,
+        "groupId": 301,
+        "organizationId": 802,
+        "tags": [
+         "billing"
+        ],
+        "createdAt": "2026-12-18T16:42:07Z",
+        "updatedAt": "2026-12-18T16:42:07Z",
+        "url": "https://acme.zendesk.com/agent/tickets/4815"
+       }
+      ],
+      "nextPage": null
+     }
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "getTicket",
+   "title": "Read a ticket with its conversation",
+   "description": "Reads a ticket with its requester, assignee, group, organization, custom fields and its latest comments (public replies and internal notes, oldest first), each author named.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ticketId": {
+      "type": "integer",
+      "description": "The ticket number",
+      "examples": [
+       4812
+      ]
+     },
+     "comments": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 20,
+      "description": "How many of the latest comments to read (0 to 100)"
+     }
+    },
+    "required": [
+     "ticketId"
+    ],
+    "additionalProperties": false,
+    "examples": [
+     {
+      "ticketId": 4812,
+      "comments": 3
+     },
+     {
+      "ticketId": 4807,
+      "comments": 0
+     }
+    ]
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "ticket": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "subject": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "new",
+         "open",
+         "pending",
+         "hold",
+         "solved",
+         "closed"
+        ]
+       },
+       "priority": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "type": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "requester": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "name": {
+          "type": "string"
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "id"
+        ],
+        "description": "A user: id, with name and email when Zendesk sent them"
+       },
+       "assignee": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "name": {
+          "type": "string"
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "id"
+        ],
+        "description": "A user: id, with name and email when Zendesk sent them"
+       },
+       "groupId": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "organizationId": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "tags": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "createdAt": {
+        "type": "string"
+       },
+       "updatedAt": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string",
+        "description": "The ticket in the agent workspace"
+       },
+       "groupName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "organizationName": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "customFields": {
+        "type": "array",
+        "description": "Custom fields that have a value",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "integer"
+          },
+          "value": {}
+         },
+         "required": [
+          "id",
+          "value"
+         ]
+        }
+       },
+       "dueAt": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "channel": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "satisfaction": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "good, bad, offered or unoffered"
+       }
+      },
+      "required": [
+       "id",
+       "status",
+       "tags",
+       "url"
+      ]
+     },
+     "comments": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer"
+        },
+        "author": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "integer"
+          },
+          "name": {
+           "type": "string"
+          },
+          "email": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id"
+         ],
+         "description": "A user: id, with name and email when Zendesk sent them"
+        },
+        "public": {
+         "type": "boolean",
+         "description": "false for an internal note"
+        },
+        "body": {
+         "type": "string"
+        },
+        "createdAt": {
+         "type": "string"
+        },
+        "channel": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "attachments": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "fileName": {
+            "type": "string"
+           },
+           "url": {
+            "type": "string"
+           },
+           "contentType": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "size": {
+            "type": [
+             "integer",
+             "null"
+            ]
+           }
+          }
+         }
+        }
+       },
+       "required": [
+        "id",
+        "author",
+        "public",
+        "body"
+       ]
+      }
+     },
+     "moreComments": {
+      "type": "boolean",
+      "description": "Older comments were left out"
+     }
+    },
+    "required": [
+     "ticket",
+     "comments",
+     "moreComments"
+    ],
+    "examples": [
+     {
+      "ticket": {
+       "id": 4812,
+       "subject": "Refund for duplicate charge on invoice INV-2291",
+       "status": "open",
+       "priority": "high",
+       "type": "question",
+       "requester": {
+        "id": 9001,
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io"
+       },
+       "assignee": {
+        "id": 9002,
+        "name": "Tom Becker",
+        "email": "tom@acme-support.com"
+       },
+       "groupId": 301,
+       "organizationId": 801,
+       "tags": [
+        "billing",
+        "refund"
+       ],
+       "createdAt": "2026-12-17T09:12:44Z",
+       "updatedAt": "2026-12-18T15:03:10Z",
+       "url": "https://acme.zendesk.com/agent/tickets/4812",
+       "groupName": "Billing",
+       "organizationName": "Brightlane",
+       "customFields": [
+        {
+         "id": 360005,
+         "value": "billing"
+        }
+       ],
+       "dueAt": null,
+       "channel": "email",
+       "satisfaction": "unoffered"
+      },
+      "comments": [
+       {
+        "id": 91002,
+        "author": {
+         "id": 9002,
+         "name": "Tom Becker",
+         "email": "tom@acme-support.com"
+        },
+        "public": true,
+        "body": "Thanks Maya, could you send the invoice PDF so we can match both charges?",
+        "createdAt": "2026-12-17T10:02:51Z",
+        "channel": "web",
+        "attachments": []
+       },
+       {
+        "id": 91003,
+        "author": {
+         "id": 9001,
+         "name": "Maya Patel",
+         "email": "maya.patel@brightlane.io"
+        },
+        "public": true,
+        "body": "Sure, the invoice is attached.",
+        "createdAt": "2026-12-18T08:41:27Z",
+        "channel": "email",
+        "attachments": [
+         {
+          "fileName": "INV-2291.pdf",
+          "url": "https://acme.zendesk.com/attachments/token/Xk2v9QhT/?name=INV-2291.pdf",
+          "contentType": "application/pdf",
+          "size": 48211
+         }
+        ]
+       },
+       {
+        "id": 91004,
+        "author": {
+         "id": 9003,
+         "name": "Lena Ortiz",
+         "email": "lena@acme-support.com"
+        },
+        "public": false,
+        "body": "Approved the refund in Stripe; Tom, please confirm with the customer.",
+        "createdAt": "2026-12-18T15:03:10Z",
+        "channel": "web",
+        "attachments": []
+       }
+      ],
+      "moreComments": true
+     },
+     {
+      "ticket": {
+       "id": 4807,
+       "subject": "Cannot sign in after password reset",
+       "status": "pending",
+       "priority": "normal",
+       "type": "problem",
+       "requester": {
+        "id": 9004,
+        "name": "Jon Reyes",
+        "email": "jon.reyes@northwind.example"
+       },
+       "assignee": null,
+       "groupId": 302,
+       "organizationId": 802,
+       "tags": [
+        "login"
+       ],
+       "createdAt": "2026-12-16T18:25:03Z",
+       "updatedAt": "2026-12-18T11:47:52Z",
+       "url": "https://acme.zendesk.com/agent/tickets/4807",
+       "groupName": null,
+       "organizationName": "Northwind Traders",
+       "customFields": [],
+       "dueAt": null,
+       "channel": "web",
+       "satisfaction": "unoffered"
+      },
+      "comments": [],
+      "moreComments": false
+     }
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "createTicket",
+   "title": "Create a ticket",
+   "description": "Creates a ticket for a requester (found or created by email), with its first comment public or as an internal note, priority, type, status, tags, assignee, group, custom fields and due date.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "subject": {
+      "type": "string",
+      "examples": [
+       "Invoice shows the wrong VAT number"
+      ]
+     },
+     "body": {
+      "type": "string",
+      "description": "The first comment (plain text)"
+     },
+     "requesterEmail": {
+      "type": "string",
+      "description": "Who the ticket is for; Zendesk creates the user when it does not know the email. Left out: you",
+      "examples": [
+       "jon.reyes@northwind.example"
+      ]
+     },
+     "requesterName": {
+      "type": "string",
+      "description": "The requester's name, for a new user"
+     },
+     "internal": {
+      "type": "boolean",
+      "default": false,
+      "description": "Make the first comment an internal note"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "new",
+       "open",
+       "pending",
+       "hold",
+       "solved"
+      ]
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "urgent",
+       "high",
+       "normal",
+       "low"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "question",
+       "incident",
+       "problem",
+       "task"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "assigneeEmail": {
+      "type": "string",
+      "description": "The agent to assign it to"
+     },
+     "groupId": {
+      "type": "integer",
+      "description": "The group to assign it to"
+     },
+     "customFields": {
+      "type": "array",
+      "description": "Custom ticket field values by field id",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer"
+        },
+        "value": {}
+       },
+       "required": [
+        "id",
+        "value"
+       ],
+       "additionalProperties": false
+      },
+      "examples": [
+       [
+        {
+         "id": 360005,
+         "value": "billing"
+        }
+       ]
+      ]
+     },
+     "dueAt": {
+      "type": "string",
+      "description": "Due date of a task: 2026-12-30 or an ISO 8601 date-time"
+     },
+     "externalId": {
+      "type": "string",
+      "description": "Your own id for the ticket"
+     }
+    },
+    "required": [
+     "subject",
+     "body"
+    ],
+    "additionalProperties": false,
+    "examples": [
+     {
+      "subject": "Invoice shows the wrong VAT number",
+      "body": "Our VAT number on INV-2302 should be GB 123 4567 89.",
+      "requesterEmail": "jon.reyes@northwind.example",
+      "requesterName": "Jon Reyes",
+      "priority": "normal",
+      "type": "question",
+      "tags": [
+       "billing",
+       "vat"
+      ],
+      "groupId": 301
+     },
+     {
+      "subject": "Follow up with Brightlane on renewal",
+      "body": "Call Maya before the 31st about the renewal quote.",
+      "internal": true,
+      "type": "task",
+      "status": "open",
+      "dueAt": "2026-12-30",
+      "assigneeEmail": "tom@acme-support.com"
+     }
+    ]
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "ticket": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "subject": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "new",
+         "open",
+         "pending",
+         "hold",
+         "solved",
+         "closed"
+        ]
+       },
+       "priority": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "type": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "requester": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "name": {
+          "type": "string"
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "id"
+        ],
+        "description": "A user: id, with name and email when Zendesk sent them"
+       },
+       "assignee": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "name": {
+          "type": "string"
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "id"
+        ],
+        "description": "A user: id, with name and email when Zendesk sent them"
+       },
+       "groupId": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "organizationId": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "tags": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "createdAt": {
+        "type": "string"
+       },
+       "updatedAt": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string",
+        "description": "The ticket in the agent workspace"
+       }
+      },
+      "required": [
+       "id",
+       "status",
+       "tags",
+       "url"
+      ]
+     }
+    },
+    "required": [
+     "ticket"
+    ],
+    "examples": [
+     {
+      "ticket": {
+       "id": 4820,
+       "subject": "Invoice shows the wrong VAT number",
+       "status": "new",
+       "priority": "normal",
+       "type": "question",
+       "requester": {
+        "id": 9004
+       },
+       "assignee": null,
+       "groupId": 301,
+       "organizationId": 802,
+       "tags": [
+        "billing",
+        "vat"
+       ],
+       "createdAt": "2026-12-18T17:05:40Z",
+       "updatedAt": "2026-12-18T17:05:40Z",
+       "url": "https://acme.zendesk.com/agent/tickets/4820"
+      }
+     },
+     {
+      "ticket": {
+       "id": 4821,
+       "subject": "Follow up with Brightlane on renewal",
+       "status": "open",
+       "priority": null,
+       "type": "task",
+       "requester": {
+        "id": 9002
+       },
+       "assignee": {
+        "id": 9002
+       },
+       "groupId": 301,
+       "organizationId": null,
+       "tags": [],
+       "createdAt": "2026-12-18T17:06:12Z",
+       "updatedAt": "2026-12-18T17:06:12Z",
+       "url": "https://acme.zendesk.com/agent/tickets/4821"
+      }
+     }
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "updateTicket",
+   "title": "Update a ticket, reply or add a note",
+   "description": "Changes a ticket's status, priority, type, subject, assignee, group, tags (set, add or remove), custom fields or due date, and adds a public reply or an internal note, applying a macro by id or name first if asked, all in one update.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ticketId": {
+      "type": "integer",
+      "examples": [
+       4812
+      ]
+     },
+     "reply": {
+      "type": "string",
+      "description": "A public reply the requester gets by email"
+     },
+     "note": {
+      "type": "string",
+      "description": "An internal note only agents see"
+     },
+     "macro": {
+      "type": [
+       "integer",
+       "string"
+      ],
+      "description": "A macro's id or title to apply first; what you give besides wins over it",
+      "examples": [
+       7701,
+       "Escalate to Tier 2"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "new",
+       "open",
+       "pending",
+       "hold",
+       "solved",
+       "closed"
+      ]
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "urgent",
+       "high",
+       "normal",
+       "low"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "question",
+       "incident",
+       "problem",
+       "task"
+      ]
+     },
+     "subject": {
+      "type": "string"
+     },
+     "assigneeEmail": {
+      "type": "string",
+      "description": "The agent to assign it to"
+     },
+     "groupId": {
+      "type": "integer"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Replaces every tag"
+     },
+     "addTags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "removeTags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "customFields": {
+      "type": "array",
+      "description": "Custom ticket field values by field id",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer"
+        },
+        "value": {}
+       },
+       "required": [
+        "id",
+        "value"
+       ],
+       "additionalProperties": false
+      },
+      "examples": [
+       [
+        {
+         "id": 360005,
+         "value": "billing"
+        }
+       ]
+      ]
+     },
+     "dueAt": {
+      "type": "string",
+      "description": "Due date of a task: 2026-12-30 or an ISO 8601 date-time"
+     }
+    },
+    "required": [
+     "ticketId"
+    ],
+    "additionalProperties": false,
+    "examples": [
+     {
+      "ticketId": 4812,
+      "status": "solved",
+      "reply": "We've refunded the duplicate charge of $49.00; it will show on your card within 5 business days."
+     },
+     {
+      "ticketId": 4807,
+      "macro": "Escalate to Tier 2",
+      "note": "Customer confirmed the reset email arrives; the SSO mapping looks wrong.",
+      "addTags": [
+       "sso"
+      ],
+      "removeTags": [
+       "login"
+      ]
+     }
+    ]
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "ticket": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "subject": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "new",
+         "open",
+         "pending",
+         "hold",
+         "solved",
+         "closed"
+        ]
+       },
+       "priority": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "type": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "requester": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "name": {
+          "type": "string"
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "id"
+        ],
+        "description": "A user: id, with name and email when Zendesk sent them"
+       },
+       "assignee": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "name": {
+          "type": "string"
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "id"
+        ],
+        "description": "A user: id, with name and email when Zendesk sent them"
+       },
+       "groupId": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "organizationId": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "tags": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "createdAt": {
+        "type": "string"
+       },
+       "updatedAt": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string",
+        "description": "The ticket in the agent workspace"
+       }
+      },
+      "required": [
+       "id",
+       "status",
+       "tags",
+       "url"
+      ]
+     },
+     "comment": {
+      "type": "object",
+      "properties": {
+       "public": {
+        "type": "boolean"
+       },
+       "body": {
+        "type": "string"
+       }
+      },
+      "description": "The comment added, if any"
+     },
+     "macro": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id"
+      ],
+      "description": "The macro applied, if any"
+     }
+    },
+    "required": [
+     "ticket"
+    ],
+    "examples": [
+     {
+      "ticket": {
+       "id": 4812,
+       "subject": "Refund for duplicate charge on invoice INV-2291",
+       "status": "solved",
+       "priority": "high",
+       "type": "question",
+       "requester": {
+        "id": 9001
+       },
+       "assignee": {
+        "id": 9002
+       },
+       "groupId": 301,
+       "organizationId": 801,
+       "tags": [
+        "billing",
+        "refund"
+       ],
+       "createdAt": "2026-12-17T09:12:44Z",
+       "updatedAt": "2026-12-18T17:20:31Z",
+       "url": "https://acme.zendesk.com/agent/tickets/4812"
+      },
+      "comment": {
+       "public": true,
+       "body": "We've refunded the duplicate charge of $49.00; it will show on your card within 5 business days."
+      }
+     },
+     {
+      "ticket": {
+       "id": 4807,
+       "subject": "Cannot sign in after password reset",
+       "status": "pending",
+       "priority": "high",
+       "type": "problem",
+       "requester": {
+        "id": 9004
+       },
+       "assignee": null,
+       "groupId": 302,
+       "organizationId": 802,
+       "tags": [
+        "escalated",
+        "sso"
+       ],
+       "createdAt": "2026-12-16T18:25:03Z",
+       "updatedAt": "2026-12-18T17:22:09Z",
+       "url": "https://acme.zendesk.com/agent/tickets/4807"
+      },
+      "comment": {
+       "public": false,
+       "body": "Customer confirmed the reset email arrives; the SSO mapping looks wrong."
+      },
+      "macro": {
+       "id": 7701,
+       "title": "Escalate to Tier 2"
+      }
+     }
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "findUsers",
+   "title": "Find users",
+   "description": "Finds customers and agents by name, email, phone or any user search syntax, by role, by external id or by ids, each with their organization.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "A name, email, phone or other words (Zendesk user search syntax works)",
+      "examples": [
+       "brightlane",
+       "maya.patel@brightlane.io"
+      ]
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "end-user",
+       "agent",
+       "admin"
+      ]
+     },
+     "ids": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 100,
+      "description": "Users by id (up to 100)"
+     },
+     "externalId": {
+      "type": "string",
+      "description": "The user with this external id"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 25,
+      "description": "Results per page (1 to 100)"
+     },
+     "page": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "Which page (from 1)"
+     }
+    },
+    "additionalProperties": false,
+    "examples": [
+     {
+      "query": "brightlane"
+     },
+     {
+      "query": "Becker",
+      "role": "agent"
+     },
+     {
+      "ids": [
+       9001,
+       9004
+      ]
+     }
+    ]
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "count": {
+      "type": "integer"
+     },
+     "users": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer"
+        },
+        "name": {
+         "type": "string"
+        },
+        "email": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "phone": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "role": {
+         "type": "string",
+         "enum": [
+          "end-user",
+          "agent",
+          "admin"
+         ]
+        },
+        "organization": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "id": {
+           "type": "integer"
+          },
+          "name": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id"
+         ]
+        },
+        "tags": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "externalId": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "timeZone": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "locale": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "verified": {
+         "type": "boolean"
+        },
+        "suspended": {
+         "type": "boolean"
+        },
+        "lastLoginAt": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "createdAt": {
+         "type": "string"
+        },
+        "notes": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "details": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "userFields": {
+         "type": "object"
+        },
+        "url": {
+         "type": "string",
+         "description": "The user in the agent workspace"
+        }
+       },
+       "required": [
+        "id",
+        "name",
+        "role",
+        "url"
+       ]
+      }
+     },
+     "nextPage": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The page to ask for next, null when this is the last"
+     }
+    },
+    "required": [
+     "count",
+     "users",
+     "nextPage"
+    ],
+    "examples": [
+     {
+      "count": 2,
+      "users": [
+       {
+        "id": 9001,
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "phone": "+44 20 7946 0412",
+        "role": "end-user",
+        "organization": {
+         "id": 801,
+         "name": "Brightlane"
+        },
+        "tags": [
+         "enterprise"
+        ],
+        "externalId": "crm-44812",
+        "timeZone": "London",
+        "locale": "en-US",
+        "verified": true,
+        "suspended": false,
+        "lastLoginAt": "2026-12-17T09:05:12Z",
+        "createdAt": "2024-11-02T14:20:31Z",
+        "notes": "",
+        "details": "",
+        "userFields": {
+         "plan": "enterprise"
+        },
+        "url": "https://acme.zendesk.com/agent/users/9001"
+       },
+       {
+        "id": 9005,
+        "name": "Priya Shah",
+        "email": "priya@brightlane.io",
+        "phone": null,
+        "role": "end-user",
+        "organization": {
+         "id": 801,
+         "name": "Brightlane"
+        },
+        "tags": [],
+        "externalId": null,
+        "timeZone": "London",
+        "locale": "en-US",
+        "verified": true,
+        "suspended": false,
+        "lastLoginAt": null,
+        "createdAt": "2026-02-11T11:30:00Z",
+        "notes": "",
+        "details": "",
+        "userFields": {},
+        "url": "https://acme.zendesk.com/agent/users/9005"
+       }
+      ],
+      "nextPage": null
+     },
+     {
+      "count": 1,
+      "users": [
+       {
+        "id": 9002,
+        "name": "Tom Becker",
+        "email": "tom@acme-support.com",
+        "phone": null,
+        "role": "agent",
+        "organization": null,
+        "tags": [],
+        "externalId": null,
+        "timeZone": "Berlin",
+        "locale": "en-US",
+        "verified": true,
+        "suspended": false,
+        "lastLoginAt": "2026-12-18T16:40:02Z",
+        "createdAt": "2025-03-04T10:15:00Z",
+        "notes": "",
+        "details": "",
+        "userFields": {},
+        "url": "https://acme.zendesk.com/agent/users/9002"
+       }
+      ],
+      "nextPage": null
+     },
+     {
+      "count": 2,
+      "users": [
+       {
+        "id": 9001,
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "phone": "+44 20 7946 0412",
+        "role": "end-user",
+        "organization": {
+         "id": 801,
+         "name": "Brightlane"
+        },
+        "tags": [
+         "enterprise"
+        ],
+        "externalId": "crm-44812",
+        "timeZone": "London",
+        "locale": "en-US",
+        "verified": true,
+        "suspended": false,
+        "lastLoginAt": "2026-12-17T09:05:12Z",
+        "createdAt": "2024-11-02T14:20:31Z",
+        "notes": "",
+        "details": "",
+        "userFields": {
+         "plan": "enterprise"
+        },
+        "url": "https://acme.zendesk.com/agent/users/9001"
+       },
+       {
+        "id": 9004,
+        "name": "Jon Reyes",
+        "email": "jon.reyes@northwind.example",
+        "phone": null,
+        "role": "end-user",
+        "organization": {
+         "id": 802,
+         "name": "Northwind Traders"
+        },
+        "tags": [],
+        "externalId": null,
+        "timeZone": "London",
+        "locale": "en-US",
+        "verified": true,
+        "suspended": false,
+        "lastLoginAt": "2026-12-16T18:22:00Z",
+        "createdAt": "2025-08-19T07:44:10Z",
+        "notes": "",
+        "details": "",
+        "userFields": {},
+        "url": "https://acme.zendesk.com/agent/users/9004"
+       }
+      ],
+      "nextPage": null
+     }
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "saveUser",
+   "title": "Create or update a user",
+   "description": "Creates a user or updates the one with that email or external id (or a user by id): name, role, phone, organization, tags, notes, details and custom user fields.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "userId": {
+      "type": "integer",
+      "description": "Update this user; else the email or external id finds or creates one"
+     },
+     "email": {
+      "type": "string",
+      "examples": [
+       "priya@brightlane.io"
+      ]
+     },
+     "externalId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "end-user",
+       "agent",
+       "admin"
+      ]
+     },
+     "phone": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "integer"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Replaces the user's tags"
+     },
+     "notes": {
+      "type": "string"
+     },
+     "details": {
+      "type": "string"
+     },
+     "userFields": {
+      "type": "object",
+      "description": "Custom user fields by key",
+      "examples": [
+       {
+        "plan": "enterprise"
+       }
+      ]
+     }
+    },
+    "additionalProperties": false,
+    "examples": [
+     {
+      "email": "priya@brightlane.io",
+      "name": "Priya Shah",
+      "organizationId": 801,
+      "phone": "+44 20 7946 0958",
+      "tags": [
+       "vip"
+      ]
+     },
+     {
+      "userId": 9001,
+      "notes": "Prefers email; renewal due 2027-01-31.",
+      "userFields": {
+       "plan": "enterprise"
+      }
+     }
+    ]
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "user": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "name": {
+        "type": "string"
+       },
+       "email": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "phone": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "role": {
+        "type": "string",
+        "enum": [
+         "end-user",
+         "agent",
+         "admin"
+        ]
+       },
+       "organization": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "name": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id"
+        ]
+       },
+       "tags": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "externalId": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "timeZone": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "locale": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "verified": {
+        "type": "boolean"
+       },
+       "suspended": {
+        "type": "boolean"
+       },
+       "lastLoginAt": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "createdAt": {
+        "type": "string"
+       },
+       "notes": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "details": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "userFields": {
+        "type": "object"
+       },
+       "url": {
+        "type": "string",
+        "description": "The user in the agent workspace"
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "role",
+       "url"
+      ]
+     },
+     "created": {
+      "type": "boolean",
+      "description": "true when a new user was made"
+     }
+    },
+    "required": [
+     "user",
+     "created"
+    ],
+    "examples": [
+     {
+      "user": {
+       "id": 9005,
+       "name": "Priya Shah",
+       "email": "priya@brightlane.io",
+       "phone": "+44 20 7946 0958",
+       "role": "end-user",
+       "organization": {
+        "id": 801
+       },
+       "tags": [
+        "vip"
+       ],
+       "externalId": null,
+       "timeZone": "London",
+       "locale": "en-US",
+       "verified": true,
+       "suspended": false,
+       "lastLoginAt": null,
+       "createdAt": "2026-02-11T11:30:00Z",
+       "notes": "",
+       "details": "",
+       "userFields": {},
+       "url": "https://acme.zendesk.com/agent/users/9005"
+      },
+      "created": true
+     },
+     {
+      "user": {
+       "id": 9001,
+       "name": "Maya Patel",
+       "email": "maya.patel@brightlane.io",
+       "phone": "+44 20 7946 0412",
+       "role": "end-user",
+       "organization": {
+        "id": 801
+       },
+       "tags": [
+        "enterprise"
+       ],
+       "externalId": "crm-44812",
+       "timeZone": "London",
+       "locale": "en-US",
+       "verified": true,
+       "suspended": false,
+       "lastLoginAt": "2026-12-17T09:05:12Z",
+       "createdAt": "2024-11-02T14:20:31Z",
+       "notes": "Prefers email; renewal due 2027-01-31.",
+       "details": "",
+       "userFields": {
+        "plan": "enterprise"
+       },
+       "url": "https://acme.zendesk.com/agent/users/9001"
+      },
+      "created": false
+     }
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "findOrganizations",
+   "title": "Find organizations",
+   "description": "Finds organizations by part of their name, external id or ids, or lists them all, with domains, tags, notes and custom fields.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Part of the name (at least 2 characters)",
+      "examples": [
+       "north"
+      ]
+     },
+     "ids": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 100
+     },
+     "externalId": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 25,
+      "description": "Results per page (1 to 100)"
+     },
+     "page": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "Which page (from 1)"
+     }
+    },
+    "additionalProperties": false,
+    "examples": [
+     {
+      "name": "north"
+     },
+     {
+      "limit": 2
+     }
+    ]
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "count": {
+      "type": "integer"
+     },
+     "organizations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer"
+        },
+        "name": {
+         "type": "string"
+        },
+        "domainNames": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "tags": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "details": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "notes": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "groupId": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "externalId": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "sharedTickets": {
+         "type": "boolean"
+        },
+        "fields": {
+         "type": "object"
+        },
+        "createdAt": {
+         "type": "string"
+        },
+        "updatedAt": {
+         "type": "string"
+        },
+        "url": {
+         "type": "string",
+         "description": "The organization in the agent workspace"
+        }
+       },
+       "required": [
+        "id",
+        "name",
+        "url"
+       ]
+      }
+     },
+     "nextPage": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The page to ask for next, null when this is the last"
+     }
+    },
+    "required": [
+     "count",
+     "organizations",
+     "nextPage"
+    ],
+    "examples": [
+     {
+      "count": 2,
+      "organizations": [
+       {
+        "id": 802,
+        "name": "Northwind Traders",
+        "domainNames": [
+         "northwind.example"
+        ],
+        "tags": [
+         "smb"
+        ],
+        "details": "",
+        "notes": "",
+        "groupId": null,
+        "externalId": null,
+        "sharedTickets": false,
+        "fields": {},
+        "createdAt": "2025-08-19T07:40:00Z",
+        "updatedAt": "2026-11-28T13:10:00Z",
+        "url": "https://acme.zendesk.com/agent/organizations/802"
+       },
+       {
+        "id": 805,
+        "name": "Northstar Health",
+        "domainNames": [
+         "northstarhealth.example"
+        ],
+        "tags": [
+         "trial"
+        ],
+        "details": "",
+        "notes": "",
+        "groupId": null,
+        "externalId": null,
+        "sharedTickets": false,
+        "fields": {},
+        "createdAt": "2026-12-01T15:00:00Z",
+        "updatedAt": "2026-12-01T15:00:00Z",
+        "url": "https://acme.zendesk.com/agent/organizations/805"
+       }
+      ],
+      "nextPage": null
+     },
+     {
+      "count": 37,
+      "organizations": [
+       {
+        "id": 801,
+        "name": "Brightlane",
+        "domainNames": [
+         "brightlane.io"
+        ],
+        "tags": [
+         "enterprise"
+        ],
+        "details": "2 Kingsway, London WC2B 6AN",
+        "notes": "",
+        "groupId": 301,
+        "externalId": "acct-1187",
+        "sharedTickets": true,
+        "fields": {
+         "plan": "enterprise"
+        },
+        "createdAt": "2024-10-30T09:00:00Z",
+        "updatedAt": "2026-11-28T13:10:00Z",
+        "url": "https://acme.zendesk.com/agent/organizations/801"
+       },
+       {
+        "id": 802,
+        "name": "Northwind Traders",
+        "domainNames": [
+         "northwind.example"
+        ],
+        "tags": [
+         "smb"
+        ],
+        "details": "",
+        "notes": "",
+        "groupId": null,
+        "externalId": null,
+        "sharedTickets": false,
+        "fields": {},
+        "createdAt": "2025-08-19T07:40:00Z",
+        "updatedAt": "2026-11-28T13:10:00Z",
+        "url": "https://acme.zendesk.com/agent/organizations/802"
+       }
+      ],
+      "nextPage": 2
+     }
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "searchArticles",
+   "title": "Search help center articles",
+   "description": "Searches the help center's articles by words, locale, category, section or labels, with the matching passage and the link to send customers, and the article HTML when asked.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "examples": [
+       "refund duplicate charge"
+      ]
+     },
+     "locale": {
+      "type": "string",
+      "description": "Only articles in this locale",
+      "examples": [
+       "en-us"
+      ]
+     },
+     "categoryId": {
+      "type": "integer"
+     },
+     "sectionId": {
+      "type": "integer"
+     },
+     "labels": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Only articles with these labels"
+     },
+     "withBody": {
+      "type": "boolean",
+      "default": false,
+      "description": "Add each article's HTML body"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 25,
+      "description": "Results per page (1 to 100)"
+     },
+     "page": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "Which page (from 1)"
+     }
+    },
+    "additionalProperties": false,
+    "examples": [
+     {
+      "query": "refund duplicate charge",
+      "limit": 2
+     },
+     {
+      "query": "single sign-on",
+      "locale": "en-us",
+      "labels": [
+       "sso"
+      ],
+      "withBody": true
+     }
+    ]
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "count": {
+      "type": "integer"
+     },
+     "articles": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer"
+        },
+        "title": {
+         "type": "string"
+        },
+        "snippet": {
+         "type": "string",
+         "description": "The matching passage, words in <em>"
+        },
+        "url": {
+         "type": "string",
+         "description": "The article in the help center"
+        },
+        "sectionId": {
+         "type": "integer"
+        },
+        "locale": {
+         "type": "string"
+        },
+        "labels": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "promoted": {
+         "type": "boolean"
+        },
+        "draft": {
+         "type": "boolean"
+        },
+        "voteSum": {
+         "type": "integer"
+        },
+        "updatedAt": {
+         "type": "string"
+        },
+        "body": {
+         "type": "string",
+         "description": "The article's HTML, with withBody"
+        }
+       },
+       "required": [
+        "id",
+        "title",
+        "url"
+       ]
+      }
+     },
+     "nextPage": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The page to ask for next, null when this is the last"
+     }
+    },
+    "required": [
+     "count",
+     "articles",
+     "nextPage"
+    ],
+    "examples": [
+     {
+      "count": 5,
+      "articles": [
+       {
+        "id": 360044120,
+        "title": "Refunds for duplicate charges",
+        "snippet": "We <em>refund</em> the second <em>charge</em> within 5 business days",
+        "url": "https://help.acme.example/hc/en-us/articles/360044120",
+        "sectionId": 360009,
+        "locale": "en-us",
+        "labels": [
+         "billing",
+         "refunds"
+        ],
+        "promoted": true,
+        "draft": false,
+        "voteSum": 12,
+        "updatedAt": "2026-10-14T09:00:00Z"
+       },
+       {
+        "id": 360044188,
+        "title": "Reading your invoice",
+        "snippet": "If you see a <em>duplicate</em> line, contact us for a <em>refund</em>",
+        "url": "https://help.acme.example/hc/en-us/articles/360044188",
+        "sectionId": 360009,
+        "locale": "en-us",
+        "labels": [
+         "billing"
+        ],
+        "promoted": false,
+        "draft": false,
+        "voteSum": 3,
+        "updatedAt": "2026-08-02T12:00:00Z"
+       }
+      ],
+      "nextPage": 2
+     },
+     {
+      "count": 1,
+      "articles": [
+       {
+        "id": 360051002,
+        "title": "Setting up single sign-on",
+        "snippet": "Turn on <em>single</em> <em>sign-on</em> with SAML",
+        "url": "https://help.acme.example/hc/en-us/articles/360051002",
+        "sectionId": 360014,
+        "locale": "en-us",
+        "labels": [
+         "sso",
+         "admin"
+        ],
+        "promoted": false,
+        "draft": false,
+        "voteSum": 8,
+        "updatedAt": "2026-11-20T16:00:00Z",
+        "body": "<h2>Before you start</h2><p>Make sure the identity provider sends the user's email as the NameID.</p>"
+       }
+      ],
+      "nextPage": null
+     }
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "getTalkStats",
+   "title": "Today's Talk (phone) stats",
+   "description": "Today's Zendesk Talk numbers so far, in the account's time zone: the queue right now, calls, waits, abandons and voicemails, agents' totals, and each agent's state and calls when asked.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "agents": {
+      "type": "boolean",
+      "default": false,
+      "description": "Add each agent's state, calls and times"
+     },
+     "phoneNumberIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 100,
+      "description": "Only these phone numbers (queue and account numbers)"
+     },
+     "groupIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 100,
+      "description": "Only agents in these groups (agent activity)"
+     }
+    },
+    "additionalProperties": false,
+    "examples": [
+     {},
+     {
+      "agents": true,
+      "phoneNumberIds": [
+       10062
+      ],
+      "groupIds": [
+       302
+      ]
+     }
+    ]
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "queue": {
+      "type": "object",
+      "description": "Right now: callsWaiting, callbacksWaiting, agentsOnline, averageWaitTime, longestWaitTime…"
+     },
+     "account": {
+      "type": "object",
+      "description": "Today: totalCalls, totalInboundCalls, totalCallsAbandonedInQueue, totalVoicemails, averageQueueWaitTime… (seconds)"
+     },
+     "agents": {
+      "type": "object",
+      "description": "Today, all agents: totalCallsAccepted, totalCallsMissed, averageTalkTime…"
+     },
+     "agentActivity": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Each agent, with agents: agentState, callStatus, callsAccepted, totalTalkTime…"
+     }
+    },
+    "required": [
+     "queue",
+     "account",
+     "agents"
+    ],
+    "examples": [
+     {
+      "queue": {
+       "agentsOnline": 4,
+       "aiAgentCalls": 0,
+       "averageWaitTime": 18,
+       "callbacksWaiting": 1,
+       "callsWaiting": 2,
+       "embeddableCallbacksWaiting": 0,
+       "longestWaitTime": 41
+      },
+      "account": {
+       "averageCallDuration": 214,
+       "averageCallbackWaitTime": 95,
+       "averageHoldTime": 12,
+       "averageQueueWaitTime": 22,
+       "averageTimeToAnswer": 9,
+       "averageWrapUpTime": 48,
+       "maxCallsWaiting": 5,
+       "maxQueueWaitTime": 186,
+       "totalCallDuration": 9416,
+       "totalCallbackCalls": 3,
+       "totalCalls": 44,
+       "totalCallsAbandonedInQueue": 4,
+       "totalCallsOutsideBusinessHours": 0,
+       "totalCallsWithExceededQueueWaitTime": 1,
+       "totalCallsWithRequestedVoicemail": 2,
+       "totalEmbeddableCallbackCalls": 0,
+       "totalHoldTime": 528,
+       "totalInboundCalls": 38,
+       "totalOutboundCalls": 6,
+       "totalTextbackRequests": 0,
+       "totalVoicemails": 3,
+       "totalWrapUpTime": 2112
+      },
+      "agents": {
+       "averageAcceptedTransfers": 1,
+       "averageAvailableTime": 9120,
+       "averageAwayTime": 1260,
+       "averageCallsAccepted": 9,
+       "averageCallsDenied": 0,
+       "averageCallsMissed": 1,
+       "averageCallsPutOnHold": 2,
+       "averageHoldTime": 12,
+       "averageOnlineTime": 11400,
+       "averageStartedTransfers": 1,
+       "averageTalkTime": 166,
+       "averageTransfersOnlyTime": 0,
+       "averageWrapUpTime": 48,
+       "totalAcceptedTransfers": 3,
+       "totalCallsAccepted": 37,
+       "totalCallsDenied": 1,
+       "totalCallsMissed": 4,
+       "totalCallsPutOnHold": 9,
+       "totalHoldTime": 528,
+       "totalStartedTransfers": 3,
+       "totalTalkTime": 6142,
+       "totalWrapUpTime": 2112
+      }
+     },
+     {
+      "queue": {
+       "agentsOnline": 4,
+       "aiAgentCalls": 0,
+       "averageWaitTime": 18,
+       "callbacksWaiting": 1,
+       "callsWaiting": 2,
+       "embeddableCallbacksWaiting": 0,
+       "longestWaitTime": 41
+      },
+      "account": {
+       "averageCallDuration": 214,
+       "averageCallbackWaitTime": 95,
+       "averageHoldTime": 12,
+       "averageQueueWaitTime": 22,
+       "averageTimeToAnswer": 9,
+       "averageWrapUpTime": 48,
+       "maxCallsWaiting": 5,
+       "maxQueueWaitTime": 186,
+       "totalCallDuration": 9416,
+       "totalCallbackCalls": 3,
+       "totalCalls": 44,
+       "totalCallsAbandonedInQueue": 4,
+       "totalCallsOutsideBusinessHours": 0,
+       "totalCallsWithExceededQueueWaitTime": 1,
+       "totalCallsWithRequestedVoicemail": 2,
+       "totalEmbeddableCallbackCalls": 0,
+       "totalHoldTime": 528,
+       "totalInboundCalls": 38,
+       "totalOutboundCalls": 6,
+       "totalTextbackRequests": 0,
+       "totalVoicemails": 3,
+       "totalWrapUpTime": 2112
+      },
+      "agents": {
+       "averageAcceptedTransfers": 1,
+       "averageAvailableTime": 9120,
+       "averageAwayTime": 1260,
+       "averageCallsAccepted": 9,
+       "averageCallsDenied": 0,
+       "averageCallsMissed": 1,
+       "averageCallsPutOnHold": 2,
+       "averageHoldTime": 12,
+       "averageOnlineTime": 11400,
+       "averageStartedTransfers": 1,
+       "averageTalkTime": 166,
+       "averageTransfersOnlyTime": 0,
+       "averageWrapUpTime": 48,
+       "totalAcceptedTransfers": 3,
+       "totalCallsAccepted": 37,
+       "totalCallsDenied": 1,
+       "totalCallsMissed": 4,
+       "totalCallsPutOnHold": 9,
+       "totalHoldTime": 528,
+       "totalStartedTransfers": 3,
+       "totalTalkTime": 6142,
+       "totalWrapUpTime": 2112
+      },
+      "agentActivity": [
+       {
+        "agentId": 9002,
+        "agentState": "online",
+        "availableTime": 10340,
+        "avatarUrl": "https://acme.zendesk.com/system/photos/9002/tom.png",
+        "awayTime": 900,
+        "callStatus": "on_call",
+        "callsAccepted": 12,
+        "callsDenied": 0,
+        "callsMissed": 1,
+        "callsUnreachable": 0,
+        "forwardingNumber": null,
+        "name": "Tom Becker",
+        "onlineTime": 12400,
+        "transfersOnlyTime": 0,
+        "totalCallDuration": 2801,
+        "totalTalkTime": 2410,
+        "totalWrapUpTime": 590,
+        "via": "client"
+       }
+      ]
+     }
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "findCalls",
+   "title": "Find Talk calls",
+   "description": "Lists the Talk calls made or changed since a time, filtered by direction, outcome, agent or ticket, with durations, waits, the customer and the linked ticket.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "since": {
+      "type": "string",
+      "description": "Calls created or changed on or after: 2026-12-18, an ISO 8601 date-time or Unix seconds",
+      "examples": [
+       "2026-12-18T00:00:00Z"
+      ]
+     },
+     "direction": {
+      "type": "string",
+      "enum": [
+       "inbound",
+       "outbound"
+      ]
+     },
+     "completionStatus": {
+      "type": "string",
+      "enum": [
+       "completed",
+       "abandoned_in_queue",
+       "abandoned_in_ivr",
+       "abandoned_in_voicemail",
+       "abandoned_on_hold",
+       "pending_voicemail",
+       "failed"
+      ]
+     },
+     "agentId": {
+      "type": "integer"
+     },
+     "ticketId": {
+      "type": "integer"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 100,
+      "description": "Most calls to answer"
+     }
+    },
+    "required": [
+     "since"
+    ],
+    "additionalProperties": false,
+    "examples": [
+     {
+      "since": "2026-12-18T00:00:00Z",
+      "direction": "inbound"
+     },
+     {
+      "since": "2026-12-18",
+      "limit": 1
+     }
+    ]
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "calls": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer"
+        },
+        "direction": {
+         "type": "string"
+        },
+        "completionStatus": {
+         "type": "string"
+        },
+        "createdAt": {
+         "type": "string"
+        },
+        "updatedAt": {
+         "type": "string"
+        },
+        "duration": {
+         "type": "integer"
+        },
+        "talkTime": {
+         "type": "integer"
+        },
+        "waitTime": {
+         "type": "integer"
+        },
+        "holdTime": {
+         "type": "integer"
+        },
+        "wrapUpTime": {
+         "type": "integer"
+        },
+        "timeToAnswer": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "agentId": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "customerId": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "ticketId": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "phoneNumber": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "voicemail": {
+         "type": "boolean"
+        },
+        "callback": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "id",
+        "direction",
+        "completionStatus"
+       ],
+       "description": "A call record: Zendesk's fields in camelCase"
+      }
+     },
+     "nextSince": {
+      "type": "string",
+      "description": "Pass as since to read on"
+     },
+     "truncated": {
+      "type": "boolean",
+      "description": "More calls matched than limit"
+     }
+    },
+    "required": [
+     "calls",
+     "nextSince",
+     "truncated"
+    ],
+    "examples": [
+     {
+      "calls": [
+       {
+        "agentId": 9002,
+        "aiAgent": null,
+        "aiAgentTimeSpent": 0,
+        "callCharge": "0.025000",
+        "callGroupId": 302,
+        "callRecordingConsent": "always",
+        "callRecordingConsentAction": null,
+        "callRecordingConsentKeypress": null,
+        "callback": false,
+        "callbackSource": null,
+        "completionStatus": "completed",
+        "consultationTime": 0,
+        "createdAt": "2026-12-18T09:02:11Z",
+        "customerId": 9001,
+        "customerRequestedVoicemail": false,
+        "defaultGroup": true,
+        "direction": "inbound",
+        "duration": 312,
+        "exceededQueueWaitTime": false,
+        "holdTime": 0,
+        "id": 70217,
+        "ivrAction": null,
+        "ivrDestinationGroupName": null,
+        "ivrHops": null,
+        "ivrRoutedTo": null,
+        "ivrTimeSpent": null,
+        "line": "+442079460100",
+        "lineId": 10062,
+        "lineType": "phone",
+        "minutesBilled": 6,
+        "notRecordingTime": 0,
+        "outsideBusinessHours": false,
+        "overflowed": false,
+        "overflowedTo": null,
+        "phoneNumber": "+442079460100",
+        "phoneNumberId": 10062,
+        "qualityIssues": [],
+        "recordingControlInteractions": 0,
+        "recordingTime": 251,
+        "talkTime": 251,
+        "ticketId": 4812,
+        "timeToAnswer": 12,
+        "updatedAt": "2026-12-18T09:08:40Z",
+        "voicemail": false,
+        "waitTime": 14,
+        "wrapUpTime": 30,
+        "callChannel": "phone"
+       },
+       {
+        "agentId": null,
+        "aiAgent": null,
+        "aiAgentTimeSpent": 0,
+        "callCharge": "0.025000",
+        "callGroupId": 302,
+        "callRecordingConsent": "always",
+        "callRecordingConsentAction": null,
+        "callRecordingConsentKeypress": null,
+        "callback": false,
+        "callbackSource": null,
+        "completionStatus": "abandoned_in_queue",
+        "consultationTime": 0,
+        "createdAt": "2026-12-18T11:40:31Z",
+        "customerId": 9004,
+        "customerRequestedVoicemail": false,
+        "defaultGroup": true,
+        "direction": "inbound",
+        "duration": 95,
+        "exceededQueueWaitTime": false,
+        "holdTime": 0,
+        "id": 70219,
+        "ivrAction": null,
+        "ivrDestinationGroupName": null,
+        "ivrHops": null,
+        "ivrRoutedTo": null,
+        "ivrTimeSpent": null,
+        "line": "+442079460100",
+        "lineId": 10062,
+        "lineType": "phone",
+        "minutesBilled": 2,
+        "notRecordingTime": 0,
+        "outsideBusinessHours": false,
+        "overflowed": false,
+        "overflowedTo": null,
+        "phoneNumber": "+442079460100",
+        "phoneNumberId": 10062,
+        "qualityIssues": [],
+        "recordingControlInteractions": 0,
+        "recordingTime": 0,
+        "talkTime": 0,
+        "ticketId": null,
+        "timeToAnswer": null,
+        "updatedAt": "2026-12-18T11:42:06Z",
+        "voicemail": false,
+        "waitTime": 95,
+        "wrapUpTime": 0,
+        "callChannel": "phone"
+       }
+      ],
+      "nextSince": "2026-12-18T11:23:20Z",
+      "truncated": false
+     },
+     {
+      "calls": [
+       {
+        "agentId": 9002,
+        "aiAgent": null,
+        "aiAgentTimeSpent": 0,
+        "callCharge": "0.025000",
+        "callGroupId": 302,
+        "callRecordingConsent": "always",
+        "callRecordingConsentAction": null,
+        "callRecordingConsentKeypress": null,
+        "callback": false,
+        "callbackSource": null,
+        "completionStatus": "completed",
+        "consultationTime": 0,
+        "createdAt": "2026-12-18T09:02:11Z",
+        "customerId": 9001,
+        "customerRequestedVoicemail": false,
+        "defaultGroup": true,
+        "direction": "inbound",
+        "duration": 312,
+        "exceededQueueWaitTime": false,
+        "holdTime": 0,
+        "id": 70217,
+        "ivrAction": null,
+        "ivrDestinationGroupName": null,
+        "ivrHops": null,
+        "ivrRoutedTo": null,
+        "ivrTimeSpent": null,
+        "line": "+442079460100",
+        "lineId": 10062,
+        "lineType": "phone",
+        "minutesBilled": 6,
+        "notRecordingTime": 0,
+        "outsideBusinessHours": false,
+        "overflowed": false,
+        "overflowedTo": null,
+        "phoneNumber": "+442079460100",
+        "phoneNumberId": 10062,
+        "qualityIssues": [],
+        "recordingControlInteractions": 0,
+        "recordingTime": 251,
+        "talkTime": 251,
+        "ticketId": 4812,
+        "timeToAnswer": 12,
+        "updatedAt": "2026-12-18T09:08:40Z",
+        "voicemail": false,
+        "waitTime": 14,
+        "wrapUpTime": 30,
+        "callChannel": "phone"
+       }
+      ],
+      "nextSince": "2026-12-18T10:18:02Z",
+      "truncated": true
+     }
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  }
+ ]
+}

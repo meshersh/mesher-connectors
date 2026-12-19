@@ -1,0 +1,4159 @@
+{
+ "findTickets": [
+  {
+   "input": {
+    "status": "unsolved",
+    "assignee": "me",
+    "limit": 2
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "results": [
+       {
+        "url": "https://acme.zendesk.com/api/v2/tickets/4812.json",
+        "id": 4812,
+        "external_id": null,
+        "via": {
+         "channel": "email",
+         "source": {
+          "from": {},
+          "to": {},
+          "rel": null
+         }
+        },
+        "created_at": "2026-12-17T09:12:44Z",
+        "updated_at": "2026-12-18T15:03:10Z",
+        "generated_timestamp": 1797612127,
+        "type": "question",
+        "subject": "Refund for duplicate charge on invoice INV-2291",
+        "raw_subject": "Refund for duplicate charge on invoice INV-2291",
+        "description": "Hi, I was charged twice for invoice INV-2291 ($49.00). Can you refund one of them?",
+        "priority": "high",
+        "status": "open",
+        "recipient": "support@acme.zendesk.com",
+        "requester_id": 9001,
+        "submitter_id": 9001,
+        "assignee_id": 9002,
+        "organization_id": 801,
+        "group_id": 301,
+        "collaborator_ids": [],
+        "follower_ids": [],
+        "email_cc_ids": [],
+        "forum_topic_id": null,
+        "problem_id": null,
+        "has_incidents": false,
+        "is_public": true,
+        "due_at": null,
+        "tags": [
+         "billing",
+         "refund"
+        ],
+        "custom_fields": [
+         {
+          "id": 360005,
+          "value": "billing"
+         },
+         {
+          "id": 360006,
+          "value": null
+         }
+        ],
+        "satisfaction_rating": {
+         "score": "unoffered"
+        },
+        "sharing_agreement_ids": [],
+        "custom_status_id": 1,
+        "encoded_id": "PZ7Q8K-D4M2",
+        "fields": [],
+        "followup_ids": [],
+        "ticket_form_id": 360001,
+        "brand_id": 360000,
+        "allow_channelback": false,
+        "allow_attachments": true,
+        "from_messaging_channel": false,
+        "result_type": "ticket"
+       },
+       {
+        "url": "https://acme.zendesk.com/api/v2/tickets/4807.json",
+        "id": 4807,
+        "external_id": null,
+        "via": {
+         "channel": "web",
+         "source": {
+          "from": {},
+          "to": {},
+          "rel": null
+         }
+        },
+        "created_at": "2026-12-16T18:25:03Z",
+        "updated_at": "2026-12-18T11:47:52Z",
+        "generated_timestamp": 1797612127,
+        "type": "problem",
+        "subject": "Cannot sign in after password reset",
+        "raw_subject": "Cannot sign in after password reset",
+        "description": "The reset email arrives but the new password is rejected.",
+        "priority": "normal",
+        "status": "pending",
+        "recipient": "support@acme.zendesk.com",
+        "requester_id": 9004,
+        "submitter_id": 9004,
+        "assignee_id": 9002,
+        "organization_id": 802,
+        "group_id": 302,
+        "collaborator_ids": [],
+        "follower_ids": [],
+        "email_cc_ids": [],
+        "forum_topic_id": null,
+        "problem_id": null,
+        "has_incidents": false,
+        "is_public": true,
+        "due_at": null,
+        "tags": [
+         "login"
+        ],
+        "custom_fields": [
+         {
+          "id": 360005,
+          "value": null
+         }
+        ],
+        "satisfaction_rating": {
+         "score": "unoffered"
+        },
+        "sharing_agreement_ids": [],
+        "custom_status_id": 1,
+        "encoded_id": "PZ7Q8K-D4M2",
+        "fields": [],
+        "followup_ids": [],
+        "ticket_form_id": 360001,
+        "brand_id": 360000,
+        "allow_channelback": false,
+        "allow_attachments": true,
+        "from_messaging_channel": false,
+        "result_type": "ticket"
+       }
+      ],
+      "facets": null,
+      "next_page": "https://acme.zendesk.com/api/v2/search.json?page=2&per_page=2&query=type%3Aticket+status%3Csolved+assignee%3Ame",
+      "previous_page": null,
+      "count": 14
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "users": [
+       {
+        "id": 9001,
+        "url": "https://acme.zendesk.com/api/v2/users/9001.json",
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "created_at": "2024-11-02T14:20:31Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "London",
+        "iana_time_zone": "Europe/London",
+        "phone": "+44 20 7946 0412",
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": 801,
+        "role": "end-user",
+        "verified": true,
+        "external_id": "crm-44812",
+        "tags": [
+         "enterprise"
+        ],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-17T09:05:12Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": null,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": "requested",
+        "only_private_comments": false,
+        "restricted_agent": false,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {
+         "plan": "enterprise"
+        }
+       },
+       {
+        "id": 9002,
+        "url": "https://acme.zendesk.com/api/v2/users/9002.json",
+        "name": "Tom Becker",
+        "email": "tom@acme-support.com",
+        "created_at": "2025-03-04T10:15:00Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "Berlin",
+        "iana_time_zone": "Europe/London",
+        "phone": null,
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": null,
+        "role": "agent",
+        "verified": true,
+        "external_id": null,
+        "tags": [],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-18T16:40:02Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": 0,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": null,
+        "only_private_comments": false,
+        "restricted_agent": true,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {}
+       },
+       {
+        "id": 9004,
+        "url": "https://acme.zendesk.com/api/v2/users/9004.json",
+        "name": "Jon Reyes",
+        "email": "jon.reyes@northwind.example",
+        "created_at": "2025-08-19T07:44:10Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "London",
+        "iana_time_zone": "Europe/London",
+        "phone": null,
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": 802,
+        "role": "end-user",
+        "verified": true,
+        "external_id": null,
+        "tags": [],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-16T18:22:00Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": null,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": "requested",
+        "only_private_comments": false,
+        "restricted_agent": false,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {}
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/search?query=type%3Aticket%20status%3Csolved%20assignee%3Ame&sort_by=updated_at&sort_order=desc&per_page=2&page=1"
+    },
+    {
+     "request": "GET /api/v2/users/show_many?ids=9001,9002,9004"
+    }
+   ],
+   "output": {
+    "count": 14,
+    "tickets": [
+     {
+      "id": 4812,
+      "subject": "Refund for duplicate charge on invoice INV-2291",
+      "status": "open",
+      "priority": "high",
+      "type": "question",
+      "requester": {
+       "id": 9001,
+       "name": "Maya Patel",
+       "email": "maya.patel@brightlane.io"
+      },
+      "assignee": {
+       "id": 9002,
+       "name": "Tom Becker",
+       "email": "tom@acme-support.com"
+      },
+      "groupId": 301,
+      "organizationId": 801,
+      "tags": [
+       "billing",
+       "refund"
+      ],
+      "createdAt": "2026-12-17T09:12:44Z",
+      "updatedAt": "2026-12-18T15:03:10Z",
+      "url": "https://acme.zendesk.com/agent/tickets/4812"
+     },
+     {
+      "id": 4807,
+      "subject": "Cannot sign in after password reset",
+      "status": "pending",
+      "priority": "normal",
+      "type": "problem",
+      "requester": {
+       "id": 9004,
+       "name": "Jon Reyes",
+       "email": "jon.reyes@northwind.example"
+      },
+      "assignee": {
+       "id": 9002,
+       "name": "Tom Becker",
+       "email": "tom@acme-support.com"
+      },
+      "groupId": 302,
+      "organizationId": 802,
+      "tags": [
+       "login"
+      ],
+      "createdAt": "2026-12-16T18:25:03Z",
+      "updatedAt": "2026-12-18T11:47:52Z",
+      "url": "https://acme.zendesk.com/agent/tickets/4807"
+     }
+    ],
+    "nextPage": 2
+   }
+  },
+  {
+   "input": {
+    "query": "duplicate charge",
+    "requester": "maya.patel@brightlane.io",
+    "createdSince": "2026-12-01"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "results": [
+       {
+        "url": "https://acme.zendesk.com/api/v2/tickets/4812.json",
+        "id": 4812,
+        "external_id": null,
+        "via": {
+         "channel": "email",
+         "source": {
+          "from": {},
+          "to": {},
+          "rel": null
+         }
+        },
+        "created_at": "2026-12-17T09:12:44Z",
+        "updated_at": "2026-12-18T15:03:10Z",
+        "generated_timestamp": 1797612127,
+        "type": "question",
+        "subject": "Refund for duplicate charge on invoice INV-2291",
+        "raw_subject": "Refund for duplicate charge on invoice INV-2291",
+        "description": "Hi, I was charged twice for invoice INV-2291 ($49.00). Can you refund one of them?",
+        "priority": "high",
+        "status": "open",
+        "recipient": "support@acme.zendesk.com",
+        "requester_id": 9001,
+        "submitter_id": 9001,
+        "assignee_id": 9002,
+        "organization_id": 801,
+        "group_id": 301,
+        "collaborator_ids": [],
+        "follower_ids": [],
+        "email_cc_ids": [],
+        "forum_topic_id": null,
+        "problem_id": null,
+        "has_incidents": false,
+        "is_public": true,
+        "due_at": null,
+        "tags": [
+         "billing",
+         "refund"
+        ],
+        "custom_fields": [
+         {
+          "id": 360005,
+          "value": "billing"
+         },
+         {
+          "id": 360006,
+          "value": null
+         }
+        ],
+        "satisfaction_rating": {
+         "score": "unoffered"
+        },
+        "sharing_agreement_ids": [],
+        "custom_status_id": 1,
+        "encoded_id": "PZ7Q8K-D4M2",
+        "fields": [],
+        "followup_ids": [],
+        "ticket_form_id": 360001,
+        "brand_id": 360000,
+        "allow_channelback": false,
+        "allow_attachments": true,
+        "from_messaging_channel": false,
+        "result_type": "ticket"
+       }
+      ],
+      "facets": null,
+      "next_page": null,
+      "previous_page": null,
+      "count": 1
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "users": [
+       {
+        "id": 9001,
+        "url": "https://acme.zendesk.com/api/v2/users/9001.json",
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "created_at": "2024-11-02T14:20:31Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "London",
+        "iana_time_zone": "Europe/London",
+        "phone": "+44 20 7946 0412",
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": 801,
+        "role": "end-user",
+        "verified": true,
+        "external_id": "crm-44812",
+        "tags": [
+         "enterprise"
+        ],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-17T09:05:12Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": null,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": "requested",
+        "only_private_comments": false,
+        "restricted_agent": false,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {
+         "plan": "enterprise"
+        }
+       },
+       {
+        "id": 9002,
+        "url": "https://acme.zendesk.com/api/v2/users/9002.json",
+        "name": "Tom Becker",
+        "email": "tom@acme-support.com",
+        "created_at": "2025-03-04T10:15:00Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "Berlin",
+        "iana_time_zone": "Europe/London",
+        "phone": null,
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": null,
+        "role": "agent",
+        "verified": true,
+        "external_id": null,
+        "tags": [],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-18T16:40:02Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": 0,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": null,
+        "only_private_comments": false,
+        "restricted_agent": true,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {}
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/search?query=type%3Aticket%20duplicate%20charge%20requester%3Amaya.patel%40brightlane.io%20created%3E%3D2026-12-01&sort_by=updated_at&sort_order=desc&per_page=25&page=1"
+    },
+    {
+     "request": "GET /api/v2/users/show_many?ids=9001,9002"
+    }
+   ],
+   "output": {
+    "count": 1,
+    "tickets": [
+     {
+      "id": 4812,
+      "subject": "Refund for duplicate charge on invoice INV-2291",
+      "status": "open",
+      "priority": "high",
+      "type": "question",
+      "requester": {
+       "id": 9001,
+       "name": "Maya Patel",
+       "email": "maya.patel@brightlane.io"
+      },
+      "assignee": {
+       "id": 9002,
+       "name": "Tom Becker",
+       "email": "tom@acme-support.com"
+      },
+      "groupId": 301,
+      "organizationId": 801,
+      "tags": [
+       "billing",
+       "refund"
+      ],
+      "createdAt": "2026-12-17T09:12:44Z",
+      "updatedAt": "2026-12-18T15:03:10Z",
+      "url": "https://acme.zendesk.com/agent/tickets/4812"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "view": "Unassigned billing"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "views": [
+       {
+        "url": "https://acme.zendesk.com/api/v2/views/360011.json",
+        "id": 360011,
+        "title": "Unassigned billing (EMEA)",
+        "active": true,
+        "updated_at": "2026-10-01T09:00:00Z",
+        "created_at": "2025-01-10T09:00:00Z",
+        "default": false,
+        "position": 3,
+        "description": null,
+        "execution": {
+         "group_by": null,
+         "sort_by": "updated",
+         "sort_order": "desc"
+        },
+        "conditions": {
+         "all": [
+          {
+           "field": "status",
+           "operator": "less_than",
+           "value": "solved"
+          }
+         ],
+         "any": []
+        },
+        "restriction": null,
+        "raw_title": "Unassigned billing (EMEA)"
+       },
+       {
+        "url": "https://acme.zendesk.com/api/v2/views/360012.json",
+        "id": 360012,
+        "title": "Unassigned billing",
+        "active": true,
+        "updated_at": "2026-10-01T09:00:00Z",
+        "created_at": "2025-01-10T09:00:00Z",
+        "default": false,
+        "position": 3,
+        "description": null,
+        "execution": {
+         "group_by": null,
+         "sort_by": "updated",
+         "sort_order": "desc"
+        },
+        "conditions": {
+         "all": [
+          {
+           "field": "status",
+           "operator": "less_than",
+           "value": "solved"
+          }
+         ],
+         "any": []
+        },
+        "restriction": null,
+        "raw_title": "Unassigned billing"
+       }
+      ],
+      "next_page": null,
+      "previous_page": null,
+      "count": 2
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "tickets": [
+       {
+        "url": "https://acme.zendesk.com/api/v2/tickets/4815.json",
+        "id": 4815,
+        "external_id": null,
+        "via": {
+         "channel": "web",
+         "source": {
+          "from": {},
+          "to": {},
+          "rel": null
+         }
+        },
+        "created_at": "2026-12-18T16:42:07Z",
+        "updated_at": "2026-12-18T16:42:07Z",
+        "generated_timestamp": 1797612127,
+        "type": null,
+        "subject": "Invoice shows an old billing address",
+        "raw_subject": "Invoice shows an old billing address",
+        "description": "",
+        "priority": null,
+        "status": "new",
+        "recipient": "support@acme.zendesk.com",
+        "requester_id": 9004,
+        "submitter_id": 9004,
+        "assignee_id": null,
+        "organization_id": 802,
+        "group_id": 301,
+        "collaborator_ids": [],
+        "follower_ids": [],
+        "email_cc_ids": [],
+        "forum_topic_id": null,
+        "problem_id": null,
+        "has_incidents": false,
+        "is_public": true,
+        "due_at": null,
+        "tags": [
+         "billing"
+        ],
+        "custom_fields": [
+         {
+          "id": 360005,
+          "value": null
+         }
+        ],
+        "satisfaction_rating": {
+         "score": "unoffered"
+        },
+        "sharing_agreement_ids": [],
+        "custom_status_id": 1,
+        "encoded_id": "PZ7Q8K-D4M2",
+        "fields": [],
+        "followup_ids": [],
+        "ticket_form_id": 360001,
+        "brand_id": 360000,
+        "allow_channelback": false,
+        "allow_attachments": true,
+        "from_messaging_channel": false
+       }
+      ],
+      "next_page": null,
+      "previous_page": null,
+      "count": 1
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "users": [
+       {
+        "id": 9004,
+        "url": "https://acme.zendesk.com/api/v2/users/9004.json",
+        "name": "Jon Reyes",
+        "email": "jon.reyes@northwind.example",
+        "created_at": "2025-08-19T07:44:10Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "London",
+        "iana_time_zone": "Europe/London",
+        "phone": null,
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": 802,
+        "role": "end-user",
+        "verified": true,
+        "external_id": null,
+        "tags": [],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-16T18:22:00Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": null,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": "requested",
+        "only_private_comments": false,
+        "restricted_agent": false,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {}
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/views/search?query=Unassigned%20billing"
+    },
+    {
+     "request": "GET /api/v2/views/360012/tickets?per_page=25&page=1"
+    },
+    {
+     "request": "GET /api/v2/users/show_many?ids=9004"
+    }
+   ],
+   "output": {
+    "count": 1,
+    "tickets": [
+     {
+      "id": 4815,
+      "subject": "Invoice shows an old billing address",
+      "status": "new",
+      "priority": null,
+      "type": null,
+      "requester": {
+       "id": 9004,
+       "name": "Jon Reyes",
+       "email": "jon.reyes@northwind.example"
+      },
+      "assignee": null,
+      "groupId": 301,
+      "organizationId": 802,
+      "tags": [
+       "billing"
+      ],
+      "createdAt": "2026-12-18T16:42:07Z",
+      "updatedAt": "2026-12-18T16:42:07Z",
+      "url": "https://acme.zendesk.com/agent/tickets/4815"
+     }
+    ],
+    "nextPage": null
+   }
+  }
+ ],
+ "getTicket": [
+  {
+   "input": {
+    "ticketId": 4812,
+    "comments": 3
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "ticket": {
+       "url": "https://acme.zendesk.com/api/v2/tickets/4812.json",
+       "id": 4812,
+       "external_id": null,
+       "via": {
+        "channel": "email",
+        "source": {
+         "from": {},
+         "to": {},
+         "rel": null
+        }
+       },
+       "created_at": "2026-12-17T09:12:44Z",
+       "updated_at": "2026-12-18T15:03:10Z",
+       "generated_timestamp": 1797612127,
+       "type": "question",
+       "subject": "Refund for duplicate charge on invoice INV-2291",
+       "raw_subject": "Refund for duplicate charge on invoice INV-2291",
+       "description": "Hi, I was charged twice for invoice INV-2291 ($49.00). Can you refund one of them?",
+       "priority": "high",
+       "status": "open",
+       "recipient": "support@acme.zendesk.com",
+       "requester_id": 9001,
+       "submitter_id": 9001,
+       "assignee_id": 9002,
+       "organization_id": 801,
+       "group_id": 301,
+       "collaborator_ids": [],
+       "follower_ids": [],
+       "email_cc_ids": [],
+       "forum_topic_id": null,
+       "problem_id": null,
+       "has_incidents": false,
+       "is_public": true,
+       "due_at": null,
+       "tags": [
+        "billing",
+        "refund"
+       ],
+       "custom_fields": [
+        {
+         "id": 360005,
+         "value": "billing"
+        },
+        {
+         "id": 360006,
+         "value": null
+        }
+       ],
+       "satisfaction_rating": {
+        "score": "unoffered"
+       },
+       "sharing_agreement_ids": [],
+       "custom_status_id": 1,
+       "encoded_id": "PZ7Q8K-D4M2",
+       "fields": [],
+       "followup_ids": [],
+       "ticket_form_id": 360001,
+       "brand_id": 360000,
+       "allow_channelback": false,
+       "allow_attachments": true,
+       "from_messaging_channel": false
+      },
+      "users": [
+       {
+        "id": 9001,
+        "url": "https://acme.zendesk.com/api/v2/users/9001.json",
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "created_at": "2024-11-02T14:20:31Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "London",
+        "iana_time_zone": "Europe/London",
+        "phone": "+44 20 7946 0412",
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": 801,
+        "role": "end-user",
+        "verified": true,
+        "external_id": "crm-44812",
+        "tags": [
+         "enterprise"
+        ],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-17T09:05:12Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": null,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": "requested",
+        "only_private_comments": false,
+        "restricted_agent": false,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {
+         "plan": "enterprise"
+        }
+       },
+       {
+        "id": 9002,
+        "url": "https://acme.zendesk.com/api/v2/users/9002.json",
+        "name": "Tom Becker",
+        "email": "tom@acme-support.com",
+        "created_at": "2025-03-04T10:15:00Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "Berlin",
+        "iana_time_zone": "Europe/London",
+        "phone": null,
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": null,
+        "role": "agent",
+        "verified": true,
+        "external_id": null,
+        "tags": [],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-18T16:40:02Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": 0,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": null,
+        "only_private_comments": false,
+        "restricted_agent": true,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {}
+       }
+      ],
+      "groups": [
+       {
+        "url": "https://acme.zendesk.com/api/v2/groups/301.json",
+        "id": 301,
+        "is_public": true,
+        "name": "Billing",
+        "description": "",
+        "default": false,
+        "deleted": false,
+        "created_at": "2024-10-30T09:00:00Z",
+        "updated_at": "2025-01-12T10:00:00Z"
+       }
+      ],
+      "organizations": [
+       {
+        "url": "https://acme.zendesk.com/api/v2/organizations/801.json",
+        "id": 801,
+        "name": "Brightlane",
+        "shared_tickets": true,
+        "shared_comments": false,
+        "external_id": "acct-1187",
+        "created_at": "2024-10-30T09:00:00Z",
+        "updated_at": "2026-11-28T13:10:00Z",
+        "domain_names": [
+         "brightlane.io"
+        ],
+        "details": "2 Kingsway, London WC2B 6AN",
+        "notes": "",
+        "group_id": 301,
+        "tags": [
+         "enterprise"
+        ],
+        "organization_fields": {
+         "plan": "enterprise"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "comments": [
+       {
+        "id": 91004,
+        "type": "Comment",
+        "author_id": 9003,
+        "body": "Approved the refund in Stripe; Tom, please confirm with the customer.",
+        "html_body": "<div class=\"zd-comment\" dir=\"auto\"><p>Approved the refund in Stripe; Tom, please confirm with the customer.</p></div>",
+        "plain_body": "Approved the refund in Stripe; Tom, please confirm with the customer.",
+        "public": false,
+        "attachments": [],
+        "audit_id": 91005,
+        "via": {
+         "channel": "web",
+         "source": {
+          "from": {},
+          "to": {},
+          "rel": null
+         }
+        },
+        "created_at": "2026-12-18T15:03:10Z",
+        "metadata": {
+         "system": {
+          "client": "Mozilla/5.0",
+          "ip_address": "203.0.113.24",
+          "location": "London, ENG, United Kingdom"
+         },
+         "custom": {}
+        }
+       },
+       {
+        "id": 91003,
+        "type": "Comment",
+        "author_id": 9001,
+        "body": "Sure, the invoice is attached.",
+        "html_body": "<div class=\"zd-comment\" dir=\"auto\"><p>Sure, the invoice is attached.</p></div>",
+        "plain_body": "Sure, the invoice is attached.",
+        "public": true,
+        "attachments": [
+         {
+          "url": "https://acme.zendesk.com/api/v2/attachments/360221.json",
+          "id": 360221,
+          "file_name": "INV-2291.pdf",
+          "content_url": "https://acme.zendesk.com/attachments/token/Xk2v9QhT/?name=INV-2291.pdf",
+          "mapped_content_url": "https://acme.zendesk.com/attachments/token/Xk2v9QhT/?name=INV-2291.pdf",
+          "content_type": "application/pdf",
+          "size": 48211,
+          "width": null,
+          "height": null,
+          "inline": false,
+          "deleted": false,
+          "malware_access_override": false,
+          "malware_scan_result": "malware_not_found",
+          "thumbnails": []
+         }
+        ],
+        "audit_id": 91004,
+        "via": {
+         "channel": "email",
+         "source": {
+          "from": {},
+          "to": {},
+          "rel": null
+         }
+        },
+        "created_at": "2026-12-18T08:41:27Z",
+        "metadata": {
+         "system": {
+          "client": "Mozilla/5.0",
+          "ip_address": "203.0.113.24",
+          "location": "London, ENG, United Kingdom"
+         },
+         "custom": {}
+        }
+       },
+       {
+        "id": 91002,
+        "type": "Comment",
+        "author_id": 9002,
+        "body": "Thanks Maya, could you send the invoice PDF so we can match both charges?",
+        "html_body": "<div class=\"zd-comment\" dir=\"auto\"><p>Thanks Maya, could you send the invoice PDF so we can match both charges?</p></div>",
+        "plain_body": "Thanks Maya, could you send the invoice PDF so we can match both charges?",
+        "public": true,
+        "attachments": [],
+        "audit_id": 91003,
+        "via": {
+         "channel": "web",
+         "source": {
+          "from": {},
+          "to": {},
+          "rel": null
+         }
+        },
+        "created_at": "2026-12-17T10:02:51Z",
+        "metadata": {
+         "system": {
+          "client": "Mozilla/5.0",
+          "ip_address": "203.0.113.24",
+          "location": "London, ENG, United Kingdom"
+         },
+         "custom": {}
+        }
+       }
+      ],
+      "next_page": "https://acme.zendesk.com/api/v2/tickets/4812/comments.json?include=users&page=2&per_page=3&sort_order=desc",
+      "previous_page": null,
+      "count": 4,
+      "users": [
+       {
+        "id": 9001,
+        "url": "https://acme.zendesk.com/api/v2/users/9001.json",
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "created_at": "2024-11-02T14:20:31Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "London",
+        "iana_time_zone": "Europe/London",
+        "phone": "+44 20 7946 0412",
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": 801,
+        "role": "end-user",
+        "verified": true,
+        "external_id": "crm-44812",
+        "tags": [
+         "enterprise"
+        ],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-17T09:05:12Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": null,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": "requested",
+        "only_private_comments": false,
+        "restricted_agent": false,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {
+         "plan": "enterprise"
+        }
+       },
+       {
+        "id": 9002,
+        "url": "https://acme.zendesk.com/api/v2/users/9002.json",
+        "name": "Tom Becker",
+        "email": "tom@acme-support.com",
+        "created_at": "2025-03-04T10:15:00Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "Berlin",
+        "iana_time_zone": "Europe/London",
+        "phone": null,
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": null,
+        "role": "agent",
+        "verified": true,
+        "external_id": null,
+        "tags": [],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-18T16:40:02Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": 0,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": null,
+        "only_private_comments": false,
+        "restricted_agent": true,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {}
+       },
+       {
+        "id": 9003,
+        "url": "https://acme.zendesk.com/api/v2/users/9003.json",
+        "name": "Lena Ortiz",
+        "email": "lena@acme-support.com",
+        "created_at": "2025-03-04T10:15:00Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "London",
+        "iana_time_zone": "Europe/London",
+        "phone": null,
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": null,
+        "role": "admin",
+        "verified": true,
+        "external_id": null,
+        "tags": [],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-18T12:01:44Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": 0,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": null,
+        "only_private_comments": false,
+        "restricted_agent": false,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {}
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/tickets/4812?include=users,groups,organizations"
+    },
+    {
+     "request": "GET /api/v2/tickets/4812/comments?sort_order=desc&per_page=3&include=users"
+    }
+   ],
+   "output": {
+    "ticket": {
+     "id": 4812,
+     "subject": "Refund for duplicate charge on invoice INV-2291",
+     "status": "open",
+     "priority": "high",
+     "type": "question",
+     "requester": {
+      "id": 9001,
+      "name": "Maya Patel",
+      "email": "maya.patel@brightlane.io"
+     },
+     "assignee": {
+      "id": 9002,
+      "name": "Tom Becker",
+      "email": "tom@acme-support.com"
+     },
+     "groupId": 301,
+     "organizationId": 801,
+     "tags": [
+      "billing",
+      "refund"
+     ],
+     "createdAt": "2026-12-17T09:12:44Z",
+     "updatedAt": "2026-12-18T15:03:10Z",
+     "url": "https://acme.zendesk.com/agent/tickets/4812",
+     "groupName": "Billing",
+     "organizationName": "Brightlane",
+     "customFields": [
+      {
+       "id": 360005,
+       "value": "billing"
+      }
+     ],
+     "dueAt": null,
+     "channel": "email",
+     "satisfaction": "unoffered"
+    },
+    "comments": [
+     {
+      "id": 91002,
+      "author": {
+       "id": 9002,
+       "name": "Tom Becker",
+       "email": "tom@acme-support.com"
+      },
+      "public": true,
+      "body": "Thanks Maya, could you send the invoice PDF so we can match both charges?",
+      "createdAt": "2026-12-17T10:02:51Z",
+      "channel": "web",
+      "attachments": []
+     },
+     {
+      "id": 91003,
+      "author": {
+       "id": 9001,
+       "name": "Maya Patel",
+       "email": "maya.patel@brightlane.io"
+      },
+      "public": true,
+      "body": "Sure, the invoice is attached.",
+      "createdAt": "2026-12-18T08:41:27Z",
+      "channel": "email",
+      "attachments": [
+       {
+        "fileName": "INV-2291.pdf",
+        "url": "https://acme.zendesk.com/attachments/token/Xk2v9QhT/?name=INV-2291.pdf",
+        "contentType": "application/pdf",
+        "size": 48211
+       }
+      ]
+     },
+     {
+      "id": 91004,
+      "author": {
+       "id": 9003,
+       "name": "Lena Ortiz",
+       "email": "lena@acme-support.com"
+      },
+      "public": false,
+      "body": "Approved the refund in Stripe; Tom, please confirm with the customer.",
+      "createdAt": "2026-12-18T15:03:10Z",
+      "channel": "web",
+      "attachments": []
+     }
+    ],
+    "moreComments": true
+   }
+  },
+  {
+   "input": {
+    "ticketId": 4807,
+    "comments": 0
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "ticket": {
+       "url": "https://acme.zendesk.com/api/v2/tickets/4807.json",
+       "id": 4807,
+       "external_id": null,
+       "via": {
+        "channel": "web",
+        "source": {
+         "from": {},
+         "to": {},
+         "rel": null
+        }
+       },
+       "created_at": "2026-12-16T18:25:03Z",
+       "updated_at": "2026-12-18T11:47:52Z",
+       "generated_timestamp": 1797612127,
+       "type": "problem",
+       "subject": "Cannot sign in after password reset",
+       "raw_subject": "Cannot sign in after password reset",
+       "description": "The reset email arrives but the new password is rejected.",
+       "priority": "normal",
+       "status": "pending",
+       "recipient": "support@acme.zendesk.com",
+       "requester_id": 9004,
+       "submitter_id": 9004,
+       "assignee_id": null,
+       "organization_id": 802,
+       "group_id": 302,
+       "collaborator_ids": [],
+       "follower_ids": [],
+       "email_cc_ids": [],
+       "forum_topic_id": null,
+       "problem_id": null,
+       "has_incidents": false,
+       "is_public": true,
+       "due_at": null,
+       "tags": [
+        "login"
+       ],
+       "custom_fields": [
+        {
+         "id": 360005,
+         "value": null
+        }
+       ],
+       "satisfaction_rating": {
+        "score": "unoffered"
+       },
+       "sharing_agreement_ids": [],
+       "custom_status_id": 1,
+       "encoded_id": "PZ7Q8K-D4M2",
+       "fields": [],
+       "followup_ids": [],
+       "ticket_form_id": 360001,
+       "brand_id": 360000,
+       "allow_channelback": false,
+       "allow_attachments": true,
+       "from_messaging_channel": false
+      },
+      "users": [
+       {
+        "id": 9004,
+        "url": "https://acme.zendesk.com/api/v2/users/9004.json",
+        "name": "Jon Reyes",
+        "email": "jon.reyes@northwind.example",
+        "created_at": "2025-08-19T07:44:10Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "London",
+        "iana_time_zone": "Europe/London",
+        "phone": null,
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": 802,
+        "role": "end-user",
+        "verified": true,
+        "external_id": null,
+        "tags": [],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-16T18:22:00Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": null,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": "requested",
+        "only_private_comments": false,
+        "restricted_agent": false,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {}
+       }
+      ],
+      "groups": [],
+      "organizations": [
+       {
+        "url": "https://acme.zendesk.com/api/v2/organizations/802.json",
+        "id": 802,
+        "name": "Northwind Traders",
+        "shared_tickets": false,
+        "shared_comments": false,
+        "external_id": null,
+        "created_at": "2025-08-19T07:40:00Z",
+        "updated_at": "2026-11-28T13:10:00Z",
+        "domain_names": [
+         "northwind.example"
+        ],
+        "details": "",
+        "notes": "",
+        "group_id": null,
+        "tags": [
+         "smb"
+        ],
+        "organization_fields": {}
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/tickets/4807?include=users,groups,organizations"
+    }
+   ],
+   "output": {
+    "ticket": {
+     "id": 4807,
+     "subject": "Cannot sign in after password reset",
+     "status": "pending",
+     "priority": "normal",
+     "type": "problem",
+     "requester": {
+      "id": 9004,
+      "name": "Jon Reyes",
+      "email": "jon.reyes@northwind.example"
+     },
+     "assignee": null,
+     "groupId": 302,
+     "organizationId": 802,
+     "tags": [
+      "login"
+     ],
+     "createdAt": "2026-12-16T18:25:03Z",
+     "updatedAt": "2026-12-18T11:47:52Z",
+     "url": "https://acme.zendesk.com/agent/tickets/4807",
+     "groupName": null,
+     "organizationName": "Northwind Traders",
+     "customFields": [],
+     "dueAt": null,
+     "channel": "web",
+     "satisfaction": "unoffered"
+    },
+    "comments": [],
+    "moreComments": false
+   }
+  }
+ ],
+ "createTicket": [
+  {
+   "input": {
+    "subject": "Invoice shows the wrong VAT number",
+    "body": "Our VAT number on INV-2302 should be GB 123 4567 89.",
+    "requesterEmail": "jon.reyes@northwind.example",
+    "requesterName": "Jon Reyes",
+    "priority": "normal",
+    "type": "question",
+    "tags": [
+     "billing",
+     "vat"
+    ],
+    "groupId": 301
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "ticket": {
+       "url": "https://acme.zendesk.com/api/v2/tickets/4820.json",
+       "id": 4820,
+       "external_id": null,
+       "via": {
+        "channel": "api",
+        "source": {
+         "from": {},
+         "to": {},
+         "rel": null
+        }
+       },
+       "created_at": "2026-12-18T17:05:40Z",
+       "updated_at": "2026-12-18T17:05:40Z",
+       "generated_timestamp": 1797612127,
+       "type": "question",
+       "subject": "Invoice shows the wrong VAT number",
+       "raw_subject": "Invoice shows the wrong VAT number",
+       "description": "Our VAT number on INV-2302 should be GB 123 4567 89.",
+       "priority": "normal",
+       "status": "new",
+       "recipient": "support@acme.zendesk.com",
+       "requester_id": 9004,
+       "submitter_id": 9004,
+       "assignee_id": null,
+       "organization_id": 802,
+       "group_id": 301,
+       "collaborator_ids": [],
+       "follower_ids": [],
+       "email_cc_ids": [],
+       "forum_topic_id": null,
+       "problem_id": null,
+       "has_incidents": false,
+       "is_public": true,
+       "due_at": null,
+       "tags": [
+        "billing",
+        "vat"
+       ],
+       "custom_fields": [
+        {
+         "id": 360005,
+         "value": null
+        }
+       ],
+       "satisfaction_rating": {
+        "score": "unoffered"
+       },
+       "sharing_agreement_ids": [],
+       "custom_status_id": 1,
+       "encoded_id": "PZ7Q8K-D4M2",
+       "fields": [],
+       "followup_ids": [],
+       "ticket_form_id": 360001,
+       "brand_id": 360000,
+       "allow_channelback": false,
+       "allow_attachments": true,
+       "from_messaging_channel": false
+      },
+      "audit": {
+       "id": 70001,
+       "ticket_id": 4820,
+       "events": []
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST /api/v2/tickets",
+     "body": {
+      "ticket": {
+       "subject": "Invoice shows the wrong VAT number",
+       "comment": {
+        "body": "Our VAT number on INV-2302 should be GB 123 4567 89.",
+        "public": true
+       },
+       "requester": {
+        "email": "jon.reyes@northwind.example",
+        "name": "Jon Reyes"
+       },
+       "priority": "normal",
+       "type": "question",
+       "tags": [
+        "billing",
+        "vat"
+       ],
+       "group_id": 301
+      }
+     }
+    }
+   ],
+   "output": {
+    "ticket": {
+     "id": 4820,
+     "subject": "Invoice shows the wrong VAT number",
+     "status": "new",
+     "priority": "normal",
+     "type": "question",
+     "requester": {
+      "id": 9004
+     },
+     "assignee": null,
+     "groupId": 301,
+     "organizationId": 802,
+     "tags": [
+      "billing",
+      "vat"
+     ],
+     "createdAt": "2026-12-18T17:05:40Z",
+     "updatedAt": "2026-12-18T17:05:40Z",
+     "url": "https://acme.zendesk.com/agent/tickets/4820"
+    }
+   }
+  },
+  {
+   "input": {
+    "subject": "Follow up with Brightlane on renewal",
+    "body": "Call Maya before the 31st about the renewal quote.",
+    "internal": true,
+    "type": "task",
+    "status": "open",
+    "dueAt": "2026-12-30",
+    "assigneeEmail": "tom@acme-support.com"
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "ticket": {
+       "url": "https://acme.zendesk.com/api/v2/tickets/4821.json",
+       "id": 4821,
+       "external_id": null,
+       "via": {
+        "channel": "api",
+        "source": {
+         "from": {},
+         "to": {},
+         "rel": null
+        }
+       },
+       "created_at": "2026-12-18T17:06:12Z",
+       "updated_at": "2026-12-18T17:06:12Z",
+       "generated_timestamp": 1797612127,
+       "type": "task",
+       "subject": "Follow up with Brightlane on renewal",
+       "raw_subject": "Follow up with Brightlane on renewal",
+       "description": "Call Maya before the 31st about the renewal quote.",
+       "priority": null,
+       "status": "open",
+       "recipient": "support@acme.zendesk.com",
+       "requester_id": 9002,
+       "submitter_id": 9002,
+       "assignee_id": 9002,
+       "organization_id": null,
+       "group_id": 301,
+       "collaborator_ids": [],
+       "follower_ids": [],
+       "email_cc_ids": [],
+       "forum_topic_id": null,
+       "problem_id": null,
+       "has_incidents": false,
+       "is_public": true,
+       "due_at": "2026-12-30T00:00:00Z",
+       "tags": [],
+       "custom_fields": [
+        {
+         "id": 360005,
+         "value": null
+        }
+       ],
+       "satisfaction_rating": {
+        "score": "unoffered"
+       },
+       "sharing_agreement_ids": [],
+       "custom_status_id": 1,
+       "encoded_id": "PZ7Q8K-D4M2",
+       "fields": [],
+       "followup_ids": [],
+       "ticket_form_id": 360001,
+       "brand_id": 360000,
+       "allow_channelback": false,
+       "allow_attachments": true,
+       "from_messaging_channel": false
+      },
+      "audit": {
+       "id": 70002,
+       "ticket_id": 4821,
+       "events": []
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST /api/v2/tickets",
+     "body": {
+      "ticket": {
+       "subject": "Follow up with Brightlane on renewal",
+       "comment": {
+        "body": "Call Maya before the 31st about the renewal quote.",
+        "public": false
+       },
+       "status": "open",
+       "type": "task",
+       "assignee_email": "tom@acme-support.com",
+       "due_at": "2026-12-30T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "output": {
+    "ticket": {
+     "id": 4821,
+     "subject": "Follow up with Brightlane on renewal",
+     "status": "open",
+     "priority": null,
+     "type": "task",
+     "requester": {
+      "id": 9002
+     },
+     "assignee": {
+      "id": 9002
+     },
+     "groupId": 301,
+     "organizationId": null,
+     "tags": [],
+     "createdAt": "2026-12-18T17:06:12Z",
+     "updatedAt": "2026-12-18T17:06:12Z",
+     "url": "https://acme.zendesk.com/agent/tickets/4821"
+    }
+   }
+  }
+ ],
+ "updateTicket": [
+  {
+   "input": {
+    "ticketId": 4812,
+    "status": "solved",
+    "reply": "We've refunded the duplicate charge of $49.00; it will show on your card within 5 business days."
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "ticket": {
+       "url": "https://acme.zendesk.com/api/v2/tickets/4812.json",
+       "id": 4812,
+       "external_id": null,
+       "via": {
+        "channel": "email",
+        "source": {
+         "from": {},
+         "to": {},
+         "rel": null
+        }
+       },
+       "created_at": "2026-12-17T09:12:44Z",
+       "updated_at": "2026-12-18T17:20:31Z",
+       "generated_timestamp": 1797612127,
+       "type": "question",
+       "subject": "Refund for duplicate charge on invoice INV-2291",
+       "raw_subject": "Refund for duplicate charge on invoice INV-2291",
+       "description": "Hi, I was charged twice for invoice INV-2291 ($49.00). Can you refund one of them?",
+       "priority": "high",
+       "status": "solved",
+       "recipient": "support@acme.zendesk.com",
+       "requester_id": 9001,
+       "submitter_id": 9001,
+       "assignee_id": 9002,
+       "organization_id": 801,
+       "group_id": 301,
+       "collaborator_ids": [],
+       "follower_ids": [],
+       "email_cc_ids": [],
+       "forum_topic_id": null,
+       "problem_id": null,
+       "has_incidents": false,
+       "is_public": true,
+       "due_at": null,
+       "tags": [
+        "billing",
+        "refund"
+       ],
+       "custom_fields": [
+        {
+         "id": 360005,
+         "value": "billing"
+        },
+        {
+         "id": 360006,
+         "value": null
+        }
+       ],
+       "satisfaction_rating": {
+        "score": "unoffered"
+       },
+       "sharing_agreement_ids": [],
+       "custom_status_id": 1,
+       "encoded_id": "PZ7Q8K-D4M2",
+       "fields": [],
+       "followup_ids": [],
+       "ticket_form_id": 360001,
+       "brand_id": 360000,
+       "allow_channelback": false,
+       "allow_attachments": true,
+       "from_messaging_channel": false
+      },
+      "audit": {
+       "id": 70010,
+       "ticket_id": 4812,
+       "events": []
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT /api/v2/tickets/4812",
+     "body": {
+      "ticket": {
+       "status": "solved",
+       "comment": {
+        "body": "We've refunded the duplicate charge of $49.00; it will show on your card within 5 business days.",
+        "public": true
+       }
+      }
+     }
+    }
+   ],
+   "output": {
+    "ticket": {
+     "id": 4812,
+     "subject": "Refund for duplicate charge on invoice INV-2291",
+     "status": "solved",
+     "priority": "high",
+     "type": "question",
+     "requester": {
+      "id": 9001
+     },
+     "assignee": {
+      "id": 9002
+     },
+     "groupId": 301,
+     "organizationId": 801,
+     "tags": [
+      "billing",
+      "refund"
+     ],
+     "createdAt": "2026-12-17T09:12:44Z",
+     "updatedAt": "2026-12-18T17:20:31Z",
+     "url": "https://acme.zendesk.com/agent/tickets/4812"
+    },
+    "comment": {
+     "public": true,
+     "body": "We've refunded the duplicate charge of $49.00; it will show on your card within 5 business days."
+    }
+   }
+  },
+  {
+   "input": {
+    "ticketId": 4807,
+    "macro": "Escalate to Tier 2",
+    "note": "Customer confirmed the reset email arrives; the SSO mapping looks wrong.",
+    "addTags": [
+     "sso"
+    ],
+    "removeTags": [
+     "login"
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "macros": [
+       {
+        "url": "https://acme.zendesk.com/api/v2/macros/7702.json",
+        "id": 7702,
+        "title": "Escalate to Tier 2 (urgent)",
+        "active": true,
+        "updated_at": "2026-09-02T10:00:00Z",
+        "created_at": "2025-02-14T09:30:00Z",
+        "default": false,
+        "position": 5,
+        "description": "Moves the ticket to Tier 2 and raises the priority",
+        "actions": [
+         {
+          "field": "group_id",
+          "value": "302"
+         },
+         {
+          "field": "priority",
+          "value": "high"
+         },
+         {
+          "field": "current_tags",
+          "value": "escalated"
+         },
+         {
+          "field": "comment_value",
+          "value": "Escalated to Tier 2."
+         },
+         {
+          "field": "comment_mode_is_public",
+          "value": "false"
+         }
+        ],
+        "restriction": null,
+        "raw_title": "Escalate to Tier 2 (urgent)"
+       },
+       {
+        "url": "https://acme.zendesk.com/api/v2/macros/7701.json",
+        "id": 7701,
+        "title": "Escalate to Tier 2",
+        "active": true,
+        "updated_at": "2026-09-02T10:00:00Z",
+        "created_at": "2025-02-14T09:30:00Z",
+        "default": false,
+        "position": 4,
+        "description": "Moves the ticket to Tier 2 and raises the priority",
+        "actions": [
+         {
+          "field": "group_id",
+          "value": "302"
+         },
+         {
+          "field": "priority",
+          "value": "high"
+         },
+         {
+          "field": "current_tags",
+          "value": "escalated"
+         },
+         {
+          "field": "comment_value",
+          "value": "Escalated to Tier 2."
+         },
+         {
+          "field": "comment_mode_is_public",
+          "value": "false"
+         }
+        ],
+        "restriction": null,
+        "raw_title": "Escalate to Tier 2"
+       }
+      ],
+      "next_page": null,
+      "previous_page": null,
+      "count": 2
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "result": {
+       "ticket": {
+        "id": 4807,
+        "url": "https://acme.zendesk.com/api/v2/tickets/4807.json",
+        "group_id": 302,
+        "priority": "high",
+        "tags": [
+         "login",
+         "escalated"
+        ],
+        "comment": {
+         "body": "Escalated to Tier 2.",
+         "public": false,
+         "scoped_body": [
+          [
+           "channel:all",
+           "Escalated to Tier 2."
+          ]
+         ]
+        },
+        "fields": [
+         {
+          "id": 360005,
+          "value": "sso"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "ticket": {
+       "url": "https://acme.zendesk.com/api/v2/tickets/4807.json",
+       "id": 4807,
+       "external_id": null,
+       "via": {
+        "channel": "web",
+        "source": {
+         "from": {},
+         "to": {},
+         "rel": null
+        }
+       },
+       "created_at": "2026-12-16T18:25:03Z",
+       "updated_at": "2026-12-18T11:47:52Z",
+       "generated_timestamp": 1797612127,
+       "type": "problem",
+       "subject": "Cannot sign in after password reset",
+       "raw_subject": "Cannot sign in after password reset",
+       "description": "The reset email arrives but the new password is rejected.",
+       "priority": "normal",
+       "status": "pending",
+       "recipient": "support@acme.zendesk.com",
+       "requester_id": 9004,
+       "submitter_id": 9004,
+       "assignee_id": null,
+       "organization_id": 802,
+       "group_id": 302,
+       "collaborator_ids": [],
+       "follower_ids": [],
+       "email_cc_ids": [],
+       "forum_topic_id": null,
+       "problem_id": null,
+       "has_incidents": false,
+       "is_public": true,
+       "due_at": null,
+       "tags": [
+        "login"
+       ],
+       "custom_fields": [
+        {
+         "id": 360005,
+         "value": null
+        }
+       ],
+       "satisfaction_rating": {
+        "score": "unoffered"
+       },
+       "sharing_agreement_ids": [],
+       "custom_status_id": 1,
+       "encoded_id": "PZ7Q8K-D4M2",
+       "fields": [],
+       "followup_ids": [],
+       "ticket_form_id": 360001,
+       "brand_id": 360000,
+       "allow_channelback": false,
+       "allow_attachments": true,
+       "from_messaging_channel": false
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "ticket": {
+       "url": "https://acme.zendesk.com/api/v2/tickets/4807.json",
+       "id": 4807,
+       "external_id": null,
+       "via": {
+        "channel": "web",
+        "source": {
+         "from": {},
+         "to": {},
+         "rel": null
+        }
+       },
+       "created_at": "2026-12-16T18:25:03Z",
+       "updated_at": "2026-12-18T17:22:09Z",
+       "generated_timestamp": 1797612127,
+       "type": "problem",
+       "subject": "Cannot sign in after password reset",
+       "raw_subject": "Cannot sign in after password reset",
+       "description": "The reset email arrives but the new password is rejected.",
+       "priority": "high",
+       "status": "pending",
+       "recipient": "support@acme.zendesk.com",
+       "requester_id": 9004,
+       "submitter_id": 9004,
+       "assignee_id": null,
+       "organization_id": 802,
+       "group_id": 302,
+       "collaborator_ids": [],
+       "follower_ids": [],
+       "email_cc_ids": [],
+       "forum_topic_id": null,
+       "problem_id": null,
+       "has_incidents": false,
+       "is_public": true,
+       "due_at": null,
+       "tags": [
+        "escalated",
+        "sso"
+       ],
+       "custom_fields": [
+        {
+         "id": 360005,
+         "value": "sso"
+        }
+       ],
+       "satisfaction_rating": {
+        "score": "unoffered"
+       },
+       "sharing_agreement_ids": [],
+       "custom_status_id": 1,
+       "encoded_id": "PZ7Q8K-D4M2",
+       "fields": [],
+       "followup_ids": [],
+       "ticket_form_id": 360001,
+       "brand_id": 360000,
+       "allow_channelback": false,
+       "allow_attachments": true,
+       "from_messaging_channel": false
+      },
+      "audit": {
+       "id": 70011,
+       "ticket_id": 4807,
+       "events": []
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/macros/search?query=Escalate%20to%20Tier%202"
+    },
+    {
+     "request": "GET /api/v2/tickets/4807/macros/7701/apply"
+    },
+    {
+     "request": "GET /api/v2/tickets/4807"
+    },
+    {
+     "request": "PUT /api/v2/tickets/4807",
+     "body": {
+      "ticket": {
+       "priority": "high",
+       "group_id": 302,
+       "tags": [
+        "escalated",
+        "sso"
+       ],
+       "custom_fields": [
+        {
+         "id": 360005,
+         "value": "sso"
+        }
+       ],
+       "comment": {
+        "body": "Customer confirmed the reset email arrives; the SSO mapping looks wrong.",
+        "public": false
+       },
+       "macro_id": 7701,
+       "safe_update": true,
+       "updated_stamp": "2026-12-18T11:47:52Z"
+      }
+     }
+    }
+   ],
+   "output": {
+    "ticket": {
+     "id": 4807,
+     "subject": "Cannot sign in after password reset",
+     "status": "pending",
+     "priority": "high",
+     "type": "problem",
+     "requester": {
+      "id": 9004
+     },
+     "assignee": null,
+     "groupId": 302,
+     "organizationId": 802,
+     "tags": [
+      "escalated",
+      "sso"
+     ],
+     "createdAt": "2026-12-16T18:25:03Z",
+     "updatedAt": "2026-12-18T17:22:09Z",
+     "url": "https://acme.zendesk.com/agent/tickets/4807"
+    },
+    "comment": {
+     "public": false,
+     "body": "Customer confirmed the reset email arrives; the SSO mapping looks wrong."
+    },
+    "macro": {
+     "id": 7701,
+     "title": "Escalate to Tier 2"
+    }
+   }
+  }
+ ],
+ "findUsers": [
+  {
+   "input": {
+    "query": "brightlane"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "users": [
+       {
+        "id": 9001,
+        "url": "https://acme.zendesk.com/api/v2/users/9001.json",
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "created_at": "2024-11-02T14:20:31Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "London",
+        "iana_time_zone": "Europe/London",
+        "phone": "+44 20 7946 0412",
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": 801,
+        "role": "end-user",
+        "verified": true,
+        "external_id": "crm-44812",
+        "tags": [
+         "enterprise"
+        ],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-17T09:05:12Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": null,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": "requested",
+        "only_private_comments": false,
+        "restricted_agent": false,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {
+         "plan": "enterprise"
+        }
+       },
+       {
+        "id": 9005,
+        "url": "https://acme.zendesk.com/api/v2/users/9005.json",
+        "name": "Priya Shah",
+        "email": "priya@brightlane.io",
+        "created_at": "2026-02-11T11:30:00Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "London",
+        "iana_time_zone": "Europe/London",
+        "phone": null,
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": 801,
+        "role": "end-user",
+        "verified": true,
+        "external_id": null,
+        "tags": [],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": null,
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": null,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": "requested",
+        "only_private_comments": false,
+        "restricted_agent": false,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {}
+       }
+      ],
+      "organizations": [
+       {
+        "url": "https://acme.zendesk.com/api/v2/organizations/801.json",
+        "id": 801,
+        "name": "Brightlane",
+        "shared_tickets": true,
+        "shared_comments": false,
+        "external_id": "acct-1187",
+        "created_at": "2024-10-30T09:00:00Z",
+        "updated_at": "2026-11-28T13:10:00Z",
+        "domain_names": [
+         "brightlane.io"
+        ],
+        "details": "2 Kingsway, London WC2B 6AN",
+        "notes": "",
+        "group_id": 301,
+        "tags": [
+         "enterprise"
+        ],
+        "organization_fields": {
+         "plan": "enterprise"
+        }
+       }
+      ],
+      "next_page": null,
+      "previous_page": null,
+      "count": 2
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/users/search?query=brightlane&per_page=25&page=1&include=organizations"
+    }
+   ],
+   "output": {
+    "count": 2,
+    "users": [
+     {
+      "id": 9001,
+      "name": "Maya Patel",
+      "email": "maya.patel@brightlane.io",
+      "phone": "+44 20 7946 0412",
+      "role": "end-user",
+      "organization": {
+       "id": 801,
+       "name": "Brightlane"
+      },
+      "tags": [
+       "enterprise"
+      ],
+      "externalId": "crm-44812",
+      "timeZone": "London",
+      "locale": "en-US",
+      "verified": true,
+      "suspended": false,
+      "lastLoginAt": "2026-12-17T09:05:12Z",
+      "createdAt": "2024-11-02T14:20:31Z",
+      "notes": "",
+      "details": "",
+      "userFields": {
+       "plan": "enterprise"
+      },
+      "url": "https://acme.zendesk.com/agent/users/9001"
+     },
+     {
+      "id": 9005,
+      "name": "Priya Shah",
+      "email": "priya@brightlane.io",
+      "phone": null,
+      "role": "end-user",
+      "organization": {
+       "id": 801,
+       "name": "Brightlane"
+      },
+      "tags": [],
+      "externalId": null,
+      "timeZone": "London",
+      "locale": "en-US",
+      "verified": true,
+      "suspended": false,
+      "lastLoginAt": null,
+      "createdAt": "2026-02-11T11:30:00Z",
+      "notes": "",
+      "details": "",
+      "userFields": {},
+      "url": "https://acme.zendesk.com/agent/users/9005"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "query": "Becker",
+    "role": "agent"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "users": [
+       {
+        "id": 9002,
+        "url": "https://acme.zendesk.com/api/v2/users/9002.json",
+        "name": "Tom Becker",
+        "email": "tom@acme-support.com",
+        "created_at": "2025-03-04T10:15:00Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "Berlin",
+        "iana_time_zone": "Europe/London",
+        "phone": null,
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": null,
+        "role": "agent",
+        "verified": true,
+        "external_id": null,
+        "tags": [],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-18T16:40:02Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": 0,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": null,
+        "only_private_comments": false,
+        "restricted_agent": true,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {}
+       }
+      ],
+      "organizations": [],
+      "next_page": null,
+      "previous_page": null,
+      "count": 1
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/users/search?query=Becker%20role%3Aagent&per_page=25&page=1&include=organizations"
+    }
+   ],
+   "output": {
+    "count": 1,
+    "users": [
+     {
+      "id": 9002,
+      "name": "Tom Becker",
+      "email": "tom@acme-support.com",
+      "phone": null,
+      "role": "agent",
+      "organization": null,
+      "tags": [],
+      "externalId": null,
+      "timeZone": "Berlin",
+      "locale": "en-US",
+      "verified": true,
+      "suspended": false,
+      "lastLoginAt": "2026-12-18T16:40:02Z",
+      "createdAt": "2025-03-04T10:15:00Z",
+      "notes": "",
+      "details": "",
+      "userFields": {},
+      "url": "https://acme.zendesk.com/agent/users/9002"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "ids": [
+     9001,
+     9004
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "users": [
+       {
+        "id": 9001,
+        "url": "https://acme.zendesk.com/api/v2/users/9001.json",
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "created_at": "2024-11-02T14:20:31Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "London",
+        "iana_time_zone": "Europe/London",
+        "phone": "+44 20 7946 0412",
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": 801,
+        "role": "end-user",
+        "verified": true,
+        "external_id": "crm-44812",
+        "tags": [
+         "enterprise"
+        ],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-17T09:05:12Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": null,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": "requested",
+        "only_private_comments": false,
+        "restricted_agent": false,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {
+         "plan": "enterprise"
+        }
+       },
+       {
+        "id": 9004,
+        "url": "https://acme.zendesk.com/api/v2/users/9004.json",
+        "name": "Jon Reyes",
+        "email": "jon.reyes@northwind.example",
+        "created_at": "2025-08-19T07:44:10Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "time_zone": "London",
+        "iana_time_zone": "Europe/London",
+        "phone": null,
+        "shared_phone_number": null,
+        "photo": null,
+        "locale_id": 1,
+        "locale": "en-US",
+        "organization_id": 802,
+        "role": "end-user",
+        "verified": true,
+        "external_id": null,
+        "tags": [],
+        "alias": "",
+        "active": true,
+        "shared": false,
+        "shared_agent": false,
+        "last_login_at": "2026-12-16T18:22:00Z",
+        "two_factor_auth_enabled": null,
+        "signature": "",
+        "details": "",
+        "notes": "",
+        "role_type": null,
+        "custom_role_id": null,
+        "moderator": false,
+        "ticket_restriction": "requested",
+        "only_private_comments": false,
+        "restricted_agent": false,
+        "suspended": false,
+        "default_group_id": null,
+        "report_csv": false,
+        "user_fields": {}
+       }
+      ],
+      "organizations": [
+       {
+        "url": "https://acme.zendesk.com/api/v2/organizations/801.json",
+        "id": 801,
+        "name": "Brightlane",
+        "shared_tickets": true,
+        "shared_comments": false,
+        "external_id": "acct-1187",
+        "created_at": "2024-10-30T09:00:00Z",
+        "updated_at": "2026-11-28T13:10:00Z",
+        "domain_names": [
+         "brightlane.io"
+        ],
+        "details": "2 Kingsway, London WC2B 6AN",
+        "notes": "",
+        "group_id": 301,
+        "tags": [
+         "enterprise"
+        ],
+        "organization_fields": {
+         "plan": "enterprise"
+        }
+       },
+       {
+        "url": "https://acme.zendesk.com/api/v2/organizations/802.json",
+        "id": 802,
+        "name": "Northwind Traders",
+        "shared_tickets": false,
+        "shared_comments": false,
+        "external_id": null,
+        "created_at": "2025-08-19T07:40:00Z",
+        "updated_at": "2026-11-28T13:10:00Z",
+        "domain_names": [
+         "northwind.example"
+        ],
+        "details": "",
+        "notes": "",
+        "group_id": null,
+        "tags": [
+         "smb"
+        ],
+        "organization_fields": {}
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/users/show_many?ids=9001,9004&include=organizations"
+    }
+   ],
+   "output": {
+    "count": 2,
+    "users": [
+     {
+      "id": 9001,
+      "name": "Maya Patel",
+      "email": "maya.patel@brightlane.io",
+      "phone": "+44 20 7946 0412",
+      "role": "end-user",
+      "organization": {
+       "id": 801,
+       "name": "Brightlane"
+      },
+      "tags": [
+       "enterprise"
+      ],
+      "externalId": "crm-44812",
+      "timeZone": "London",
+      "locale": "en-US",
+      "verified": true,
+      "suspended": false,
+      "lastLoginAt": "2026-12-17T09:05:12Z",
+      "createdAt": "2024-11-02T14:20:31Z",
+      "notes": "",
+      "details": "",
+      "userFields": {
+       "plan": "enterprise"
+      },
+      "url": "https://acme.zendesk.com/agent/users/9001"
+     },
+     {
+      "id": 9004,
+      "name": "Jon Reyes",
+      "email": "jon.reyes@northwind.example",
+      "phone": null,
+      "role": "end-user",
+      "organization": {
+       "id": 802,
+       "name": "Northwind Traders"
+      },
+      "tags": [],
+      "externalId": null,
+      "timeZone": "London",
+      "locale": "en-US",
+      "verified": true,
+      "suspended": false,
+      "lastLoginAt": "2026-12-16T18:22:00Z",
+      "createdAt": "2025-08-19T07:44:10Z",
+      "notes": "",
+      "details": "",
+      "userFields": {},
+      "url": "https://acme.zendesk.com/agent/users/9004"
+     }
+    ],
+    "nextPage": null
+   }
+  }
+ ],
+ "saveUser": [
+  {
+   "input": {
+    "email": "priya@brightlane.io",
+    "name": "Priya Shah",
+    "organizationId": 801,
+    "phone": "+44 20 7946 0958",
+    "tags": [
+     "vip"
+    ]
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "user": {
+       "id": 9005,
+       "url": "https://acme.zendesk.com/api/v2/users/9005.json",
+       "name": "Priya Shah",
+       "email": "priya@brightlane.io",
+       "created_at": "2026-02-11T11:30:00Z",
+       "updated_at": "2026-12-10T08:00:00Z",
+       "time_zone": "London",
+       "iana_time_zone": "Europe/London",
+       "phone": "+44 20 7946 0958",
+       "shared_phone_number": null,
+       "photo": null,
+       "locale_id": 1,
+       "locale": "en-US",
+       "organization_id": 801,
+       "role": "end-user",
+       "verified": true,
+       "external_id": null,
+       "tags": [
+        "vip"
+       ],
+       "alias": "",
+       "active": true,
+       "shared": false,
+       "shared_agent": false,
+       "last_login_at": null,
+       "two_factor_auth_enabled": null,
+       "signature": "",
+       "details": "",
+       "notes": "",
+       "role_type": null,
+       "custom_role_id": null,
+       "moderator": false,
+       "ticket_restriction": "requested",
+       "only_private_comments": false,
+       "restricted_agent": false,
+       "suspended": false,
+       "default_group_id": null,
+       "report_csv": false,
+       "user_fields": {}
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST /api/v2/users/create_or_update",
+     "body": {
+      "user": {
+       "email": "priya@brightlane.io",
+       "name": "Priya Shah",
+       "phone": "+44 20 7946 0958",
+       "organization_id": 801,
+       "tags": [
+        "vip"
+       ]
+      }
+     }
+    }
+   ],
+   "output": {
+    "user": {
+     "id": 9005,
+     "name": "Priya Shah",
+     "email": "priya@brightlane.io",
+     "phone": "+44 20 7946 0958",
+     "role": "end-user",
+     "organization": {
+      "id": 801
+     },
+     "tags": [
+      "vip"
+     ],
+     "externalId": null,
+     "timeZone": "London",
+     "locale": "en-US",
+     "verified": true,
+     "suspended": false,
+     "lastLoginAt": null,
+     "createdAt": "2026-02-11T11:30:00Z",
+     "notes": "",
+     "details": "",
+     "userFields": {},
+     "url": "https://acme.zendesk.com/agent/users/9005"
+    },
+    "created": true
+   }
+  },
+  {
+   "input": {
+    "userId": 9001,
+    "notes": "Prefers email; renewal due 2027-01-31.",
+    "userFields": {
+     "plan": "enterprise"
+    }
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "user": {
+       "id": 9001,
+       "url": "https://acme.zendesk.com/api/v2/users/9001.json",
+       "name": "Maya Patel",
+       "email": "maya.patel@brightlane.io",
+       "created_at": "2024-11-02T14:20:31Z",
+       "updated_at": "2026-12-18T17:30:00Z",
+       "time_zone": "London",
+       "iana_time_zone": "Europe/London",
+       "phone": "+44 20 7946 0412",
+       "shared_phone_number": null,
+       "photo": null,
+       "locale_id": 1,
+       "locale": "en-US",
+       "organization_id": 801,
+       "role": "end-user",
+       "verified": true,
+       "external_id": "crm-44812",
+       "tags": [
+        "enterprise"
+       ],
+       "alias": "",
+       "active": true,
+       "shared": false,
+       "shared_agent": false,
+       "last_login_at": "2026-12-17T09:05:12Z",
+       "two_factor_auth_enabled": null,
+       "signature": "",
+       "details": "",
+       "notes": "Prefers email; renewal due 2027-01-31.",
+       "role_type": null,
+       "custom_role_id": null,
+       "moderator": false,
+       "ticket_restriction": "requested",
+       "only_private_comments": false,
+       "restricted_agent": false,
+       "suspended": false,
+       "default_group_id": null,
+       "report_csv": false,
+       "user_fields": {
+        "plan": "enterprise"
+       }
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT /api/v2/users/9001",
+     "body": {
+      "user": {
+       "notes": "Prefers email; renewal due 2027-01-31.",
+       "user_fields": {
+        "plan": "enterprise"
+       }
+      }
+     }
+    }
+   ],
+   "output": {
+    "user": {
+     "id": 9001,
+     "name": "Maya Patel",
+     "email": "maya.patel@brightlane.io",
+     "phone": "+44 20 7946 0412",
+     "role": "end-user",
+     "organization": {
+      "id": 801
+     },
+     "tags": [
+      "enterprise"
+     ],
+     "externalId": "crm-44812",
+     "timeZone": "London",
+     "locale": "en-US",
+     "verified": true,
+     "suspended": false,
+     "lastLoginAt": "2026-12-17T09:05:12Z",
+     "createdAt": "2024-11-02T14:20:31Z",
+     "notes": "Prefers email; renewal due 2027-01-31.",
+     "details": "",
+     "userFields": {
+      "plan": "enterprise"
+     },
+     "url": "https://acme.zendesk.com/agent/users/9001"
+    },
+    "created": false
+   }
+  }
+ ],
+ "findOrganizations": [
+  {
+   "input": {
+    "name": "north"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "organizations": [
+       {
+        "url": "https://acme.zendesk.com/api/v2/organizations/802.json",
+        "id": 802,
+        "name": "Northwind Traders",
+        "shared_tickets": false,
+        "shared_comments": false,
+        "external_id": null,
+        "created_at": "2025-08-19T07:40:00Z",
+        "updated_at": "2026-11-28T13:10:00Z",
+        "domain_names": [
+         "northwind.example"
+        ],
+        "details": "",
+        "notes": "",
+        "group_id": null,
+        "tags": [
+         "smb"
+        ],
+        "organization_fields": {}
+       },
+       {
+        "url": "https://acme.zendesk.com/api/v2/organizations/805.json",
+        "id": 805,
+        "name": "Northstar Health",
+        "shared_tickets": false,
+        "shared_comments": false,
+        "external_id": null,
+        "created_at": "2026-12-01T15:00:00Z",
+        "updated_at": "2026-12-01T15:00:00Z",
+        "domain_names": [
+         "northstarhealth.example"
+        ],
+        "details": "",
+        "notes": "",
+        "group_id": null,
+        "tags": [
+         "trial"
+        ],
+        "organization_fields": {}
+       }
+      ],
+      "next_page": null,
+      "previous_page": null,
+      "count": 2
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/organizations/autocomplete?name=north&per_page=25&page=1"
+    }
+   ],
+   "output": {
+    "count": 2,
+    "organizations": [
+     {
+      "id": 802,
+      "name": "Northwind Traders",
+      "domainNames": [
+       "northwind.example"
+      ],
+      "tags": [
+       "smb"
+      ],
+      "details": "",
+      "notes": "",
+      "groupId": null,
+      "externalId": null,
+      "sharedTickets": false,
+      "fields": {},
+      "createdAt": "2025-08-19T07:40:00Z",
+      "updatedAt": "2026-11-28T13:10:00Z",
+      "url": "https://acme.zendesk.com/agent/organizations/802"
+     },
+     {
+      "id": 805,
+      "name": "Northstar Health",
+      "domainNames": [
+       "northstarhealth.example"
+      ],
+      "tags": [
+       "trial"
+      ],
+      "details": "",
+      "notes": "",
+      "groupId": null,
+      "externalId": null,
+      "sharedTickets": false,
+      "fields": {},
+      "createdAt": "2026-12-01T15:00:00Z",
+      "updatedAt": "2026-12-01T15:00:00Z",
+      "url": "https://acme.zendesk.com/agent/organizations/805"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "limit": 2
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "organizations": [
+       {
+        "url": "https://acme.zendesk.com/api/v2/organizations/801.json",
+        "id": 801,
+        "name": "Brightlane",
+        "shared_tickets": true,
+        "shared_comments": false,
+        "external_id": "acct-1187",
+        "created_at": "2024-10-30T09:00:00Z",
+        "updated_at": "2026-11-28T13:10:00Z",
+        "domain_names": [
+         "brightlane.io"
+        ],
+        "details": "2 Kingsway, London WC2B 6AN",
+        "notes": "",
+        "group_id": 301,
+        "tags": [
+         "enterprise"
+        ],
+        "organization_fields": {
+         "plan": "enterprise"
+        }
+       },
+       {
+        "url": "https://acme.zendesk.com/api/v2/organizations/802.json",
+        "id": 802,
+        "name": "Northwind Traders",
+        "shared_tickets": false,
+        "shared_comments": false,
+        "external_id": null,
+        "created_at": "2025-08-19T07:40:00Z",
+        "updated_at": "2026-11-28T13:10:00Z",
+        "domain_names": [
+         "northwind.example"
+        ],
+        "details": "",
+        "notes": "",
+        "group_id": null,
+        "tags": [
+         "smb"
+        ],
+        "organization_fields": {}
+       }
+      ],
+      "next_page": "https://acme.zendesk.com/api/v2/organizations.json?page=2&per_page=2",
+      "previous_page": null,
+      "count": 37
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/organizations?per_page=2&page=1"
+    }
+   ],
+   "output": {
+    "count": 37,
+    "organizations": [
+     {
+      "id": 801,
+      "name": "Brightlane",
+      "domainNames": [
+       "brightlane.io"
+      ],
+      "tags": [
+       "enterprise"
+      ],
+      "details": "2 Kingsway, London WC2B 6AN",
+      "notes": "",
+      "groupId": 301,
+      "externalId": "acct-1187",
+      "sharedTickets": true,
+      "fields": {
+       "plan": "enterprise"
+      },
+      "createdAt": "2024-10-30T09:00:00Z",
+      "updatedAt": "2026-11-28T13:10:00Z",
+      "url": "https://acme.zendesk.com/agent/organizations/801"
+     },
+     {
+      "id": 802,
+      "name": "Northwind Traders",
+      "domainNames": [
+       "northwind.example"
+      ],
+      "tags": [
+       "smb"
+      ],
+      "details": "",
+      "notes": "",
+      "groupId": null,
+      "externalId": null,
+      "sharedTickets": false,
+      "fields": {},
+      "createdAt": "2025-08-19T07:40:00Z",
+      "updatedAt": "2026-11-28T13:10:00Z",
+      "url": "https://acme.zendesk.com/agent/organizations/802"
+     }
+    ],
+    "nextPage": 2
+   }
+  }
+ ],
+ "searchArticles": [
+  {
+   "input": {
+    "query": "refund duplicate charge",
+    "limit": 2
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "results": [
+       {
+        "id": 360044120,
+        "url": "https://acme.zendesk.com/api/v2/help_center/en-us/articles/360044120.json",
+        "html_url": "https://help.acme.example/hc/en-us/articles/360044120",
+        "author_id": 9003,
+        "comments_disabled": false,
+        "draft": false,
+        "promoted": true,
+        "position": 0,
+        "vote_sum": 12,
+        "vote_count": 14,
+        "section_id": 360009,
+        "created_at": "2025-05-20T10:00:00Z",
+        "updated_at": "2026-10-14T09:00:00Z",
+        "name": "Refunds for duplicate charges",
+        "title": "Refunds for duplicate charges",
+        "source_locale": "en-us",
+        "locale": "en-us",
+        "outdated": false,
+        "outdated_locales": [],
+        "edited_at": "2026-10-14T09:00:00Z",
+        "user_segment_id": null,
+        "permission_group_id": 1501,
+        "content_tag_ids": [],
+        "label_names": [
+         "billing",
+         "refunds"
+        ],
+        "body": "<p>When a card is charged twice for one invoice, we refund the second charge within 5 business days.</p>",
+        "result_type": "article",
+        "snippet": "We <em>refund</em> the second <em>charge</em> within 5 business days"
+       },
+       {
+        "id": 360044188,
+        "url": "https://acme.zendesk.com/api/v2/help_center/en-us/articles/360044188.json",
+        "html_url": "https://help.acme.example/hc/en-us/articles/360044188",
+        "author_id": 9003,
+        "comments_disabled": false,
+        "draft": false,
+        "promoted": false,
+        "position": 0,
+        "vote_sum": 3,
+        "vote_count": 5,
+        "section_id": 360009,
+        "created_at": "2025-05-20T10:00:00Z",
+        "updated_at": "2026-08-02T12:00:00Z",
+        "name": "Reading your invoice",
+        "title": "Reading your invoice",
+        "source_locale": "en-us",
+        "locale": "en-us",
+        "outdated": false,
+        "outdated_locales": [],
+        "edited_at": "2026-08-02T12:00:00Z",
+        "user_segment_id": null,
+        "permission_group_id": 1501,
+        "content_tag_ids": [],
+        "label_names": [
+         "billing"
+        ],
+        "body": "<p>Every invoice lists...</p>",
+        "result_type": "article",
+        "snippet": "If you see a <em>duplicate</em> line, contact us for a <em>refund</em>"
+       }
+      ],
+      "next_page": "https://acme.zendesk.com/api/v2/help_center/articles/search.json?page=2&per_page=2&query=refund+duplicate+charge",
+      "previous_page": null,
+      "count": 5,
+      "page": 1,
+      "per_page": 2,
+      "page_count": 3
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/help_center/articles/search?query=refund%20duplicate%20charge&per_page=2&page=1"
+    }
+   ],
+   "output": {
+    "count": 5,
+    "articles": [
+     {
+      "id": 360044120,
+      "title": "Refunds for duplicate charges",
+      "snippet": "We <em>refund</em> the second <em>charge</em> within 5 business days",
+      "url": "https://help.acme.example/hc/en-us/articles/360044120",
+      "sectionId": 360009,
+      "locale": "en-us",
+      "labels": [
+       "billing",
+       "refunds"
+      ],
+      "promoted": true,
+      "draft": false,
+      "voteSum": 12,
+      "updatedAt": "2026-10-14T09:00:00Z"
+     },
+     {
+      "id": 360044188,
+      "title": "Reading your invoice",
+      "snippet": "If you see a <em>duplicate</em> line, contact us for a <em>refund</em>",
+      "url": "https://help.acme.example/hc/en-us/articles/360044188",
+      "sectionId": 360009,
+      "locale": "en-us",
+      "labels": [
+       "billing"
+      ],
+      "promoted": false,
+      "draft": false,
+      "voteSum": 3,
+      "updatedAt": "2026-08-02T12:00:00Z"
+     }
+    ],
+    "nextPage": 2
+   }
+  },
+  {
+   "input": {
+    "query": "single sign-on",
+    "locale": "en-us",
+    "labels": [
+     "sso"
+    ],
+    "withBody": true
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "results": [
+       {
+        "id": 360051002,
+        "url": "https://acme.zendesk.com/api/v2/help_center/en-us/articles/360051002.json",
+        "html_url": "https://help.acme.example/hc/en-us/articles/360051002",
+        "author_id": 9003,
+        "comments_disabled": false,
+        "draft": false,
+        "promoted": false,
+        "position": 0,
+        "vote_sum": 8,
+        "vote_count": 10,
+        "section_id": 360014,
+        "created_at": "2025-05-20T10:00:00Z",
+        "updated_at": "2026-11-20T16:00:00Z",
+        "name": "Setting up single sign-on",
+        "title": "Setting up single sign-on",
+        "source_locale": "en-us",
+        "locale": "en-us",
+        "outdated": false,
+        "outdated_locales": [],
+        "edited_at": "2026-11-20T16:00:00Z",
+        "user_segment_id": null,
+        "permission_group_id": 1501,
+        "content_tag_ids": [],
+        "label_names": [
+         "sso",
+         "admin"
+        ],
+        "body": "<h2>Before you start</h2><p>Make sure the identity provider sends the user's email as the NameID.</p>",
+        "result_type": "article",
+        "snippet": "Turn on <em>single</em> <em>sign-on</em> with SAML"
+       }
+      ],
+      "next_page": null,
+      "previous_page": null,
+      "count": 1,
+      "page": 1,
+      "per_page": 25,
+      "page_count": 1
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/help_center/articles/search?query=single%20sign-on&locale=en-us&label_names=sso&per_page=25&page=1"
+    }
+   ],
+   "output": {
+    "count": 1,
+    "articles": [
+     {
+      "id": 360051002,
+      "title": "Setting up single sign-on",
+      "snippet": "Turn on <em>single</em> <em>sign-on</em> with SAML",
+      "url": "https://help.acme.example/hc/en-us/articles/360051002",
+      "sectionId": 360014,
+      "locale": "en-us",
+      "labels": [
+       "sso",
+       "admin"
+      ],
+      "promoted": false,
+      "draft": false,
+      "voteSum": 8,
+      "updatedAt": "2026-11-20T16:00:00Z",
+      "body": "<h2>Before you start</h2><p>Make sure the identity provider sends the user's email as the NameID.</p>"
+     }
+    ],
+    "nextPage": null
+   }
+  }
+ ],
+ "getTalkStats": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "current_queue_activity": {
+       "agents_online": 4,
+       "ai_agent_calls": 0,
+       "average_wait_time": 18,
+       "callbacks_waiting": 1,
+       "calls_waiting": 2,
+       "embeddable_callbacks_waiting": 0,
+       "longest_wait_time": 41
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "account_overview": {
+       "average_call_duration": 214,
+       "average_callback_wait_time": 95,
+       "average_hold_time": 12,
+       "average_queue_wait_time": 22,
+       "average_time_to_answer": 9,
+       "average_wrap_up_time": 48,
+       "max_calls_waiting": 5,
+       "max_queue_wait_time": 186,
+       "total_call_duration": 9416,
+       "total_callback_calls": 3,
+       "total_calls": 44,
+       "total_calls_abandoned_in_queue": 4,
+       "total_calls_outside_business_hours": 0,
+       "total_calls_with_exceeded_queue_wait_time": 1,
+       "total_calls_with_requested_voicemail": 2,
+       "total_embeddable_callback_calls": 0,
+       "total_hold_time": 528,
+       "total_inbound_calls": 38,
+       "total_outbound_calls": 6,
+       "total_textback_requests": 0,
+       "total_voicemails": 3,
+       "total_wrap_up_time": 2112
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "agents_overview": {
+       "average_accepted_transfers": 1,
+       "average_available_time": 9120,
+       "average_away_time": 1260,
+       "average_calls_accepted": 9,
+       "average_calls_denied": 0,
+       "average_calls_missed": 1,
+       "average_calls_put_on_hold": 2,
+       "average_hold_time": 12,
+       "average_online_time": 11400,
+       "average_started_transfers": 1,
+       "average_talk_time": 166,
+       "average_transfers_only_time": 0,
+       "average_wrap_up_time": 48,
+       "total_accepted_transfers": 3,
+       "total_calls_accepted": 37,
+       "total_calls_denied": 1,
+       "total_calls_missed": 4,
+       "total_calls_put_on_hold": 9,
+       "total_hold_time": 528,
+       "total_started_transfers": 3,
+       "total_talk_time": 6142,
+       "total_wrap_up_time": 2112
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/channels/voice/stats/current_queue_activity"
+    },
+    {
+     "request": "GET /api/v2/channels/voice/stats/account_overview"
+    },
+    {
+     "request": "GET /api/v2/channels/voice/stats/agents_overview"
+    }
+   ],
+   "output": {
+    "queue": {
+     "agentsOnline": 4,
+     "aiAgentCalls": 0,
+     "averageWaitTime": 18,
+     "callbacksWaiting": 1,
+     "callsWaiting": 2,
+     "embeddableCallbacksWaiting": 0,
+     "longestWaitTime": 41
+    },
+    "account": {
+     "averageCallDuration": 214,
+     "averageCallbackWaitTime": 95,
+     "averageHoldTime": 12,
+     "averageQueueWaitTime": 22,
+     "averageTimeToAnswer": 9,
+     "averageWrapUpTime": 48,
+     "maxCallsWaiting": 5,
+     "maxQueueWaitTime": 186,
+     "totalCallDuration": 9416,
+     "totalCallbackCalls": 3,
+     "totalCalls": 44,
+     "totalCallsAbandonedInQueue": 4,
+     "totalCallsOutsideBusinessHours": 0,
+     "totalCallsWithExceededQueueWaitTime": 1,
+     "totalCallsWithRequestedVoicemail": 2,
+     "totalEmbeddableCallbackCalls": 0,
+     "totalHoldTime": 528,
+     "totalInboundCalls": 38,
+     "totalOutboundCalls": 6,
+     "totalTextbackRequests": 0,
+     "totalVoicemails": 3,
+     "totalWrapUpTime": 2112
+    },
+    "agents": {
+     "averageAcceptedTransfers": 1,
+     "averageAvailableTime": 9120,
+     "averageAwayTime": 1260,
+     "averageCallsAccepted": 9,
+     "averageCallsDenied": 0,
+     "averageCallsMissed": 1,
+     "averageCallsPutOnHold": 2,
+     "averageHoldTime": 12,
+     "averageOnlineTime": 11400,
+     "averageStartedTransfers": 1,
+     "averageTalkTime": 166,
+     "averageTransfersOnlyTime": 0,
+     "averageWrapUpTime": 48,
+     "totalAcceptedTransfers": 3,
+     "totalCallsAccepted": 37,
+     "totalCallsDenied": 1,
+     "totalCallsMissed": 4,
+     "totalCallsPutOnHold": 9,
+     "totalHoldTime": 528,
+     "totalStartedTransfers": 3,
+     "totalTalkTime": 6142,
+     "totalWrapUpTime": 2112
+    }
+   }
+  },
+  {
+   "input": {
+    "agents": true,
+    "phoneNumberIds": [
+     10062
+    ],
+    "groupIds": [
+     302
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "current_queue_activity": {
+       "agents_online": 4,
+       "ai_agent_calls": 0,
+       "average_wait_time": 18,
+       "callbacks_waiting": 1,
+       "calls_waiting": 2,
+       "embeddable_callbacks_waiting": 0,
+       "longest_wait_time": 41
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "account_overview": {
+       "average_call_duration": 214,
+       "average_callback_wait_time": 95,
+       "average_hold_time": 12,
+       "average_queue_wait_time": 22,
+       "average_time_to_answer": 9,
+       "average_wrap_up_time": 48,
+       "max_calls_waiting": 5,
+       "max_queue_wait_time": 186,
+       "total_call_duration": 9416,
+       "total_callback_calls": 3,
+       "total_calls": 44,
+       "total_calls_abandoned_in_queue": 4,
+       "total_calls_outside_business_hours": 0,
+       "total_calls_with_exceeded_queue_wait_time": 1,
+       "total_calls_with_requested_voicemail": 2,
+       "total_embeddable_callback_calls": 0,
+       "total_hold_time": 528,
+       "total_inbound_calls": 38,
+       "total_outbound_calls": 6,
+       "total_textback_requests": 0,
+       "total_voicemails": 3,
+       "total_wrap_up_time": 2112
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "agents_overview": {
+       "average_accepted_transfers": 1,
+       "average_available_time": 9120,
+       "average_away_time": 1260,
+       "average_calls_accepted": 9,
+       "average_calls_denied": 0,
+       "average_calls_missed": 1,
+       "average_calls_put_on_hold": 2,
+       "average_hold_time": 12,
+       "average_online_time": 11400,
+       "average_started_transfers": 1,
+       "average_talk_time": 166,
+       "average_transfers_only_time": 0,
+       "average_wrap_up_time": 48,
+       "total_accepted_transfers": 3,
+       "total_calls_accepted": 37,
+       "total_calls_denied": 1,
+       "total_calls_missed": 4,
+       "total_calls_put_on_hold": 9,
+       "total_hold_time": 528,
+       "total_started_transfers": 3,
+       "total_talk_time": 6142,
+       "total_wrap_up_time": 2112
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "agents_activity": [
+       {
+        "agent_id": 9002,
+        "agent_state": "online",
+        "available_time": 10340,
+        "avatar_url": "https://acme.zendesk.com/system/photos/9002/tom.png",
+        "away_time": 900,
+        "call_status": "on_call",
+        "calls_accepted": 12,
+        "calls_denied": 0,
+        "calls_missed": 1,
+        "calls_unreachable": 0,
+        "forwarding_number": null,
+        "name": "Tom Becker",
+        "online_time": 12400,
+        "transfers_only_time": 0,
+        "total_call_duration": 2801,
+        "total_talk_time": 2410,
+        "total_wrap_up_time": 590,
+        "via": "client"
+       }
+      ],
+      "count": 1,
+      "next_page": null,
+      "previous_page": null
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/channels/voice/stats/current_queue_activity?phone_number_ids=10062"
+    },
+    {
+     "request": "GET /api/v2/channels/voice/stats/account_overview?phone_number_ids=10062"
+    },
+    {
+     "request": "GET /api/v2/channels/voice/stats/agents_overview"
+    },
+    {
+     "request": "GET /api/v2/channels/voice/stats/agents_activity?group_ids=302"
+    }
+   ],
+   "output": {
+    "queue": {
+     "agentsOnline": 4,
+     "aiAgentCalls": 0,
+     "averageWaitTime": 18,
+     "callbacksWaiting": 1,
+     "callsWaiting": 2,
+     "embeddableCallbacksWaiting": 0,
+     "longestWaitTime": 41
+    },
+    "account": {
+     "averageCallDuration": 214,
+     "averageCallbackWaitTime": 95,
+     "averageHoldTime": 12,
+     "averageQueueWaitTime": 22,
+     "averageTimeToAnswer": 9,
+     "averageWrapUpTime": 48,
+     "maxCallsWaiting": 5,
+     "maxQueueWaitTime": 186,
+     "totalCallDuration": 9416,
+     "totalCallbackCalls": 3,
+     "totalCalls": 44,
+     "totalCallsAbandonedInQueue": 4,
+     "totalCallsOutsideBusinessHours": 0,
+     "totalCallsWithExceededQueueWaitTime": 1,
+     "totalCallsWithRequestedVoicemail": 2,
+     "totalEmbeddableCallbackCalls": 0,
+     "totalHoldTime": 528,
+     "totalInboundCalls": 38,
+     "totalOutboundCalls": 6,
+     "totalTextbackRequests": 0,
+     "totalVoicemails": 3,
+     "totalWrapUpTime": 2112
+    },
+    "agents": {
+     "averageAcceptedTransfers": 1,
+     "averageAvailableTime": 9120,
+     "averageAwayTime": 1260,
+     "averageCallsAccepted": 9,
+     "averageCallsDenied": 0,
+     "averageCallsMissed": 1,
+     "averageCallsPutOnHold": 2,
+     "averageHoldTime": 12,
+     "averageOnlineTime": 11400,
+     "averageStartedTransfers": 1,
+     "averageTalkTime": 166,
+     "averageTransfersOnlyTime": 0,
+     "averageWrapUpTime": 48,
+     "totalAcceptedTransfers": 3,
+     "totalCallsAccepted": 37,
+     "totalCallsDenied": 1,
+     "totalCallsMissed": 4,
+     "totalCallsPutOnHold": 9,
+     "totalHoldTime": 528,
+     "totalStartedTransfers": 3,
+     "totalTalkTime": 6142,
+     "totalWrapUpTime": 2112
+    },
+    "agentActivity": [
+     {
+      "agentId": 9002,
+      "agentState": "online",
+      "availableTime": 10340,
+      "avatarUrl": "https://acme.zendesk.com/system/photos/9002/tom.png",
+      "awayTime": 900,
+      "callStatus": "on_call",
+      "callsAccepted": 12,
+      "callsDenied": 0,
+      "callsMissed": 1,
+      "callsUnreachable": 0,
+      "forwardingNumber": null,
+      "name": "Tom Becker",
+      "onlineTime": 12400,
+      "transfersOnlyTime": 0,
+      "totalCallDuration": 2801,
+      "totalTalkTime": 2410,
+      "totalWrapUpTime": 590,
+      "via": "client"
+     }
+    ]
+   }
+  }
+ ],
+ "findCalls": [
+  {
+   "input": {
+    "since": "2026-12-18T00:00:00Z",
+    "direction": "inbound"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "calls": [
+       {
+        "agent_id": 9002,
+        "ai_agent": null,
+        "ai_agent_time_spent": 0,
+        "call_charge": "0.025000",
+        "call_group_id": 302,
+        "call_recording_consent": "always",
+        "call_recording_consent_action": null,
+        "call_recording_consent_keypress": null,
+        "callback": false,
+        "callback_source": null,
+        "completion_status": "completed",
+        "consultation_time": 0,
+        "created_at": "2026-12-18T09:02:11Z",
+        "customer_id": 9001,
+        "customer_requested_voicemail": false,
+        "default_group": true,
+        "direction": "inbound",
+        "duration": 312,
+        "exceeded_queue_wait_time": false,
+        "hold_time": 0,
+        "id": 70217,
+        "ivr_action": null,
+        "ivr_destination_group_name": null,
+        "ivr_hops": null,
+        "ivr_routed_to": null,
+        "ivr_time_spent": null,
+        "line": "+442079460100",
+        "line_id": 10062,
+        "line_type": "phone",
+        "minutes_billed": 6,
+        "not_recording_time": 0,
+        "outside_business_hours": false,
+        "overflowed": false,
+        "overflowed_to": null,
+        "phone_number": "+442079460100",
+        "phone_number_id": 10062,
+        "quality_issues": [],
+        "recording_control_interactions": 0,
+        "recording_time": 251,
+        "talk_time": 251,
+        "ticket_id": 4812,
+        "time_to_answer": 12,
+        "updated_at": "2026-12-18T09:08:40Z",
+        "voicemail": false,
+        "wait_time": 14,
+        "wrap_up_time": 30,
+        "call_channel": "phone"
+       },
+       {
+        "agent_id": 9003,
+        "ai_agent": null,
+        "ai_agent_time_spent": 0,
+        "call_charge": "0.025000",
+        "call_group_id": 302,
+        "call_recording_consent": "always",
+        "call_recording_consent_action": null,
+        "call_recording_consent_keypress": null,
+        "callback": false,
+        "callback_source": null,
+        "completion_status": "completed",
+        "consultation_time": 0,
+        "created_at": "2026-12-18T10:15:00Z",
+        "customer_id": 9004,
+        "customer_requested_voicemail": false,
+        "default_group": true,
+        "direction": "outbound",
+        "duration": 128,
+        "exceeded_queue_wait_time": false,
+        "hold_time": 0,
+        "id": 70218,
+        "ivr_action": null,
+        "ivr_destination_group_name": null,
+        "ivr_hops": null,
+        "ivr_routed_to": null,
+        "ivr_time_spent": null,
+        "line": "+442079460100",
+        "line_id": 10062,
+        "line_type": "phone",
+        "minutes_billed": 3,
+        "not_recording_time": 0,
+        "outside_business_hours": false,
+        "overflowed": false,
+        "overflowed_to": null,
+        "phone_number": "+442079460100",
+        "phone_number_id": 10062,
+        "quality_issues": [],
+        "recording_control_interactions": 0,
+        "recording_time": 120,
+        "talk_time": 120,
+        "ticket_id": 4807,
+        "time_to_answer": null,
+        "updated_at": "2026-12-18T10:18:02Z",
+        "voicemail": false,
+        "wait_time": 0,
+        "wrap_up_time": 30,
+        "call_channel": "phone"
+       },
+       {
+        "agent_id": null,
+        "ai_agent": null,
+        "ai_agent_time_spent": 0,
+        "call_charge": "0.025000",
+        "call_group_id": 302,
+        "call_recording_consent": "always",
+        "call_recording_consent_action": null,
+        "call_recording_consent_keypress": null,
+        "callback": false,
+        "callback_source": null,
+        "completion_status": "abandoned_in_queue",
+        "consultation_time": 0,
+        "created_at": "2026-12-18T11:40:31Z",
+        "customer_id": 9004,
+        "customer_requested_voicemail": false,
+        "default_group": true,
+        "direction": "inbound",
+        "duration": 95,
+        "exceeded_queue_wait_time": false,
+        "hold_time": 0,
+        "id": 70219,
+        "ivr_action": null,
+        "ivr_destination_group_name": null,
+        "ivr_hops": null,
+        "ivr_routed_to": null,
+        "ivr_time_spent": null,
+        "line": "+442079460100",
+        "line_id": 10062,
+        "line_type": "phone",
+        "minutes_billed": 2,
+        "not_recording_time": 0,
+        "outside_business_hours": false,
+        "overflowed": false,
+        "overflowed_to": null,
+        "phone_number": "+442079460100",
+        "phone_number_id": 10062,
+        "quality_issues": [],
+        "recording_control_interactions": 0,
+        "recording_time": 0,
+        "talk_time": 0,
+        "ticket_id": null,
+        "time_to_answer": null,
+        "updated_at": "2026-12-18T11:42:06Z",
+        "voicemail": false,
+        "wait_time": 95,
+        "wrap_up_time": 0,
+        "call_channel": "phone"
+       }
+      ],
+      "count": 3,
+      "end_time": 1797593000,
+      "next_page": "https://acme.zendesk.com/api/v2/channels/voice/stats/incremental/calls.json?start_time=1797593000"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/channels/voice/stats/incremental/calls?start_time=1797552000"
+    }
+   ],
+   "output": {
+    "calls": [
+     {
+      "agentId": 9002,
+      "aiAgent": null,
+      "aiAgentTimeSpent": 0,
+      "callCharge": "0.025000",
+      "callGroupId": 302,
+      "callRecordingConsent": "always",
+      "callRecordingConsentAction": null,
+      "callRecordingConsentKeypress": null,
+      "callback": false,
+      "callbackSource": null,
+      "completionStatus": "completed",
+      "consultationTime": 0,
+      "createdAt": "2026-12-18T09:02:11Z",
+      "customerId": 9001,
+      "customerRequestedVoicemail": false,
+      "defaultGroup": true,
+      "direction": "inbound",
+      "duration": 312,
+      "exceededQueueWaitTime": false,
+      "holdTime": 0,
+      "id": 70217,
+      "ivrAction": null,
+      "ivrDestinationGroupName": null,
+      "ivrHops": null,
+      "ivrRoutedTo": null,
+      "ivrTimeSpent": null,
+      "line": "+442079460100",
+      "lineId": 10062,
+      "lineType": "phone",
+      "minutesBilled": 6,
+      "notRecordingTime": 0,
+      "outsideBusinessHours": false,
+      "overflowed": false,
+      "overflowedTo": null,
+      "phoneNumber": "+442079460100",
+      "phoneNumberId": 10062,
+      "qualityIssues": [],
+      "recordingControlInteractions": 0,
+      "recordingTime": 251,
+      "talkTime": 251,
+      "ticketId": 4812,
+      "timeToAnswer": 12,
+      "updatedAt": "2026-12-18T09:08:40Z",
+      "voicemail": false,
+      "waitTime": 14,
+      "wrapUpTime": 30,
+      "callChannel": "phone"
+     },
+     {
+      "agentId": null,
+      "aiAgent": null,
+      "aiAgentTimeSpent": 0,
+      "callCharge": "0.025000",
+      "callGroupId": 302,
+      "callRecordingConsent": "always",
+      "callRecordingConsentAction": null,
+      "callRecordingConsentKeypress": null,
+      "callback": false,
+      "callbackSource": null,
+      "completionStatus": "abandoned_in_queue",
+      "consultationTime": 0,
+      "createdAt": "2026-12-18T11:40:31Z",
+      "customerId": 9004,
+      "customerRequestedVoicemail": false,
+      "defaultGroup": true,
+      "direction": "inbound",
+      "duration": 95,
+      "exceededQueueWaitTime": false,
+      "holdTime": 0,
+      "id": 70219,
+      "ivrAction": null,
+      "ivrDestinationGroupName": null,
+      "ivrHops": null,
+      "ivrRoutedTo": null,
+      "ivrTimeSpent": null,
+      "line": "+442079460100",
+      "lineId": 10062,
+      "lineType": "phone",
+      "minutesBilled": 2,
+      "notRecordingTime": 0,
+      "outsideBusinessHours": false,
+      "overflowed": false,
+      "overflowedTo": null,
+      "phoneNumber": "+442079460100",
+      "phoneNumberId": 10062,
+      "qualityIssues": [],
+      "recordingControlInteractions": 0,
+      "recordingTime": 0,
+      "talkTime": 0,
+      "ticketId": null,
+      "timeToAnswer": null,
+      "updatedAt": "2026-12-18T11:42:06Z",
+      "voicemail": false,
+      "waitTime": 95,
+      "wrapUpTime": 0,
+      "callChannel": "phone"
+     }
+    ],
+    "nextSince": "2026-12-18T11:23:20Z",
+    "truncated": false
+   }
+  },
+  {
+   "input": {
+    "since": "2026-12-18",
+    "limit": 1
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "calls": [
+       {
+        "agent_id": 9002,
+        "ai_agent": null,
+        "ai_agent_time_spent": 0,
+        "call_charge": "0.025000",
+        "call_group_id": 302,
+        "call_recording_consent": "always",
+        "call_recording_consent_action": null,
+        "call_recording_consent_keypress": null,
+        "callback": false,
+        "callback_source": null,
+        "completion_status": "completed",
+        "consultation_time": 0,
+        "created_at": "2026-12-18T09:02:11Z",
+        "customer_id": 9001,
+        "customer_requested_voicemail": false,
+        "default_group": true,
+        "direction": "inbound",
+        "duration": 312,
+        "exceeded_queue_wait_time": false,
+        "hold_time": 0,
+        "id": 70217,
+        "ivr_action": null,
+        "ivr_destination_group_name": null,
+        "ivr_hops": null,
+        "ivr_routed_to": null,
+        "ivr_time_spent": null,
+        "line": "+442079460100",
+        "line_id": 10062,
+        "line_type": "phone",
+        "minutes_billed": 6,
+        "not_recording_time": 0,
+        "outside_business_hours": false,
+        "overflowed": false,
+        "overflowed_to": null,
+        "phone_number": "+442079460100",
+        "phone_number_id": 10062,
+        "quality_issues": [],
+        "recording_control_interactions": 0,
+        "recording_time": 251,
+        "talk_time": 251,
+        "ticket_id": 4812,
+        "time_to_answer": 12,
+        "updated_at": "2026-12-18T09:08:40Z",
+        "voicemail": false,
+        "wait_time": 14,
+        "wrap_up_time": 30,
+        "call_channel": "phone"
+       },
+       {
+        "agent_id": 9003,
+        "ai_agent": null,
+        "ai_agent_time_spent": 0,
+        "call_charge": "0.025000",
+        "call_group_id": 302,
+        "call_recording_consent": "always",
+        "call_recording_consent_action": null,
+        "call_recording_consent_keypress": null,
+        "callback": false,
+        "callback_source": null,
+        "completion_status": "completed",
+        "consultation_time": 0,
+        "created_at": "2026-12-18T10:15:00Z",
+        "customer_id": 9004,
+        "customer_requested_voicemail": false,
+        "default_group": true,
+        "direction": "outbound",
+        "duration": 128,
+        "exceeded_queue_wait_time": false,
+        "hold_time": 0,
+        "id": 70218,
+        "ivr_action": null,
+        "ivr_destination_group_name": null,
+        "ivr_hops": null,
+        "ivr_routed_to": null,
+        "ivr_time_spent": null,
+        "line": "+442079460100",
+        "line_id": 10062,
+        "line_type": "phone",
+        "minutes_billed": 3,
+        "not_recording_time": 0,
+        "outside_business_hours": false,
+        "overflowed": false,
+        "overflowed_to": null,
+        "phone_number": "+442079460100",
+        "phone_number_id": 10062,
+        "quality_issues": [],
+        "recording_control_interactions": 0,
+        "recording_time": 120,
+        "talk_time": 120,
+        "ticket_id": 4807,
+        "time_to_answer": null,
+        "updated_at": "2026-12-18T10:18:02Z",
+        "voicemail": false,
+        "wait_time": 0,
+        "wrap_up_time": 30,
+        "call_channel": "phone"
+       },
+       {
+        "agent_id": null,
+        "ai_agent": null,
+        "ai_agent_time_spent": 0,
+        "call_charge": "0.025000",
+        "call_group_id": 302,
+        "call_recording_consent": "always",
+        "call_recording_consent_action": null,
+        "call_recording_consent_keypress": null,
+        "callback": false,
+        "callback_source": null,
+        "completion_status": "abandoned_in_queue",
+        "consultation_time": 0,
+        "created_at": "2026-12-18T11:40:31Z",
+        "customer_id": 9004,
+        "customer_requested_voicemail": false,
+        "default_group": true,
+        "direction": "inbound",
+        "duration": 95,
+        "exceeded_queue_wait_time": false,
+        "hold_time": 0,
+        "id": 70219,
+        "ivr_action": null,
+        "ivr_destination_group_name": null,
+        "ivr_hops": null,
+        "ivr_routed_to": null,
+        "ivr_time_spent": null,
+        "line": "+442079460100",
+        "line_id": 10062,
+        "line_type": "phone",
+        "minutes_billed": 2,
+        "not_recording_time": 0,
+        "outside_business_hours": false,
+        "overflowed": false,
+        "overflowed_to": null,
+        "phone_number": "+442079460100",
+        "phone_number_id": 10062,
+        "quality_issues": [],
+        "recording_control_interactions": 0,
+        "recording_time": 0,
+        "talk_time": 0,
+        "ticket_id": null,
+        "time_to_answer": null,
+        "updated_at": "2026-12-18T11:42:06Z",
+        "voicemail": false,
+        "wait_time": 95,
+        "wrap_up_time": 0,
+        "call_channel": "phone"
+       }
+      ],
+      "count": 3,
+      "end_time": 1797593000,
+      "next_page": "https://acme.zendesk.com/api/v2/channels/voice/stats/incremental/calls.json?start_time=1797593000"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/channels/voice/stats/incremental/calls?start_time=1797552000"
+    }
+   ],
+   "output": {
+    "calls": [
+     {
+      "agentId": 9002,
+      "aiAgent": null,
+      "aiAgentTimeSpent": 0,
+      "callCharge": "0.025000",
+      "callGroupId": 302,
+      "callRecordingConsent": "always",
+      "callRecordingConsentAction": null,
+      "callRecordingConsentKeypress": null,
+      "callback": false,
+      "callbackSource": null,
+      "completionStatus": "completed",
+      "consultationTime": 0,
+      "createdAt": "2026-12-18T09:02:11Z",
+      "customerId": 9001,
+      "customerRequestedVoicemail": false,
+      "defaultGroup": true,
+      "direction": "inbound",
+      "duration": 312,
+      "exceededQueueWaitTime": false,
+      "holdTime": 0,
+      "id": 70217,
+      "ivrAction": null,
+      "ivrDestinationGroupName": null,
+      "ivrHops": null,
+      "ivrRoutedTo": null,
+      "ivrTimeSpent": null,
+      "line": "+442079460100",
+      "lineId": 10062,
+      "lineType": "phone",
+      "minutesBilled": 6,
+      "notRecordingTime": 0,
+      "outsideBusinessHours": false,
+      "overflowed": false,
+      "overflowedTo": null,
+      "phoneNumber": "+442079460100",
+      "phoneNumberId": 10062,
+      "qualityIssues": [],
+      "recordingControlInteractions": 0,
+      "recordingTime": 251,
+      "talkTime": 251,
+      "ticketId": 4812,
+      "timeToAnswer": 12,
+      "updatedAt": "2026-12-18T09:08:40Z",
+      "voicemail": false,
+      "waitTime": 14,
+      "wrapUpTime": 30,
+      "callChannel": "phone"
+     }
+    ],
+    "nextSince": "2026-12-18T10:18:02Z",
+    "truncated": true
+   }
+  }
+ ]
+}
