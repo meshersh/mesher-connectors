@@ -1,0 +1,2557 @@
+{
+ "listChecks": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "id": "6841290",
+        "name": "Storefront",
+        "website_url": "https://shop.example.com",
+        "test_type": "HTTP",
+        "check_rate": 60,
+        "contact_groups": [
+         "310215"
+        ],
+        "paused": false,
+        "status": "down",
+        "tags": [
+         "production",
+         "web"
+        ],
+        "uptime": 99.12
+       },
+       {
+        "id": "6841291",
+        "name": "API health",
+        "website_url": "https://api.example.com/health",
+        "test_type": "HTTP",
+        "check_rate": 300,
+        "contact_groups": [
+         "310215"
+        ],
+        "paused": false,
+        "status": "up",
+        "tags": [
+         "production",
+         "api"
+        ],
+        "uptime": 99.98
+       },
+       {
+        "id": "6841292",
+        "name": "Staging",
+        "website_url": "https://staging.example.com",
+        "test_type": "HTTP",
+        "check_rate": 900,
+        "contact_groups": [],
+        "paused": true,
+        "status": "up",
+        "tags": [
+         "staging"
+        ],
+        "uptime": 100
+       }
+      ],
+      "metadata": {
+       "page": 1,
+       "per_page": 100,
+       "page_count": 1,
+       "total_count": 3
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "id": "412870",
+        "name": "Homepage speed",
+        "website_url": "https://www.example.com",
+        "check_rate": 1800,
+        "alert_bigger": 0,
+        "alert_slower": 3000,
+        "alert_smaller": 0,
+        "contact_groups": [
+         "310215"
+        ],
+        "latest_stats": {
+         "loadtime": 1840,
+         "filesize": 2310.5,
+         "requests": 64,
+         "has_issue": false,
+         "latest_issue": ""
+        },
+        "location": "PAGESPD-UK5",
+        "paused": false
+       }
+      ],
+      "metadata": {
+       "page": 1,
+       "per_page": 100,
+       "page_count": 1,
+       "total_count": 1
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "id": "6841377",
+        "website_url": "https://shop.example.com",
+        "check_rate": 86400,
+        "alert_at": [
+         1,
+         7,
+         30
+        ],
+        "alert_broken": true,
+        "alert_expiry": true,
+        "alert_mixed": false,
+        "alert_reminder": true,
+        "certificate_score": 95,
+        "certificate_status": "CERT_OK",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "cipher_score": 100,
+        "contact_groups": [
+         "310215"
+        ],
+        "issuer_common_name": "R11",
+        "flags": {
+         "follow_redirects": false,
+         "has_mixed": true,
+         "has_pfs": true,
+         "is_broken": false,
+         "is_expired": false,
+         "is_extended": false,
+         "is_missing": false,
+         "is_revoked": false
+        },
+        "follow_redirects": false,
+        "hostname": "shop.example.com",
+        "last_reminder": 0,
+        "mixed_content": [
+         {
+          "src": "http://shop.example.com/img/banner.png",
+          "type": "img"
+         }
+        ],
+        "paused": false,
+        "updated_at": "2026-12-18T06:00:00+00:00",
+        "user_agent": "",
+        "valid_from": "2026-10-30T00:00:00+00:00",
+        "valid_until": "2027-01-28T23:59:59+00:00"
+       }
+      ],
+      "metadata": {
+       "page": 1,
+       "per_page": 100,
+       "page_count": 1,
+       "total_count": 1
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "id": "7781042",
+        "name": "Nightly backup",
+        "url": "https://push.statuscake.com/?PK=3f9a1c2b7d4e5f6&TestID=7781042&time=0",
+        "period": 90000,
+        "contact_groups": [
+         "310215"
+        ],
+        "paused": false,
+        "status": "up",
+        "tags": [
+         "jobs"
+        ],
+        "uptime": 100
+       }
+      ],
+      "metadata": {
+       "page": 1,
+       "per_page": 100,
+       "page_count": 1,
+       "total_count": 1
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET uptime?page=1&limit=100"
+    },
+    {
+     "request": "GET pagespeed?page=1&limit=100"
+    },
+    {
+     "request": "GET ssl?page=1&limit=100"
+    },
+    {
+     "request": "GET heartbeat?page=1&limit=100"
+    }
+   ],
+   "output": {
+    "total": 6,
+    "byKind": {
+     "uptime": 3,
+     "pagespeed": 1,
+     "ssl": 1,
+     "heartbeat": 1
+    },
+    "byStatus": {
+     "down": 1,
+     "up": 2,
+     "paused": 1
+    },
+    "checks": [
+     {
+      "kind": "uptime",
+      "id": "6841290",
+      "name": "Storefront",
+      "websiteUrl": "https://shop.example.com",
+      "testType": "HTTP",
+      "checkRate": 60,
+      "contactGroups": [
+       "310215"
+      ],
+      "paused": false,
+      "status": "down",
+      "tags": [
+       "production",
+       "web"
+      ],
+      "uptime": 99.12
+     },
+     {
+      "kind": "uptime",
+      "id": "6841291",
+      "name": "API health",
+      "websiteUrl": "https://api.example.com/health",
+      "testType": "HTTP",
+      "checkRate": 300,
+      "contactGroups": [
+       "310215"
+      ],
+      "paused": false,
+      "status": "up",
+      "tags": [
+       "production",
+       "api"
+      ],
+      "uptime": 99.98
+     },
+     {
+      "kind": "uptime",
+      "id": "6841292",
+      "name": "Staging",
+      "websiteUrl": "https://staging.example.com",
+      "testType": "HTTP",
+      "checkRate": 900,
+      "contactGroups": [],
+      "paused": true,
+      "status": "up",
+      "tags": [
+       "staging"
+      ],
+      "uptime": 100
+     },
+     {
+      "kind": "pagespeed",
+      "id": "412870",
+      "name": "Homepage speed",
+      "websiteUrl": "https://www.example.com",
+      "checkRate": 1800,
+      "alertBigger": 0,
+      "alertSlower": 3000,
+      "alertSmaller": 0,
+      "contactGroups": [
+       "310215"
+      ],
+      "latestStats": {
+       "loadtime": 1840,
+       "filesize": 2310.5,
+       "requests": 64,
+       "hasIssue": false,
+       "latestIssue": ""
+      },
+      "location": "PAGESPD-UK5",
+      "paused": false
+     },
+     {
+      "kind": "ssl",
+      "id": "6841377",
+      "websiteUrl": "https://shop.example.com",
+      "checkRate": 86400,
+      "alertAt": [
+       1,
+       7,
+       30
+      ],
+      "alertBroken": true,
+      "alertExpiry": true,
+      "alertMixed": false,
+      "alertReminder": true,
+      "certificateScore": 95,
+      "certificateStatus": "CERT_OK",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "cipherScore": 100,
+      "contactGroups": [
+       "310215"
+      ],
+      "issuerCommonName": "R11",
+      "flags": {
+       "followRedirects": false,
+       "hasMixed": true,
+       "hasPfs": true,
+       "isBroken": false,
+       "isExpired": false,
+       "isExtended": false,
+       "isMissing": false,
+       "isRevoked": false
+      },
+      "followRedirects": false,
+      "hostname": "shop.example.com",
+      "lastReminder": 0,
+      "validUntil": "2027-01-28T23:59:59+00:00",
+      "paused": false,
+      "updatedAt": "2026-12-18T06:00:00+00:00",
+      "userAgent": "",
+      "validFrom": "2026-10-30T00:00:00+00:00",
+      "daysLeft": 40
+     },
+     {
+      "kind": "heartbeat",
+      "id": "7781042",
+      "name": "Nightly backup",
+      "url": "https://push.statuscake.com/?PK=3f9a1c2b7d4e5f6&TestID=7781042&time=0",
+      "period": 90000,
+      "contactGroups": [
+       "310215"
+      ],
+      "paused": false,
+      "status": "up",
+      "tags": [
+       "jobs"
+      ],
+      "uptime": 100
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "status": "down"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "id": "6841290",
+        "name": "Storefront",
+        "website_url": "https://shop.example.com",
+        "test_type": "HTTP",
+        "check_rate": 60,
+        "contact_groups": [
+         "310215"
+        ],
+        "paused": false,
+        "status": "down",
+        "tags": [
+         "production",
+         "web"
+        ],
+        "uptime": 99.12
+       }
+      ],
+      "metadata": {
+       "page": 1,
+       "per_page": 100,
+       "page_count": 1,
+       "total_count": 1
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": [],
+      "metadata": {
+       "page": 1,
+       "per_page": 100,
+       "page_count": 1,
+       "total_count": 0
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET uptime?status=down&page=1&limit=100"
+    },
+    {
+     "request": "GET heartbeat?status=down&page=1&limit=100"
+    }
+   ],
+   "output": {
+    "total": 1,
+    "byKind": {
+     "uptime": 1,
+     "heartbeat": 0
+    },
+    "byStatus": {
+     "down": 1
+    },
+    "checks": [
+     {
+      "kind": "uptime",
+      "id": "6841290",
+      "name": "Storefront",
+      "websiteUrl": "https://shop.example.com",
+      "testType": "HTTP",
+      "checkRate": 60,
+      "contactGroups": [
+       "310215"
+      ],
+      "paused": false,
+      "status": "down",
+      "tags": [
+       "production",
+       "web"
+      ],
+      "uptime": 99.12
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "kinds": [
+     "uptime"
+    ],
+    "tags": [
+     "production",
+     "api"
+    ],
+    "matchAny": true,
+    "search": "api"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "id": "6841290",
+        "name": "Storefront",
+        "website_url": "https://shop.example.com",
+        "test_type": "HTTP",
+        "check_rate": 60,
+        "contact_groups": [
+         "310215"
+        ],
+        "paused": false,
+        "status": "down",
+        "tags": [
+         "production",
+         "web"
+        ],
+        "uptime": 99.12
+       },
+       {
+        "id": "6841291",
+        "name": "API health",
+        "website_url": "https://api.example.com/health",
+        "test_type": "HTTP",
+        "check_rate": 300,
+        "contact_groups": [
+         "310215"
+        ],
+        "paused": false,
+        "status": "up",
+        "tags": [
+         "production",
+         "api"
+        ],
+        "uptime": 99.98
+       }
+      ],
+      "metadata": {
+       "page": 1,
+       "per_page": 100,
+       "page_count": 1,
+       "total_count": 2
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET uptime?tags=production%2Capi&matchany=true&page=1&limit=100"
+    }
+   ],
+   "output": {
+    "total": 1,
+    "byKind": {
+     "uptime": 1
+    },
+    "byStatus": {
+     "up": 1
+    },
+    "checks": [
+     {
+      "kind": "uptime",
+      "id": "6841291",
+      "name": "API health",
+      "websiteUrl": "https://api.example.com/health",
+      "testType": "HTTP",
+      "checkRate": 300,
+      "contactGroups": [
+       "310215"
+      ],
+      "paused": false,
+      "status": "up",
+      "tags": [
+       "production",
+       "api"
+      ],
+      "uptime": 99.98
+     }
+    ]
+   }
+  }
+ ],
+ "getCheck": [
+  {
+   "input": {
+    "kind": "uptime",
+    "checkId": "6841290"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": {
+       "id": "6841290",
+       "name": "Storefront",
+       "test_type": "HTTP",
+       "website_url": "https://shop.example.com",
+       "check_rate": 60,
+       "confirmation": 2,
+       "contact_groups": [
+        "310215"
+       ],
+       "custom_header": "{\"X-Monitor\":\"statuscake\"}",
+       "dns_ips": [],
+       "do_not_find": false,
+       "enable_ssl_alert": true,
+       "find_string": "Add to cart",
+       "follow_redirects": true,
+       "host": "AWS",
+       "include_header": false,
+       "last_tested_at": "2026-12-19T07:59:12+00:00",
+       "next_location": "Frankfurt",
+       "paused": false,
+       "processing": false,
+       "processing_state": "complete",
+       "servers": [
+        {
+         "description": "United Kingdom, London - 5",
+         "ipv4": "178.62.78.199",
+         "ipv6": "2a03:b0c0:1:d0::5e:f001",
+         "region": "United Kingdom / London",
+         "region_code": "london",
+         "status": "up"
+        }
+       ],
+       "status": "down",
+       "status_codes": [
+        "500",
+        "502",
+        "503",
+        "504"
+       ],
+       "tags": [
+        "production",
+        "web"
+       ],
+       "timeout": 15,
+       "trigger_rate": 0,
+       "uptime": 99.12,
+       "use_jar": false
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET uptime/6841290"
+    }
+   ],
+   "output": {
+    "check": {
+     "kind": "uptime",
+     "id": "6841290",
+     "name": "Storefront",
+     "testType": "HTTP",
+     "websiteUrl": "https://shop.example.com",
+     "checkRate": 60,
+     "confirmation": 2,
+     "contactGroups": [
+      "310215"
+     ],
+     "customHeader": {
+      "X-Monitor": "statuscake"
+     },
+     "dnsIps": [],
+     "doNotFind": false,
+     "enableSslAlert": true,
+     "findString": "Add to cart",
+     "followRedirects": true,
+     "host": "AWS",
+     "includeHeader": false,
+     "lastTestedAt": "2026-12-19T07:59:12+00:00",
+     "nextLocation": "Frankfurt",
+     "paused": false,
+     "processing": false,
+     "processingState": "complete",
+     "servers": [
+      {
+       "description": "United Kingdom, London - 5",
+       "ipv4": "178.62.78.199",
+       "ipv6": "2a03:b0c0:1:d0::5e:f001",
+       "region": "United Kingdom / London",
+       "regionCode": "london",
+       "status": "up"
+      }
+     ],
+     "status": "down",
+     "statusCodes": [
+      "500",
+      "502",
+      "503",
+      "504"
+     ],
+     "tags": [
+      "production",
+      "web"
+     ],
+     "timeout": 15,
+     "triggerRate": 0,
+     "uptime": 99.12,
+     "useJar": false
+    }
+   }
+  },
+  {
+   "input": {
+    "kind": "ssl",
+    "checkId": 6841377
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": {
+       "id": "6841377",
+       "website_url": "https://shop.example.com",
+       "check_rate": 86400,
+       "alert_at": [
+        1,
+        7,
+        30
+       ],
+       "alert_broken": true,
+       "alert_expiry": true,
+       "alert_mixed": false,
+       "alert_reminder": true,
+       "certificate_score": 95,
+       "certificate_status": "CERT_OK",
+       "cipher": "TLS_AES_256_GCM_SHA384",
+       "cipher_score": 100,
+       "contact_groups": [
+        "310215"
+       ],
+       "issuer_common_name": "R11",
+       "flags": {
+        "follow_redirects": false,
+        "has_mixed": true,
+        "has_pfs": true,
+        "is_broken": false,
+        "is_expired": false,
+        "is_extended": false,
+        "is_missing": false,
+        "is_revoked": false
+       },
+       "follow_redirects": false,
+       "hostname": "shop.example.com",
+       "last_reminder": 0,
+       "mixed_content": [
+        {
+         "src": "http://shop.example.com/img/banner.png",
+         "type": "img"
+        }
+       ],
+       "paused": false,
+       "updated_at": "2026-12-18T06:00:00+00:00",
+       "user_agent": "",
+       "valid_from": "2026-10-30T00:00:00+00:00",
+       "valid_until": "2027-01-28T23:59:59+00:00"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET ssl/6841377"
+    }
+   ],
+   "output": {
+    "check": {
+     "kind": "ssl",
+     "id": "6841377",
+     "websiteUrl": "https://shop.example.com",
+     "checkRate": 86400,
+     "alertAt": [
+      1,
+      7,
+      30
+     ],
+     "alertBroken": true,
+     "alertExpiry": true,
+     "alertMixed": false,
+     "alertReminder": true,
+     "certificateScore": 95,
+     "certificateStatus": "CERT_OK",
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "cipherScore": 100,
+     "contactGroups": [
+      "310215"
+     ],
+     "issuerCommonName": "R11",
+     "flags": {
+      "followRedirects": false,
+      "hasMixed": true,
+      "hasPfs": true,
+      "isBroken": false,
+      "isExpired": false,
+      "isExtended": false,
+      "isMissing": false,
+      "isRevoked": false
+     },
+     "followRedirects": false,
+     "hostname": "shop.example.com",
+     "lastReminder": 0,
+     "mixedContent": [
+      {
+       "src": "http://shop.example.com/img/banner.png",
+       "type": "img"
+      }
+     ],
+     "paused": false,
+     "updatedAt": "2026-12-18T06:00:00+00:00",
+     "userAgent": "",
+     "validFrom": "2026-10-30T00:00:00+00:00",
+     "validUntil": "2027-01-28T23:59:59+00:00",
+     "daysLeft": 40
+    }
+   }
+  }
+ ],
+ "createCheck": [
+  {
+   "input": {
+    "kind": "uptime",
+    "name": "Checkout",
+    "websiteUrl": "https://shop.example.com/checkout",
+    "checkRate": 60,
+    "regions": [
+     "london",
+     "frankfurt"
+    ],
+    "contactGroups": [
+     "310215"
+    ],
+    "tags": [
+     "production",
+     "checkout"
+    ],
+    "confirmation": 2,
+    "findString": "Place order",
+    "statusCodes": [
+     500,
+     502,
+     503,
+     504
+    ]
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "data": {
+       "new_id": "6841400"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": {
+       "id": "6841400",
+       "name": "Checkout",
+       "test_type": "HTTP",
+       "website_url": "https://shop.example.com/checkout",
+       "check_rate": 60,
+       "confirmation": 2,
+       "contact_groups": [
+        "310215"
+       ],
+       "dns_ips": [],
+       "do_not_find": false,
+       "enable_ssl_alert": false,
+       "find_string": "Place order",
+       "follow_redirects": false,
+       "include_header": false,
+       "paused": false,
+       "processing": false,
+       "servers": [
+        {
+         "description": "United Kingdom, London - 5",
+         "ipv4": "178.62.78.199",
+         "ipv6": "2a03:b0c0:1:d0::5e:f001",
+         "region": "United Kingdom / London",
+         "region_code": "london",
+         "status": "up"
+        },
+        {
+         "description": "Germany, Frankfurt - 2",
+         "ipv4": "46.101.240.208",
+         "ipv6": "2a03:b0c0:3:d0::1f:a001",
+         "region": "Germany / Frankfurt",
+         "region_code": "frankfurt",
+         "status": "up"
+        }
+       ],
+       "status": "up",
+       "status_codes": [
+        "500",
+        "502",
+        "503",
+        "504"
+       ],
+       "tags": [
+        "production",
+        "checkout"
+       ],
+       "timeout": 15,
+       "trigger_rate": 0,
+       "uptime": 0,
+       "use_jar": false
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST uptime",
+     "body": "name=Checkout&test_type=HTTP&website_url=https%3A%2F%2Fshop.example.com%2Fcheckout&check_rate=60&regions[]=london&regions[]=frankfurt&contact_groups[]=310215&tags[]=production&tags[]=checkout&confirmation=2&find_string=Place%20order&status_codes_csv=500%2C502%2C503%2C504"
+    },
+    {
+     "request": "GET uptime/6841400"
+    }
+   ],
+   "output": {
+    "check": {
+     "kind": "uptime",
+     "id": "6841400",
+     "name": "Checkout",
+     "testType": "HTTP",
+     "websiteUrl": "https://shop.example.com/checkout",
+     "checkRate": 60,
+     "confirmation": 2,
+     "contactGroups": [
+      "310215"
+     ],
+     "dnsIps": [],
+     "doNotFind": false,
+     "enableSslAlert": false,
+     "findString": "Place order",
+     "followRedirects": false,
+     "includeHeader": false,
+     "paused": false,
+     "processing": false,
+     "servers": [
+      {
+       "description": "United Kingdom, London - 5",
+       "ipv4": "178.62.78.199",
+       "ipv6": "2a03:b0c0:1:d0::5e:f001",
+       "region": "United Kingdom / London",
+       "regionCode": "london",
+       "status": "up"
+      },
+      {
+       "description": "Germany, Frankfurt - 2",
+       "ipv4": "46.101.240.208",
+       "ipv6": "2a03:b0c0:3:d0::1f:a001",
+       "region": "Germany / Frankfurt",
+       "regionCode": "frankfurt",
+       "status": "up"
+      }
+     ],
+     "status": "up",
+     "statusCodes": [
+      "500",
+      "502",
+      "503",
+      "504"
+     ],
+     "tags": [
+      "production",
+      "checkout"
+     ],
+     "timeout": 15,
+     "triggerRate": 0,
+     "uptime": 0,
+     "useJar": false
+    }
+   }
+  },
+  {
+   "input": {
+    "kind": "heartbeat",
+    "name": "Nightly backup",
+    "period": 90000,
+    "contactGroups": [
+     "310215"
+    ],
+    "tags": [
+     "jobs"
+    ]
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "data": {
+       "new_id": "7781042"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": {
+       "id": "7781042",
+       "name": "Nightly backup",
+       "url": "https://push.statuscake.com/?PK=3f9a1c2b7d4e5f6&TestID=7781042&time=0",
+       "period": 90000,
+       "contact_groups": [
+        "310215"
+       ],
+       "paused": false,
+       "status": "up",
+       "tags": [
+        "jobs"
+       ],
+       "uptime": 100
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST heartbeat",
+     "body": "name=Nightly%20backup&period=90000&contact_groups[]=310215&tags[]=jobs"
+    },
+    {
+     "request": "GET heartbeat/7781042"
+    }
+   ],
+   "output": {
+    "check": {
+     "kind": "heartbeat",
+     "id": "7781042",
+     "name": "Nightly backup",
+     "url": "https://push.statuscake.com/?PK=3f9a1c2b7d4e5f6&TestID=7781042&time=0",
+     "period": 90000,
+     "contactGroups": [
+      "310215"
+     ],
+     "paused": false,
+     "status": "up",
+     "tags": [
+      "jobs"
+     ],
+     "uptime": 100
+    }
+   }
+  },
+  {
+   "input": {
+    "kind": "ssl",
+    "websiteUrl": "https://shop.example.com",
+    "alertExpiry": true,
+    "alertBroken": true,
+    "contactGroups": [
+     "310215"
+    ]
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "data": {
+       "new_id": "6841401"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": {
+       "id": "6841401",
+       "website_url": "https://shop.example.com",
+       "check_rate": 86400,
+       "alert_at": [
+        1,
+        7,
+        30
+       ],
+       "alert_broken": true,
+       "alert_expiry": true,
+       "alert_mixed": false,
+       "alert_reminder": false,
+       "contact_groups": [
+        "310215"
+       ],
+       "follow_redirects": false,
+       "mixed_content": [],
+       "paused": false
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST ssl",
+     "body": "website_url=https%3A%2F%2Fshop.example.com&check_rate=86400&contact_groups[]=310215&alert_at[]=1&alert_at[]=7&alert_at[]=30&alert_expiry=true&alert_broken=true"
+    },
+    {
+     "request": "GET ssl/6841401"
+    }
+   ],
+   "output": {
+    "check": {
+     "kind": "ssl",
+     "id": "6841401",
+     "websiteUrl": "https://shop.example.com",
+     "checkRate": 86400,
+     "alertAt": [
+      1,
+      7,
+      30
+     ],
+     "alertBroken": true,
+     "alertExpiry": true,
+     "alertMixed": false,
+     "alertReminder": false,
+     "contactGroups": [
+      "310215"
+     ],
+     "followRedirects": false,
+     "mixedContent": [],
+     "paused": false
+    }
+   }
+  },
+  {
+   "input": {
+    "kind": "pagespeed",
+    "name": "Homepage speed",
+    "websiteUrl": "https://www.example.com",
+    "region": "UK",
+    "alertSlower": 3000,
+    "contactGroups": [
+     "310215"
+    ]
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "data": {
+       "new_id": "412870"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": {
+       "id": "412870",
+       "name": "Homepage speed",
+       "website_url": "https://www.example.com",
+       "check_rate": 1800,
+       "alert_bigger": 0,
+       "alert_slower": 3000,
+       "alert_smaller": 0,
+       "contact_groups": [
+        "310215"
+       ],
+       "location": "PAGESPD-UK5",
+       "paused": false
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST pagespeed",
+     "body": "name=Homepage%20speed&website_url=https%3A%2F%2Fwww.example.com&check_rate=1800&region=UK&contact_groups[]=310215&alert_slower=3000"
+    },
+    {
+     "request": "GET pagespeed/412870"
+    }
+   ],
+   "output": {
+    "check": {
+     "kind": "pagespeed",
+     "id": "412870",
+     "name": "Homepage speed",
+     "websiteUrl": "https://www.example.com",
+     "checkRate": 1800,
+     "alertBigger": 0,
+     "alertSlower": 3000,
+     "alertSmaller": 0,
+     "contactGroups": [
+      "310215"
+     ],
+     "location": "PAGESPD-UK5",
+     "paused": false
+    }
+   }
+  }
+ ],
+ "updateCheck": [
+  {
+   "input": {
+    "kind": "uptime",
+    "checkId": "6841290",
+    "checkRate": 30,
+    "triggerRate": 5,
+    "tags": [
+     "production",
+     "web",
+     "checkout"
+    ]
+   },
+   "answers": [
+    {
+     "status": 204,
+     "body": null
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": {
+       "id": "6841290",
+       "name": "Storefront",
+       "test_type": "HTTP",
+       "website_url": "https://shop.example.com",
+       "check_rate": 30,
+       "confirmation": 2,
+       "contact_groups": [
+        "310215"
+       ],
+       "custom_header": "{\"X-Monitor\":\"statuscake\"}",
+       "dns_ips": [],
+       "do_not_find": false,
+       "enable_ssl_alert": true,
+       "find_string": "Add to cart",
+       "follow_redirects": true,
+       "host": "AWS",
+       "include_header": false,
+       "last_tested_at": "2026-12-19T07:59:12+00:00",
+       "next_location": "Frankfurt",
+       "paused": false,
+       "processing": false,
+       "processing_state": "complete",
+       "servers": [
+        {
+         "description": "United Kingdom, London - 5",
+         "ipv4": "178.62.78.199",
+         "ipv6": "2a03:b0c0:1:d0::5e:f001",
+         "region": "United Kingdom / London",
+         "region_code": "london",
+         "status": "up"
+        }
+       ],
+       "status": "down",
+       "status_codes": [
+        "500",
+        "502",
+        "503",
+        "504"
+       ],
+       "tags": [
+        "production",
+        "web",
+        "checkout"
+       ],
+       "timeout": 15,
+       "trigger_rate": 5,
+       "uptime": 99.12,
+       "use_jar": false
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT uptime/6841290",
+     "body": "check_rate=30&tags[]=production&tags[]=web&tags[]=checkout&trigger_rate=5"
+    },
+    {
+     "request": "GET uptime/6841290"
+    }
+   ],
+   "output": {
+    "check": {
+     "kind": "uptime",
+     "id": "6841290",
+     "name": "Storefront",
+     "testType": "HTTP",
+     "websiteUrl": "https://shop.example.com",
+     "checkRate": 30,
+     "confirmation": 2,
+     "contactGroups": [
+      "310215"
+     ],
+     "customHeader": {
+      "X-Monitor": "statuscake"
+     },
+     "dnsIps": [],
+     "doNotFind": false,
+     "enableSslAlert": true,
+     "findString": "Add to cart",
+     "followRedirects": true,
+     "host": "AWS",
+     "includeHeader": false,
+     "lastTestedAt": "2026-12-19T07:59:12+00:00",
+     "nextLocation": "Frankfurt",
+     "paused": false,
+     "processing": false,
+     "processingState": "complete",
+     "servers": [
+      {
+       "description": "United Kingdom, London - 5",
+       "ipv4": "178.62.78.199",
+       "ipv6": "2a03:b0c0:1:d0::5e:f001",
+       "region": "United Kingdom / London",
+       "regionCode": "london",
+       "status": "up"
+      }
+     ],
+     "status": "down",
+     "statusCodes": [
+      "500",
+      "502",
+      "503",
+      "504"
+     ],
+     "tags": [
+      "production",
+      "web",
+      "checkout"
+     ],
+     "timeout": 15,
+     "triggerRate": 5,
+     "uptime": 99.12,
+     "useJar": false
+    }
+   }
+  },
+  {
+   "input": {
+    "kind": "heartbeat",
+    "checkId": 7781042,
+    "period": 93600,
+    "contactGroups": []
+   },
+   "answers": [
+    {
+     "status": 204,
+     "body": null
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": {
+       "id": "7781042",
+       "name": "Nightly backup",
+       "url": "https://push.statuscake.com/?PK=3f9a1c2b7d4e5f6&TestID=7781042&time=0",
+       "period": 93600,
+       "contact_groups": [],
+       "paused": false,
+       "status": "up",
+       "tags": [
+        "jobs"
+       ],
+       "uptime": 100,
+       "last_tested_at": "2026-12-19T02:14:05+00:00"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT heartbeat/7781042",
+     "body": "period=93600&contact_groups[]="
+    },
+    {
+     "request": "GET heartbeat/7781042"
+    }
+   ],
+   "output": {
+    "check": {
+     "kind": "heartbeat",
+     "id": "7781042",
+     "name": "Nightly backup",
+     "url": "https://push.statuscake.com/?PK=3f9a1c2b7d4e5f6&TestID=7781042&time=0",
+     "period": 93600,
+     "contactGroups": [],
+     "paused": false,
+     "status": "up",
+     "tags": [
+      "jobs"
+     ],
+     "uptime": 100,
+     "lastTestedAt": "2026-12-19T02:14:05+00:00"
+    }
+   }
+  }
+ ],
+ "pauseChecks": [
+  {
+   "input": {
+    "checks": [
+     {
+      "kind": "uptime",
+      "id": "6841292"
+     },
+     {
+      "kind": "pagespeed",
+      "id": "412870"
+     }
+    ]
+   },
+   "answers": [
+    {
+     "status": 204,
+     "body": null
+    },
+    {
+     "status": 204,
+     "body": null
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT uptime/6841292",
+     "body": "paused=true"
+    },
+    {
+     "request": "PUT pagespeed/412870",
+     "body": "paused=true"
+    }
+   ],
+   "output": {
+    "paused": true,
+    "changed": 2,
+    "results": [
+     {
+      "kind": "uptime",
+      "id": "6841292",
+      "done": true
+     },
+     {
+      "kind": "pagespeed",
+      "id": "412870",
+      "done": true
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "paused": false,
+    "tags": [
+     "production"
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "id": "6841290",
+        "name": "Storefront",
+        "website_url": "https://shop.example.com",
+        "test_type": "HTTP",
+        "check_rate": 60,
+        "contact_groups": [
+         "310215"
+        ],
+        "paused": false,
+        "status": "down",
+        "tags": [
+         "production",
+         "web"
+        ],
+        "uptime": 99.12
+       },
+       {
+        "id": "6841291",
+        "name": "API health",
+        "website_url": "https://api.example.com/health",
+        "test_type": "HTTP",
+        "check_rate": 300,
+        "contact_groups": [
+         "310215"
+        ],
+        "paused": false,
+        "status": "up",
+        "tags": [
+         "production",
+         "api"
+        ],
+        "uptime": 99.98
+       }
+      ],
+      "metadata": {
+       "page": 1,
+       "per_page": 100,
+       "page_count": 1,
+       "total_count": 2
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": [],
+      "metadata": {
+       "page": 1,
+       "per_page": 100,
+       "page_count": 1,
+       "total_count": 0
+      }
+     }
+    },
+    {
+     "status": 204,
+     "body": null
+    },
+    {
+     "status": 204,
+     "body": null
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET uptime?tags=production&page=1&limit=100"
+    },
+    {
+     "request": "GET heartbeat?tags=production&page=1&limit=100"
+    },
+    {
+     "request": "PUT uptime/6841290",
+     "body": "paused=false"
+    },
+    {
+     "request": "PUT uptime/6841291",
+     "body": "paused=false"
+    }
+   ],
+   "output": {
+    "paused": false,
+    "changed": 2,
+    "results": [
+     {
+      "kind": "uptime",
+      "id": "6841290",
+      "name": "Storefront",
+      "done": true
+     },
+     {
+      "kind": "uptime",
+      "id": "6841291",
+      "name": "API health",
+      "done": true
+     }
+    ]
+   }
+  }
+ ],
+ "deleteChecks": [
+  {
+   "input": {
+    "checks": [
+     {
+      "kind": "uptime",
+      "id": "6841292"
+     },
+     {
+      "kind": "heartbeat",
+      "id": 7781099
+     }
+    ]
+   },
+   "answers": [
+    {
+     "status": 204,
+     "body": null
+    },
+    {
+     "status": 204,
+     "body": null
+    }
+   ],
+   "requests": [
+    {
+     "request": "DELETE uptime/6841292"
+    },
+    {
+     "request": "DELETE heartbeat/7781099"
+    }
+   ],
+   "output": {
+    "deleted": 2,
+    "results": [
+     {
+      "kind": "uptime",
+      "id": "6841292",
+      "done": true
+     },
+     {
+      "kind": "heartbeat",
+      "id": "7781099",
+      "done": true
+     }
+    ]
+   }
+  }
+ ],
+ "getCheckHistory": [
+  {
+   "input": {
+    "checkId": "6841290",
+    "from": "7daysAgo",
+    "limit": 3
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "created_at": "2026-12-19T07:40:00+00:00",
+        "status": "down"
+       },
+       {
+        "created_at": "2026-12-17T10:20:00+00:00",
+        "ended_at": "2026-12-19T07:40:00+00:00",
+        "duration": 163200000,
+        "status": "up"
+       },
+       {
+        "created_at": "2026-12-17T10:05:00+00:00",
+        "ended_at": "2026-12-17T10:20:00+00:00",
+        "duration": 900000,
+        "status": "down"
+       }
+      ],
+      "links": {
+       "self": "x"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "created_at": "2026-12-01T00:00:00+00:00",
+        "ended_at": "2026-12-17T10:05:00+00:00",
+        "duration": 1418700000,
+        "status": "up"
+       }
+      ],
+      "links": {}
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "id": "90551337",
+        "status": "down",
+        "status_code": 503,
+        "triggered_at": "2026-12-19T07:41:00+00:00"
+       },
+       {
+        "id": "90551201",
+        "status": "up",
+        "status_code": 200,
+        "triggered_at": "2026-12-17T10:21:00+00:00"
+       }
+      ],
+      "links": {}
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "created_at": "2026-12-19T07:59:12+00:00",
+        "location": "DE-FRA2",
+        "performance": 0,
+        "status_code": 503
+       },
+       {
+        "created_at": "2026-12-19T07:58:12+00:00",
+        "location": "UK-LON5",
+        "performance": 0,
+        "status_code": 503
+       },
+       {
+        "created_at": "2026-12-19T07:57:12+00:00",
+        "location": "US-NYC4",
+        "performance": 30012,
+        "status_code": 503
+       }
+      ],
+      "links": {
+       "next": "https://api.statuscake.com/v1/uptime/6841290/history?limit=3&before=1797667032"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET uptime/6841290/periods?limit=100&after=1797033600&before=1797667200"
+    },
+    {
+     "request": "GET uptime/6841290/periods?limit=1&after=0&before=1797033600"
+    },
+    {
+     "request": "GET uptime/6841290/alerts?limit=3&after=1797033600&before=1797667200"
+    },
+    {
+     "request": "GET uptime/6841290/history?limit=3&after=1797033600&before=1797667200"
+    }
+   ],
+   "output": {
+    "kind": "uptime",
+    "checkId": "6841290",
+    "from": "2026-12-12T00:00:00Z",
+    "to": "2026-12-19T08:00:00Z",
+    "uptimePercent": 99.669,
+    "downSeconds": 2100,
+    "outages": 2,
+    "periods": [
+     {
+      "status": "down",
+      "startedAt": "2026-12-19T07:40:00Z",
+      "endedAt": null,
+      "durationSeconds": 1200
+     },
+     {
+      "status": "up",
+      "startedAt": "2026-12-17T10:20:00Z",
+      "endedAt": "2026-12-19T07:40:00Z",
+      "durationSeconds": 163200
+     },
+     {
+      "status": "down",
+      "startedAt": "2026-12-17T10:05:00Z",
+      "endedAt": "2026-12-17T10:20:00Z",
+      "durationSeconds": 900
+     },
+     {
+      "status": "up",
+      "startedAt": "2026-12-01T00:00:00Z",
+      "endedAt": "2026-12-17T10:05:00Z",
+      "durationSeconds": 1418700
+     }
+    ],
+    "alerts": [
+     {
+      "id": "90551337",
+      "status": "down",
+      "statusCode": 503,
+      "triggeredAt": "2026-12-19T07:41:00+00:00"
+     },
+     {
+      "id": "90551201",
+      "status": "up",
+      "statusCode": 200,
+      "triggeredAt": "2026-12-17T10:21:00+00:00"
+     }
+    ],
+    "averageResponseMs": 30012,
+    "results": [
+     {
+      "createdAt": "2026-12-19T07:59:12+00:00",
+      "location": "DE-FRA2",
+      "performance": 0,
+      "statusCode": 503
+     },
+     {
+      "createdAt": "2026-12-19T07:58:12+00:00",
+      "location": "UK-LON5",
+      "performance": 0,
+      "statusCode": 503
+     },
+     {
+      "createdAt": "2026-12-19T07:57:12+00:00",
+      "location": "US-NYC4",
+      "performance": 30012,
+      "statusCode": 503
+     }
+    ],
+    "more": [
+     "results"
+    ]
+   }
+  },
+  {
+   "input": {
+    "kind": "pagespeed",
+    "checkId": 412870,
+    "from": "1daysAgo",
+    "limit": 2
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "created_at": "2026-12-19T07:30:00+00:00",
+        "filesize": 2310.5,
+        "har_location": "https://har.statuscake.com/412870/1797665400.json",
+        "loadtime": 1840,
+        "requests": 64,
+        "throttling": "NONE"
+       },
+       {
+        "created_at": "2026-12-19T07:00:00+00:00",
+        "filesize": 2298.1,
+        "har_location": "https://har.statuscake.com/412870/1797663600.json",
+        "loadtime": 2105,
+        "requests": 63,
+        "throttling": "NONE"
+       }
+      ],
+      "links": {
+       "next": "https://api.statuscake.com/v1/pagespeed/412870/history?limit=2&before=1797663600"
+      },
+      "metadata": {
+       "aggregates": {
+        "filesize": {
+         "min": 2280.4,
+         "max": 2331.9,
+         "avg": 2306.2
+        },
+        "loadtime": {
+         "min": 1602,
+         "max": 3420,
+         "avg": 1985.4
+        },
+        "requests": {
+         "min": 62,
+         "max": 66,
+         "avg": 63.8
+        }
+       }
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET pagespeed/412870/history?limit=2&after=1797552000&before=1797667200"
+    }
+   ],
+   "output": {
+    "kind": "pagespeed",
+    "checkId": "412870",
+    "from": "2026-12-18T00:00:00Z",
+    "to": "2026-12-19T08:00:00Z",
+    "averageLoadMs": 1973,
+    "aggregates": {
+     "filesize": {
+      "min": 2280.4,
+      "max": 2331.9,
+      "avg": 2306.2
+     },
+     "loadtime": {
+      "min": 1602,
+      "max": 3420,
+      "avg": 1985.4
+     },
+     "requests": {
+      "min": 62,
+      "max": 66,
+      "avg": 63.8
+     }
+    },
+    "results": [
+     {
+      "createdAt": "2026-12-19T07:30:00+00:00",
+      "filesize": 2310.5,
+      "harLocation": "https://har.statuscake.com/412870/1797665400.json",
+      "loadtime": 1840,
+      "requests": 64,
+      "throttling": "NONE"
+     },
+     {
+      "createdAt": "2026-12-19T07:00:00+00:00",
+      "filesize": 2298.1,
+      "harLocation": "https://har.statuscake.com/412870/1797663600.json",
+      "loadtime": 2105,
+      "requests": 63,
+      "throttling": "NONE"
+     }
+    ],
+    "more": [
+     "results"
+    ]
+   }
+  }
+ ],
+ "listMaintenanceWindows": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "id": "98420",
+        "name": "Weekly patching",
+        "end_at": "2026-12-20T04:00:00+00:00",
+        "repeat_interval": "1w",
+        "start_at": "2026-12-20T02:00:00+00:00",
+        "state": "pending",
+        "tags": [
+         "production"
+        ],
+        "tests": [],
+        "timezone": "Europe/London"
+       },
+       {
+        "id": "98377",
+        "name": "Storefront migration",
+        "end_at": "2026-12-19T09:00:00+00:00",
+        "repeat_interval": "never",
+        "start_at": "2026-12-19T07:00:00+00:00",
+        "state": "active",
+        "tags": [],
+        "tests": [
+         "6841290"
+        ],
+        "timezone": "UTC"
+       }
+      ],
+      "metadata": {
+       "page": 1,
+       "per_page": 100,
+       "page_count": 1,
+       "total_count": 2
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET maintenance-windows?page=1&limit=100"
+    }
+   ],
+   "output": {
+    "total": 2,
+    "windows": [
+     {
+      "id": "98420",
+      "name": "Weekly patching",
+      "endAt": "2026-12-20T04:00:00+00:00",
+      "repeatInterval": "1w",
+      "startAt": "2026-12-20T02:00:00+00:00",
+      "state": "pending",
+      "tags": [
+       "production"
+      ],
+      "checkIds": [],
+      "timezone": "Europe/London"
+     },
+     {
+      "id": "98377",
+      "name": "Storefront migration",
+      "endAt": "2026-12-19T09:00:00+00:00",
+      "repeatInterval": "never",
+      "startAt": "2026-12-19T07:00:00+00:00",
+      "state": "active",
+      "tags": [],
+      "checkIds": [
+       "6841290"
+      ],
+      "timezone": "UTC"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "state": "active"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "id": "98377",
+        "name": "Storefront migration",
+        "end_at": "2026-12-19T09:00:00+00:00",
+        "repeat_interval": "never",
+        "start_at": "2026-12-19T07:00:00+00:00",
+        "state": "active",
+        "tags": [],
+        "tests": [
+         "6841290"
+        ],
+        "timezone": "UTC"
+       }
+      ],
+      "metadata": {
+       "page": 1,
+       "per_page": 100,
+       "page_count": 1,
+       "total_count": 1
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET maintenance-windows?state=active&page=1&limit=100"
+    }
+   ],
+   "output": {
+    "total": 1,
+    "windows": [
+     {
+      "id": "98377",
+      "name": "Storefront migration",
+      "endAt": "2026-12-19T09:00:00+00:00",
+      "repeatInterval": "never",
+      "startAt": "2026-12-19T07:00:00+00:00",
+      "state": "active",
+      "tags": [],
+      "checkIds": [
+       "6841290"
+      ],
+      "timezone": "UTC"
+     }
+    ]
+   }
+  }
+ ],
+ "saveMaintenanceWindow": [
+  {
+   "input": {
+    "name": "Database upgrade",
+    "startAt": "2026-12-20T01:00:00",
+    "endAt": "2026-12-20T03:00:00",
+    "timezone": "Europe/London",
+    "checkIds": [
+     "6841290",
+     "6841291"
+    ]
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "data": {
+       "new_id": "98431"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": {
+       "id": "98431",
+       "name": "Database upgrade",
+       "end_at": "2026-12-20T03:00:00+00:00",
+       "repeat_interval": "never",
+       "start_at": "2026-12-20T01:00:00+00:00",
+       "state": "pending",
+       "tags": [],
+       "tests": [
+        "6841290",
+        "6841291"
+       ],
+       "timezone": "Europe/London"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST maintenance-windows",
+     "body": "name=Database%20upgrade&start_at=2026-12-20T01%3A00%3A00Z&end_at=2026-12-20T03%3A00%3A00Z&timezone=Europe%2FLondon&tests[]=6841290&tests[]=6841291"
+    },
+    {
+     "request": "GET maintenance-windows/98431"
+    }
+   ],
+   "output": {
+    "window": {
+     "id": "98431",
+     "name": "Database upgrade",
+     "endAt": "2026-12-20T03:00:00+00:00",
+     "repeatInterval": "never",
+     "startAt": "2026-12-20T01:00:00+00:00",
+     "state": "pending",
+     "tags": [],
+     "checkIds": [
+      "6841290",
+      "6841291"
+     ],
+     "timezone": "Europe/London"
+    }
+   }
+  },
+  {
+   "input": {
+    "windowId": "98431",
+    "endAt": "2026-12-20T04:00:00"
+   },
+   "answers": [
+    {
+     "status": 204,
+     "body": null
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": {
+       "id": "98431",
+       "name": "Database upgrade",
+       "end_at": "2026-12-20T04:00:00+00:00",
+       "repeat_interval": "never",
+       "start_at": "2026-12-20T01:00:00+00:00",
+       "state": "pending",
+       "tags": [],
+       "tests": [
+        "6841290",
+        "6841291"
+       ],
+       "timezone": "Europe/London"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT maintenance-windows/98431",
+     "body": "end_at=2026-12-20T04%3A00%3A00Z"
+    },
+    {
+     "request": "GET maintenance-windows/98431"
+    }
+   ],
+   "output": {
+    "window": {
+     "id": "98431",
+     "name": "Database upgrade",
+     "endAt": "2026-12-20T04:00:00+00:00",
+     "repeatInterval": "never",
+     "startAt": "2026-12-20T01:00:00+00:00",
+     "state": "pending",
+     "tags": [],
+     "checkIds": [
+      "6841290",
+      "6841291"
+     ],
+     "timezone": "Europe/London"
+    }
+   }
+  }
+ ],
+ "deleteMaintenanceWindows": [
+  {
+   "input": {
+    "windowIds": [
+     "98431"
+    ]
+   },
+   "answers": [
+    {
+     "status": 204,
+     "body": null
+    }
+   ],
+   "requests": [
+    {
+     "request": "DELETE maintenance-windows/98431"
+    }
+   ],
+   "output": {
+    "deleted": 1,
+    "results": [
+     {
+      "id": "98431",
+      "done": true
+     }
+    ]
+   }
+  }
+ ],
+ "listContactGroups": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "id": "310215",
+        "name": "Operations",
+        "email_addresses": [
+         "ops@example.com"
+        ],
+        "integrations": [
+         "5512"
+        ],
+        "mobile_numbers": [
+         "447712345678"
+        ],
+        "ping_url": "https://hooks.example.com/statuscake"
+       },
+       {
+        "id": "310216",
+        "name": "Web team",
+        "email_addresses": [
+         "web@example.com",
+         "lead@example.com"
+        ],
+        "integrations": [],
+        "mobile_numbers": []
+       }
+      ],
+      "metadata": {
+       "page": 1,
+       "per_page": 100,
+       "page_count": 1,
+       "total_count": 2
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET contact-groups?page=1&limit=100"
+    }
+   ],
+   "output": {
+    "total": 2,
+    "groups": [
+     {
+      "id": "310215",
+      "name": "Operations",
+      "emailAddresses": [
+       "ops@example.com"
+      ],
+      "integrations": [
+       "5512"
+      ],
+      "mobileNumbers": [
+       "447712345678"
+      ],
+      "pingUrl": "https://hooks.example.com/statuscake"
+     },
+     {
+      "id": "310216",
+      "name": "Web team",
+      "emailAddresses": [
+       "web@example.com",
+       "lead@example.com"
+      ],
+      "integrations": [],
+      "mobileNumbers": []
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "search": "web"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "id": "310215",
+        "name": "Operations",
+        "email_addresses": [
+         "ops@example.com"
+        ],
+        "integrations": [
+         "5512"
+        ],
+        "mobile_numbers": [
+         "447712345678"
+        ],
+        "ping_url": "https://hooks.example.com/statuscake"
+       },
+       {
+        "id": "310216",
+        "name": "Web team",
+        "email_addresses": [
+         "web@example.com",
+         "lead@example.com"
+        ],
+        "integrations": [],
+        "mobile_numbers": []
+       }
+      ],
+      "metadata": {
+       "page": 1,
+       "per_page": 100,
+       "page_count": 1,
+       "total_count": 2
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET contact-groups?page=1&limit=100"
+    }
+   ],
+   "output": {
+    "total": 1,
+    "groups": [
+     {
+      "id": "310216",
+      "name": "Web team",
+      "emailAddresses": [
+       "web@example.com",
+       "lead@example.com"
+      ],
+      "integrations": [],
+      "mobileNumbers": []
+     }
+    ]
+   }
+  }
+ ],
+ "saveContactGroup": [
+  {
+   "input": {
+    "name": "On-call",
+    "emailAddresses": [
+     "oncall@example.com"
+    ],
+    "mobileNumbers": [
+     "+44 7712 345678"
+    ],
+    "pingUrl": "https://hooks.example.com/statuscake"
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "data": {
+       "new_id": "310299"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": {
+       "id": "310299",
+       "name": "On-call",
+       "email_addresses": [
+        "oncall@example.com"
+       ],
+       "integrations": [],
+       "mobile_numbers": [
+        "447712345678"
+       ],
+       "ping_url": "https://hooks.example.com/statuscake"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST contact-groups",
+     "body": "name=On-call&email_addresses[]=oncall%40example.com&mobile_numbers[]=447712345678&ping_url=https%3A%2F%2Fhooks.example.com%2Fstatuscake"
+    },
+    {
+     "request": "GET contact-groups/310299"
+    }
+   ],
+   "output": {
+    "group": {
+     "id": "310299",
+     "name": "On-call",
+     "emailAddresses": [
+      "oncall@example.com"
+     ],
+     "integrations": [],
+     "mobileNumbers": [
+      "447712345678"
+     ],
+     "pingUrl": "https://hooks.example.com/statuscake"
+    }
+   }
+  },
+  {
+   "input": {
+    "groupId": "310215",
+    "emailAddresses": [
+     "ops@example.com",
+     "sre@example.com"
+    ]
+   },
+   "answers": [
+    {
+     "status": 204,
+     "body": null
+    },
+    {
+     "status": 200,
+     "body": {
+      "data": {
+       "id": "310215",
+       "name": "Operations",
+       "email_addresses": [
+        "ops@example.com",
+        "sre@example.com"
+       ],
+       "integrations": [
+        "5512"
+       ],
+       "mobile_numbers": [
+        "447712345678"
+       ],
+       "ping_url": "https://hooks.example.com/statuscake"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT contact-groups/310215",
+     "body": "email_addresses[]=ops%40example.com&email_addresses[]=sre%40example.com"
+    },
+    {
+     "request": "GET contact-groups/310215"
+    }
+   ],
+   "output": {
+    "group": {
+     "id": "310215",
+     "name": "Operations",
+     "emailAddresses": [
+      "ops@example.com",
+      "sre@example.com"
+     ],
+     "integrations": [
+      "5512"
+     ],
+     "mobileNumbers": [
+      "447712345678"
+     ],
+     "pingUrl": "https://hooks.example.com/statuscake"
+    }
+   }
+  }
+ ],
+ "deleteContactGroups": [
+  {
+   "input": {
+    "groupIds": [
+     "310299"
+    ]
+   },
+   "answers": [
+    {
+     "status": 204,
+     "body": null
+    }
+   ],
+   "requests": [
+    {
+     "request": "DELETE contact-groups/310299"
+    }
+   ],
+   "output": {
+    "deleted": 1,
+    "results": [
+     {
+      "id": "310299",
+      "done": true
+     }
+    ]
+   }
+  }
+ ],
+ "listLocations": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "description": "United Kingdom, London - 5",
+        "ipv4": "178.62.78.199",
+        "ipv6": "2a03:b0c0:1:d0::5e:f001",
+        "region": "United Kingdom / London",
+        "region_code": "london",
+        "status": "up"
+       },
+       {
+        "description": "Germany, Frankfurt - 2",
+        "ipv4": "46.101.240.208",
+        "ipv6": "2a03:b0c0:3:d0::1f:a001",
+        "region": "Germany / Frankfurt",
+        "region_code": "frankfurt",
+        "status": "up"
+       },
+       {
+        "description": "United States, New York - 4",
+        "ipv4": "104.131.248.65",
+        "ipv6": "2604:a880:800:10::4b:6001",
+        "region": "United States / New York",
+        "region_code": "newyork",
+        "status": "up"
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET uptime-locations"
+    }
+   ],
+   "output": {
+    "kind": "uptime",
+    "regionCodes": [
+     "frankfurt",
+     "london",
+     "newyork"
+    ],
+    "total": 3,
+    "locations": [
+     {
+      "description": "United Kingdom, London - 5",
+      "ipv4": "178.62.78.199",
+      "ipv6": "2a03:b0c0:1:d0::5e:f001",
+      "region": "United Kingdom / London",
+      "regionCode": "london",
+      "status": "up"
+     },
+     {
+      "description": "Germany, Frankfurt - 2",
+      "ipv4": "46.101.240.208",
+      "ipv6": "2a03:b0c0:3:d0::1f:a001",
+      "region": "Germany / Frankfurt",
+      "regionCode": "frankfurt",
+      "status": "up"
+     },
+     {
+      "description": "United States, New York - 4",
+      "ipv4": "104.131.248.65",
+      "ipv6": "2604:a880:800:10::4b:6001",
+      "region": "United States / New York",
+      "regionCode": "newyork",
+      "status": "up"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "kind": "pagespeed",
+    "regionCode": "UK"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "data": [
+       {
+        "description": "United Kingdom, London - 5",
+        "ipv4": "178.62.101.57",
+        "region": "United Kingdom / London",
+        "region_code": "UK",
+        "status": "up"
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET pagespeed-locations?location=UK"
+    }
+   ],
+   "output": {
+    "kind": "pagespeed",
+    "regionCodes": [
+     "UK"
+    ],
+    "total": 1,
+    "locations": [
+     {
+      "description": "United Kingdom, London - 5",
+      "ipv4": "178.62.101.57",
+      "region": "United Kingdom / London",
+      "regionCode": "UK",
+      "status": "up"
+     }
+    ]
+   }
+  }
+ ]
+}
