@@ -3,6 +3,9 @@
   "manifestVersion": 1,
   "group": "data",
   "category": "news",
+  "connectors": [
+    { "manifest": "connectors/data/news/rss-feeds/manifest.json" }
+  ],
   "remotes": [
     { "file": "remote-connectors/data/news/cna-taiwan-news/remote-connector.json" },
     { "file": "remote-connectors/data/news/energy-aspects/remote-connector.json" },

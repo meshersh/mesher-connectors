@@ -1,0 +1,659 @@
+{
+  "findFeeds": [
+    {
+      "input": {
+        "url": "https://blog.example.com"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "text/html; charset=UTF-8"
+          },
+          "body": "<!DOCTYPE html>\n<html lang=\"en\"><head>\n<meta charset=\"utf-8\">\n<title>Example Engineering &#8211; Notes from the Example team</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"Example Engineering &raquo; Feed\" href=\"https://blog.example.com/feed/\">\n<link rel=\"alternate\" type=\"application/atom+xml\" title=\"Example Engineering (Atom)\" href=\"/feed/atom/\">\n<link rel=\"alternate\" type=\"application/json\" href=\"https://blog.example.com/wp-json/wp/v2/pages/2\">\n<link rel=\"stylesheet\" href=\"/style.css\">\n<script>var ready = 1 < 2;</script>\n</head><body><h1>Example Engineering</h1></body></html>\n"
+        }
+      ],
+      "requests": [
+        {
+          "request": "GET https://blog.example.com/"
+        }
+      ],
+      "output": {
+        "url": "https://blog.example.com/",
+        "title": "Example Engineering – Notes from the Example team",
+        "feeds": [
+          {
+            "url": "https://blog.example.com/feed/",
+            "title": "Example Engineering » Feed",
+            "format": "rss",
+            "source": "link"
+          },
+          {
+            "url": "https://blog.example.com/feed/atom/",
+            "title": "Example Engineering (Atom)",
+            "format": "atom",
+            "source": "link"
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "url": "www.example.org/news"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "text/html; charset=UTF-8"
+          },
+          "body": "<html><head><title>Example Org - News</title></head>\n<body><a href=\"/news/1\">First news</a></body></html>\n"
+        },
+        {
+          "status": 404,
+          "headers": {
+            "content-type": "text/html; charset=UTF-8"
+          },
+          "body": "<html><head><title>404</title></head><body><h1>Not Found</h1></body></html>"
+        },
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "text/xml"
+          },
+          "body": "<?xml version=\"1.0\"?>\n<rss version=\"0.92\"><channel>\n<title>Example Org News</title>\n<link>https://www.example.org/news</link>\n<description>News from Example Org</description>\n<item><title>Annual report published</title><link>https://www.example.org/news/annual-report</link></item>\n</channel></rss>\n"
+        }
+      ],
+      "requests": [
+        {
+          "request": "GET https://www.example.org/news"
+        },
+        {
+          "request": "GET https://www.example.org/feed"
+        },
+        {
+          "request": "GET https://www.example.org/rss"
+        }
+      ],
+      "output": {
+        "url": "https://www.example.org/news",
+        "title": "Example Org - News",
+        "feeds": [
+          {
+            "url": "https://www.example.org/rss",
+            "title": "Example Org News",
+            "format": "rss0.92",
+            "source": "guess"
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "url": "http://example.com/feed.xml"
+      },
+      "answers": [
+        {
+          "status": 301,
+          "headers": {
+            "location": "https://www.example.com/rss.xml"
+          },
+          "body": ""
+        },
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "text/xml"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>\n<rss version=\"2.0\"><channel>\n<title>Example Café</title>\n<link>https://www.example.com/</link>\n<description>Menus and opening hours</description>\n<item><title>Winter menu</title><link>https://www.example.com/menu</link><pubDate>Thu, 17 Dec 2026 08:00:00 +0100</pubDate></item>\n</channel></rss>\n",
+          "latin1": true
+        }
+      ],
+      "requests": [
+        {
+          "request": "GET https://example.com/feed.xml"
+        },
+        {
+          "request": "GET https://www.example.com/rss.xml"
+        }
+      ],
+      "output": {
+        "url": "https://www.example.com/rss.xml",
+        "feeds": [
+          {
+            "url": "https://www.example.com/rss.xml",
+            "title": "Example Café",
+            "format": "rss2.0",
+            "source": "self"
+          }
+        ]
+      }
+    }
+  ],
+  "readFeed": [
+    {
+      "input": {
+        "url": "https://blog.example.com/feed/"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/rss+xml; charset=UTF-8",
+            "etag": "\"5f2b-1734539\"",
+            "last-modified": "Fri, 18 Dec 2026 16:20:00 GMT"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\">\n<channel>\n  <title>Example Engineering</title>\n  <atom:link href=\"https://blog.example.com/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n  <link>https://blog.example.com</link>\n  <description>Notes from the Example team</description>\n  <lastBuildDate>Fri, 18 Dec 2026 16:20:00 +0000</lastBuildDate>\n  <language>en-US</language>\n  <item>\n    <title>Shipping faster with smaller pull requests</title>\n    <link>https://blog.example.com/2026/12/smaller-pull-requests/</link>\n    <dc:creator><![CDATA[Ada Lovelace]]></dc:creator>\n    <pubDate>Fri, 18 Dec 2026 16:20:00 +0000</pubDate>\n    <category><![CDATA[Engineering]]></category>\n    <category><![CDATA[Process]]></category>\n    <guid isPermaLink=\"false\">https://blog.example.com/?p=1204</guid>\n    <description><![CDATA[<p>Why we cap pull requests at 400 lines &#8211; and what it did to review times.</p>]]></description>\n    <content:encoded><![CDATA[<p>Why we cap pull requests at 400 lines &#8211; and what it did to review times.</p>\n<h2>The numbers</h2>\n<p>Median review time fell from 26 to 9 hours.</p>]]></content:encoded>\n  </item>\n  <item>\n    <title>Episode 12: On-call without burnout</title>\n    <link>https://blog.example.com/podcast/12/</link>\n    <dc:creator>Grace Hopper</dc:creator>\n    <pubDate>Wed, 16 Dec 2026 09:00:00 GMT</pubDate>\n    <category>Podcast</category>\n    <guid>https://blog.example.com/podcast/12/</guid>\n    <description>Grace talks rotations, runbooks &amp; sleep.</description>\n    <enclosure url=\"https://cdn.example.com/podcast/12.mp3\" length=\"48213337\" type=\"audio/mpeg\"/>\n  </item>\n  <item>\n    <title>Our 2026 &lt;em&gt;reading list&lt;/em&gt;</title>\n    <link>/2026/12/reading-list/</link>\n    <pubDate>Mon, 14 Dec 2026 12:30:00 EST</pubDate>\n    <description>Twelve books the team recommends.</description>\n  </item>\n</channel>\n</rss>\n"
+        }
+      ],
+      "requests": [
+        {
+          "request": "GET https://blog.example.com/feed/"
+        }
+      ],
+      "output": {
+        "feedUrl": "https://blog.example.com/feed/",
+        "format": "rss2.0",
+        "title": "Example Engineering",
+        "description": "Notes from the Example team",
+        "link": "https://blog.example.com/",
+        "language": "en-US",
+        "updated": "2026-12-18T16:20:00Z",
+        "notModified": false,
+        "etag": "\"5f2b-1734539\"",
+        "lastModified": "Fri, 18 Dec 2026 16:20:00 GMT",
+        "matched": 3,
+        "truncated": false,
+        "items": [
+          {
+            "title": "Shipping faster with smaller pull requests",
+            "link": "https://blog.example.com/2026/12/smaller-pull-requests/",
+            "published": "2026-12-18T16:20:00Z",
+            "id": "https://blog.example.com/?p=1204",
+            "authors": [
+              "Ada Lovelace"
+            ],
+            "categories": [
+              "Engineering",
+              "Process"
+            ],
+            "summary": "Why we cap pull requests at 400 lines – and what it did to review times."
+          },
+          {
+            "title": "Episode 12: On-call without burnout",
+            "link": "https://blog.example.com/podcast/12/",
+            "published": "2026-12-16T09:00:00Z",
+            "id": "https://blog.example.com/podcast/12/",
+            "authors": [
+              "Grace Hopper"
+            ],
+            "categories": [
+              "Podcast"
+            ],
+            "summary": "Grace talks rotations, runbooks & sleep.",
+            "enclosures": [
+              {
+                "url": "https://cdn.example.com/podcast/12.mp3",
+                "type": "audio/mpeg",
+                "length": 48213337
+              }
+            ]
+          },
+          {
+            "title": "Our 2026 reading list",
+            "link": "https://blog.example.com/2026/12/reading-list/",
+            "published": "2026-12-14T17:30:00Z",
+            "id": "https://blog.example.com/2026/12/reading-list/",
+            "summary": "Twelve books the team recommends."
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "url": "status.example.io",
+        "since": "2026-12-15",
+        "content": "text",
+        "limit": 5
+      },
+      "answers": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "text/html; charset=UTF-8"
+          },
+          "body": "<!doctype html>\n<html><head><title>Example Status</title>\n<link rel=\"alternate\" type=\"application/atom+xml\" href=\"/history.atom\" title=\"Incident history\">\n</head><body><p>All systems operational</p></body></html>\n"
+        },
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/atom+xml"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xml:lang=\"en\">\n  <id>tag:status.example.io,2026:/history</id>\n  <title>Example Status - Incident history</title>\n  <link rel=\"alternate\" type=\"text/html\" href=\"https://status.example.io\"/>\n  <link rel=\"self\" type=\"application/atom+xml\" href=\"https://status.example.io/history.atom\"/>\n  <updated>2026-12-18T11:42:00Z</updated>\n  <author><name>Example Status</name></author>\n  <entry>\n    <id>tag:status.example.io,2026:Incident/2291</id>\n    <published>2026-12-18T10:05:00Z</published>\n    <updated>2026-12-18T11:42:00Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://status.example.io/incidents/2291\"/>\n    <title>Elevated API error rates in eu-west</title>\n    <content type=\"html\">&lt;p&gt;&lt;strong&gt;Resolved&lt;/strong&gt; - Error rates are back to normal.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Investigating&lt;/strong&gt; - We are seeing 5xx errors on 3% of API requests.&lt;/p&gt;</content>\n  </entry>\n  <entry>\n    <id>tag:status.example.io,2026:Incident/2287</id>\n    <published>2026-12-16T21:30:00+01:00</published>\n    <updated>2026-12-16T23:10:00+01:00</updated>\n    <link href=\"/incidents/2287\"/>\n    <title type=\"text\">Delayed webhooks</title>\n    <summary type=\"xhtml\"><div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Webhook deliveries were delayed by up to <em>40 minutes</em>.</p></div></summary>\n    <category term=\"webhooks\"/>\n  </entry>\n  <entry>\n    <id>tag:status.example.io,2026:Incident/2270</id>\n    <published>2026-12-02T08:00:00Z</published>\n    <updated>2026-12-02T09:00:00Z</updated>\n    <link rel=\"alternate\" href=\"https://status.example.io/incidents/2270\"/>\n    <title>Scheduled maintenance: database upgrade</title>\n    <summary>Completed without downtime.</summary>\n  </entry>\n</feed>\n"
+        }
+      ],
+      "requests": [
+        {
+          "request": "GET https://status.example.io/"
+        },
+        {
+          "request": "GET https://status.example.io/history.atom"
+        }
+      ],
+      "output": {
+        "feedUrl": "https://status.example.io/history.atom",
+        "discoveredFrom": "https://status.example.io/",
+        "format": "atom1.0",
+        "title": "Example Status - Incident history",
+        "link": "https://status.example.io/",
+        "language": "en",
+        "updated": "2026-12-18T11:42:00Z",
+        "notModified": false,
+        "matched": 2,
+        "truncated": false,
+        "items": [
+          {
+            "title": "Elevated API error rates in eu-west",
+            "link": "https://status.example.io/incidents/2291",
+            "published": "2026-12-18T10:05:00Z",
+            "updated": "2026-12-18T11:42:00Z",
+            "id": "tag:status.example.io,2026:Incident/2291",
+            "authors": [
+              "Example Status"
+            ],
+            "summary": "Resolved - Error rates are back to normal.\nInvestigating - We are seeing 5xx errors on 3% of API requests.",
+            "content": "Resolved - Error rates are back to normal.\nInvestigating - We are seeing 5xx errors on 3% of API requests."
+          },
+          {
+            "title": "Delayed webhooks",
+            "link": "https://status.example.io/incidents/2287",
+            "published": "2026-12-16T20:30:00Z",
+            "updated": "2026-12-16T22:10:00Z",
+            "id": "tag:status.example.io,2026:Incident/2287",
+            "authors": [
+              "Example Status"
+            ],
+            "categories": [
+              "webhooks"
+            ],
+            "summary": "Webhook deliveries were delayed by up to 40 minutes.",
+            "content": "Webhook deliveries were delayed by up to 40 minutes."
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "url": "https://blog.example.com/feed/",
+        "etag": "\"5f2b-1734539\"",
+        "lastModified": "Fri, 18 Dec 2026 16:20:00 GMT"
+      },
+      "answers": [
+        {
+          "status": 304,
+          "headers": {
+            "etag": "\"5f2b-1734539\""
+          },
+          "body": ""
+        }
+      ],
+      "requests": [
+        {
+          "request": "GET https://blog.example.com/feed/",
+          "headers": {
+            "if-none-match": "\"5f2b-1734539\"",
+            "if-modified-since": "Fri, 18 Dec 2026 16:20:00 GMT"
+          }
+        }
+      ],
+      "output": {
+        "feedUrl": "https://blog.example.com/feed/",
+        "notModified": true,
+        "etag": "\"5f2b-1734539\"",
+        "lastModified": "Fri, 18 Dec 2026 16:20:00 GMT",
+        "matched": 0,
+        "truncated": false,
+        "items": []
+      }
+    },
+    {
+      "input": {
+        "url": "https://news.example.net/feed.json",
+        "contains": "release"
+      },
+      "answers": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/feed+json"
+          },
+          "body": "{\n  \"version\": \"https://jsonfeed.org/version/1.1\",\n  \"title\": \"Example Product News\",\n  \"home_page_url\": \"https://news.example.net/\",\n  \"feed_url\": \"https://news.example.net/feed.json\",\n  \"description\": \"Releases and announcements\",\n  \"icon\": \"https://news.example.net/icon-512.png\",\n  \"language\": \"en\",\n  \"authors\": [{\"name\": \"Example Product Team\", \"url\": \"https://news.example.net/team\"}],\n  \"items\": [\n    {\n      \"id\": \"2026-12-17-v4-2\",\n      \"url\": \"https://news.example.net/2026/12/17/v4-2\",\n      \"title\": \"Release 4.2: offline mode\",\n      \"summary\": \"Offline mode, faster sync and 31 fixes.\",\n      \"content_html\": \"<p>Offline mode, faster sync and 31 fixes.</p><ul><li>Work offline on mobile</li><li>Sync is 3x faster</li></ul>\",\n      \"date_published\": \"2026-12-17T14:00:00-05:00\",\n      \"tags\": [\"release\", \"mobile\"],\n      \"image\": \"https://news.example.net/img/v4-2.png\"\n    },\n    {\n      \"id\": 1188,\n      \"url\": \"https://news.example.net/2026/12/10/holiday-support-hours\",\n      \"title\": \"Holiday support hours\",\n      \"content_text\": \"Support runs reduced hours from 24 December to 2 January.\",\n      \"date_published\": \"2026-12-10T09:00:00Z\"\n    },\n    {\n      \"id\": \"2026-11-30-v4-1\",\n      \"url\": \"https://news.example.net/2026/11/30/v4-1\",\n      \"title\": \"Release 4.1\",\n      \"content_html\": \"<p>Dark mode and export to CSV.</p>\",\n      \"date_published\": \"2026-11-30T16:00:00Z\",\n      \"date_modified\": \"2026-12-01T08:00:00Z\",\n      \"tags\": [\"release\"],\n      \"attachments\": [{\"url\": \"https://news.example.net/files/4.1-notes.pdf\", \"mime_type\": \"application/pdf\", \"size_in_bytes\": 182044}]\n    }\n  ]\n}\n"
+        }
+      ],
+      "requests": [
+        {
+          "request": "GET https://news.example.net/feed.json"
+        }
+      ],
+      "output": {
+        "feedUrl": "https://news.example.net/feed.json",
+        "format": "jsonfeed1.1",
+        "title": "Example Product News",
+        "description": "Releases and announcements",
+        "link": "https://news.example.net/",
+        "language": "en",
+        "image": "https://news.example.net/icon-512.png",
+        "notModified": false,
+        "matched": 2,
+        "truncated": false,
+        "items": [
+          {
+            "title": "Release 4.2: offline mode",
+            "link": "https://news.example.net/2026/12/17/v4-2",
+            "published": "2026-12-17T19:00:00Z",
+            "id": "2026-12-17-v4-2",
+            "authors": [
+              "Example Product Team"
+            ],
+            "categories": [
+              "release",
+              "mobile"
+            ],
+            "summary": "Offline mode, faster sync and 31 fixes.",
+            "image": "https://news.example.net/img/v4-2.png"
+          },
+          {
+            "title": "Release 4.1",
+            "link": "https://news.example.net/2026/11/30/v4-1",
+            "published": "2026-11-30T16:00:00Z",
+            "updated": "2026-12-01T08:00:00Z",
+            "id": "2026-11-30-v4-1",
+            "authors": [
+              "Example Product Team"
+            ],
+            "categories": [
+              "release"
+            ],
+            "summary": "Dark mode and export to CSV.",
+            "enclosures": [
+              {
+                "url": "https://news.example.net/files/4.1-notes.pdf",
+                "type": "application/pdf",
+                "length": 182044
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "url": "https://www.example.jp/index.rdf",
+        "limit": 1
+      },
+      "answers": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/rdf+xml"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns=\"http://purl.org/rss/1.0/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n  <channel rdf:about=\"https://www.example.jp/\">\n    <title>Example Japan News</title>\n    <link>https://www.example.jp/</link>\n    <description>Press releases</description>\n    <dc:language>ja</dc:language>\n    <dc:date>2026-12-18T18:00:00+09:00</dc:date>\n    <items><rdf:Seq>\n      <rdf:li rdf:resource=\"https://www.example.jp/news/2026/1218.html\"/>\n      <rdf:li rdf:resource=\"https://www.example.jp/news/2026/1211.html\"/>\n    </rdf:Seq></items>\n  </channel>\n  <item rdf:about=\"https://www.example.jp/news/2026/1218.html\">\n    <title>年末年始の営業について</title>\n    <link>https://www.example.jp/news/2026/1218.html</link>\n    <description>12月29日から1月3日まで休業します。</description>\n    <dc:creator>広報部</dc:creator>\n    <dc:subject>お知らせ</dc:subject>\n    <dc:date>2026-12-18T18:00:00+09:00</dc:date>\n  </item>\n  <item rdf:about=\"https://www.example.jp/news/2026/1211.html\">\n    <title>新製品を発表しました</title>\n    <link>https://www.example.jp/news/2026/1211.html</link>\n    <dc:date>2026-12-11T10:00:00+09:00</dc:date>\n  </item>\n</rdf:RDF>\n"
+        }
+      ],
+      "requests": [
+        {
+          "request": "GET https://www.example.jp/index.rdf"
+        }
+      ],
+      "output": {
+        "feedUrl": "https://www.example.jp/index.rdf",
+        "format": "rss1.0",
+        "title": "Example Japan News",
+        "description": "Press releases",
+        "link": "https://www.example.jp/",
+        "language": "ja",
+        "updated": "2026-12-18T09:00:00Z",
+        "notModified": false,
+        "matched": 2,
+        "truncated": true,
+        "items": [
+          {
+            "title": "年末年始の営業について",
+            "link": "https://www.example.jp/news/2026/1218.html",
+            "published": "2026-12-18T09:00:00Z",
+            "id": "https://www.example.jp/news/2026/1218.html",
+            "authors": [
+              "広報部"
+            ],
+            "categories": [
+              "お知らせ"
+            ],
+            "summary": "12月29日から1月3日まで休業します。"
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "url": "https://changelog.example.com/feed.atom",
+        "since": "2026-11-01",
+        "pages": 3
+      },
+      "answers": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/atom+xml"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\">\n  <title>Example Changelog</title>\n  <id>urn:uuid:0b7c1c2e-9f1e-4d6a-a3f5-2f3e1c9d8b11</id>\n  <link href=\"https://changelog.example.com/\"/>\n  <link rel=\"next\" href=\"https://changelog.example.com/feed.atom?page=2\"/>\n  <updated>2026-12-15T12:00:00Z</updated>\n  <author><name>Example Product</name></author>\n  <entry>\n    <title>Audit log export</title>\n    <id>urn:changelog:318</id>\n    <link href=\"https://changelog.example.com/318\"/>\n    <updated>2026-12-15T12:00:00Z</updated>\n    <summary>Export the audit log as CSV or JSON.</summary>\n  </entry>\n  <entry>\n    <title>SAML group sync</title>\n    <id>urn:changelog:315</id>\n    <link href=\"https://changelog.example.com/315\"/>\n    <updated>2026-12-03T12:00:00Z</updated>\n    <summary>Groups from your identity provider now sync every hour.</summary>\n  </entry>\n</feed>\n"
+        },
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/atom+xml"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\">\n  <title>Example Changelog</title>\n  <id>urn:uuid:0b7c1c2e-9f1e-4d6a-a3f5-2f3e1c9d8b11</id>\n  <link rel=\"previous\" href=\"https://changelog.example.com/feed.atom\"/>\n  <link rel=\"next\" href=\"https://changelog.example.com/feed.atom?page=3\"/>\n  <updated>2026-12-15T12:00:00Z</updated>\n  <author><name>Example Product</name></author>\n  <entry>\n    <title>Dark mode</title>\n    <id>urn:changelog:309</id>\n    <link href=\"https://changelog.example.com/309\"/>\n    <updated>2026-11-20T12:00:00Z</updated>\n    <summary>Every page now follows your system's dark mode.</summary>\n  </entry>\n  <entry>\n    <title>Two-factor recovery codes</title>\n    <id>urn:changelog:301</id>\n    <link href=\"https://changelog.example.com/301\"/>\n    <updated>2026-10-28T12:00:00Z</updated>\n    <summary>Download ten one-time recovery codes.</summary>\n  </entry>\n</feed>\n"
+        }
+      ],
+      "requests": [
+        {
+          "request": "GET https://changelog.example.com/feed.atom"
+        },
+        {
+          "request": "GET https://changelog.example.com/feed.atom?page=2"
+        }
+      ],
+      "output": {
+        "feedUrl": "https://changelog.example.com/feed.atom",
+        "format": "atom1.0",
+        "title": "Example Changelog",
+        "link": "https://changelog.example.com/",
+        "updated": "2026-12-15T12:00:00Z",
+        "notModified": false,
+        "matched": 3,
+        "truncated": false,
+        "next": "https://changelog.example.com/feed.atom?page=3",
+        "items": [
+          {
+            "title": "Audit log export",
+            "link": "https://changelog.example.com/318",
+            "updated": "2026-12-15T12:00:00Z",
+            "id": "urn:changelog:318",
+            "authors": [
+              "Example Product"
+            ],
+            "summary": "Export the audit log as CSV or JSON."
+          },
+          {
+            "title": "SAML group sync",
+            "link": "https://changelog.example.com/315",
+            "updated": "2026-12-03T12:00:00Z",
+            "id": "urn:changelog:315",
+            "authors": [
+              "Example Product"
+            ],
+            "summary": "Groups from your identity provider now sync every hour."
+          },
+          {
+            "title": "Dark mode",
+            "link": "https://changelog.example.com/309",
+            "updated": "2026-11-20T12:00:00Z",
+            "id": "urn:changelog:309",
+            "authors": [
+              "Example Product"
+            ],
+            "summary": "Every page now follows your system's dark mode."
+          }
+        ]
+      }
+    }
+  ],
+  "latestItems": [
+    {
+      "input": {
+        "feeds": [
+          "https://blog.example.com/feed/",
+          {
+            "url": "https://news.example.net/feed.json",
+            "etag": "W/\"7c1-2026-12-17\""
+          },
+          "https://status.example.io/history.atom",
+          "https://down.example.com/rss"
+        ],
+        "since": "2026-12-16",
+        "limit": 3
+      },
+      "answers": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/rss+xml; charset=UTF-8",
+            "etag": "\"5f2b-1734539\"",
+            "last-modified": "Fri, 18 Dec 2026 16:20:00 GMT"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\">\n<channel>\n  <title>Example Engineering</title>\n  <atom:link href=\"https://blog.example.com/feed/\" rel=\"self\" type=\"application/rss+xml\"/>\n  <link>https://blog.example.com</link>\n  <description>Notes from the Example team</description>\n  <lastBuildDate>Fri, 18 Dec 2026 16:20:00 +0000</lastBuildDate>\n  <language>en-US</language>\n  <item>\n    <title>Shipping faster with smaller pull requests</title>\n    <link>https://blog.example.com/2026/12/smaller-pull-requests/</link>\n    <dc:creator><![CDATA[Ada Lovelace]]></dc:creator>\n    <pubDate>Fri, 18 Dec 2026 16:20:00 +0000</pubDate>\n    <category><![CDATA[Engineering]]></category>\n    <category><![CDATA[Process]]></category>\n    <guid isPermaLink=\"false\">https://blog.example.com/?p=1204</guid>\n    <description><![CDATA[<p>Why we cap pull requests at 400 lines &#8211; and what it did to review times.</p>]]></description>\n    <content:encoded><![CDATA[<p>Why we cap pull requests at 400 lines &#8211; and what it did to review times.</p>\n<h2>The numbers</h2>\n<p>Median review time fell from 26 to 9 hours.</p>]]></content:encoded>\n  </item>\n  <item>\n    <title>Episode 12: On-call without burnout</title>\n    <link>https://blog.example.com/podcast/12/</link>\n    <dc:creator>Grace Hopper</dc:creator>\n    <pubDate>Wed, 16 Dec 2026 09:00:00 GMT</pubDate>\n    <category>Podcast</category>\n    <guid>https://blog.example.com/podcast/12/</guid>\n    <description>Grace talks rotations, runbooks &amp; sleep.</description>\n    <enclosure url=\"https://cdn.example.com/podcast/12.mp3\" length=\"48213337\" type=\"audio/mpeg\"/>\n  </item>\n  <item>\n    <title>Our 2026 &lt;em&gt;reading list&lt;/em&gt;</title>\n    <link>/2026/12/reading-list/</link>\n    <pubDate>Mon, 14 Dec 2026 12:30:00 EST</pubDate>\n    <description>Twelve books the team recommends.</description>\n  </item>\n</channel>\n</rss>\n"
+        },
+        {
+          "status": 304,
+          "headers": {
+            "etag": "W/\"7c1-2026-12-17\""
+          },
+          "body": ""
+        },
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/atom+xml"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xml:lang=\"en\">\n  <id>tag:status.example.io,2026:/history</id>\n  <title>Example Status - Incident history</title>\n  <link rel=\"alternate\" type=\"text/html\" href=\"https://status.example.io\"/>\n  <link rel=\"self\" type=\"application/atom+xml\" href=\"https://status.example.io/history.atom\"/>\n  <updated>2026-12-18T11:42:00Z</updated>\n  <author><name>Example Status</name></author>\n  <entry>\n    <id>tag:status.example.io,2026:Incident/2291</id>\n    <published>2026-12-18T10:05:00Z</published>\n    <updated>2026-12-18T11:42:00Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://status.example.io/incidents/2291\"/>\n    <title>Elevated API error rates in eu-west</title>\n    <content type=\"html\">&lt;p&gt;&lt;strong&gt;Resolved&lt;/strong&gt; - Error rates are back to normal.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Investigating&lt;/strong&gt; - We are seeing 5xx errors on 3% of API requests.&lt;/p&gt;</content>\n  </entry>\n  <entry>\n    <id>tag:status.example.io,2026:Incident/2287</id>\n    <published>2026-12-16T21:30:00+01:00</published>\n    <updated>2026-12-16T23:10:00+01:00</updated>\n    <link href=\"/incidents/2287\"/>\n    <title type=\"text\">Delayed webhooks</title>\n    <summary type=\"xhtml\"><div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Webhook deliveries were delayed by up to <em>40 minutes</em>.</p></div></summary>\n    <category term=\"webhooks\"/>\n  </entry>\n  <entry>\n    <id>tag:status.example.io,2026:Incident/2270</id>\n    <published>2026-12-02T08:00:00Z</published>\n    <updated>2026-12-02T09:00:00Z</updated>\n    <link rel=\"alternate\" href=\"https://status.example.io/incidents/2270\"/>\n    <title>Scheduled maintenance: database upgrade</title>\n    <summary>Completed without downtime.</summary>\n  </entry>\n</feed>\n"
+        },
+        {
+          "status": 503,
+          "headers": {
+            "content-type": "text/html"
+          },
+          "body": "<html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>"
+        }
+      ],
+      "requests": [
+        {
+          "request": "GET https://blog.example.com/feed/"
+        },
+        {
+          "request": "GET https://news.example.net/feed.json",
+          "headers": {
+            "if-none-match": "W/\"7c1-2026-12-17\""
+          }
+        },
+        {
+          "request": "GET https://status.example.io/history.atom"
+        },
+        {
+          "request": "GET https://down.example.com/rss"
+        }
+      ],
+      "output": {
+        "matched": 4,
+        "truncated": true,
+        "items": [
+          {
+            "title": "Shipping faster with smaller pull requests",
+            "link": "https://blog.example.com/2026/12/smaller-pull-requests/",
+            "published": "2026-12-18T16:20:00Z",
+            "feed": "Example Engineering",
+            "feedUrl": "https://blog.example.com/feed/",
+            "id": "https://blog.example.com/?p=1204",
+            "authors": [
+              "Ada Lovelace"
+            ],
+            "categories": [
+              "Engineering",
+              "Process"
+            ],
+            "summary": "Why we cap pull requests at 400 lines – and what it did to review times."
+          },
+          {
+            "title": "Elevated API error rates in eu-west",
+            "link": "https://status.example.io/incidents/2291",
+            "published": "2026-12-18T10:05:00Z",
+            "updated": "2026-12-18T11:42:00Z",
+            "feed": "Example Status - Incident history",
+            "feedUrl": "https://status.example.io/history.atom",
+            "id": "tag:status.example.io,2026:Incident/2291",
+            "authors": [
+              "Example Status"
+            ],
+            "summary": "Resolved - Error rates are back to normal.\nInvestigating - We are seeing 5xx errors on 3% of API requests."
+          },
+          {
+            "title": "Delayed webhooks",
+            "link": "https://status.example.io/incidents/2287",
+            "published": "2026-12-16T20:30:00Z",
+            "updated": "2026-12-16T22:10:00Z",
+            "feed": "Example Status - Incident history",
+            "feedUrl": "https://status.example.io/history.atom",
+            "id": "tag:status.example.io,2026:Incident/2287",
+            "authors": [
+              "Example Status"
+            ],
+            "categories": [
+              "webhooks"
+            ],
+            "summary": "Webhook deliveries were delayed by up to 40 minutes."
+          }
+        ],
+        "feeds": [
+          {
+            "url": "https://blog.example.com/feed/",
+            "feedUrl": "https://blog.example.com/feed/",
+            "title": "Example Engineering",
+            "status": "ok",
+            "items": 2,
+            "etag": "\"5f2b-1734539\"",
+            "lastModified": "Fri, 18 Dec 2026 16:20:00 GMT"
+          },
+          {
+            "url": "https://news.example.net/feed.json",
+            "feedUrl": "https://news.example.net/feed.json",
+            "status": "notModified",
+            "items": 0,
+            "etag": "W/\"7c1-2026-12-17\""
+          },
+          {
+            "url": "https://status.example.io/history.atom",
+            "feedUrl": "https://status.example.io/history.atom",
+            "title": "Example Status - Incident history",
+            "status": "ok",
+            "items": 2
+          },
+          {
+            "url": "https://down.example.com/rss",
+            "status": "error",
+            "items": 0,
+            "error": "down.example.com answered 503: 503 Service Unavailable\nNo server is available to handle this request. (GET https://down.example.com/rss)"
+          }
+        ]
+      }
+    }
+  ]
+}

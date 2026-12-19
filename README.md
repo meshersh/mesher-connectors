@@ -23,6 +23,16 @@ installs four API-key connectors at once: `anthropic`, `google-vertex-key`,
 `openai` and `typesafe-jev` (not `google-vertex`, which signs in with Google,
 nor `openai-decisions`).
 
+### Public data and learning (`connectors/data/`)
+
+| Connector | Key | Tools |
+| --- | --- | --- |
+| [`rss-feeds`](connectors/data/news/rss-feeds) | None: any public feed over https | `findFeeds` (a site's feeds from its page's autodiscovery links, else the usual feed addresses), `readFeed` (any RSS 2.0, RSS 1.0, Atom or JSON Feed, or the feed a page advertises, as normalised items newest first; since/until/text filters, whole content as text or HTML, paged and archived feeds (RFC 5005), conditional GET with ETag and Last-Modified), `latestItems` (the newest items of up to 25 feeds merged, with each feed's status; unchanged and failing feeds do not stop the others) |
+
+`rss-feeds` can reach any host under a top-level domain over https on port 443 (its allowlist names
+every IANA top-level domain but 34 right-to-left IDN ones, which an allowlist entry cannot spell);
+`http://` addresses are read over https, and IP addresses and other ports cannot be reached.
+
 ### Productivity (`connectors/productivity/`)
 
 | Connector | Key | Tools |
@@ -605,6 +615,7 @@ connectors/
     openai/
     openai-decisions/
     typesafe-jev/
+  data/news/rss-feeds/
   productivity/communication/discord/
   productivity/documents/google-forms/
   productivity/email/{google-gmail,sendgrid}/

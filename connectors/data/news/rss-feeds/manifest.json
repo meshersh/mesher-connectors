@@ -1,0 +1,2404 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "rss-feeds",
+  "group": "data",
+  "category": "news",
+  "title": "RSS & Atom feeds",
+  "version": "0.1.0",
+  "description": "Read any RSS 2.0, RSS 1.0, Atom or JSON Feed by URL as normalised items, find a site's feeds from its pages, merge the latest items of many feeds, follow paged and archived feeds, poll with conditional GET (ETag, Last-Modified) and filter by date or text. No account needed.",
+  "instructions": "RSS and Atom feeds by URL, no account or key: any RSS 2.0, RSS 1.0 (RDF), Atom 1.0 or JSON Feed, read into one shape (title, link, published, updated, authors, categories, summary, content, image, enclosures). findFeeds finds a site's feeds from its page (<link rel=\"alternate\">), else tries the usual feed addresses. readFeed reads one feed, or the feed a page advertises, newest first, filtered by since/until/contains, with the whole content as text or HTML on request; it follows paged and archived feeds (RFC 5005) with pages, and polls cheaply: send back the etag and lastModified of the last answer and an unchanged feed answers notModified. latestItems merges the newest items of up to 25 feeds and says how each went, one failing feed not stopping the others. Addresses are read over https on port 443 (http:// and feed:// are read as https://; IP addresses and other ports cannot be reached), following up to 5 redirects. A site's refusal reads '<host> answered <status>: <text>'. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://rss-feeds/rss-feeds/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export rss-feeds); read it before the first call.",
+  "websiteUrl": "https://www.rssboard.org/rss-specification",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI0Y3ODQyMiIvPjxwYXRoIGZpbGw9IiNmZmYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYgNikgc2NhbGUoMC44MzMzKSIgZD0iTTE5LjE5OSAyNEMxOS4xOTkgMTMuNDY3IDEwLjUzMyA0LjggMCA0LjhWMGMxMy4xNjUgMCAyNCAxMC44MzUgMjQgMjRoLTQuODAxek0zLjI5MSAxNy40MTVjMS44MTQgMCAzLjI5MyAxLjQ3OSAzLjI5MyAzLjI5NSAwIDEuODEzLTEuNDg1IDMuMjktMy4zMDEgMy4yOUMxLjQ3IDI0IDAgMjIuNTI2IDAgMjAuNzFzMS40NzUtMy4yOTQgMy4yOTEtMy4yOTV6TTE1LjkwOSAyNGgtNC42NjVjMC02LjE2OS01LjA3NS0xMS4yNDUtMTEuMjQ0LTExLjI0NVY4LjA5YzguNzI3IDAgMTUuOTA5IDcuMTg0IDE1LjkwOSAxNS45MXoiLz48L3N2Zz4=",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://*.aaa",
+        "https://*.aarp",
+        "https://*.abb",
+        "https://*.abbott",
+        "https://*.abbvie",
+        "https://*.abc",
+        "https://*.able",
+        "https://*.abogado",
+        "https://*.abudhabi",
+        "https://*.ac",
+        "https://*.academy",
+        "https://*.accenture",
+        "https://*.accountant",
+        "https://*.accountants",
+        "https://*.aco",
+        "https://*.actor",
+        "https://*.ad",
+        "https://*.ads",
+        "https://*.adult",
+        "https://*.ae",
+        "https://*.aeg",
+        "https://*.aero",
+        "https://*.aetna",
+        "https://*.af",
+        "https://*.afl",
+        "https://*.africa",
+        "https://*.ag",
+        "https://*.agakhan",
+        "https://*.agency",
+        "https://*.ai",
+        "https://*.aig",
+        "https://*.airbus",
+        "https://*.airforce",
+        "https://*.airtel",
+        "https://*.akdn",
+        "https://*.al",
+        "https://*.alibaba",
+        "https://*.alipay",
+        "https://*.allfinanz",
+        "https://*.allstate",
+        "https://*.ally",
+        "https://*.alsace",
+        "https://*.alstom",
+        "https://*.am",
+        "https://*.amazon",
+        "https://*.americanexpress",
+        "https://*.americanfamily",
+        "https://*.amex",
+        "https://*.amfam",
+        "https://*.amica",
+        "https://*.amsterdam",
+        "https://*.analytics",
+        "https://*.android",
+        "https://*.anquan",
+        "https://*.anz",
+        "https://*.ao",
+        "https://*.aol",
+        "https://*.apartments",
+        "https://*.app",
+        "https://*.apple",
+        "https://*.aq",
+        "https://*.aquarelle",
+        "https://*.ar",
+        "https://*.arab",
+        "https://*.aramco",
+        "https://*.archi",
+        "https://*.army",
+        "https://*.arpa",
+        "https://*.art",
+        "https://*.arte",
+        "https://*.as",
+        "https://*.asda",
+        "https://*.asia",
+        "https://*.associates",
+        "https://*.at",
+        "https://*.athleta",
+        "https://*.attorney",
+        "https://*.au",
+        "https://*.auction",
+        "https://*.audi",
+        "https://*.audible",
+        "https://*.audio",
+        "https://*.auspost",
+        "https://*.author",
+        "https://*.auto",
+        "https://*.autos",
+        "https://*.aw",
+        "https://*.aws",
+        "https://*.ax",
+        "https://*.axa",
+        "https://*.az",
+        "https://*.azure",
+        "https://*.ba",
+        "https://*.baby",
+        "https://*.baidu",
+        "https://*.banamex",
+        "https://*.band",
+        "https://*.bank",
+        "https://*.bar",
+        "https://*.barcelona",
+        "https://*.barclaycard",
+        "https://*.barclays",
+        "https://*.barefoot",
+        "https://*.bargains",
+        "https://*.baseball",
+        "https://*.basketball",
+        "https://*.bauhaus",
+        "https://*.bayern",
+        "https://*.bb",
+        "https://*.bbc",
+        "https://*.bbt",
+        "https://*.bbva",
+        "https://*.bcg",
+        "https://*.bcn",
+        "https://*.bd",
+        "https://*.be",
+        "https://*.beats",
+        "https://*.beauty",
+        "https://*.beer",
+        "https://*.berlin",
+        "https://*.best",
+        "https://*.bestbuy",
+        "https://*.bet",
+        "https://*.bf",
+        "https://*.bg",
+        "https://*.bh",
+        "https://*.bharti",
+        "https://*.bi",
+        "https://*.bible",
+        "https://*.bid",
+        "https://*.bike",
+        "https://*.bing",
+        "https://*.bingo",
+        "https://*.bio",
+        "https://*.biz",
+        "https://*.bj",
+        "https://*.black",
+        "https://*.blackfriday",
+        "https://*.blockbuster",
+        "https://*.blog",
+        "https://*.bloomberg",
+        "https://*.blue",
+        "https://*.bm",
+        "https://*.bms",
+        "https://*.bmw",
+        "https://*.bn",
+        "https://*.bnpparibas",
+        "https://*.bo",
+        "https://*.boats",
+        "https://*.boehringer",
+        "https://*.bofa",
+        "https://*.bom",
+        "https://*.bond",
+        "https://*.boo",
+        "https://*.book",
+        "https://*.booking",
+        "https://*.bosch",
+        "https://*.bostik",
+        "https://*.boston",
+        "https://*.bot",
+        "https://*.boutique",
+        "https://*.box",
+        "https://*.br",
+        "https://*.bradesco",
+        "https://*.bridgestone",
+        "https://*.broadway",
+        "https://*.broker",
+        "https://*.brother",
+        "https://*.brussels",
+        "https://*.bs",
+        "https://*.bt",
+        "https://*.build",
+        "https://*.builders",
+        "https://*.business",
+        "https://*.buy",
+        "https://*.buzz",
+        "https://*.bv",
+        "https://*.bw",
+        "https://*.by",
+        "https://*.bz",
+        "https://*.bzh",
+        "https://*.ca",
+        "https://*.cab",
+        "https://*.cafe",
+        "https://*.cal",
+        "https://*.call",
+        "https://*.calvinklein",
+        "https://*.cam",
+        "https://*.camera",
+        "https://*.camp",
+        "https://*.canon",
+        "https://*.capetown",
+        "https://*.capital",
+        "https://*.capitalone",
+        "https://*.car",
+        "https://*.caravan",
+        "https://*.cards",
+        "https://*.care",
+        "https://*.career",
+        "https://*.careers",
+        "https://*.cars",
+        "https://*.casa",
+        "https://*.case",
+        "https://*.cash",
+        "https://*.casino",
+        "https://*.cat",
+        "https://*.catering",
+        "https://*.catholic",
+        "https://*.cba",
+        "https://*.cbn",
+        "https://*.cbre",
+        "https://*.cc",
+        "https://*.cd",
+        "https://*.center",
+        "https://*.ceo",
+        "https://*.cern",
+        "https://*.cf",
+        "https://*.cfa",
+        "https://*.cfd",
+        "https://*.cg",
+        "https://*.ch",
+        "https://*.chanel",
+        "https://*.channel",
+        "https://*.charity",
+        "https://*.chase",
+        "https://*.chat",
+        "https://*.cheap",
+        "https://*.chintai",
+        "https://*.christmas",
+        "https://*.chrome",
+        "https://*.church",
+        "https://*.ci",
+        "https://*.cipriani",
+        "https://*.circle",
+        "https://*.cisco",
+        "https://*.citadel",
+        "https://*.citi",
+        "https://*.citic",
+        "https://*.city",
+        "https://*.ck",
+        "https://*.cl",
+        "https://*.claims",
+        "https://*.cleaning",
+        "https://*.click",
+        "https://*.clinic",
+        "https://*.clinique",
+        "https://*.clothing",
+        "https://*.cloud",
+        "https://*.club",
+        "https://*.clubmed",
+        "https://*.cm",
+        "https://*.cn",
+        "https://*.co",
+        "https://*.coach",
+        "https://*.codes",
+        "https://*.coffee",
+        "https://*.college",
+        "https://*.cologne",
+        "https://*.com",
+        "https://*.commbank",
+        "https://*.community",
+        "https://*.company",
+        "https://*.compare",
+        "https://*.computer",
+        "https://*.comsec",
+        "https://*.condos",
+        "https://*.construction",
+        "https://*.consulting",
+        "https://*.contact",
+        "https://*.contractors",
+        "https://*.cooking",
+        "https://*.cool",
+        "https://*.coop",
+        "https://*.corsica",
+        "https://*.country",
+        "https://*.coupon",
+        "https://*.coupons",
+        "https://*.courses",
+        "https://*.cpa",
+        "https://*.cr",
+        "https://*.credit",
+        "https://*.creditcard",
+        "https://*.creditunion",
+        "https://*.cricket",
+        "https://*.crown",
+        "https://*.crs",
+        "https://*.cruise",
+        "https://*.cruises",
+        "https://*.cu",
+        "https://*.cuisinella",
+        "https://*.cv",
+        "https://*.cw",
+        "https://*.cx",
+        "https://*.cy",
+        "https://*.cymru",
+        "https://*.cyou",
+        "https://*.cz",
+        "https://*.dad",
+        "https://*.dance",
+        "https://*.data",
+        "https://*.date",
+        "https://*.dating",
+        "https://*.datsun",
+        "https://*.day",
+        "https://*.dclk",
+        "https://*.dds",
+        "https://*.de",
+        "https://*.deal",
+        "https://*.dealer",
+        "https://*.deals",
+        "https://*.degree",
+        "https://*.delivery",
+        "https://*.dell",
+        "https://*.deloitte",
+        "https://*.delta",
+        "https://*.democrat",
+        "https://*.dental",
+        "https://*.dentist",
+        "https://*.desi",
+        "https://*.design",
+        "https://*.dev",
+        "https://*.dhl",
+        "https://*.diamonds",
+        "https://*.diet",
+        "https://*.digital",
+        "https://*.direct",
+        "https://*.directory",
+        "https://*.discount",
+        "https://*.discover",
+        "https://*.dish",
+        "https://*.diy",
+        "https://*.dj",
+        "https://*.dk",
+        "https://*.dm",
+        "https://*.dnp",
+        "https://*.do",
+        "https://*.docs",
+        "https://*.doctor",
+        "https://*.dog",
+        "https://*.domains",
+        "https://*.dot",
+        "https://*.download",
+        "https://*.drive",
+        "https://*.dtv",
+        "https://*.dubai",
+        "https://*.dupont",
+        "https://*.durban",
+        "https://*.dvag",
+        "https://*.dvr",
+        "https://*.dz",
+        "https://*.earth",
+        "https://*.eat",
+        "https://*.ec",
+        "https://*.eco",
+        "https://*.edeka",
+        "https://*.edu",
+        "https://*.education",
+        "https://*.ee",
+        "https://*.eg",
+        "https://*.email",
+        "https://*.emerck",
+        "https://*.energy",
+        "https://*.engineer",
+        "https://*.engineering",
+        "https://*.enterprises",
+        "https://*.epson",
+        "https://*.equipment",
+        "https://*.er",
+        "https://*.ericsson",
+        "https://*.erni",
+        "https://*.es",
+        "https://*.esq",
+        "https://*.estate",
+        "https://*.et",
+        "https://*.eu",
+        "https://*.eurovision",
+        "https://*.eus",
+        "https://*.events",
+        "https://*.exchange",
+        "https://*.expert",
+        "https://*.exposed",
+        "https://*.express",
+        "https://*.extraspace",
+        "https://*.fage",
+        "https://*.fail",
+        "https://*.fairwinds",
+        "https://*.faith",
+        "https://*.family",
+        "https://*.fan",
+        "https://*.fans",
+        "https://*.farm",
+        "https://*.farmers",
+        "https://*.fashion",
+        "https://*.fast",
+        "https://*.fedex",
+        "https://*.feedback",
+        "https://*.ferrari",
+        "https://*.ferrero",
+        "https://*.fi",
+        "https://*.fidelity",
+        "https://*.fido",
+        "https://*.film",
+        "https://*.final",
+        "https://*.finance",
+        "https://*.financial",
+        "https://*.fire",
+        "https://*.firestone",
+        "https://*.firmdale",
+        "https://*.fish",
+        "https://*.fishing",
+        "https://*.fit",
+        "https://*.fitness",
+        "https://*.fj",
+        "https://*.fk",
+        "https://*.flickr",
+        "https://*.flights",
+        "https://*.flir",
+        "https://*.florist",
+        "https://*.flowers",
+        "https://*.fly",
+        "https://*.fm",
+        "https://*.fo",
+        "https://*.foo",
+        "https://*.food",
+        "https://*.football",
+        "https://*.ford",
+        "https://*.forex",
+        "https://*.forsale",
+        "https://*.forum",
+        "https://*.foundation",
+        "https://*.fox",
+        "https://*.fr",
+        "https://*.free",
+        "https://*.fresenius",
+        "https://*.frl",
+        "https://*.frogans",
+        "https://*.frontier",
+        "https://*.ftr",
+        "https://*.fujitsu",
+        "https://*.fun",
+        "https://*.fund",
+        "https://*.furniture",
+        "https://*.futbol",
+        "https://*.fyi",
+        "https://*.ga",
+        "https://*.gal",
+        "https://*.gallery",
+        "https://*.gallo",
+        "https://*.gallup",
+        "https://*.game",
+        "https://*.games",
+        "https://*.gap",
+        "https://*.garden",
+        "https://*.gay",
+        "https://*.gb",
+        "https://*.gbiz",
+        "https://*.gd",
+        "https://*.gdn",
+        "https://*.ge",
+        "https://*.gea",
+        "https://*.gent",
+        "https://*.genting",
+        "https://*.george",
+        "https://*.gf",
+        "https://*.gg",
+        "https://*.ggee",
+        "https://*.gh",
+        "https://*.gi",
+        "https://*.gift",
+        "https://*.gifts",
+        "https://*.gives",
+        "https://*.giving",
+        "https://*.gl",
+        "https://*.glass",
+        "https://*.gle",
+        "https://*.global",
+        "https://*.globo",
+        "https://*.gm",
+        "https://*.gmail",
+        "https://*.gmbh",
+        "https://*.gmo",
+        "https://*.gmx",
+        "https://*.gn",
+        "https://*.godaddy",
+        "https://*.gold",
+        "https://*.goldpoint",
+        "https://*.golf",
+        "https://*.goodyear",
+        "https://*.goog",
+        "https://*.google",
+        "https://*.gop",
+        "https://*.got",
+        "https://*.gov",
+        "https://*.gp",
+        "https://*.gq",
+        "https://*.gr",
+        "https://*.grainger",
+        "https://*.graphics",
+        "https://*.gratis",
+        "https://*.green",
+        "https://*.gripe",
+        "https://*.grocery",
+        "https://*.group",
+        "https://*.gs",
+        "https://*.gt",
+        "https://*.gu",
+        "https://*.gucci",
+        "https://*.guge",
+        "https://*.guide",
+        "https://*.guitars",
+        "https://*.guru",
+        "https://*.gw",
+        "https://*.gy",
+        "https://*.hair",
+        "https://*.hamburg",
+        "https://*.hangout",
+        "https://*.haus",
+        "https://*.hbo",
+        "https://*.hdfc",
+        "https://*.hdfcbank",
+        "https://*.health",
+        "https://*.healthcare",
+        "https://*.help",
+        "https://*.here",
+        "https://*.hermes",
+        "https://*.hiphop",
+        "https://*.hisamitsu",
+        "https://*.hitachi",
+        "https://*.hiv",
+        "https://*.hk",
+        "https://*.hkt",
+        "https://*.hm",
+        "https://*.hn",
+        "https://*.hockey",
+        "https://*.holdings",
+        "https://*.holiday",
+        "https://*.homedepot",
+        "https://*.homegoods",
+        "https://*.homes",
+        "https://*.homesense",
+        "https://*.honda",
+        "https://*.horse",
+        "https://*.hospital",
+        "https://*.host",
+        "https://*.hosting",
+        "https://*.hot",
+        "https://*.hotels",
+        "https://*.hotmail",
+        "https://*.house",
+        "https://*.how",
+        "https://*.hr",
+        "https://*.hsbc",
+        "https://*.ht",
+        "https://*.hu",
+        "https://*.hughes",
+        "https://*.hyatt",
+        "https://*.hyundai",
+        "https://*.ibm",
+        "https://*.icbc",
+        "https://*.ice",
+        "https://*.icu",
+        "https://*.id",
+        "https://*.ie",
+        "https://*.ieee",
+        "https://*.ifm",
+        "https://*.ikano",
+        "https://*.il",
+        "https://*.im",
+        "https://*.imamat",
+        "https://*.imdb",
+        "https://*.immo",
+        "https://*.immobilien",
+        "https://*.in",
+        "https://*.inc",
+        "https://*.industries",
+        "https://*.infiniti",
+        "https://*.info",
+        "https://*.ing",
+        "https://*.ink",
+        "https://*.institute",
+        "https://*.insurance",
+        "https://*.insure",
+        "https://*.int",
+        "https://*.international",
+        "https://*.intuit",
+        "https://*.investments",
+        "https://*.io",
+        "https://*.ipiranga",
+        "https://*.iq",
+        "https://*.ir",
+        "https://*.irish",
+        "https://*.is",
+        "https://*.ismaili",
+        "https://*.ist",
+        "https://*.istanbul",
+        "https://*.it",
+        "https://*.itau",
+        "https://*.itv",
+        "https://*.jaguar",
+        "https://*.java",
+        "https://*.jcb",
+        "https://*.je",
+        "https://*.jeep",
+        "https://*.jetzt",
+        "https://*.jewelry",
+        "https://*.jio",
+        "https://*.jll",
+        "https://*.jm",
+        "https://*.jmp",
+        "https://*.jnj",
+        "https://*.jo",
+        "https://*.jobs",
+        "https://*.joburg",
+        "https://*.jot",
+        "https://*.joy",
+        "https://*.jp",
+        "https://*.jpmorgan",
+        "https://*.jprs",
+        "https://*.juegos",
+        "https://*.kaufen",
+        "https://*.kddi",
+        "https://*.ke",
+        "https://*.kerryhotels",
+        "https://*.kerryproperties",
+        "https://*.kfh",
+        "https://*.kg",
+        "https://*.kh",
+        "https://*.ki",
+        "https://*.kia",
+        "https://*.kids",
+        "https://*.kim",
+        "https://*.kindle",
+        "https://*.kitchen",
+        "https://*.kiwi",
+        "https://*.km",
+        "https://*.kn",
+        "https://*.koeln",
+        "https://*.komatsu",
+        "https://*.kosher",
+        "https://*.kp",
+        "https://*.kpmg",
+        "https://*.kpn",
+        "https://*.kr",
+        "https://*.krd",
+        "https://*.kred",
+        "https://*.kuokgroup",
+        "https://*.kw",
+        "https://*.ky",
+        "https://*.kyoto",
+        "https://*.kz",
+        "https://*.la",
+        "https://*.lacaixa",
+        "https://*.lamborghini",
+        "https://*.lamer",
+        "https://*.land",
+        "https://*.landrover",
+        "https://*.lanxess",
+        "https://*.lasalle",
+        "https://*.lat",
+        "https://*.latino",
+        "https://*.latrobe",
+        "https://*.law",
+        "https://*.lawyer",
+        "https://*.lb",
+        "https://*.lc",
+        "https://*.lds",
+        "https://*.lease",
+        "https://*.leclerc",
+        "https://*.lefrak",
+        "https://*.legal",
+        "https://*.lego",
+        "https://*.lexus",
+        "https://*.lgbt",
+        "https://*.li",
+        "https://*.lidl",
+        "https://*.life",
+        "https://*.lifeinsurance",
+        "https://*.lifestyle",
+        "https://*.lighting",
+        "https://*.like",
+        "https://*.lilly",
+        "https://*.limited",
+        "https://*.limo",
+        "https://*.lincoln",
+        "https://*.link",
+        "https://*.live",
+        "https://*.living",
+        "https://*.lk",
+        "https://*.llc",
+        "https://*.llp",
+        "https://*.loan",
+        "https://*.loans",
+        "https://*.locker",
+        "https://*.locus",
+        "https://*.lol",
+        "https://*.london",
+        "https://*.lotte",
+        "https://*.lotto",
+        "https://*.love",
+        "https://*.lpl",
+        "https://*.lplfinancial",
+        "https://*.lr",
+        "https://*.ls",
+        "https://*.lt",
+        "https://*.ltd",
+        "https://*.ltda",
+        "https://*.lu",
+        "https://*.lundbeck",
+        "https://*.luxe",
+        "https://*.luxury",
+        "https://*.lv",
+        "https://*.ly",
+        "https://*.ma",
+        "https://*.madrid",
+        "https://*.maif",
+        "https://*.maison",
+        "https://*.makeup",
+        "https://*.man",
+        "https://*.management",
+        "https://*.mango",
+        "https://*.map",
+        "https://*.market",
+        "https://*.marketing",
+        "https://*.markets",
+        "https://*.marriott",
+        "https://*.marshalls",
+        "https://*.mattel",
+        "https://*.mba",
+        "https://*.mc",
+        "https://*.mckinsey",
+        "https://*.md",
+        "https://*.me",
+        "https://*.med",
+        "https://*.media",
+        "https://*.meet",
+        "https://*.melbourne",
+        "https://*.meme",
+        "https://*.memorial",
+        "https://*.men",
+        "https://*.menu",
+        "https://*.merck",
+        "https://*.merckmsd",
+        "https://*.mg",
+        "https://*.mh",
+        "https://*.miami",
+        "https://*.microsoft",
+        "https://*.mil",
+        "https://*.mini",
+        "https://*.mint",
+        "https://*.mit",
+        "https://*.mitsubishi",
+        "https://*.mk",
+        "https://*.ml",
+        "https://*.mlb",
+        "https://*.mls",
+        "https://*.mm",
+        "https://*.mma",
+        "https://*.mn",
+        "https://*.mo",
+        "https://*.mobi",
+        "https://*.mobile",
+        "https://*.moda",
+        "https://*.moe",
+        "https://*.moi",
+        "https://*.mom",
+        "https://*.monash",
+        "https://*.money",
+        "https://*.monster",
+        "https://*.mormon",
+        "https://*.mortgage",
+        "https://*.moscow",
+        "https://*.moto",
+        "https://*.motorcycles",
+        "https://*.mov",
+        "https://*.movie",
+        "https://*.mp",
+        "https://*.mq",
+        "https://*.mr",
+        "https://*.ms",
+        "https://*.msd",
+        "https://*.mt",
+        "https://*.mtn",
+        "https://*.mtr",
+        "https://*.mu",
+        "https://*.museum",
+        "https://*.music",
+        "https://*.mv",
+        "https://*.mw",
+        "https://*.mx",
+        "https://*.my",
+        "https://*.mz",
+        "https://*.na",
+        "https://*.nab",
+        "https://*.nagoya",
+        "https://*.name",
+        "https://*.navy",
+        "https://*.nba",
+        "https://*.nc",
+        "https://*.ne",
+        "https://*.nec",
+        "https://*.net",
+        "https://*.netbank",
+        "https://*.netflix",
+        "https://*.network",
+        "https://*.neustar",
+        "https://*.new",
+        "https://*.news",
+        "https://*.next",
+        "https://*.nextdirect",
+        "https://*.nexus",
+        "https://*.nf",
+        "https://*.nfl",
+        "https://*.ng",
+        "https://*.ngo",
+        "https://*.nhk",
+        "https://*.ni",
+        "https://*.nico",
+        "https://*.nike",
+        "https://*.nikon",
+        "https://*.ninja",
+        "https://*.nissan",
+        "https://*.nissay",
+        "https://*.nl",
+        "https://*.no",
+        "https://*.nokia",
+        "https://*.norton",
+        "https://*.now",
+        "https://*.nowruz",
+        "https://*.nowtv",
+        "https://*.np",
+        "https://*.nr",
+        "https://*.nra",
+        "https://*.nrw",
+        "https://*.ntt",
+        "https://*.nu",
+        "https://*.nyc",
+        "https://*.nz",
+        "https://*.obi",
+        "https://*.observer",
+        "https://*.office",
+        "https://*.okinawa",
+        "https://*.olayan",
+        "https://*.olayangroup",
+        "https://*.ollo",
+        "https://*.om",
+        "https://*.omega",
+        "https://*.one",
+        "https://*.ong",
+        "https://*.onl",
+        "https://*.online",
+        "https://*.ooo",
+        "https://*.open",
+        "https://*.oracle",
+        "https://*.orange",
+        "https://*.org",
+        "https://*.organic",
+        "https://*.origins",
+        "https://*.osaka",
+        "https://*.otsuka",
+        "https://*.ott",
+        "https://*.ovh",
+        "https://*.pa",
+        "https://*.page",
+        "https://*.panasonic",
+        "https://*.paris",
+        "https://*.pars",
+        "https://*.partners",
+        "https://*.parts",
+        "https://*.party",
+        "https://*.pay",
+        "https://*.pccw",
+        "https://*.pe",
+        "https://*.pet",
+        "https://*.pf",
+        "https://*.pfizer",
+        "https://*.pg",
+        "https://*.ph",
+        "https://*.pharmacy",
+        "https://*.phd",
+        "https://*.philips",
+        "https://*.phone",
+        "https://*.photo",
+        "https://*.photography",
+        "https://*.photos",
+        "https://*.physio",
+        "https://*.pics",
+        "https://*.pictet",
+        "https://*.pictures",
+        "https://*.pid",
+        "https://*.pin",
+        "https://*.ping",
+        "https://*.pink",
+        "https://*.pioneer",
+        "https://*.pizza",
+        "https://*.pk",
+        "https://*.pl",
+        "https://*.place",
+        "https://*.play",
+        "https://*.playstation",
+        "https://*.plumbing",
+        "https://*.plus",
+        "https://*.pm",
+        "https://*.pn",
+        "https://*.pnc",
+        "https://*.pohl",
+        "https://*.poker",
+        "https://*.politie",
+        "https://*.porn",
+        "https://*.post",
+        "https://*.pr",
+        "https://*.praxi",
+        "https://*.press",
+        "https://*.prime",
+        "https://*.pro",
+        "https://*.prod",
+        "https://*.productions",
+        "https://*.prof",
+        "https://*.progressive",
+        "https://*.promo",
+        "https://*.properties",
+        "https://*.property",
+        "https://*.protection",
+        "https://*.pru",
+        "https://*.prudential",
+        "https://*.ps",
+        "https://*.pt",
+        "https://*.pub",
+        "https://*.pw",
+        "https://*.pwc",
+        "https://*.py",
+        "https://*.qa",
+        "https://*.qpon",
+        "https://*.quebec",
+        "https://*.quest",
+        "https://*.racing",
+        "https://*.radio",
+        "https://*.re",
+        "https://*.read",
+        "https://*.realestate",
+        "https://*.realtor",
+        "https://*.realty",
+        "https://*.recipes",
+        "https://*.red",
+        "https://*.redumbrella",
+        "https://*.rehab",
+        "https://*.reise",
+        "https://*.reisen",
+        "https://*.reit",
+        "https://*.reliance",
+        "https://*.ren",
+        "https://*.rent",
+        "https://*.rentals",
+        "https://*.repair",
+        "https://*.report",
+        "https://*.republican",
+        "https://*.rest",
+        "https://*.restaurant",
+        "https://*.review",
+        "https://*.reviews",
+        "https://*.rexroth",
+        "https://*.rich",
+        "https://*.richardli",
+        "https://*.ricoh",
+        "https://*.ril",
+        "https://*.rio",
+        "https://*.rip",
+        "https://*.ro",
+        "https://*.rocks",
+        "https://*.rodeo",
+        "https://*.rogers",
+        "https://*.room",
+        "https://*.rs",
+        "https://*.rsvp",
+        "https://*.ru",
+        "https://*.rugby",
+        "https://*.ruhr",
+        "https://*.run",
+        "https://*.rw",
+        "https://*.rwe",
+        "https://*.ryukyu",
+        "https://*.sa",
+        "https://*.saarland",
+        "https://*.safe",
+        "https://*.safety",
+        "https://*.sakura",
+        "https://*.sale",
+        "https://*.salon",
+        "https://*.samsclub",
+        "https://*.samsung",
+        "https://*.sandvik",
+        "https://*.sandvikcoromant",
+        "https://*.sanofi",
+        "https://*.sap",
+        "https://*.sarl",
+        "https://*.sas",
+        "https://*.save",
+        "https://*.saxo",
+        "https://*.sb",
+        "https://*.sbi",
+        "https://*.sbs",
+        "https://*.sc",
+        "https://*.scb",
+        "https://*.schaeffler",
+        "https://*.schmidt",
+        "https://*.scholarships",
+        "https://*.school",
+        "https://*.schule",
+        "https://*.schwarz",
+        "https://*.science",
+        "https://*.scot",
+        "https://*.sd",
+        "https://*.se",
+        "https://*.search",
+        "https://*.seat",
+        "https://*.secure",
+        "https://*.security",
+        "https://*.seek",
+        "https://*.select",
+        "https://*.sener",
+        "https://*.services",
+        "https://*.seven",
+        "https://*.sew",
+        "https://*.sex",
+        "https://*.sexy",
+        "https://*.sfr",
+        "https://*.sg",
+        "https://*.sh",
+        "https://*.shangrila",
+        "https://*.sharp",
+        "https://*.shell",
+        "https://*.shia",
+        "https://*.shiksha",
+        "https://*.shoes",
+        "https://*.shop",
+        "https://*.shopping",
+        "https://*.shouji",
+        "https://*.show",
+        "https://*.si",
+        "https://*.silk",
+        "https://*.sina",
+        "https://*.singles",
+        "https://*.site",
+        "https://*.sj",
+        "https://*.sk",
+        "https://*.ski",
+        "https://*.skin",
+        "https://*.sky",
+        "https://*.skype",
+        "https://*.sl",
+        "https://*.sling",
+        "https://*.sm",
+        "https://*.smart",
+        "https://*.smile",
+        "https://*.sn",
+        "https://*.sncf",
+        "https://*.so",
+        "https://*.soccer",
+        "https://*.social",
+        "https://*.softbank",
+        "https://*.software",
+        "https://*.sohu",
+        "https://*.solar",
+        "https://*.solutions",
+        "https://*.song",
+        "https://*.sony",
+        "https://*.soy",
+        "https://*.spa",
+        "https://*.space",
+        "https://*.sport",
+        "https://*.spot",
+        "https://*.sr",
+        "https://*.srl",
+        "https://*.ss",
+        "https://*.st",
+        "https://*.stada",
+        "https://*.staples",
+        "https://*.star",
+        "https://*.statebank",
+        "https://*.statefarm",
+        "https://*.stc",
+        "https://*.stcgroup",
+        "https://*.stockholm",
+        "https://*.storage",
+        "https://*.store",
+        "https://*.stream",
+        "https://*.studio",
+        "https://*.study",
+        "https://*.style",
+        "https://*.su",
+        "https://*.sucks",
+        "https://*.supplies",
+        "https://*.supply",
+        "https://*.support",
+        "https://*.surf",
+        "https://*.surgery",
+        "https://*.suzuki",
+        "https://*.sv",
+        "https://*.swatch",
+        "https://*.swiss",
+        "https://*.sx",
+        "https://*.sy",
+        "https://*.sydney",
+        "https://*.systems",
+        "https://*.sz",
+        "https://*.tab",
+        "https://*.taipei",
+        "https://*.talk",
+        "https://*.taobao",
+        "https://*.target",
+        "https://*.tatamotors",
+        "https://*.tatar",
+        "https://*.tattoo",
+        "https://*.tax",
+        "https://*.taxi",
+        "https://*.tc",
+        "https://*.tci",
+        "https://*.td",
+        "https://*.tdk",
+        "https://*.team",
+        "https://*.tech",
+        "https://*.technology",
+        "https://*.tel",
+        "https://*.temasek",
+        "https://*.tennis",
+        "https://*.teva",
+        "https://*.tf",
+        "https://*.tg",
+        "https://*.th",
+        "https://*.thd",
+        "https://*.theater",
+        "https://*.theatre",
+        "https://*.tiaa",
+        "https://*.tickets",
+        "https://*.tienda",
+        "https://*.tips",
+        "https://*.tires",
+        "https://*.tirol",
+        "https://*.tj",
+        "https://*.tjmaxx",
+        "https://*.tjx",
+        "https://*.tk",
+        "https://*.tkmaxx",
+        "https://*.tl",
+        "https://*.tm",
+        "https://*.tmall",
+        "https://*.tn",
+        "https://*.to",
+        "https://*.today",
+        "https://*.tokyo",
+        "https://*.tools",
+        "https://*.top",
+        "https://*.toray",
+        "https://*.toshiba",
+        "https://*.total",
+        "https://*.tours",
+        "https://*.town",
+        "https://*.toyota",
+        "https://*.toys",
+        "https://*.tr",
+        "https://*.trade",
+        "https://*.trading",
+        "https://*.training",
+        "https://*.travel",
+        "https://*.travelers",
+        "https://*.travelersinsurance",
+        "https://*.trust",
+        "https://*.trv",
+        "https://*.tt",
+        "https://*.tube",
+        "https://*.tui",
+        "https://*.tunes",
+        "https://*.tushu",
+        "https://*.tv",
+        "https://*.tvs",
+        "https://*.tw",
+        "https://*.tz",
+        "https://*.ua",
+        "https://*.ubank",
+        "https://*.ubs",
+        "https://*.ug",
+        "https://*.uk",
+        "https://*.unicom",
+        "https://*.university",
+        "https://*.uno",
+        "https://*.uol",
+        "https://*.ups",
+        "https://*.us",
+        "https://*.uy",
+        "https://*.uz",
+        "https://*.va",
+        "https://*.vacations",
+        "https://*.vana",
+        "https://*.vanguard",
+        "https://*.vc",
+        "https://*.ve",
+        "https://*.vegas",
+        "https://*.ventures",
+        "https://*.verisign",
+        "https://*.versicherung",
+        "https://*.vet",
+        "https://*.vg",
+        "https://*.vi",
+        "https://*.viajes",
+        "https://*.video",
+        "https://*.vig",
+        "https://*.viking",
+        "https://*.villas",
+        "https://*.vin",
+        "https://*.vip",
+        "https://*.virgin",
+        "https://*.visa",
+        "https://*.vision",
+        "https://*.viva",
+        "https://*.vivo",
+        "https://*.vlaanderen",
+        "https://*.vn",
+        "https://*.vodka",
+        "https://*.volvo",
+        "https://*.vote",
+        "https://*.voting",
+        "https://*.voto",
+        "https://*.voyage",
+        "https://*.vu",
+        "https://*.wales",
+        "https://*.walmart",
+        "https://*.walter",
+        "https://*.wang",
+        "https://*.wanggou",
+        "https://*.watch",
+        "https://*.watches",
+        "https://*.weather",
+        "https://*.weatherchannel",
+        "https://*.web",
+        "https://*.webcam",
+        "https://*.weber",
+        "https://*.website",
+        "https://*.wed",
+        "https://*.wedding",
+        "https://*.weibo",
+        "https://*.weir",
+        "https://*.wf",
+        "https://*.whoswho",
+        "https://*.wien",
+        "https://*.wiki",
+        "https://*.williamhill",
+        "https://*.win",
+        "https://*.windows",
+        "https://*.wine",
+        "https://*.winners",
+        "https://*.wme",
+        "https://*.woodside",
+        "https://*.work",
+        "https://*.works",
+        "https://*.world",
+        "https://*.wow",
+        "https://*.ws",
+        "https://*.wtc",
+        "https://*.wtf",
+        "https://*.xbox",
+        "https://*.xerox",
+        "https://*.xin",
+        "https://*.xn--11b4c3d",
+        "https://*.xn--1ck2e1b",
+        "https://*.xn--1qqw23a",
+        "https://*.xn--2scrj9c",
+        "https://*.xn--30rr7y",
+        "https://*.xn--3bst00m",
+        "https://*.xn--3ds443g",
+        "https://*.xn--3e0b707e",
+        "https://*.xn--3hcrj9c",
+        "https://*.xn--3pxu8k",
+        "https://*.xn--42c2d9a",
+        "https://*.xn--45br5cyl",
+        "https://*.xn--45brj9c",
+        "https://*.xn--45q11c",
+        "https://*.xn--54b7fta0cc",
+        "https://*.xn--55qw42g",
+        "https://*.xn--55qx5d",
+        "https://*.xn--5su34j936bgsg",
+        "https://*.xn--5tzm5g",
+        "https://*.xn--6frz82g",
+        "https://*.xn--6qq986b3xl",
+        "https://*.xn--80adxhks",
+        "https://*.xn--80ao21a",
+        "https://*.xn--80aqecdr1a",
+        "https://*.xn--80asehdb",
+        "https://*.xn--80aswg",
+        "https://*.xn--8y0a063a",
+        "https://*.xn--90a3ac",
+        "https://*.xn--90ae",
+        "https://*.xn--90ais",
+        "https://*.xn--9et52u",
+        "https://*.xn--9krt00a",
+        "https://*.xn--b4w605ferd",
+        "https://*.xn--bck1b9a5dre4c",
+        "https://*.xn--c1avg",
+        "https://*.xn--c2br7g",
+        "https://*.xn--cck2b3b",
+        "https://*.xn--cckwcxetd",
+        "https://*.xn--cg4bki",
+        "https://*.xn--clchc0ea0b2g2a9gcd",
+        "https://*.xn--czr694b",
+        "https://*.xn--czrs0t",
+        "https://*.xn--czru2d",
+        "https://*.xn--d1acj3b",
+        "https://*.xn--d1alf",
+        "https://*.xn--e1a4c",
+        "https://*.xn--eckvdtc9d",
+        "https://*.xn--efvy88h",
+        "https://*.xn--fct429k",
+        "https://*.xn--fiq228c5hs",
+        "https://*.xn--fiq64b",
+        "https://*.xn--fiqs8s",
+        "https://*.xn--fiqz9s",
+        "https://*.xn--fjq720a",
+        "https://*.xn--flw351e",
+        "https://*.xn--fpcrj9c3d",
+        "https://*.xn--fzc2c9e2c",
+        "https://*.xn--fzys8d69uvgm",
+        "https://*.xn--g2xx48c",
+        "https://*.xn--gckr3f0f",
+        "https://*.xn--gecrj9c",
+        "https://*.xn--gk3at1e",
+        "https://*.xn--h2breg3eve",
+        "https://*.xn--h2brj9c",
+        "https://*.xn--h2brj9c8c",
+        "https://*.xn--hxt814e",
+        "https://*.xn--i1b6b1a6a2e",
+        "https://*.xn--imr513n",
+        "https://*.xn--io0a7i",
+        "https://*.xn--j1aef",
+        "https://*.xn--j1amh",
+        "https://*.xn--j6w193g",
+        "https://*.xn--jlq480n2rg",
+        "https://*.xn--jvr189m",
+        "https://*.xn--kcrx77d1x4a",
+        "https://*.xn--kprw13d",
+        "https://*.xn--kpry57d",
+        "https://*.xn--kput3i",
+        "https://*.xn--l1acc",
+        "https://*.xn--mix891f",
+        "https://*.xn--mk1bu44c",
+        "https://*.xn--mxtq1m",
+        "https://*.xn--node",
+        "https://*.xn--nqv7f",
+        "https://*.xn--nqv7fs00ema",
+        "https://*.xn--nyqy26a",
+        "https://*.xn--o3cw4h",
+        "https://*.xn--otu796d",
+        "https://*.xn--p1acf",
+        "https://*.xn--p1ai",
+        "https://*.xn--pssy2u",
+        "https://*.xn--q7ce6a",
+        "https://*.xn--q9jyb4c",
+        "https://*.xn--qcka1pmc",
+        "https://*.xn--qxa6a",
+        "https://*.xn--qxam",
+        "https://*.xn--rhqv96g",
+        "https://*.xn--rovu88b",
+        "https://*.xn--rvc1e0am3e",
+        "https://*.xn--s9brj9c",
+        "https://*.xn--ses554g",
+        "https://*.xn--t60b56a",
+        "https://*.xn--tckwe",
+        "https://*.xn--tiq49xqyj",
+        "https://*.xn--unup4y",
+        "https://*.xn--vermgensberater-ctb",
+        "https://*.xn--vermgensberatung-pwb",
+        "https://*.xn--vhquv",
+        "https://*.xn--vuq861b",
+        "https://*.xn--w4r85el8fhu5dnra",
+        "https://*.xn--w4rs40l",
+        "https://*.xn--xhq521b",
+        "https://*.xn--xkc2al3hye2a",
+        "https://*.xn--xkc2dl3a5ee0h",
+        "https://*.xn--y9a3aq",
+        "https://*.xn--yfro4i67o",
+        "https://*.xn--zfr164b",
+        "https://*.xxx",
+        "https://*.xyz",
+        "https://*.yachts",
+        "https://*.yahoo",
+        "https://*.yamaxun",
+        "https://*.yandex",
+        "https://*.ye",
+        "https://*.yodobashi",
+        "https://*.yoga",
+        "https://*.yokohama",
+        "https://*.you",
+        "https://*.youtube",
+        "https://*.yt",
+        "https://*.yun",
+        "https://*.za",
+        "https://*.zappos",
+        "https://*.zara",
+        "https://*.zero",
+        "https://*.zip",
+        "https://*.zm",
+        "https://*.zone",
+        "https://*.zuerich",
+        "https://*.zw"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "findFeeds",
+      "title": "Find a site's feeds",
+      "description": "The feeds a web page advertises (RSS, Atom, JSON Feed), the address itself when it is a feed, else the first of the usual feed addresses (/feed, /rss, /feed.xml, …) that answers one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "A site, page or feed address (https; http:// and a bare host are read as https://)",
+            "examples": [
+              "https://blog.example.com",
+              "example.org/news"
+            ]
+          },
+          "guess": {
+            "type": "boolean",
+            "description": "When the page advertises no feed, try /feed, /rss, /feed.xml, /rss.xml, /atom.xml, /index.xml and /feed.json on its site (default true)"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "url": "https://blog.example.com"
+          },
+          {
+            "url": "www.example.org/news"
+          },
+          {
+            "url": "http://example.com/feed.xml"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "The address read, after redirects"
+          },
+          "title": {
+            "type": "string",
+            "description": "The page's title"
+          },
+          "feeds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "description": "Give it to readFeed or latestItems"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string",
+                  "description": "rss, atom or jsonfeed from a link's type; rss2.0, rss1.0, atom1.0, jsonfeed1.1 … from a feed read"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "link",
+                    "self",
+                    "guess"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "url": "https://blog.example.com/",
+            "title": "Example Engineering – Notes from the Example team",
+            "feeds": [
+              {
+                "url": "https://blog.example.com/feed/",
+                "title": "Example Engineering » Feed",
+                "format": "rss",
+                "source": "link"
+              },
+              {
+                "url": "https://blog.example.com/feed/atom/",
+                "title": "Example Engineering (Atom)",
+                "format": "atom",
+                "source": "link"
+              }
+            ]
+          },
+          {
+            "url": "https://www.example.org/news",
+            "title": "Example Org - News",
+            "feeds": [
+              {
+                "url": "https://www.example.org/rss",
+                "title": "Example Org News",
+                "format": "rss0.92",
+                "source": "guess"
+              }
+            ]
+          },
+          {
+            "url": "https://www.example.com/rss.xml",
+            "feeds": [
+              {
+                "url": "https://www.example.com/rss.xml",
+                "title": "Example Café",
+                "format": "rss2.0",
+                "source": "self"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "readFeed",
+      "title": "Read a feed",
+      "description": "A feed's items (RSS 2.0/1.0, Atom, JSON Feed) normalised, newest first, filtered by date or text, from a feed address or a page that advertises one; follows paged and archived feeds and polls with ETag/Last-Modified.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "The feed's address, or a web page that advertises one (https; http:// and feed:// are read as https://, a bare host too)",
+            "examples": [
+              "https://blog.example.com/feed/",
+              "status.example.io"
+            ]
+          },
+          "since": {
+            "type": "string",
+            "description": "Only items published (else updated) at or after this: ISO 8601 date or date-time, Unix seconds, today, yesterday, NdaysAgo or NhoursAgo (days start at midnight UTC). Undated items are left out when since or until is set",
+            "examples": [
+              "2026-12-15",
+              "7daysAgo",
+              "24hoursAgo"
+            ]
+          },
+          "until": {
+            "type": "string",
+            "description": "Only items published (else updated) at or before this, same forms as since",
+            "examples": [
+              "2026-12-18T23:59:59Z"
+            ]
+          },
+          "contains": {
+            "type": "string",
+            "description": "Only items whose title, summary or a category holds this text (any case)",
+            "examples": [
+              "release"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Items to list, newest first, 1 to 500 (default 50); matched counts them all"
+          },
+          "content": {
+            "type": "string",
+            "enum": [
+              "none",
+              "text",
+              "html"
+            ],
+            "description": "none (default): a 500-character summary; text: the whole content as plain text (up to 20,000 characters); html: as the feed has it (up to 50,000)"
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Pages of a paged or archived feed to read, 1 to 10 (default 1); stops early once items reach back before since"
+          },
+          "etag": {
+            "type": "string",
+            "description": "The etag of the last answer, sent as If-None-Match",
+            "examples": [
+              "\"5f2b-1734539\""
+            ]
+          },
+          "lastModified": {
+            "type": "string",
+            "description": "The lastModified of the last answer, sent as If-Modified-Since",
+            "examples": [
+              "Fri, 18 Dec 2026 16:20:00 GMT"
+            ]
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "url": "https://blog.example.com/feed/"
+          },
+          {
+            "url": "status.example.io",
+            "since": "2026-12-15",
+            "content": "text",
+            "limit": 5
+          },
+          {
+            "url": "https://blog.example.com/feed/",
+            "etag": "\"5f2b-1734539\"",
+            "lastModified": "Fri, 18 Dec 2026 16:20:00 GMT"
+          },
+          {
+            "url": "https://news.example.net/feed.json",
+            "contains": "release"
+          },
+          {
+            "url": "https://www.example.jp/index.rdf",
+            "limit": 1
+          },
+          {
+            "url": "https://changelog.example.com/feed.atom",
+            "since": "2026-11-01",
+            "pages": 3
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "feedUrl": {
+            "type": "string",
+            "description": "The feed read, after redirects and discovery: use it next time"
+          },
+          "discoveredFrom": {
+            "type": "string",
+            "description": "The page that advertised the feed"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "rss2.0",
+              "rss0.91",
+              "rss0.92",
+              "rss1.0",
+              "rss0.90",
+              "atom1.0",
+              "atom0.3",
+              "jsonfeed1.1",
+              "jsonfeed1.0"
+            ],
+            "description": "rss followed by the version the feed declares"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string",
+            "description": "The site"
+          },
+          "language": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string",
+            "description": "RFC 3339 in UTC",
+            "examples": [
+              "2026-12-18T16:20:00Z"
+            ]
+          },
+          "image": {
+            "type": "string"
+          },
+          "notModified": {
+            "type": "boolean",
+            "description": "The feed has not changed since etag/lastModified: no items"
+          },
+          "etag": {
+            "type": "string",
+            "description": "Send back as etag to poll"
+          },
+          "lastModified": {
+            "type": "string",
+            "description": "Send back as lastModified to poll"
+          },
+          "matched": {
+            "type": "integer",
+            "description": "Items that pass the filters"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More matched than limit lists"
+          },
+          "next": {
+            "type": "string",
+            "description": "The next page or older archive not read: readFeed it to go on"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "Plain text (HTML in titles is removed)"
+                },
+                "link": {
+                  "type": "string",
+                  "description": "The item's page, absolute"
+                },
+                "published": {
+                  "type": "string",
+                  "description": "RFC 3339 in UTC",
+                  "examples": [
+                    "2026-12-18T16:20:00Z"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "description": "RFC 3339 in UTC",
+                  "examples": [
+                    "2026-12-18T16:20:00Z"
+                  ]
+                },
+                "feed": {
+                  "type": "string",
+                  "description": "latestItems: the feed's title"
+                },
+                "feedUrl": {
+                  "type": "string",
+                  "description": "latestItems: the feed it came from"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "guid, Atom id, rdf:about or JSON Feed id (else the link)"
+                },
+                "authors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "summary": {
+                  "type": "string",
+                  "description": "Plain text, at most 500 characters"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "The whole content, when content is text or html"
+                },
+                "image": {
+                  "type": "string"
+                },
+                "enclosures": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "MIME type"
+                      },
+                      "length": {
+                        "type": "integer",
+                        "description": "Bytes"
+                      },
+                      "duration": {
+                        "type": "integer",
+                        "description": "Seconds"
+                      }
+                    }
+                  },
+                  "description": "Audio, video and files"
+                }
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "feedUrl": "https://blog.example.com/feed/",
+            "format": "rss2.0",
+            "title": "Example Engineering",
+            "description": "Notes from the Example team",
+            "link": "https://blog.example.com/",
+            "language": "en-US",
+            "updated": "2026-12-18T16:20:00Z",
+            "notModified": false,
+            "etag": "\"5f2b-1734539\"",
+            "lastModified": "Fri, 18 Dec 2026 16:20:00 GMT",
+            "matched": 3,
+            "truncated": false,
+            "items": [
+              {
+                "title": "Shipping faster with smaller pull requests",
+                "link": "https://blog.example.com/2026/12/smaller-pull-requests/",
+                "published": "2026-12-18T16:20:00Z",
+                "id": "https://blog.example.com/?p=1204",
+                "authors": [
+                  "Ada Lovelace"
+                ],
+                "categories": [
+                  "Engineering",
+                  "Process"
+                ],
+                "summary": "Why we cap pull requests at 400 lines – and what it did to review times."
+              },
+              {
+                "title": "Episode 12: On-call without burnout",
+                "link": "https://blog.example.com/podcast/12/",
+                "published": "2026-12-16T09:00:00Z",
+                "id": "https://blog.example.com/podcast/12/",
+                "authors": [
+                  "Grace Hopper"
+                ],
+                "categories": [
+                  "Podcast"
+                ],
+                "summary": "Grace talks rotations, runbooks & sleep.",
+                "enclosures": [
+                  {
+                    "url": "https://cdn.example.com/podcast/12.mp3",
+                    "type": "audio/mpeg",
+                    "length": 48213337
+                  }
+                ]
+              },
+              {
+                "title": "Our 2026 reading list",
+                "link": "https://blog.example.com/2026/12/reading-list/",
+                "published": "2026-12-14T17:30:00Z",
+                "id": "https://blog.example.com/2026/12/reading-list/",
+                "summary": "Twelve books the team recommends."
+              }
+            ]
+          },
+          {
+            "feedUrl": "https://status.example.io/history.atom",
+            "discoveredFrom": "https://status.example.io/",
+            "format": "atom1.0",
+            "title": "Example Status - Incident history",
+            "link": "https://status.example.io/",
+            "language": "en",
+            "updated": "2026-12-18T11:42:00Z",
+            "notModified": false,
+            "matched": 2,
+            "truncated": false,
+            "items": [
+              {
+                "title": "Elevated API error rates in eu-west",
+                "link": "https://status.example.io/incidents/2291",
+                "published": "2026-12-18T10:05:00Z",
+                "updated": "2026-12-18T11:42:00Z",
+                "id": "tag:status.example.io,2026:Incident/2291",
+                "authors": [
+                  "Example Status"
+                ],
+                "summary": "Resolved - Error rates are back to normal.\nInvestigating - We are seeing 5xx errors on 3% of API requests.",
+                "content": "Resolved - Error rates are back to normal.\nInvestigating - We are seeing 5xx errors on 3% of API requests."
+              },
+              {
+                "title": "Delayed webhooks",
+                "link": "https://status.example.io/incidents/2287",
+                "published": "2026-12-16T20:30:00Z",
+                "updated": "2026-12-16T22:10:00Z",
+                "id": "tag:status.example.io,2026:Incident/2287",
+                "authors": [
+                  "Example Status"
+                ],
+                "categories": [
+                  "webhooks"
+                ],
+                "summary": "Webhook deliveries were delayed by up to 40 minutes.",
+                "content": "Webhook deliveries were delayed by up to 40 minutes."
+              }
+            ]
+          },
+          {
+            "feedUrl": "https://blog.example.com/feed/",
+            "notModified": true,
+            "etag": "\"5f2b-1734539\"",
+            "lastModified": "Fri, 18 Dec 2026 16:20:00 GMT",
+            "matched": 0,
+            "truncated": false,
+            "items": []
+          },
+          {
+            "feedUrl": "https://news.example.net/feed.json",
+            "format": "jsonfeed1.1",
+            "title": "Example Product News",
+            "description": "Releases and announcements",
+            "link": "https://news.example.net/",
+            "language": "en",
+            "image": "https://news.example.net/icon-512.png",
+            "notModified": false,
+            "matched": 2,
+            "truncated": false,
+            "items": [
+              {
+                "title": "Release 4.2: offline mode",
+                "link": "https://news.example.net/2026/12/17/v4-2",
+                "published": "2026-12-17T19:00:00Z",
+                "id": "2026-12-17-v4-2",
+                "authors": [
+                  "Example Product Team"
+                ],
+                "categories": [
+                  "release",
+                  "mobile"
+                ],
+                "summary": "Offline mode, faster sync and 31 fixes.",
+                "image": "https://news.example.net/img/v4-2.png"
+              },
+              {
+                "title": "Release 4.1",
+                "link": "https://news.example.net/2026/11/30/v4-1",
+                "published": "2026-11-30T16:00:00Z",
+                "updated": "2026-12-01T08:00:00Z",
+                "id": "2026-11-30-v4-1",
+                "authors": [
+                  "Example Product Team"
+                ],
+                "categories": [
+                  "release"
+                ],
+                "summary": "Dark mode and export to CSV.",
+                "enclosures": [
+                  {
+                    "url": "https://news.example.net/files/4.1-notes.pdf",
+                    "type": "application/pdf",
+                    "length": 182044
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "feedUrl": "https://www.example.jp/index.rdf",
+            "format": "rss1.0",
+            "title": "Example Japan News",
+            "description": "Press releases",
+            "link": "https://www.example.jp/",
+            "language": "ja",
+            "updated": "2026-12-18T09:00:00Z",
+            "notModified": false,
+            "matched": 2,
+            "truncated": true,
+            "items": [
+              {
+                "title": "年末年始の営業について",
+                "link": "https://www.example.jp/news/2026/1218.html",
+                "published": "2026-12-18T09:00:00Z",
+                "id": "https://www.example.jp/news/2026/1218.html",
+                "authors": [
+                  "広報部"
+                ],
+                "categories": [
+                  "お知らせ"
+                ],
+                "summary": "12月29日から1月3日まで休業します。"
+              }
+            ]
+          },
+          {
+            "feedUrl": "https://changelog.example.com/feed.atom",
+            "format": "atom1.0",
+            "title": "Example Changelog",
+            "link": "https://changelog.example.com/",
+            "updated": "2026-12-15T12:00:00Z",
+            "notModified": false,
+            "matched": 3,
+            "truncated": false,
+            "next": "https://changelog.example.com/feed.atom?page=3",
+            "items": [
+              {
+                "title": "Audit log export",
+                "link": "https://changelog.example.com/318",
+                "updated": "2026-12-15T12:00:00Z",
+                "id": "urn:changelog:318",
+                "authors": [
+                  "Example Product"
+                ],
+                "summary": "Export the audit log as CSV or JSON."
+              },
+              {
+                "title": "SAML group sync",
+                "link": "https://changelog.example.com/315",
+                "updated": "2026-12-03T12:00:00Z",
+                "id": "urn:changelog:315",
+                "authors": [
+                  "Example Product"
+                ],
+                "summary": "Groups from your identity provider now sync every hour."
+              },
+              {
+                "title": "Dark mode",
+                "link": "https://changelog.example.com/309",
+                "updated": "2026-11-20T12:00:00Z",
+                "id": "urn:changelog:309",
+                "authors": [
+                  "Example Product"
+                ],
+                "summary": "Every page now follows your system's dark mode."
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "latestItems",
+      "title": "Latest items across feeds",
+      "description": "The newest items of up to 25 feeds merged newest first, filtered by date or text, with each feed's status; a feed that fails or has not changed (ETag/Last-Modified) does not stop the others.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "feeds": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "description": "1 to 25 feeds: an address, or {url, etag, lastModified} from the last answer's feeds[]",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "etag": {
+                      "type": "string"
+                    },
+                    "lastModified": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "since": {
+            "type": "string",
+            "description": "Only items published (else updated) at or after this: ISO 8601 date or date-time, Unix seconds, today, yesterday, NdaysAgo or NhoursAgo (days start at midnight UTC). Undated items are left out when since or until is set",
+            "examples": [
+              "2026-12-15",
+              "7daysAgo",
+              "24hoursAgo"
+            ]
+          },
+          "until": {
+            "type": "string",
+            "description": "Only items published (else updated) at or before this, same forms as since",
+            "examples": [
+              "2026-12-18T23:59:59Z"
+            ]
+          },
+          "contains": {
+            "type": "string",
+            "description": "Only items whose title, summary or a category holds this text (any case)",
+            "examples": [
+              "release"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Items to list, newest first, 1 to 500 (default 50); matched counts them all"
+          },
+          "content": {
+            "type": "string",
+            "enum": [
+              "none",
+              "text",
+              "html"
+            ],
+            "description": "none (default): a 500-character summary; text: the whole content as plain text (up to 20,000 characters); html: as the feed has it (up to 50,000)"
+          }
+        },
+        "required": [
+          "feeds"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "feeds": [
+              "https://blog.example.com/feed/",
+              {
+                "url": "https://news.example.net/feed.json",
+                "etag": "W/\"7c1-2026-12-17\""
+              },
+              "https://status.example.io/history.atom",
+              "https://down.example.com/rss"
+            ],
+            "since": "2026-12-16",
+            "limit": 3
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "matched": {
+            "type": "integer",
+            "description": "Items of all feeds that pass the filters"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More matched than limit lists"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "Plain text (HTML in titles is removed)"
+                },
+                "link": {
+                  "type": "string",
+                  "description": "The item's page, absolute"
+                },
+                "published": {
+                  "type": "string",
+                  "description": "RFC 3339 in UTC",
+                  "examples": [
+                    "2026-12-18T16:20:00Z"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "description": "RFC 3339 in UTC",
+                  "examples": [
+                    "2026-12-18T16:20:00Z"
+                  ]
+                },
+                "feed": {
+                  "type": "string",
+                  "description": "latestItems: the feed's title"
+                },
+                "feedUrl": {
+                  "type": "string",
+                  "description": "latestItems: the feed it came from"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "guid, Atom id, rdf:about or JSON Feed id (else the link)"
+                },
+                "authors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "summary": {
+                  "type": "string",
+                  "description": "Plain text, at most 500 characters"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "The whole content, when content is text or html"
+                },
+                "image": {
+                  "type": "string"
+                },
+                "enclosures": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "MIME type"
+                      },
+                      "length": {
+                        "type": "integer",
+                        "description": "Bytes"
+                      },
+                      "duration": {
+                        "type": "integer",
+                        "description": "Seconds"
+                      }
+                    }
+                  },
+                  "description": "Audio, video and files"
+                }
+              }
+            }
+          },
+          "feeds": {
+            "type": "array",
+            "description": "Each feed asked for, in order",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "description": "As given"
+                },
+                "feedUrl": {
+                  "type": "string",
+                  "description": "The feed read, after redirects and discovery"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "notModified",
+                    "error"
+                  ]
+                },
+                "items": {
+                  "type": "integer",
+                  "description": "Its items that pass the filters"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "lastModified": {
+                  "type": "string"
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Why it could not be read"
+                }
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "matched": 4,
+            "truncated": true,
+            "items": [
+              {
+                "title": "Shipping faster with smaller pull requests",
+                "link": "https://blog.example.com/2026/12/smaller-pull-requests/",
+                "published": "2026-12-18T16:20:00Z",
+                "feed": "Example Engineering",
+                "feedUrl": "https://blog.example.com/feed/",
+                "id": "https://blog.example.com/?p=1204",
+                "authors": [
+                  "Ada Lovelace"
+                ],
+                "categories": [
+                  "Engineering",
+                  "Process"
+                ],
+                "summary": "Why we cap pull requests at 400 lines – and what it did to review times."
+              },
+              {
+                "title": "Elevated API error rates in eu-west",
+                "link": "https://status.example.io/incidents/2291",
+                "published": "2026-12-18T10:05:00Z",
+                "updated": "2026-12-18T11:42:00Z",
+                "feed": "Example Status - Incident history",
+                "feedUrl": "https://status.example.io/history.atom",
+                "id": "tag:status.example.io,2026:Incident/2291",
+                "authors": [
+                  "Example Status"
+                ],
+                "summary": "Resolved - Error rates are back to normal.\nInvestigating - We are seeing 5xx errors on 3% of API requests."
+              },
+              {
+                "title": "Delayed webhooks",
+                "link": "https://status.example.io/incidents/2287",
+                "published": "2026-12-16T20:30:00Z",
+                "updated": "2026-12-16T22:10:00Z",
+                "feed": "Example Status - Incident history",
+                "feedUrl": "https://status.example.io/history.atom",
+                "id": "tag:status.example.io,2026:Incident/2287",
+                "authors": [
+                  "Example Status"
+                ],
+                "categories": [
+                  "webhooks"
+                ],
+                "summary": "Webhook deliveries were delayed by up to 40 minutes."
+              }
+            ],
+            "feeds": [
+              {
+                "url": "https://blog.example.com/feed/",
+                "feedUrl": "https://blog.example.com/feed/",
+                "title": "Example Engineering",
+                "status": "ok",
+                "items": 2,
+                "etag": "\"5f2b-1734539\"",
+                "lastModified": "Fri, 18 Dec 2026 16:20:00 GMT"
+              },
+              {
+                "url": "https://news.example.net/feed.json",
+                "feedUrl": "https://news.example.net/feed.json",
+                "status": "notModified",
+                "items": 0,
+                "etag": "W/\"7c1-2026-12-17\""
+              },
+              {
+                "url": "https://status.example.io/history.atom",
+                "feedUrl": "https://status.example.io/history.atom",
+                "title": "Example Status - Incident history",
+                "status": "ok",
+                "items": 2
+              },
+              {
+                "url": "https://down.example.com/rss",
+                "status": "error",
+                "items": 0,
+                "error": "down.example.com answered 503: 503 Service Unavailable\nNo server is available to handle this request. (GET https://down.example.com/rss)"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

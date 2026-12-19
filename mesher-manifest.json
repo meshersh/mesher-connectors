@@ -3,6 +3,7 @@
   "manifestVersion": 1,
   "categories": [
     { "group": "ai", "category": "ai", "index": "connectors/ai/ai/mesher-manifest.json" },
+    { "group": "data", "category": "news", "index": "connectors/data/news/mesher-manifest.json" },
     { "group": "productivity", "category": "communication", "index": "connectors/productivity/communication/mesher-manifest.json" },
     { "group": "productivity", "category": "customer-support", "index": "connectors/productivity/customer-support/mesher-manifest.json" },
     { "group": "productivity", "category": "documents", "index": "connectors/productivity/documents/mesher-manifest.json" },
@@ -21,7 +22,6 @@
     { "group": "data", "category": "education", "index": "remote-connectors/data/education/mesher-manifest.json" },
     { "group": "data", "category": "government-legal", "index": "remote-connectors/data/government-legal/mesher-manifest.json" },
     { "group": "data", "category": "health", "index": "remote-connectors/data/health/mesher-manifest.json" },
-    { "group": "data", "category": "news", "index": "remote-connectors/data/news/mesher-manifest.json" },
     { "group": "finance", "category": "crypto", "index": "remote-connectors/finance/crypto/mesher-manifest.json" },
     { "group": "finance", "category": "finance", "index": "remote-connectors/finance/finance/mesher-manifest.json" },
     { "group": "finance", "category": "payments", "index": "remote-connectors/finance/payments/mesher-manifest.json" },
