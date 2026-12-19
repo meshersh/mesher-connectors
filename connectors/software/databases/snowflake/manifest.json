@@ -1,0 +1,1325 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "snowflake",
+  "group": "software",
+  "category": "databases",
+  "title": "Snowflake",
+  "version": "0.1.0",
+  "description": "Snowflake through its SQL API with a programmatic access token: run SQL and get typed rows in one call (waiting for long statements and reading every partition), run several statements as a transaction, cancel a statement, list databases, warehouses, schemas, tables and views, and describe a table with sample rows.",
+  "instructions": "Snowflake through its SQL API v2, with a programmatic access token (PAT). Setup: in Snowsight open Governance & security > Users & roles, pick your user (or a service user) and under Programmatic access tokens choose Generate new token; pick a role (required for a service user, recommended for any) and an expiry; copy the token. mesher snowflake auth login takes the token and your account identifier (account: myorg-myaccount, from your account menu > View account details; an account locator with its region such as xy12345.us-east-2.aws, or the account URL, also works), and mesher sends it as Authorization: Bearer <token> to https://<account>.snowflakecomputing.com. Two gotchas: (1) by default Snowflake accepts a PAT only from a user subject to a network policy, and the policy must let mesher's address in; otherwise an admin sets an authentication policy with PAT_POLICY = (NETWORK_POLICY_EVALUATION = ENFORCED_NOT_REQUIRED) on the account or user. (2) A PAT expires after 15 days unless made for longer (365 days at most): a 401 means make a new one, then auth logout and auth login. Optional inputs warehouse and role (in the connector's settings) set the warehouse and role statements use when a call names none; otherwise the user's defaults apply. Start with listObjects to see the databases and warehouses, then a database's schemas and a schema's tables and views; describeTable gives a table's columns (and sample rows) before you write SQL. runQuery runs any SQL the role may run (SELECT, INSERT, UPDATE, MERGE, CREATE, SHOW, CALL…) and answers typed rows; a list of statements runs in order in one session, for BEGIN…COMMIT transactions, USE and session variables. It waits up to waitSeconds (default 60) and answers status running with a statementHandle when the statement is still going: call runQuery with statementHandle to go on waiting or to page with offset, and cancelQuery to stop it. Ask before running statements that change or drop data. Errors quote Snowflake (message and code); an unknown account answers a 404 web page. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://snowflake/snowflake/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export snowflake); read it before the first call.",
+  "websiteUrl": "https://docs.snowflake.com/en/developer-guide/sql-api/intro",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjlCNUU4IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+U25vd2ZsYWtlPC90aXRsZT48cGF0aCBkPSJNMjQgMy40NTljMCAuNjQ2LS40MTggMS4xOC0xLjE0MSAxLjE4LS43MjMgMC0xLjE0Mi0uNTM0LTEuMTQyLTEuMTggMC0uNjQ3LjQxOS0xLjE4IDEuMTQyLTEuMTguNzIzIDAgMS4xNDEuNTMzIDEuMTQxIDEuMTh6bS0uMjI4IDBjMC0uNTMzLS4zOC0uOTUxLS45MTMtLjk1MXMtLjkxMy4zOC0uOTEzLjk1YzAgLjUzMy4zOC45NTIuOTEzLjk1Mi41NyAwIC45MTMtLjQxOS45MTMtLjk1MXptLTEuMzctLjUzM2guNDk1Yy4yNjYgMCAuNDU2LjE1Mi40NTYuMzggMCAuMTUzLS4wNzYuMjI5LS4xOS4zMDVsLjE5LjI2NnYuMDM4aC0uMjY2bC0uMTktLjI2NmgtLjIyOXYuMjY2aC0uMjY2em0uNDk1LjIyOGgtLjIyOXYuMjY3aC4yMjljLjExNCAwIC4xNTItLjAzOC4xNTItLjExNC4wMzgtLjA3Ny0uMDM4LS4xNTMtLjE1Mi0uMTUzek03LjYwMiAxMi40Yy4wMzgtLjE1MS4wNzYtLjMwNC4wNzYtLjQ1NiAwLS4xMTQtLjAzOC0uMjI4LS4wMzgtLjM0Mi0uMTE0LS4zNDMtLjMwNC0uNjQ3LS42NDYtLjgzOGwtNC44Ny0yLjc3N2MtLjY4NS0uMzgtMS41Ni0uMTUyLTEuOTQuNTMzLS4zODEuNjg1LS4xNTMgMS41Ni41MzIgMS45NGwyLjcwMSAxLjU2LTIuNzAxIDEuNTZjLS42ODUuMzgtLjkxMyAxLjI1Ni0uNTMzIDEuOTQuMzguNjg1IDEuMjU2LjkxNCAxLjk0LjUzM2w0LjgzMi0yLjc3N2MuMzQzLS4yNjcuNTcxLS41MzMuNjQ3LS44NzZ6bTEuMzMyIDIuNjI2Yy0uMjY2LS4wMzgtLjU3LjAzOC0uODM3LjE5bC00LjgzMiAyLjc3N2MtLjY4NS4zOC0uOTEzIDEuMjU2LS41MzIgMS45NC4zOC42ODYgMS4yNTUuOTE0IDEuOTQuNTMzbDIuNzAxLTEuNTZ2My4xMmMwIC44LjY0NyAxLjQwOCAxLjQ0NiAxLjQwOC43OTkgMCAxLjQwNy0uNjQ3IDEuNDA3LTEuNDA4di01LjU5MmMwLS43NjEtLjU3LTEuMzctMS4yOTMtMS40MDh6bTQuOTQ2LTYuMDg4Yy4yNjYuMDM4LjU3LS4wMzguODM3LS4xOWw0LjgzMi0yLjc3N2MuNjg1LS4zOC45MTMtMS4yNTYuNTMyLTEuOTQtLjM4LS42ODYtMS4yNTUtLjkxNC0xLjk0LS41MzNsLTIuNzAxIDEuNTZWMS45NzVjMC0uNzk5LS42NDctMS40MDgtMS40NDYtMS40MDgtLjc5OSAwLTEuNDQ2LjYwOS0xLjQ0NiAxLjQwOFY3LjUzYzAgLjc2LjYwOSAxLjM3IDEuMzMyIDEuNDA3ek0zLjI2NSA1Ljk3bDQuODMyIDIuNzc3Yy4yNjYuMTUyLjUzMy4xOS44MzcuMTkuNzIzLS4wMzggMS4zMzEtLjY4NCAxLjMzMS0xLjQwN1YxLjk3NWMwLS43OTktLjY0Ni0xLjQwOC0xLjQwNy0xLjQwOC0uNzk5IDAtMS40NDYuNjQ3LTEuNDQ2IDEuNDA4djMuMTJsLTIuNzAxLTEuNTZjLS42ODUtLjM4LTEuNTYtLjE1Mi0xLjk0LjUzMy0uNDE5LjY0Ni0uMTkgMS41MjEuNDk0IDEuOTAyem05LjA5MyA2LjAxMWEuNDEyLjQxMiAwIDAwLS4xMTQtLjI2NmwtLjU3LS41NzFhLjM0Ni4zNDYgMCAwMC0uMjY3LS4xMTQuNDEyLjQxMiAwIDAwLS4yNjYuMTE0bC0uNTcxLjU3YS40MTEuNDExIDAgMDAtLjExNC4yNjdjMCAuMDc2LjAzOC4xOS4xMTQuMjY3bC41Ny41N2EuMzQ1LjM0NSAwIDAwLjI2Ny4xMTRjLjA3NiAwIC4xOS0uMDM4LjI2Ni0uMTE0bC41NzEtLjU3YS40MTIuNDEyIDAgMDAuMTE0LS4yNjd6bTEuNTk4LjUzM0wxMS45NCAxNC41M2MtLjAzOS4wMzgtLjE1My4xMTQtLjIyOS4xMTRoLS42MDhhLjQxMS40MTEgMCAwMS0uMjY3LS4xMTRMOC44MiAxMi41MTRhLjQwOC40MDggMCAwMS0uMDc2LS4yMjl2LS42MDhjMC0uMDc2LjAzOC0uMTkuMTE0LS4yNjdsMi4wMTYtMi4wMTZhLjQxLjQxIDAgMDEuMjY3LS4xMTRoLjYwOGEuNDEuNDEgMCAwMS4yNjcuMTE0bDIuMDE2IDIuMDE2YS4zNDcuMzQ3IDAgMDEuMTE0LjI2N3YuNjA4Yy0uMDc2LjA3Ny0uMTE0LjE5LS4xOS4yMjl6bTUuNTkzIDUuNDRsLTQuODMyLTIuNzc3Yy0uMjY2LS4xNTItLjU3LS4xOS0uODM3LS4xNTItLjcyMy4wMzgtMS4zMzIuNjg0LTEuMzMyIDEuNDA4djUuNTU0YzAgLjguNjQ3IDEuNDA4IDEuNDA4IDEuNDA4Ljc5OSAwIDEuNDQ2LS42NDcgMS40NDYtMS40MDh2LTMuMTJsMi43IDEuNTZjLjY4Ni4zOCAxLjU2MS4xNTIgMS45NDEtLjUzMy40MTktLjY0Ni4xOS0xLjUyMS0uNDk0LTEuOTR6bTIuNTQ5LTcuNTMzbC0yLjcwMSAxLjU2IDIuNyAxLjU2Yy42ODYuMzguOTE0IDEuMjU2LjUzMyAxLjk0LS4zOC42ODUtMS4yNTUuOTEzLTEuOTQuNTMzbC00LjgzMi0yLjc3OGExLjY0NCAxLjY0NCAwIDAxLS42NDctLjc5OGMtLjAzNy0uMTUzLS4wNzYtLjMwNS0uMDc2LS40NTcgMC0uMTE0LjAzOS0uMjI4LjAzOS0uMzQyLjExNC0uMzQzLjM0Mi0uNjQ3LjY0Ni0uODM3bDQuODMyLTIuNzc4Yy42ODUtLjM4IDEuNTYtLjE1MiAxLjk0LjUzMy40NTcuNjA5LjE5IDEuNDg0LS40OTQgMS44NjQiLz48L3N2Zz4=",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "bearer"
+      }
+    ],
+    "keyUrl": "https://docs.snowflake.com/en/user-guide/programmatic-access-tokens"
+  },
+  "inputs": [
+    {
+      "name": "account",
+      "title": "Account identifier",
+      "description": "Your Snowflake account identifier, such as myorg-myaccount (Snowsight: account menu > View account details), or an account locator with its region (xy12345.us-east-2.aws)",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "warehouse",
+      "title": "Default warehouse",
+      "description": "The warehouse statements run on when a call names none (else the user's DEFAULT_WAREHOUSE)",
+      "type": "string"
+    },
+    {
+      "name": "role",
+      "title": "Default role",
+      "description": "The role statements run as when a call names none (else the user's DEFAULT_ROLE)",
+      "type": "string"
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the account is (requests go to <base>/api/v2/statements); {account} stands for the account input, and the host must be allowed below",
+      "type": "string",
+      "default": "https://{account}.snowflakecomputing.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://*.snowflakecomputing.com",
+        "https://*.snowflakecomputing.cn"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 300000,
+    "cli": {
+      "timeoutMs": 300000
+    }
+  },
+  "tools": [
+    {
+      "name": "runQuery",
+      "title": "Run SQL",
+      "description": "Runs SQL (a query, DML, DDL, SHOW…; or several statements in order, as a transaction) and answers its typed rows, waiting for long statements and reading every result partition the rows need.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "description": "One statement, or a list of statements to run in order in one session (needed for BEGIN…COMMIT, USE, SET and temporary tables)",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "maxItems": 50
+              }
+            ],
+            "examples": [
+              "select count(*) from analytics.sales.orders",
+              [
+                "begin",
+                "update orders set status = 'paid' where order_id = 7",
+                "commit"
+              ]
+            ]
+          },
+          "bindings": {
+            "type": "array",
+            "description": "Values for the ? placeholders, in order (single statements only): plain JSON values (an integer binds as FIXED, a decimal as REAL, a boolean as BOOLEAN, text and JSON as TEXT), or {type, value} with a Snowflake binding type (FIXED, REAL, DECFLOAT, TEXT, BINARY, BOOLEAN, DATE as ms since 1970, TIME and TIMESTAMP_* as ns since 1970)",
+            "items": {
+              "oneOf": [
+                {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null",
+                    "object",
+                    "array"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "examples": [
+              [
+                "2026-12-01",
+                100
+              ],
+              [
+                {
+                  "type": "TEXT",
+                  "value": "2026-12-01"
+                }
+              ]
+            ]
+          },
+          "database": {
+            "type": "string",
+            "description": "Database to run in (default: the user's DEFAULT_NAMESPACE)",
+            "examples": [
+              "analytics"
+            ]
+          },
+          "schema": {
+            "type": "string",
+            "description": "Schema to run in",
+            "examples": [
+              "sales"
+            ]
+          },
+          "warehouse": {
+            "type": "string",
+            "description": "Warehouse to run on (default: the warehouse input, else the user's DEFAULT_WAREHOUSE); queries on tables need one, SHOW and DESCRIBE do not",
+            "examples": [
+              "reporting_wh"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "description": "Role to run as (default: the role input, else the user's DEFAULT_ROLE; a token restricted to a role always uses that one)",
+            "examples": [
+              "analyst"
+            ]
+          },
+          "timeoutSeconds": {
+            "type": "integer",
+            "description": "Seconds Snowflake lets the statement run before cancelling it (0: the longest, 7 days; default: STATEMENT_TIMEOUT_IN_SECONDS)",
+            "minimum": 0,
+            "maximum": 604800
+          },
+          "queryTag": {
+            "type": "string",
+            "description": "A QUERY_TAG to find the statement by in the query history",
+            "examples": [
+              "weekly-report"
+            ]
+          },
+          "maxRows": {
+            "type": "integer",
+            "description": "Rows to answer, per statement: 1 to 5000 (default 100)",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "offset": {
+            "type": "integer",
+            "description": "With statementHandle: the first row to answer (an answer's nextOffset)",
+            "minimum": 0
+          },
+          "waitSeconds": {
+            "type": "integer",
+            "description": "How long to wait for the statement: 0 to 240 (default 60); 0 starts it and answers its handle at once",
+            "minimum": 0,
+            "maximum": 240
+          },
+          "statementHandle": {
+            "type": "string",
+            "description": "Go on with a statement already started: wait for it, or page through its rows",
+            "examples": [
+              "01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "sql": "select region, count(*) as orders, sum(amount) as revenue, max(ordered_at) as last_order from orders where ordered_at >= ? group by region order by revenue desc",
+            "bindings": [
+              "2026-12-01"
+            ],
+            "database": "analytics",
+            "schema": "sales",
+            "warehouse": "reporting_wh"
+          },
+          {
+            "sql": "select event_id, user_id, event, properties, at from analytics.web.events where at >= dateadd(day, -1, current_timestamp()) order by at",
+            "maxRows": 3
+          },
+          {
+            "sql": "create or replace table analytics.sales.orders_2026 as select * from analytics.sales.orders where year(ordered_at) = 2026",
+            "warehouse": "transform_wh",
+            "timeoutSeconds": 3600,
+            "queryTag": "mesher-backfill",
+            "waitSeconds": 0
+          },
+          {
+            "statementHandle": "01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2",
+            "offset": 3
+          },
+          {
+            "sql": [
+              "begin",
+              "update analytics.sales.orders set status = 'shipped' where order_id = 1042",
+              "insert into analytics.sales.order_events (order_id, event) values (1042, 'shipped')",
+              "commit"
+            ],
+            "warehouse": "reporting_wh"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "done",
+              "running"
+            ],
+            "description": "running: call runQuery again with statementHandle"
+          },
+          "statementHandle": {
+            "type": "string",
+            "description": "The statement's id (Snowflake's query id)"
+          },
+          "waitedSeconds": {
+            "type": "integer",
+            "description": "How long this call waited, when the statement still runs"
+          },
+          "columns": {
+            "type": "array",
+            "description": "The result's columns in order: name (the row key; a repeated name gets _2, _3…), Snowflake type and nullable",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "nullable": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Rows as objects by column name: numbers, booleans, ISO 8601 dates and times, VARIANT/OBJECT/ARRAY as JSON; null for SQL NULL; numbers with more than 15 digits stay text"
+          },
+          "rowCount": {
+            "type": "integer",
+            "description": "Rows the whole result has"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The first row answered, when not 0"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More rows follow"
+          },
+          "nextOffset": {
+            "type": "integer",
+            "description": "The offset to read on from (with statementHandle)"
+          },
+          "stats": {
+            "type": "object",
+            "description": "For INSERT, UPDATE, DELETE and MERGE: numRowsInserted, numRowsUpdated, numRowsDeleted…"
+          },
+          "statements": {
+            "type": "array",
+            "description": "For a list of statements: each one's result in order",
+            "items": {
+              "type": "object",
+              "properties": {
+                "statementHandle": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "columns": {
+                  "type": "array",
+                  "description": "The result's columns in order: name (the row key; a repeated name gets _2, _3…), Snowflake type and nullable",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "nullable": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  },
+                  "description": "Rows as objects by column name: numbers, booleans, ISO 8601 dates and times, VARIANT/OBJECT/ARRAY as JSON; null for SQL NULL; numbers with more than 15 digits stay text"
+                },
+                "rowCount": {
+                  "type": "integer",
+                  "description": "Rows the whole result has"
+                },
+                "offset": {
+                  "type": "integer",
+                  "description": "The first row answered, when not 0"
+                },
+                "truncated": {
+                  "type": "boolean",
+                  "description": "More rows follow"
+                },
+                "nextOffset": {
+                  "type": "integer",
+                  "description": "The offset to read on from (with statementHandle)"
+                },
+                "stats": {
+                  "type": "object",
+                  "description": "For INSERT, UPDATE, DELETE and MERGE: numRowsInserted, numRowsUpdated, numRowsDeleted…"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "status",
+          "statementHandle"
+        ],
+        "examples": [
+          {
+            "status": "done",
+            "statementHandle": "01c1a2b3-0000-7d2e-0000-00a1b2c3d401",
+            "columns": [
+              {
+                "name": "REGION",
+                "type": "VARCHAR",
+                "nullable": true
+              },
+              {
+                "name": "ORDERS",
+                "type": "NUMBER(18,0)",
+                "nullable": false
+              },
+              {
+                "name": "REVENUE",
+                "type": "NUMBER(38,2)",
+                "nullable": true
+              },
+              {
+                "name": "LAST_ORDER",
+                "type": "TIMESTAMP_LTZ",
+                "nullable": true
+              }
+            ],
+            "rows": [
+              {
+                "REGION": "EMEA",
+                "ORDERS": 412,
+                "REVENUE": 98231.5,
+                "LAST_ORDER": "2026-12-18T17:42:11.12Z"
+              },
+              {
+                "REGION": "AMER",
+                "ORDERS": 388,
+                "REVENUE": 87410.0,
+                "LAST_ORDER": "2026-12-18T23:58:02Z"
+              },
+              {
+                "REGION": "APAC",
+                "ORDERS": 104,
+                "REVENUE": 20112.75,
+                "LAST_ORDER": null
+              }
+            ],
+            "rowCount": 3,
+            "truncated": false
+          },
+          {
+            "status": "done",
+            "statementHandle": "01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2",
+            "columns": [
+              {
+                "name": "EVENT_ID",
+                "type": "NUMBER(38,0)",
+                "nullable": false
+              },
+              {
+                "name": "USER_ID",
+                "type": "VARCHAR",
+                "nullable": true
+              },
+              {
+                "name": "EVENT",
+                "type": "VARCHAR",
+                "nullable": false
+              },
+              {
+                "name": "PROPERTIES",
+                "type": "VARIANT",
+                "nullable": true
+              },
+              {
+                "name": "AT",
+                "type": "TIMESTAMP_NTZ",
+                "nullable": false
+              }
+            ],
+            "rows": [
+              {
+                "EVENT_ID": 90001,
+                "USER_ID": "u_1842",
+                "EVENT": "signup",
+                "PROPERTIES": {
+                  "plan": "trial",
+                  "source": "ads"
+                },
+                "AT": "2026-12-18T09:00:03.25"
+              },
+              {
+                "EVENT_ID": 90002,
+                "USER_ID": "u_1842",
+                "EVENT": "checkout",
+                "PROPERTIES": {
+                  "amount": 49,
+                  "currency": "EUR"
+                },
+                "AT": "2026-12-18T09:14:40"
+              },
+              {
+                "EVENT_ID": 90003,
+                "USER_ID": null,
+                "EVENT": "pageview",
+                "PROPERTIES": null,
+                "AT": "2026-12-18T09:15:01"
+              }
+            ],
+            "rowCount": 5,
+            "truncated": true,
+            "nextOffset": 3
+          },
+          {
+            "status": "running",
+            "statementHandle": "01c1a2b4-0000-7d2e-0000-00a1b2c3d513",
+            "waitedSeconds": 0
+          },
+          {
+            "status": "done",
+            "statementHandle": "01c1a2b3-0000-7d2e-0000-00a1b2c3d4f2",
+            "columns": [
+              {
+                "name": "EVENT_ID",
+                "type": "NUMBER(38,0)",
+                "nullable": false
+              },
+              {
+                "name": "USER_ID",
+                "type": "VARCHAR",
+                "nullable": true
+              },
+              {
+                "name": "EVENT",
+                "type": "VARCHAR",
+                "nullable": false
+              },
+              {
+                "name": "PROPERTIES",
+                "type": "VARIANT",
+                "nullable": true
+              },
+              {
+                "name": "AT",
+                "type": "TIMESTAMP_NTZ",
+                "nullable": false
+              }
+            ],
+            "rows": [
+              {
+                "EVENT_ID": 90004,
+                "USER_ID": "u_2210",
+                "EVENT": "signup",
+                "PROPERTIES": {
+                  "plan": "team"
+                },
+                "AT": "2026-12-18T09:20:59.5"
+              },
+              {
+                "EVENT_ID": 90005,
+                "USER_ID": "u_2210",
+                "EVENT": "invite",
+                "PROPERTIES": {
+                  "invited": 3
+                },
+                "AT": "2026-12-18T09:31:12"
+              }
+            ],
+            "rowCount": 5,
+            "offset": 3,
+            "truncated": false
+          },
+          {
+            "status": "done",
+            "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d520",
+            "statements": [
+              {
+                "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d521",
+                "columns": [
+                  {
+                    "name": "status",
+                    "type": "VARCHAR",
+                    "nullable": true
+                  }
+                ],
+                "rows": [
+                  {
+                    "status": "Statement executed successfully."
+                  }
+                ],
+                "rowCount": 1,
+                "truncated": false
+              },
+              {
+                "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d522",
+                "columns": [
+                  {
+                    "name": "number of rows updated",
+                    "type": "NUMBER(19,0)",
+                    "nullable": false
+                  },
+                  {
+                    "name": "number of multi-joined rows updated",
+                    "type": "NUMBER(19,0)",
+                    "nullable": false
+                  }
+                ],
+                "rows": [
+                  {
+                    "number of rows updated": 1,
+                    "number of multi-joined rows updated": 0
+                  }
+                ],
+                "rowCount": 1,
+                "truncated": false,
+                "stats": {
+                  "numRowsUpdated": 1
+                }
+              },
+              {
+                "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d523",
+                "columns": [
+                  {
+                    "name": "number of rows inserted",
+                    "type": "NUMBER(19,0)",
+                    "nullable": false
+                  }
+                ],
+                "rows": [
+                  {
+                    "number of rows inserted": 1
+                  }
+                ],
+                "rowCount": 1,
+                "truncated": false,
+                "stats": {
+                  "numRowsInserted": 1
+                }
+              },
+              {
+                "statementHandle": "01c1a2b5-0000-7d2e-0000-00a1b2c3d524",
+                "columns": [
+                  {
+                    "name": "status",
+                    "type": "VARCHAR",
+                    "nullable": true
+                  }
+                ],
+                "rows": [
+                  {
+                    "status": "Statement executed successfully."
+                  }
+                ],
+                "rowCount": 1,
+                "truncated": false
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "cancelQuery",
+      "title": "Cancel a running statement",
+      "description": "Cancels a statement that is still running, by the statementHandle runQuery answered.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "statementHandle": {
+            "type": "string",
+            "description": "The running statement's handle",
+            "examples": [
+              "01c1a2b4-0000-7d2e-0000-00a1b2c3d513"
+            ]
+          }
+        },
+        "required": [
+          "statementHandle"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "statementHandle": "01c1a2b4-0000-7d2e-0000-00a1b2c3d513"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "statementHandle": {
+            "type": "string"
+          },
+          "cancelled": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string",
+            "description": "What Snowflake said"
+          }
+        },
+        "required": [
+          "statementHandle",
+          "cancelled"
+        ],
+        "examples": [
+          {
+            "statementHandle": "01c1a2b4-0000-7d2e-0000-00a1b2c3d513",
+            "cancelled": true,
+            "message": "SQL execution canceled"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listObjects",
+      "title": "List databases, warehouses, schemas, tables and views",
+      "description": "Lists the databases and warehouses the role sees, a database's schemas, or a schema's tables and views with row counts and sizes; needs no running warehouse.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database": {
+            "type": "string",
+            "description": "List this database's schemas",
+            "examples": [
+              "analytics"
+            ]
+          },
+          "schema": {
+            "type": "string",
+            "description": "With database: list this schema's tables and views",
+            "examples": [
+              "sales"
+            ]
+          },
+          "like": {
+            "type": "string",
+            "description": "Only names matching this pattern, case ignored: % any characters, _ one",
+            "examples": [
+              "%order%"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "description": "Role to run as (default: the role input, else the user's DEFAULT_ROLE; a token restricted to a role always uses that one)",
+            "examples": [
+              "analyst"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The most to list: 1 to 10000 (default 500)",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "database": "analytics"
+          },
+          {
+            "database": "analytics",
+            "schema": "sales",
+            "like": "%order%",
+            "role": "analyst"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "databases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "STANDARD, IMPORTED DATABASE (a share), APPLICATION…"
+                },
+                "owner": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                },
+                "origin": {
+                  "type": "string",
+                  "description": "The share it comes from"
+                },
+                "retentionDays": {
+                  "type": "integer",
+                  "description": "Time Travel days"
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "isDefault": {
+                  "type": "boolean"
+                },
+                "isCurrent": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "warehouses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "description": "STARTED, SUSPENDED, RESIZING…"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "string"
+                },
+                "running": {
+                  "type": "integer",
+                  "description": "Statements running"
+                },
+                "queued": {
+                  "type": "integer",
+                  "description": "Statements queued"
+                },
+                "autoSuspendSeconds": {
+                  "type": "integer"
+                },
+                "autoResume": {
+                  "type": "boolean"
+                },
+                "owner": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                },
+                "isDefault": {
+                  "type": "boolean",
+                  "description": "The user's default warehouse"
+                }
+              }
+            }
+          },
+          "database": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "owner": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                },
+                "retentionDays": {
+                  "type": "integer"
+                },
+                "createdAt": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "TABLE, VIEW, DYNAMIC TABLE, HYBRID TABLE, ICEBERG TABLE…"
+                },
+                "rowCount": {
+                  "type": "integer"
+                },
+                "bytes": {
+                  "type": "integer"
+                },
+                "owner": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                },
+                "clusterBy": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "The limit was reached: narrow with like, or raise limit"
+          }
+        },
+        "examples": [
+          {
+            "databases": [
+              {
+                "name": "ANALYTICS",
+                "kind": "STANDARD",
+                "owner": "SYSADMIN",
+                "comment": "Curated reporting data",
+                "retentionDays": 1,
+                "createdAt": "2025-03-02T10:11:12.123Z"
+              },
+              {
+                "name": "RAW",
+                "kind": "STANDARD",
+                "owner": "LOADER",
+                "retentionDays": 1,
+                "createdAt": "2025-03-02T10:05:40Z"
+              },
+              {
+                "name": "SNOWFLAKE",
+                "kind": "APPLICATION",
+                "retentionDays": 1,
+                "createdAt": "2024-11-20T08:00:00Z"
+              },
+              {
+                "name": "SNOWFLAKE_SAMPLE_DATA",
+                "kind": "IMPORTED DATABASE",
+                "owner": "ACCOUNTADMIN",
+                "comment": "Sample data for TPC-H and TPC-DS",
+                "origin": "SFSALESSHARED.SFC_SAMPLES.SAMPLE_DATA",
+                "retentionDays": 1,
+                "createdAt": "2024-11-20T08:00:01Z"
+              }
+            ],
+            "warehouses": [
+              {
+                "name": "REPORTING_WH",
+                "state": "STARTED",
+                "type": "STANDARD",
+                "size": "X-Small",
+                "running": 1,
+                "queued": 0,
+                "autoSuspendSeconds": 60,
+                "autoResume": true,
+                "owner": "SYSADMIN",
+                "comment": "Dashboards and ad-hoc queries",
+                "isDefault": true
+              },
+              {
+                "name": "TRANSFORM_WH",
+                "state": "SUSPENDED",
+                "type": "STANDARD",
+                "size": "Medium",
+                "running": 0,
+                "queued": 0,
+                "autoSuspendSeconds": 300,
+                "autoResume": true,
+                "owner": "SYSADMIN",
+                "comment": "dbt runs"
+              }
+            ]
+          },
+          {
+            "database": "ANALYTICS",
+            "schemas": [
+              {
+                "name": "INFORMATION_SCHEMA",
+                "comment": "Views describing the contents of schemas in this database",
+                "retentionDays": 1,
+                "createdAt": "2026-12-19T08:00:00Z"
+              },
+              {
+                "name": "PUBLIC",
+                "owner": "SYSADMIN",
+                "retentionDays": 1,
+                "createdAt": "2025-03-02T10:11:12Z"
+              },
+              {
+                "name": "SALES",
+                "owner": "SYSADMIN",
+                "comment": "Orders, customers and revenue",
+                "retentionDays": 7,
+                "createdAt": "2025-03-02T10:20:00Z"
+              },
+              {
+                "name": "WEB",
+                "owner": "SYSADMIN",
+                "comment": "Site events",
+                "retentionDays": 1,
+                "createdAt": "2025-04-11T15:30:00Z"
+              }
+            ]
+          },
+          {
+            "database": "ANALYTICS",
+            "schema": "SALES",
+            "objects": [
+              {
+                "name": "OPEN_ORDERS",
+                "kind": "VIEW",
+                "owner": "SYSADMIN",
+                "comment": "Orders not shipped yet",
+                "createdAt": "2025-03-02T10:26:00Z"
+              },
+              {
+                "name": "ORDER_EVENTS",
+                "kind": "TABLE",
+                "rowCount": 5120988,
+                "bytes": 161480704,
+                "owner": "SYSADMIN",
+                "createdAt": "2025-05-14T09:00:00Z"
+              },
+              {
+                "name": "ORDERS",
+                "kind": "TABLE",
+                "rowCount": 1284331,
+                "bytes": 48210944,
+                "owner": "SYSADMIN",
+                "comment": "One row per order",
+                "clusterBy": "LINEAR(ordered_at)",
+                "createdAt": "2025-03-02T10:25:00.5Z"
+              },
+              {
+                "name": "ORDERS_DAILY",
+                "kind": "DYNAMIC TABLE",
+                "rowCount": 712,
+                "bytes": 30208,
+                "owner": "SYSADMIN",
+                "comment": "Orders and revenue per day, refreshed every hour",
+                "createdAt": "2026-01-08T12:00:00Z"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "describeTable",
+      "title": "Describe a table or view",
+      "description": "A table's or view's columns (type, nullability, default, keys, comments, masking policy), kind, row count, size, owner and clustering, and optionally a few sample rows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "The table or view: DATABASE.SCHEMA.NAME, or the name alone with database and schema (double quotes keep case and spaces)",
+            "examples": [
+              "analytics.sales.orders",
+              "\"Q4 Targets\""
+            ]
+          },
+          "database": {
+            "type": "string",
+            "description": "The database, when table leaves it out",
+            "examples": [
+              "analytics"
+            ]
+          },
+          "schema": {
+            "type": "string",
+            "description": "The schema, when table leaves it out",
+            "examples": [
+              "sales"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "description": "Role to run as (default: the role input, else the user's DEFAULT_ROLE; a token restricted to a role always uses that one)",
+            "examples": [
+              "analyst"
+            ]
+          },
+          "warehouse": {
+            "type": "string",
+            "description": "Warehouse for the sample rows (default: the warehouse input, else the user's DEFAULT_WAREHOUSE)",
+            "examples": [
+              "reporting_wh"
+            ]
+          },
+          "sampleRows": {
+            "type": "integer",
+            "description": "Also read this many rows: 0 to 100 (default 0; needs a warehouse)",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "table"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "table": "analytics.sales.orders",
+            "sampleRows": 2,
+            "warehouse": "reporting_wh"
+          },
+          {
+            "table": "\"Q4 Targets\"",
+            "database": "analytics",
+            "schema": "sales",
+            "role": "analyst"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "database": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "description": "TABLE, VIEW, DYNAMIC TABLE…"
+          },
+          "rowCount": {
+            "type": "integer"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "clusterBy": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "nullable": {
+                  "type": "boolean"
+                },
+                "default": {
+                  "type": "string"
+                },
+                "primaryKey": {
+                  "type": "boolean"
+                },
+                "uniqueKey": {
+                  "type": "boolean"
+                },
+                "comment": {
+                  "type": "string"
+                },
+                "expression": {
+                  "type": "string",
+                  "description": "A virtual column's expression"
+                },
+                "maskingPolicy": {
+                  "type": "string"
+                },
+                "privacyDomain": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "sampleRows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "database",
+          "schema",
+          "name",
+          "columns"
+        ],
+        "examples": [
+          {
+            "database": "ANALYTICS",
+            "schema": "SALES",
+            "name": "ORDERS",
+            "kind": "TABLE",
+            "rowCount": 1284331,
+            "bytes": 48210944,
+            "owner": "SYSADMIN",
+            "comment": "One row per order",
+            "clusterBy": "LINEAR(ordered_at)",
+            "createdAt": "2025-03-02T10:25:00.5Z",
+            "columns": [
+              {
+                "name": "ORDER_ID",
+                "type": "NUMBER(38,0)",
+                "nullable": false,
+                "primaryKey": true
+              },
+              {
+                "name": "CUSTOMER_ID",
+                "type": "NUMBER(38,0)",
+                "nullable": false
+              },
+              {
+                "name": "STATUS",
+                "type": "VARCHAR(20)",
+                "nullable": true,
+                "default": "'new'",
+                "comment": "new, paid, shipped or cancelled"
+              },
+              {
+                "name": "AMOUNT",
+                "type": "NUMBER(12,2)",
+                "nullable": true
+              },
+              {
+                "name": "ORDERED_AT",
+                "type": "TIMESTAMP_LTZ(9)",
+                "nullable": false,
+                "default": "CURRENT_TIMESTAMP()"
+              },
+              {
+                "name": "EMAIL",
+                "type": "VARCHAR(255)",
+                "nullable": true,
+                "maskingPolicy": "ANALYTICS.GOVERNANCE.EMAIL_MASK"
+              },
+              {
+                "name": "IS_PAID",
+                "type": "BOOLEAN",
+                "nullable": true,
+                "expression": "STATUS IN ('paid', 'shipped')"
+              }
+            ],
+            "sampleRows": [
+              {
+                "ORDER_ID": 1042,
+                "CUSTOMER_ID": 311,
+                "STATUS": "shipped",
+                "AMOUNT": 129.9,
+                "ORDERED_AT": "2026-12-17T14:03:22Z",
+                "EMAIL": "***MASKED***",
+                "IS_PAID": true
+              },
+              {
+                "ORDER_ID": 1043,
+                "CUSTOMER_ID": 87,
+                "STATUS": "new",
+                "AMOUNT": 15.0,
+                "ORDERED_AT": "2026-12-18T08:41:09.5Z",
+                "EMAIL": "***MASKED***",
+                "IS_PAID": false
+              }
+            ]
+          },
+          {
+            "database": "ANALYTICS",
+            "schema": "SALES",
+            "name": "Q4 Targets",
+            "kind": "VIEW",
+            "owner": "ANALYST",
+            "comment": "Revenue targets per region for Q4",
+            "createdAt": "2026-10-01T09:00:00Z",
+            "columns": [
+              {
+                "name": "Region",
+                "type": "VARCHAR(16777216)",
+                "nullable": true
+              },
+              {
+                "name": "Target",
+                "type": "NUMBER(38,2)",
+                "nullable": true
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
