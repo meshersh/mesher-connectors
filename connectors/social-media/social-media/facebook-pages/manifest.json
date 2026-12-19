@@ -1,0 +1,1515 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "facebook-pages",
+  "group": "social-media",
+  "category": "social-media",
+  "title": "Facebook Pages",
+  "version": "0.1.0",
+  "description": "Facebook Pages through Meta's Graph API: publish and schedule posts and photos, edit or delete them, read, reply to and hide comments, Page and post insights, and Messenger conversations.",
+  "websiteUrl": "https://www.facebook.com/business/tools/facebook-pages",
+  "instructions": "Facebook Pages through Meta's Graph API (v27.0): your Pages, their posts, publishing and scheduling, comments, insights and Messenger. Sign in with Facebook Login through your own Meta app (a Business app with Facebook Login for Business; add mesher's redirect URI to its valid OAuth redirect URIs and store its App ID and App Secret as the OAuth client), or paste a token instead: a Page token, a long-lived user token, or a system user token from Business settings. Scopes: pages_show_list, pages_read_engagement, pages_read_user_content, pages_manage_posts, pages_manage_engagement, read_insights, pages_messaging, pages_manage_metadata. Every pages_* permission and read_insights needs Meta's App Review (Advanced Access, which also needs Business Verification) before people without a role on your app can grant it; an app in Development mode works without review for you and anyone with a role on the app, which is enough for your own Pages. Meta has no refresh tokens: when the token expires, sign in again (a Page token made from a long-lived user token does not expire). Start with listPages (your Pages and your tasks on each). listPosts lists published or scheduled posts or the whole feed with engagement; publishPost posts text, a link or photos now or at scheduledTime; managePost edits or deletes a post; listComments reads a post's comments or the newest posts' at once; manageComment replies, hides, unhides or deletes; getInsights reads Page or post metrics; listConversations reads the Messenger inbox and sendMessage answers in it or privately to a comment. Every tool takes the pageId and acts with that Page's own token, which it fetches in the same call. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://facebook-pages/page-manager/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export facebook-pages); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+RmFjZWJvb2s8L3RpdGxlPjxwYXRoIGZpbGw9IiMwODY2RkYiIGQ9Ik05LjEwMSAyMy42OTF2LTcuOThINi42Mjd2LTMuNjY3aDIuNDc0di0xLjU4YzAtNC4wODUgMS44NDgtNS45NzggNS44NTgtNS45NzguNDAxIDAgLjk1NS4wNDIgMS40NjguMTAzYTguNjggOC42OCAwIDAgMSAxLjE0MS4xOTV2My4zMjVhOC42MjMgOC42MjMgMCAwIDAtLjY1My0uMDM2IDI2LjgwNSAyNi44MDUgMCAwIDAtLjczMy0uMDA5Yy0uNzA3IDAtMS4yNTkuMDk2LTEuNjc1LjMwOWExLjY4NiAxLjY4NiAwIDAgMC0uNjc5LjYyMmMtLjI1OC40Mi0uMzc0Ljk5NS0uMzc0IDEuNzUydjEuMjk3aDMuOTE5bC0uMzg2IDIuMTAzLS4yODcgMS41NjRoLTMuMjQ2djguMjQ1QzE5LjM5NiAyMy4yMzggMjQgMTguMTc5IDI0IDEyLjA0NGMwLTYuNjI3LTUuMzczLTEyLTEyLTEycy0xMiA1LjM3My0xMiAxMmMwIDUuNjI4IDMuODc0IDEwLjM1IDkuMTAxIDExLjY0N1oiLz48L3N2Zz4=",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "listPages",
+      "title": "List your Pages",
+      "description": "List the Facebook Pages you manage, with followers, link and the tasks you may do on each.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Most Pages to return; default 100"
+          },
+          "after": {
+            "type": "string",
+            "description": "Continue after an earlier answer's next cursor"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "limit": 10
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": "string"
+                },
+                "link": {
+                  "type": "string"
+                },
+                "followers": {
+                  "type": "integer",
+                  "description": "People following the Page"
+                },
+                "fans": {
+                  "type": "integer",
+                  "description": "People who like the Page"
+                },
+                "tasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "What you may do on the Page: CREATE_CONTENT (post), MODERATE (comments), MESSAGING (Messenger), ANALYZE (insights), ADVERTISE, MANAGE"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "tasks"
+              ]
+            }
+          },
+          "next": {
+            "type": "string",
+            "description": "Pass as after for more Pages"
+          }
+        },
+        "required": [
+          "count",
+          "pages"
+        ],
+        "examples": [
+          {
+            "count": 2,
+            "pages": [
+              {
+                "id": "104729381234567",
+                "name": "Example Bakery",
+                "category": "Bakery",
+                "username": "examplebakery",
+                "link": "https://www.facebook.com/examplebakery",
+                "followers": 12480,
+                "fans": 11950,
+                "tasks": [
+                  "ADVERTISE",
+                  "ANALYZE",
+                  "CREATE_CONTENT",
+                  "MESSAGING",
+                  "MODERATE",
+                  "MANAGE"
+                ]
+              },
+              {
+                "id": "104729381234999",
+                "name": "Example Bakery Berlin",
+                "category": "Bakery",
+                "link": "https://www.facebook.com/104729381234999",
+                "followers": 830,
+                "fans": 802,
+                "tasks": [
+                  "ANALYZE",
+                  "MODERATE"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listPosts",
+      "title": "List a Page's posts",
+      "description": "List a Page's published or scheduled posts, or its whole feed, newest first, with comment, reaction and share totals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string",
+            "description": "The Page's id, from listPages",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "which": {
+            "type": "string",
+            "enum": [
+              "published",
+              "scheduled",
+              "feed"
+            ],
+            "description": "published (default): the Page's posts; scheduled: posts waiting for their time; feed: also posts by others on the Page"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Most posts to return; default 25"
+          },
+          "after": {
+            "type": "string",
+            "description": "Continue after an earlier answer's next cursor"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "pageId"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "limit": 2
+          },
+          {
+            "pageId": "104729381234567",
+            "which": "scheduled"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string"
+          },
+          "which": {
+            "type": "string",
+            "enum": [
+              "published",
+              "scheduled",
+              "feed"
+            ]
+          },
+          "count": {
+            "type": "integer"
+          },
+          "posts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "story": {
+                  "type": "string",
+                  "description": "Facebook's line for posts without text, such as a cover photo change"
+                },
+                "createdTime": {
+                  "type": "string"
+                },
+                "updatedTime": {
+                  "type": "string"
+                },
+                "permalinkUrl": {
+                  "type": "string"
+                },
+                "picture": {
+                  "type": "string",
+                  "description": "The post's full-size picture URL"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "Facebook's status_type: mobile_status_update, added_photos, shared_story, added_video…"
+                },
+                "published": {
+                  "type": "boolean"
+                },
+                "scheduledPublishTime": {
+                  "type": "integer",
+                  "description": "Unix seconds a scheduled post goes out"
+                },
+                "comments": {
+                  "type": "integer",
+                  "description": "Comments, replies included"
+                },
+                "reactions": {
+                  "type": "integer"
+                },
+                "shares": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          },
+          "next": {
+            "type": "string",
+            "description": "Pass as after for more posts"
+          }
+        },
+        "required": [
+          "pageId",
+          "which",
+          "count",
+          "posts"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "which": "published",
+            "count": 2,
+            "posts": [
+              {
+                "id": "104729381234567_122101234567890123",
+                "message": "Our winter stollen is back: order by Friday for Christmas Eve pick-up.",
+                "createdTime": "2026-12-17T08:00:12+0000",
+                "updatedTime": "2026-12-17T08:00:12+0000",
+                "permalinkUrl": "https://www.facebook.com/examplebakery/posts/pfbid02Xyz",
+                "picture": "https://scontent.xx.fbcdn.net/v/t39.30808-6/stollen.jpg",
+                "type": "added_photos",
+                "published": true,
+                "comments": 14,
+                "reactions": 212,
+                "shares": 9
+              },
+              {
+                "id": "104729381234567_122101234567890456",
+                "message": "Closed on 25 and 26 December. Happy holidays!",
+                "createdTime": "2026-12-15T16:30:00+0000",
+                "updatedTime": "2026-12-15T16:30:00+0000",
+                "permalinkUrl": "https://www.facebook.com/examplebakery/posts/pfbid02Abc",
+                "type": "mobile_status_update",
+                "published": true,
+                "comments": 3,
+                "reactions": 87
+              }
+            ],
+            "next": "QVFIUmlwX3VyVXlFTU5PdGJR"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "publishPost",
+      "title": "Publish or schedule a post",
+      "description": "Publish a text, link or photo post on a Page now, or schedule it, in one call (several photos become one post).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string",
+            "description": "The Page's id, from listPages",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "The post's text (a photo's caption)"
+          },
+          "link": {
+            "type": "string",
+            "description": "A URL to share with a preview; not with photoUrls"
+          },
+          "photoUrls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "description": "Public image URLs Facebook fetches (JPEG, PNG, GIF, BMP or TIFF, up to 10 MB); one photo posts with its caption, several make one post"
+          },
+          "scheduledTime": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "When to publish instead of now: Unix seconds or ISO 8601, at least 10 minutes and at most 30 days ahead (Facebook's posts guide)"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "pageId"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "message": "Fresh stollen every morning until Christmas Eve.",
+            "photoUrls": [
+              "https://example.com/stollen-1.jpg",
+              "https://example.com/stollen-2.jpg"
+            ],
+            "scheduledTime": "2026-12-24T07:00:00+01:00"
+          },
+          {
+            "pageId": "104729381234567",
+            "message": "Our holiday opening hours",
+            "link": "https://example.com/hours"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string"
+          },
+          "postId": {
+            "type": "string",
+            "description": "The new post's id, for managePost, listComments and getInsights"
+          },
+          "photoIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The uploaded photos"
+          },
+          "scheduled": {
+            "type": "boolean"
+          },
+          "scheduledPublishTime": {
+            "type": "integer",
+            "description": "Unix seconds the post goes out"
+          },
+          "permalinkUrl": {
+            "type": "string",
+            "description": "The post on Facebook, when published now"
+          }
+        },
+        "required": [
+          "pageId",
+          "scheduled"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "postId": "104729381234567_122101234567899999",
+            "photoIds": [
+              "122101234567891111",
+              "122101234567892222"
+            ],
+            "scheduled": true,
+            "scheduledPublishTime": 1798092000
+          },
+          {
+            "pageId": "104729381234567",
+            "postId": "104729381234567_122101234567898888",
+            "scheduled": false,
+            "permalinkUrl": "https://www.facebook.com/104729381234567_122101234567898888"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "managePost",
+      "title": "Edit or delete a post",
+      "description": "Edit a Page post's text or AI disclosure, or delete the post.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string",
+            "description": "The Page's id, from listPages",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "postId": {
+            "type": "string",
+            "description": "The post's id, from listPosts or publishPost",
+            "examples": [
+              "104729381234567_122101234567890123"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "edit",
+              "delete"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "edit: the new text"
+          },
+          "isAiGenerated": {
+            "type": "boolean",
+            "description": "edit: true adds Meta's AI-generated label, false clears it"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "pageId",
+          "postId",
+          "action"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "postId": "104729381234567_122101234567890123",
+            "action": "edit",
+            "message": "Our winter stollen is back: order by Saturday for Christmas Eve pick-up."
+          },
+          {
+            "pageId": "104729381234567",
+            "postId": "104729381234567_122101234567890456",
+            "action": "delete"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string"
+          },
+          "postId": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "edit",
+              "delete"
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pageId",
+          "postId",
+          "action",
+          "success"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "postId": "104729381234567_122101234567890123",
+            "action": "edit",
+            "success": true
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listComments",
+      "title": "List comments",
+      "description": "List the comments on a post (or the replies to a comment), or on a Page's newest posts at once, newest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string",
+            "description": "The Page's id, from listPages",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "objectId": {
+            "type": "string",
+            "description": "A post or comment id; leave out to read the Page's newest posts",
+            "examples": [
+              "104729381234567_122101234567890123"
+            ]
+          },
+          "posts": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Without objectId: how many newest posts to read; default 5"
+          },
+          "filter": {
+            "type": "string",
+            "enum": [
+              "stream",
+              "toplevel"
+            ],
+            "description": "stream (default): comments and replies alike; toplevel: comments on the object itself"
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "reverse_chronological",
+              "chronological"
+            ],
+            "description": "Default reverse_chronological: newest first"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Most comments: in all with objectId, per post without (at most 100 there); default 50"
+          },
+          "after": {
+            "type": "string",
+            "description": "With objectId: continue after an earlier answer's next cursor"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "pageId"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "posts": 1,
+            "limit": 2
+          },
+          {
+            "pageId": "104729381234567",
+            "objectId": "104729381234567_122101234567890123",
+            "filter": "toplevel"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string"
+          },
+          "objectId": {
+            "type": "string"
+          },
+          "filter": {
+            "type": "string"
+          },
+          "order": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "comments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "postId": {
+                  "type": "string",
+                  "description": "The post it is on (without objectId)"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "createdTime": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "description": "The author: a person's Page-scoped id and name, or the Page; missing without pages_read_user_content"
+                },
+                "likes": {
+                  "type": "integer"
+                },
+                "replies": {
+                  "type": "integer"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "canHide": {
+                  "type": "boolean"
+                },
+                "canRemove": {
+                  "type": "boolean"
+                },
+                "canReplyPrivately": {
+                  "type": "boolean",
+                  "description": "sendMessage with commentId may answer it in Messenger"
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "The comment this replies to"
+                },
+                "attachment": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "permalinkUrl": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "message"
+              ]
+            }
+          },
+          "posts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "createdTime": {
+                  "type": "string"
+                },
+                "permalinkUrl": {
+                  "type": "string"
+                },
+                "totalComments": {
+                  "type": "integer"
+                },
+                "moreComments": {
+                  "type": "boolean",
+                  "description": "The post has more comments: read them with objectId"
+                }
+              },
+              "required": [
+                "id",
+                "moreComments"
+              ]
+            },
+            "description": "Without objectId: the posts read"
+          },
+          "next": {
+            "type": "string",
+            "description": "With objectId: pass as after for more"
+          }
+        },
+        "required": [
+          "pageId",
+          "filter",
+          "order",
+          "count",
+          "comments"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "filter": "stream",
+            "order": "reverse_chronological",
+            "count": 2,
+            "comments": [
+              {
+                "id": "122101234567890123_987654321098777",
+                "postId": "104729381234567_122101234567890123",
+                "message": "Is there a gluten-free one?",
+                "createdTime": "2026-12-17T10:02:40+0000",
+                "from": {
+                  "id": "7301234567890123",
+                  "name": "Ana Muster"
+                },
+                "likes": 2,
+                "replies": 0,
+                "hidden": false,
+                "canHide": true,
+                "canRemove": true,
+                "canReplyPrivately": true,
+                "permalinkUrl": "https://www.facebook.com/examplebakery/posts/pfbid02Xyz?comment_id=987654321098777"
+              },
+              {
+                "id": "122101234567890123_987654321098765",
+                "postId": "104729381234567_122101234567890123",
+                "message": "Can I pick up on the 23rd?",
+                "createdTime": "2026-12-17T09:15:03+0000",
+                "from": {
+                  "id": "7301234567890456",
+                  "name": "Joe Example"
+                },
+                "likes": 0,
+                "replies": 1,
+                "hidden": false,
+                "canHide": true,
+                "canRemove": true,
+                "canReplyPrivately": true,
+                "permalinkUrl": "https://www.facebook.com/examplebakery/posts/pfbid02Xyz?comment_id=987654321098765"
+              }
+            ],
+            "posts": [
+              {
+                "id": "104729381234567_122101234567890123",
+                "message": "Our winter stollen is back: order by Friday for Christmas Eve pick-up.",
+                "createdTime": "2026-12-17T08:00:12+0000",
+                "permalinkUrl": "https://www.facebook.com/examplebakery/posts/pfbid02Xyz",
+                "totalComments": 14,
+                "moreComments": true
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "manageComment",
+      "title": "Reply to, hide or delete a comment",
+      "description": "Reply to a comment (or comment on a post) as the Page, or hide, unhide or delete a comment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string",
+            "description": "The Page's id, from listPages",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "commentId": {
+            "type": "string",
+            "description": "The comment's id from listComments; with reply, a post id comments on the post",
+            "examples": [
+              "122101234567890123_987654321098765"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "hide",
+              "unhide",
+              "delete"
+            ],
+            "description": "hide or unhide: hide a comment from the Page's visitors or show it again; delete removes it for good"
+          },
+          "message": {
+            "type": "string",
+            "description": "reply: the text (@[id] mentions a person by their id)"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "pageId",
+          "commentId",
+          "action"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "commentId": "122101234567890123_987654321098765",
+            "action": "reply",
+            "message": "Yes, pick-up runs 8:00 to 18:00 on the 23rd."
+          },
+          {
+            "pageId": "104729381234567",
+            "commentId": "122101234567890123_987654321098777",
+            "action": "hide"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string"
+          },
+          "commentId": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "hide",
+              "unhide",
+              "delete"
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "replyId": {
+            "type": "string",
+            "description": "reply: the new comment's id"
+          }
+        },
+        "required": [
+          "pageId",
+          "commentId",
+          "action",
+          "success"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "commentId": "122101234567890123_987654321098765",
+            "action": "reply",
+            "success": true,
+            "replyId": "122101234567890123_987654321099001"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getInsights",
+      "title": "Get Page or post insights",
+      "description": "Read a Page's insights over a date range, or a post's lifetime insights, with each metric's values and totals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string",
+            "description": "The Page's id, from listPages",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "postId": {
+            "type": "string",
+            "description": "A post's id: its lifetime metrics instead of the Page's"
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 25,
+            "description": "Graph metric names; default page_media_view, page_total_media_view_unique, page_post_engagements, page_daily_follows_unique, page_views_total, page_video_views (with postId: post_media_view, post_total_media_view_unique, post_clicks, post_reactions_by_type_total)"
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "days_28",
+              "month",
+              "lifetime",
+              "total_over_range"
+            ],
+            "description": "What each value covers; default day for a Page, lifetime for a post"
+          },
+          "since": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Start of the range (at most 90 days before until): Unix seconds or ISO 8601"
+          },
+          "until": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "End of the range: Unix seconds or ISO 8601"
+          },
+          "datePreset": {
+            "type": "string",
+            "description": "Instead of since/until: last_7d (the default for a Page), last_28d, last_90d, this_month, last_month, yesterday…"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "pageId"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "metrics": [
+              "page_media_view",
+              "page_daily_follows_unique"
+            ],
+            "since": "2026-12-15",
+            "until": "2026-12-18"
+          },
+          {
+            "pageId": "104729381234567",
+            "postId": "104729381234567_122101234567890123"
+          },
+          {
+            "pageId": "104729381234567",
+            "period": "days_28",
+            "datePreset": "yesterday"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string"
+          },
+          "postId": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "period": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "sum": {
+                  "type": "integer",
+                  "description": "Daily values added up (people counted on several days count again)"
+                },
+                "latest": {
+                  "description": "The newest value: a number, or an object by type"
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "endTime": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "description": "A number, or an object such as reactions by type"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "period",
+                "values"
+              ]
+            }
+          }
+        },
+        "required": [
+          "pageId",
+          "count",
+          "metrics"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "count": 2,
+            "metrics": [
+              {
+                "name": "page_media_view",
+                "period": "day",
+                "title": "Daily Media Views",
+                "description": "Daily: The number of times your content was played or displayed.",
+                "sum": 4630,
+                "latest": 1910,
+                "values": [
+                  {
+                    "endTime": "2026-12-16T08:00:00+0000",
+                    "value": 1250
+                  },
+                  {
+                    "endTime": "2026-12-17T08:00:00+0000",
+                    "value": 1470
+                  },
+                  {
+                    "endTime": "2026-12-18T08:00:00+0000",
+                    "value": 1910
+                  }
+                ]
+              },
+              {
+                "name": "page_daily_follows_unique",
+                "period": "day",
+                "title": "Daily New Follows",
+                "description": "Daily: The number of new follows of your Page.",
+                "sum": 41,
+                "latest": 19,
+                "values": [
+                  {
+                    "endTime": "2026-12-16T08:00:00+0000",
+                    "value": 9
+                  },
+                  {
+                    "endTime": "2026-12-17T08:00:00+0000",
+                    "value": 13
+                  },
+                  {
+                    "endTime": "2026-12-18T08:00:00+0000",
+                    "value": 19
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listConversations",
+      "title": "List Messenger conversations",
+      "description": "List a Page's Messenger conversations, most recent first, each with the person and their newest messages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string",
+            "description": "The Page's id, from listPages",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "userId": {
+            "type": "string",
+            "description": "Only the conversation with this person (their Page-scoped id)"
+          },
+          "messages": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "description": "Newest messages per conversation (Facebook details only the 20 newest); 0 skips them; default 5"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Most conversations; default 20"
+          },
+          "after": {
+            "type": "string",
+            "description": "Continue after an earlier answer's next cursor"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "pageId"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "limit": 1,
+            "messages": 2
+          },
+          {
+            "pageId": "104729381234567",
+            "userId": "7301234567890123"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "conversations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "customer": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "description": "The person: id is the recipientId sendMessage takes"
+                },
+                "updatedTime": {
+                  "type": "string"
+                },
+                "snippet": {
+                  "type": "string"
+                },
+                "messageCount": {
+                  "type": "integer"
+                },
+                "unreadCount": {
+                  "type": "integer"
+                },
+                "canReply": {
+                  "type": "boolean"
+                },
+                "link": {
+                  "type": "string"
+                },
+                "messages": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "createdTime": {
+                        "type": "string"
+                      },
+                      "from": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ]
+                      },
+                      "fromPage": {
+                        "type": "boolean"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "fromPage",
+                      "text"
+                    ]
+                  },
+                  "description": "Newest first"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          },
+          "next": {
+            "type": "string",
+            "description": "Pass as after for more"
+          }
+        },
+        "required": [
+          "pageId",
+          "count",
+          "conversations"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "count": 1,
+            "conversations": [
+              {
+                "id": "t_10161234567890123",
+                "customer": {
+                  "id": "7301234567890123",
+                  "name": "Ana Muster"
+                },
+                "updatedTime": "2026-12-18T09:41:07+0000",
+                "snippet": "Do you deliver to Kreuzberg?",
+                "messageCount": 4,
+                "unreadCount": 1,
+                "canReply": true,
+                "link": "/examplebakery/inbox/10161234567890123",
+                "messages": [
+                  {
+                    "id": "m_AbCdEf1",
+                    "createdTime": "2026-12-18T09:41:07+0000",
+                    "from": {
+                      "id": "7301234567890123",
+                      "name": "Ana Muster"
+                    },
+                    "fromPage": false,
+                    "text": "Do you deliver to Kreuzberg?"
+                  },
+                  {
+                    "id": "m_AbCdEf0",
+                    "createdTime": "2026-12-18T09:30:55+0000",
+                    "from": {
+                      "id": "104729381234567",
+                      "name": "Example Bakery"
+                    },
+                    "fromPage": true,
+                    "text": "Hi Ana, the stollen is 18 € and keeps for three weeks."
+                  }
+                ]
+              }
+            ],
+            "next": "QVFIUjZAOX3F6dFZA"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "sendMessage",
+      "title": "Send a Messenger message",
+      "description": "Send a text message as the Page to a person in Messenger, or privately answer a comment or visitor post.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string",
+            "description": "The Page's id, from listPages",
+            "examples": [
+              "104729381234567"
+            ]
+          },
+          "recipientId": {
+            "type": "string",
+            "description": "The person's Page-scoped id: customer.id from listConversations"
+          },
+          "commentId": {
+            "type": "string",
+            "description": "A private reply to this comment's author (once, within 7 days of the comment)"
+          },
+          "postId": {
+            "type": "string",
+            "description": "A private reply to the author of this visitor post"
+          },
+          "text": {
+            "type": "string",
+            "description": "The message"
+          },
+          "humanAgent": {
+            "type": "boolean",
+            "description": "Send with Meta's HUMAN_AGENT tag: a person answering up to 7 days after the customer's last message, beyond the usual 24 hours"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "pageId",
+          "text"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "recipientId": "7301234567890123",
+            "text": "Yes, we deliver to Kreuzberg on Tuesdays and Fridays."
+          },
+          {
+            "pageId": "104729381234567",
+            "commentId": "122101234567890123_987654321098777",
+            "text": "Hi Ana, we bake a gluten-free stollen on Thursdays. Shall we keep one for you?"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "pageId": {
+            "type": "string"
+          },
+          "recipientId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "messagingType": {
+            "type": "string",
+            "enum": [
+              "RESPONSE",
+              "MESSAGE_TAG"
+            ]
+          }
+        },
+        "required": [
+          "pageId",
+          "messageId",
+          "messagingType"
+        ],
+        "examples": [
+          {
+            "pageId": "104729381234567",
+            "recipientId": "7301234567890123",
+            "messageId": "m_AbCdEf2",
+            "messagingType": "RESPONSE"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "oauth2",
+        "grants": [
+          "authorization_code"
+        ],
+        "authorizationUrl": "https://www.facebook.com/v27.0/dialog/oauth",
+        "tokenUrl": "https://graph.facebook.com/v27.0/oauth/access_token",
+        "scopes": [
+          {
+            "name": "pages_show_list",
+            "description": "List the Pages you manage"
+          },
+          {
+            "name": "pages_read_engagement",
+            "description": "Read your Pages' posts, followers and Page tokens"
+          },
+          {
+            "name": "pages_read_user_content",
+            "description": "Read comments and visitor posts on your Pages"
+          },
+          {
+            "name": "pages_manage_posts",
+            "description": "Publish, schedule, edit and delete your Pages' posts"
+          },
+          {
+            "name": "pages_manage_engagement",
+            "description": "Reply to, hide and delete comments as your Page"
+          },
+          {
+            "name": "read_insights",
+            "description": "Read Page and post insights"
+          },
+          {
+            "name": "pages_messaging",
+            "description": "Read and answer your Pages' Messenger conversations"
+          },
+          {
+            "name": "pages_manage_metadata",
+            "description": "Needed with pages_messaging to read conversations"
+          }
+        ],
+        "clientSecretRequired": true
+      },
+      {
+        "type": "bearer"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "api_version",
+      "title": "Graph API version",
+      "description": "The Graph API version every call uses, such as v27.0",
+      "type": "string",
+      "default": "v27.0"
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the Graph API is; it must be allowed below",
+      "type": "string",
+      "default": "https://graph.facebook.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://graph.facebook.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  }
+}

@@ -46,6 +46,12 @@ Google's remote `gmail` server only drafts.
 | [`facebook-lead-ads`](connectors/sales-marketing/marketing/facebook-lead-ads) | Facebook Login (OAuth 2.0) or `Authorization: Bearer` (system user / Page token) | `listPages` (Pages with their lead forms), `listForms`, `getLeads` (by form or ad, since/until, answers keyed by question), `getLead`, `createForm`, `setFormStatus` (archive/reactivate), `leadWebhook` (leadgen subscription) |
 | [`google-ads`](connectors/sales-marketing/marketing/google-ads) | Google sign-in (OAuth 2.0) | `listAccounts`, `query` (GAQL), `performanceReport` (account, campaign, ad group, ad, keyword or search term; money in currency units), `updateCampaign` (pause, enable, remove, rename, daily budget), `manageKeywords` (add, pause, rebid, remove, negatives), `keywordIdeas`, `createSearchCampaign` (paused, one atomic mutate), `mutate` |
 
+### Social media (`connectors/social-media/`)
+
+| Connector | Key | Tools |
+| --- | --- | --- |
+| [`facebook-pages`](connectors/social-media/social-media/facebook-pages) | Facebook Login (OAuth 2.0) or `Authorization: Bearer` (Page / long-lived user token) | `listPages` (Pages with followers and your tasks), `listPosts` (published, scheduled or the feed, with comment, reaction and share totals), `publishPost` (text, link or photos; now or scheduled), `managePost` (edit, AI label, delete), `listComments` (one post, or the newest posts at once), `manageComment` (reply, hide, unhide, delete), `getInsights` (Page metrics by day, week or 28 days; post lifetime metrics), `listConversations` (Messenger inbox with newest messages), `sendMessage` (reply, human agent, private reply to a comment) |
+
 ### Remote MCP servers (`remote-connectors/`)
 
 Hosted MCP servers that the catalog lists next to the components. Nothing is
@@ -584,6 +590,7 @@ connectors/
   productivity/documents/google-forms/
   productivity/email/{google-gmail,sendgrid}/
   sales-marketing/marketing/{campaign-monitor,facebook-lead-ads,google-ads}/
+  social-media/social-media/facebook-pages/
 remote-connectors/
   productivity/cloud-storage/         group productivity, category cloud-storage
     mesher-manifest.json              the category index
