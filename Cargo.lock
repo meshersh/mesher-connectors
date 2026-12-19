@@ -951,6 +951,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "zendesk-qa"
+version = "0.1.0"
+dependencies = [
+ "mesher-connectors-kit",
+ "mesher-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "zendesk-sell"
 version = "0.1.0"
 dependencies = [
