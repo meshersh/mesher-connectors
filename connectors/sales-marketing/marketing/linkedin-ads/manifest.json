@@ -1,0 +1,2149 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "linkedin-ads",
+  "group": "sales-marketing",
+  "category": "marketing",
+  "title": "LinkedIn Ads",
+  "version": "0.1.0",
+  "description": "LinkedIn Ads through LinkedIn's Marketing API: ad accounts, campaign groups, campaigns and ads (create, change budgets, bids and targeting, pause, resume), performance reports by campaign, ad or demographic, targeting search and audience estimates.",
+  "websiteUrl": "https://business.linkedin.com/marketing-solutions/ads",
+  "instructions": "LinkedIn Ads through LinkedIn's Marketing (Advertising) API on api.linkedin.com (versioned REST, LinkedIn-Version 202611): ad accounts, campaign groups, campaigns and creatives (read, create, change, pause, resume, archive, delete), ad analytics by campaign, creative, account or member demographics, targeting facets and audience estimates. It needs a LinkedIn developer app with the Advertising API product (apply in the Developer Portal; Development tier reads every ad account you have a role on, but creates and changes only in up to 5 ad accounts you add to the app under Products > View Ad Accounts; Standard tier lifts that). Sign in with OAuth through that app (add mesher's redirect URI to its Authorized redirect URLs and store its Client ID and Client Secret as the OAuth client), or paste a member access token from the Developer Portal's OAuth token generator (linkedin.com/developers/tools/oauth/token-generator) with the same scopes. Scopes: r_ads, rw_ads, r_ads_reporting. Access tokens last 60 days and LinkedIn gives refresh tokens only to some partners: when calls answer 401 INVALID_ACCESS_TOKEN or EXPIRED_ACCESS_TOKEN, sign in again or paste a new token. Changes need the ACCOUNT_BILLING_ADMIN, ACCOUNT_MANAGER, CAMPAIGN_MANAGER or CREATIVE_MANAGER role on the account; VIEWER only reads. Start with listAdAccounts and pass its id as accountId (tools work without it when you reach one account). listCampaigns lists campaigns and groups; listCreatives lists ads; createCampaignGroup, createCampaign and createCreative build a campaign (as a DRAFT until setStatus makes it ACTIVE); updateCampaign changes budgets, bids, end dates and targeting; setStatus pauses, resumes, archives or deletes; getAdAnalytics reports performance; findTargeting finds targeting values and estimateAudience sizes an audience and suggests bids. Amounts are in the account's currency. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://linkedin-ads/linkedin-ads/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export linkedin-ads); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjU2cHgiIGhlaWdodD0iMjU2cHgiIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj48Zz48cGF0aCBkPSJNMjE4LjEyMzEyMiwyMTguMTI3MzkyIEwxODAuMTkxOTI4LDIxOC4xMjczOTIgTDE4MC4xOTE5MjgsMTU4LjcyNDI2MyBDMTgwLjE5MTkyOCwxNDQuNTU5MDIzIDE3OS45MzkwNTMsMTI2LjMyMzk5MyAxNjAuNDYzNzU2LDEyNi4zMjM5OTMgQzE0MC43MDc5MjYsMTI2LjMyMzk5MyAxMzcuNjg1Mjg0LDE0MS43NTc1ODUgMTM3LjY4NTI4NCwxNTcuNjkyOTg2IEwxMzcuNjg1Mjg0LDIxOC4xMjM0NDEgTDk5Ljc1NDA4OTQsMjE4LjEyMzQ0MSBMOTkuNzU0MDg5NCw5NS45NjY1MjA3IEwxMzYuMTY4MDM2LDk1Ljk2NjUyMDcgTDEzNi4xNjgwMzYsMTEyLjY2MDU2MiBMMTM2LjY3NzczNiwxMTIuNjYwNTYyIEMxNDQuMTAyNzQ2LDk5Ljk2NTAwMjcgMTU3LjkwODYzNyw5Mi4zODI0NTI4IDE3Mi42MDU2ODksOTIuOTI4MDA3NiBDMjExLjA1MDUzNSw5Mi45MjgwMDc2IDIxOC4xMzg5MjcsMTE4LjIxNjAyMyAyMTguMTM4OTI3LDE1MS4xMTQxNTEgTDIxOC4xMjMxMjIsMjE4LjEyNzM5MiBaIE01Ni45NTUwNTg3LDc5LjI2ODUyODIgQzQ0Ljc5ODE5NjksNzkuMjcwNzA5OSAzNC45NDEzNDQzLDY5LjQxNzE3OTcgMzQuOTM5MTYxOCw1Ny4yNjAwNTIgQzM0LjkzNjk4LDQ1LjEwMjkyNDQgNDQuNzkwMjk0OCwzNS4yNDU4NTYyIDU2Ljk0NzE1NjYsMzUuMjQzNjczNiBDNjkuMTA0MDE4NSwzNS4yNDE0OTE2IDc4Ljk2MDg3MTMsNDUuMDk1MDIxNyA3OC45NjMwNTQsNTcuMjUyMTQ5MyBDNzguOTY0MTAxNyw2My4wOTAyMDggNzYuNjQ1OTk3Niw2OC42ODk1NzE0IDcyLjUxODY5NzksNzIuODE4NDQzMyBDNjguMzkxMzk4Miw3Ni45NDczMTUzIDYyLjc5Mjk4OTgsNzkuMjY3NDggNTYuOTU1MDU4Nyw3OS4yNjg1MjgyIE03NS45MjA2NTU4LDIxOC4xMjczOTIgTDM3Ljk0OTk1LDIxOC4xMjczOTIgTDM3Ljk0OTk1LDk1Ljk2NjUyMDcgTDc1LjkyMDY1NTgsOTUuOTY2NTIwNyBMNzUuOTIwNjU1OCwyMTguMTI3MzkyIFogTTIzNy4wMzM0MDMsMC4wMTgyNTc3MDkxIEwxOC44ODk1MjQ5LDAuMDE4MjU3NzA5MSBDOC41Nzk1OTQ2OSwtMC4wOTgwOTIzOTcxIDAuMTI0ODI3MDM4LDguMTYwNTYyMzEgLTAuMDAxLDE4LjQ3MDYwNjYgTC0wLjAwMSwyMzcuNTI0MDkxIEMwLjEyMDUxOTA1MiwyNDcuODM5MTAzIDguNTc0NjA2MzEsMjU2LjEwNTkzNCAxOC44ODk1MjQ5LDI1NS45OTc3IEwyMzcuMDMzNDAzLDI1NS45OTc3IEMyNDcuMzY4NzI4LDI1Ni4xMjU4MTggMjU1Ljg1NTkyMiwyNDcuODU5NDY0IDI1NS45OTksMjM3LjUyNDA5MSBMMjU1Ljk5OSwxOC40NTQ4MDE2IEMyNTUuODUxNjI0LDguMTI0Mzg5NzkgMjQ3LjM2Mzc0MiwtMC4xMzM3OTI4NjggMjM3LjAzMzQwMywwLjAwMDc5MDgwNzA1NSIgZmlsbD0iIzBBNjZDMiI+PC9wYXRoPjwvZz48L3N2Zz4=",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "schemes": [
+      {
+        "type": "oauth2",
+        "grants": [
+          "authorization_code"
+        ],
+        "authorizationUrl": "https://www.linkedin.com/oauth/v2/authorization",
+        "tokenUrl": "https://www.linkedin.com/oauth/v2/accessToken",
+        "scopes": [
+          {
+            "name": "r_ads",
+            "description": "Read your ad accounts, campaigns and ads"
+          },
+          {
+            "name": "rw_ads",
+            "description": "Create, change, pause and delete campaigns and ads"
+          },
+          {
+            "name": "r_ads_reporting",
+            "description": "Read ad performance reports"
+          }
+        ],
+        "clientSecretRequired": true
+      },
+      {
+        "type": "bearer"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "api_version",
+      "title": "LinkedIn-Version",
+      "description": "The Marketing API version every call names (YYYYMM), such as 202611",
+      "type": "string",
+      "default": "202611"
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where LinkedIn's REST API is; it must be allowed below",
+      "type": "string",
+      "default": "https://api.linkedin.com/rest"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://api.linkedin.com"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "listAdAccounts",
+      "title": "List your ad accounts",
+      "description": "List the LinkedIn ad accounts you can reach, with their currency, status and your role in each.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "DRAFT",
+                "CANCELED",
+                "PENDING_DELETION",
+                "REMOVED"
+              ]
+            },
+            "description": "Only accounts in these statuses (default: all)"
+          },
+          "test": {
+            "type": "boolean",
+            "description": "true: only test accounts; false: no test accounts (default: both)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "statuses": [
+              "ACTIVE"
+            ],
+            "test": false
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "currency": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "test": {
+                  "type": "boolean"
+                },
+                "servingStatuses": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "reference": {
+                  "type": "string",
+                  "description": "The organization or person the account advertises for"
+                },
+                "role": {
+                  "type": "string",
+                  "description": "Your role: ACCOUNT_BILLING_ADMIN, ACCOUNT_MANAGER, CAMPAIGN_MANAGER, CREATIVE_MANAGER or VIEWER (read only)"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "count",
+          "accounts"
+        ],
+        "examples": [
+          {
+            "count": 1,
+            "accounts": [
+              {
+                "id": "512345678",
+                "name": "Example Bakery Ads",
+                "currency": "USD",
+                "status": "ACTIVE",
+                "type": "BUSINESS",
+                "test": false,
+                "servingStatuses": [
+                  "RUNNABLE"
+                ],
+                "reference": "urn:li:organization:2414183",
+                "role": "ACCOUNT_MANAGER"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listCampaigns",
+      "title": "List campaigns and campaign groups",
+      "description": "List an ad account's campaigns, with budgets, bids, schedule and serving status, and its campaign groups.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "The ad account: its id (digits) or urn:li:sponsoredAccount URN. Leave it out when you can reach one account only.",
+            "examples": [
+              "512345678"
+            ]
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "PAUSED",
+                "ARCHIVED",
+                "COMPLETED",
+                "CANCELED",
+                "DRAFT",
+                "PENDING_DELETION",
+                "REMOVED"
+              ]
+            },
+            "description": "Only campaigns in these statuses (default: all but PENDING_DELETION and REMOVED)"
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "TEXT_AD",
+                "SPONSORED_UPDATES",
+                "SPONSORED_INMAILS",
+                "DYNAMIC"
+              ]
+            },
+            "description": "Only campaigns of these types"
+          },
+          "campaignGroupIds": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Only campaigns in these campaign groups"
+          },
+          "campaignIds": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Only these campaigns"
+          },
+          "name": {
+            "type": "string",
+            "description": "Only campaigns with this name"
+          },
+          "test": {
+            "type": "boolean",
+            "description": "true: only test campaigns; false: none (default: both)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Campaigns per page, 1 to 1000 (default 100)",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "nextPageToken of an earlier answer, for the next page"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "accountId": "512345678",
+            "statuses": [
+              "ACTIVE",
+              "PAUSED"
+            ],
+            "types": [
+              "SPONSORED_UPDATES"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "campaigns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "campaignGroupId": {
+                  "type": "string"
+                },
+                "campaignGroupName": {
+                  "type": "string"
+                },
+                "objectiveType": {
+                  "type": "string"
+                },
+                "costType": {
+                  "type": "string"
+                },
+                "optimizationTargetType": {
+                  "type": "string"
+                },
+                "dailyBudget": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "totalBudget": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "bid": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "unitCost: the bid, target or cap per result"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "servingStatuses": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "format": {
+                  "type": "string"
+                },
+                "locale": {
+                  "type": "string"
+                },
+                "test": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "campaignGroups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "totalBudget": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "servingStatuses": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "objectiveType": {
+                  "type": "string"
+                },
+                "test": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            },
+            "description": "The account's campaign groups (all but PENDING_DELETION and REMOVED)"
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "More campaigns are left: pass it as pageToken"
+          }
+        },
+        "required": [
+          "accountId",
+          "count",
+          "campaigns",
+          "campaignGroups"
+        ],
+        "examples": [
+          {
+            "accountId": "512345678",
+            "count": 1,
+            "campaigns": [
+              {
+                "id": "701234567",
+                "name": "Winter menu - Berlin",
+                "status": "ACTIVE",
+                "type": "SPONSORED_UPDATES",
+                "campaignGroupId": "615432109",
+                "campaignGroupName": "Winter 2027",
+                "objectiveType": "WEBSITE_VISIT",
+                "costType": "CPM",
+                "optimizationTargetType": "MAX_CLICK",
+                "dailyBudget": {
+                  "amount": "50",
+                  "currency": "USD"
+                },
+                "bid": {
+                  "amount": "0",
+                  "currency": "USD"
+                },
+                "start": "2027-01-05T00:00:00Z",
+                "servingStatuses": [
+                  "RUNNABLE"
+                ],
+                "format": "SINGLE_VIDEO",
+                "locale": "en_US",
+                "test": false
+              }
+            ],
+            "campaignGroups": [
+              {
+                "id": "615432109",
+                "name": "Winter 2027",
+                "status": "ACTIVE",
+                "totalBudget": {
+                  "amount": "3000",
+                  "currency": "USD"
+                },
+                "start": "2027-01-01T00:00:00Z",
+                "end": "2027-03-01T00:00:00Z",
+                "servingStatuses": [
+                  "RUNNABLE"
+                ],
+                "test": false
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listCreatives",
+      "title": "List ads (creatives)",
+      "description": "List an ad account's creatives (ads), with their status, review and why they are not serving.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "The ad account: its id (digits) or urn:li:sponsoredAccount URN. Leave it out when you can reach one account only.",
+            "examples": [
+              "512345678"
+            ]
+          },
+          "campaignIds": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Only creatives of these campaigns"
+          },
+          "creativeIds": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Only these creatives"
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "PAUSED",
+                "DRAFT",
+                "ARCHIVED",
+                "CANCELED",
+                "PENDING_DELETION",
+                "REMOVED"
+              ]
+            },
+            "description": "Only creatives with these intended statuses"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Creatives per page, 1 to 100 (default 100)",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "nextPageToken of an earlier answer, for the next page"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "campaignIds": [
+              "701234567"
+            ]
+          },
+          {
+            "accountId": "512345678",
+            "statuses": [
+              "ACTIVE"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "creatives": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "urn": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "campaignId": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "intendedStatus: what you set; the campaign's status can still hold it"
+                },
+                "isServing": {
+                  "type": "boolean"
+                },
+                "review": {
+                  "type": "string",
+                  "description": "PENDING, APPROVED, REJECTED or NEEDS_REVIEW; none while DRAFT"
+                },
+                "rejectionReasons": {
+                  "type": "array",
+                  "items": {}
+                },
+                "servingHoldReasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "content": {
+                  "type": "object",
+                  "description": "What the ad shows: reference (a sponsored post URN), textAd, eventAd..."
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "lastModifiedAt": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "urn"
+              ]
+            }
+          },
+          "nextPageToken": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountId",
+          "count",
+          "creatives"
+        ],
+        "examples": [
+          {
+            "accountId": "512345678",
+            "count": 1,
+            "creatives": [
+              {
+                "id": "801234567",
+                "urn": "urn:li:sponsoredCreative:801234567",
+                "name": "Stollen video",
+                "campaignId": "701234567",
+                "status": "ACTIVE",
+                "isServing": true,
+                "review": "APPROVED",
+                "content": {
+                  "reference": "urn:li:ugcPost:7140000000000000000"
+                },
+                "createdAt": "2027-01-04T10:15:00Z",
+                "lastModifiedAt": "2027-01-04T10:15:00Z"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createCampaignGroup",
+      "title": "Create a campaign group",
+      "description": "Create a campaign group (DRAFT unless you say ACTIVE), with an optional total budget and schedule.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "The ad account: its id (digits) or urn:li:sponsoredAccount URN. Leave it out when you can reach one account only.",
+            "examples": [
+              "512345678"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "At most 200 bytes",
+            "examples": [
+              "Winter 2027"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "ACTIVE"
+            ],
+            "description": "DRAFT (default) or ACTIVE"
+          },
+          "start": {
+            "type": "string",
+            "description": "When its campaigns may start (default: now)",
+            "examples": [
+              "2027-01-05"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "description": "When its campaigns stop; required with totalBudget",
+            "examples": [
+              "2027-01-05"
+            ]
+          },
+          "totalBudget": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "The most all its campaigns spend together"
+          },
+          "objectiveType": {
+            "type": "string",
+            "enum": [
+              "BRAND_AWARENESS",
+              "ENGAGEMENT",
+              "JOB_APPLICANTS",
+              "LEAD_GENERATION",
+              "WEBSITE_CONVERSIONS",
+              "WEBSITE_VISIT",
+              "VIDEO_VIEWS"
+            ],
+            "description": "Its campaigns' objective (cannot change later)"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "Winter 2027",
+            "start": "2027-01-01",
+            "end": "2027-03-01",
+            "totalBudget": 3000
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "urn": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "urn",
+          "accountId"
+        ],
+        "examples": [
+          {
+            "id": "615432109",
+            "urn": "urn:li:sponsoredCampaignGroup:615432109",
+            "accountId": "512345678",
+            "name": "Winter 2027",
+            "status": "DRAFT"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createCampaign",
+      "title": "Create a campaign",
+      "description": "Create a campaign in a campaign group with its budget, bid, schedule and targeting, as a DRAFT unless you say otherwise.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "The ad account: its id (digits) or urn:li:sponsoredAccount URN. Leave it out when you can reach one account only.",
+            "examples": [
+              "512345678"
+            ]
+          },
+          "campaignGroupId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "The group from listCampaigns or createCampaignGroup",
+            "examples": [
+              "615432109"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The campaign's name",
+            "examples": [
+              "Winter menu - Berlin"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "TEXT_AD",
+              "SPONSORED_UPDATES",
+              "SPONSORED_INMAILS",
+              "DYNAMIC"
+            ],
+            "description": "SPONSORED_UPDATES (default: Sponsored Content in the feed), TEXT_AD, SPONSORED_INMAILS (messages) or DYNAMIC"
+          },
+          "objectiveType": {
+            "type": "string",
+            "enum": [
+              "BRAND_AWARENESS",
+              "ENGAGEMENT",
+              "JOB_APPLICANTS",
+              "LEAD_GENERATION",
+              "WEBSITE_CONVERSIONS",
+              "WEBSITE_VISIT",
+              "VIDEO_VIEWS"
+            ],
+            "description": "What it optimizes for"
+          },
+          "costType": {
+            "type": "string",
+            "enum": [
+              "CPM",
+              "CPC",
+              "CPV"
+            ],
+            "description": "How it pays: CPM (default), CPC or CPV"
+          },
+          "optimizationTargetType": {
+            "type": "string",
+            "description": "Bidding: NONE (manual, the default), MAX_IMPRESSION, MAX_CLICK, MAX_CONVERSION, MAX_LEAD, MAX_VIDEO_VIEW, TARGET_COST_PER_CLICK, CAP_COST_AND_MAXIMIZE_CLICKS..."
+          },
+          "dailyBudget": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "The most it spends a day (UTC); dailyBudget or totalBudget is required"
+          },
+          "totalBudget": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "The most it spends in its lifetime (with an end, or lifetime pacing)"
+          },
+          "bid": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "unitCost: the bid (manual), target or cap per result; 0 (default) suits automated bidding only"
+          },
+          "start": {
+            "type": "string",
+            "description": "When it starts (default: now)",
+            "examples": [
+              "2027-01-05"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "description": "When it stops (default: runs on)",
+            "examples": [
+              "2027-01-05"
+            ]
+          },
+          "targeting": {
+            "type": "object",
+            "properties": {
+              "include": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "minItems": 1,
+                "description": "Groups the member must ALL match; within a group, any value of any facet matches. Keys are facet names (locations, seniorities, industries, titles, skills, employers, staffCountRanges, jobFunctions, interfaceLocales...) or adTargetingFacet URNs; values are the entity URNs findTargeting gives.",
+                "examples": [
+                  [
+                    {
+                      "locations": [
+                        "urn:li:geo:103644278"
+                      ]
+                    },
+                    {
+                      "seniorities": [
+                        "urn:li:seniority:4",
+                        "urn:li:seniority:5"
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "exclude": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": "Facets whose members never see the ad: any value of any facet excludes",
+                "examples": [
+                  {
+                    "seniorities": [
+                      "urn:li:seniority:3"
+                    ]
+                  }
+                ]
+              }
+            },
+            "required": [
+              "include"
+            ],
+            "additionalProperties": false,
+            "description": "Who sees the ads. Without an interfaceLocales group, one is added from the campaign's locale."
+          },
+          "locale": {
+            "type": "string",
+            "description": "The ads' language and country, such as en_US (default) or de_DE",
+            "examples": [
+              "en_US"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "ACTIVE",
+              "PAUSED"
+            ],
+            "description": "DRAFT (default), ACTIVE (spends money once its group and account serve) or PAUSED"
+          },
+          "associatedEntity": {
+            "type": "string",
+            "description": "The organization the ads are for (default: the account's reference); Sponsored Content and lead forms need one",
+            "examples": [
+              "urn:li:organization:2414183"
+            ]
+          },
+          "audienceExpansion": {
+            "type": "boolean",
+            "description": "Let LinkedIn reach similar members (default false)"
+          },
+          "offsiteDelivery": {
+            "type": "boolean",
+            "description": "Also serve on the LinkedIn Audience Network (default false)"
+          },
+          "political": {
+            "type": "boolean",
+            "description": "true when the ads are political advertising (default false: you confirm they are not)"
+          }
+        },
+        "required": [
+          "campaignGroupId",
+          "name",
+          "targeting"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "campaignGroupId": "615432109",
+            "name": "Winter menu - Berlin",
+            "objectiveType": "WEBSITE_VISIT",
+            "optimizationTargetType": "MAX_CLICK",
+            "dailyBudget": 50,
+            "start": "2027-01-05",
+            "targeting": {
+              "include": [
+                {
+                  "locations": [
+                    "urn:li:geo:103035651"
+                  ]
+                },
+                {
+                  "seniorities": [
+                    "urn:li:seniority:4",
+                    "urn:li:seniority:5"
+                  ]
+                }
+              ],
+              "exclude": {
+                "seniorities": [
+                  "urn:li:seniority:3"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "urn": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "urn",
+          "accountId"
+        ],
+        "examples": [
+          {
+            "id": "701234567",
+            "urn": "urn:li:sponsoredCampaign:701234567",
+            "accountId": "512345678",
+            "name": "Winter menu - Berlin",
+            "status": "DRAFT",
+            "currency": "USD"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "updateCampaign",
+      "title": "Change a campaign",
+      "description": "Change a campaign's name, daily or total budget, bid, end date or targeting.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "The ad account: its id (digits) or urn:li:sponsoredAccount URN. Leave it out when you can reach one account only.",
+            "examples": [
+              "512345678"
+            ]
+          },
+          "campaignId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "The campaign",
+            "examples": [
+              "701234567"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "dailyBudget": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "An amount in the account's currency, such as 50 or \"49.90\""
+          },
+          "totalBudget": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ],
+            "description": "The lifetime budget; null removes it (no limit)"
+          },
+          "bid": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "unitCost: the bid, target or cap per result"
+          },
+          "end": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "description": "A new end date; null makes it run on"
+          },
+          "targeting": {
+            "type": "object",
+            "properties": {
+              "include": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "minItems": 1,
+                "description": "Groups the member must ALL match; within a group, any value of any facet matches. Keys are facet names (locations, seniorities, industries, titles, skills, employers, staffCountRanges, jobFunctions, interfaceLocales...) or adTargetingFacet URNs; values are the entity URNs findTargeting gives.",
+                "examples": [
+                  [
+                    {
+                      "locations": [
+                        "urn:li:geo:103644278"
+                      ]
+                    },
+                    {
+                      "seniorities": [
+                        "urn:li:seniority:4",
+                        "urn:li:seniority:5"
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "exclude": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": "Facets whose members never see the ad: any value of any facet excludes",
+                "examples": [
+                  {
+                    "seniorities": [
+                      "urn:li:seniority:3"
+                    ]
+                  }
+                ]
+              }
+            },
+            "required": [
+              "include"
+            ],
+            "additionalProperties": false,
+            "description": "Who sees the ads. Without an interfaceLocales group, one is added from the campaign's locale."
+          },
+          "locale": {
+            "type": "string",
+            "description": "The locale used for the interfaceLocales group added to new targeting (default en_US)"
+          }
+        },
+        "required": [
+          "campaignId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "campaignId": "701234567",
+            "dailyBudget": 80,
+            "bid": "6.50"
+          },
+          {
+            "campaignId": "701234567",
+            "totalBudget": null,
+            "end": "2027-02-28"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "changed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The fields set or removed"
+          }
+        },
+        "required": [
+          "id",
+          "accountId",
+          "changed"
+        ],
+        "examples": [
+          {
+            "id": "701234567",
+            "accountId": "512345678",
+            "changed": [
+              "dailyBudget",
+              "unitCost"
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "setStatus",
+      "title": "Pause, resume, archive or delete",
+      "description": "Set the status of campaign groups, campaigns or creatives: pause, resume (ACTIVE), archive or delete (PENDING_DELETION).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "The ad account: its id (digits) or urn:li:sponsoredAccount URN. Leave it out when you can reach one account only.",
+            "examples": [
+              "512345678"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "PAUSED",
+              "ARCHIVED",
+              "DRAFT",
+              "CANCELED",
+              "PENDING_DELETION"
+            ],
+            "description": "The new status; PENDING_DELETION deletes, CANCELED is for creatives"
+          },
+          "campaignGroupIds": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Campaign groups to change"
+          },
+          "campaignIds": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Campaigns to change"
+          },
+          "creativeIds": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Creatives to change"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "status": "PAUSED",
+            "campaignIds": [
+              "701234567"
+            ]
+          },
+          {
+            "status": "ACTIVE",
+            "campaignGroupIds": [
+              "615432109"
+            ],
+            "creativeIds": [
+              "801234567"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "changed": {
+            "type": "integer"
+          },
+          "failed": {
+            "type": "integer"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "description": "campaignGroup, campaign or creative"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "ok": {
+                  "type": "boolean"
+                },
+                "error": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "ok"
+              ]
+            }
+          }
+        },
+        "required": [
+          "accountId",
+          "status",
+          "changed",
+          "failed",
+          "results"
+        ],
+        "examples": [
+          {
+            "accountId": "512345678",
+            "status": "PAUSED",
+            "changed": 1,
+            "failed": 0,
+            "results": [
+              {
+                "kind": "campaign",
+                "id": "701234567",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createCreative",
+      "title": "Create an ad",
+      "description": "Create an ad in a campaign: sponsor an existing post (postUrn) or write a text ad.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "The ad account: its id (digits) or urn:li:sponsoredAccount URN. Leave it out when you can reach one account only.",
+            "examples": [
+              "512345678"
+            ]
+          },
+          "campaignId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "The campaign; the ad must match its format",
+            "examples": [
+              "701234567"
+            ]
+          },
+          "postUrn": {
+            "type": "string",
+            "description": "Sponsor this post: urn:li:share:... or urn:li:ugcPost:...",
+            "examples": [
+              "urn:li:ugcPost:7140000000000000000"
+            ]
+          },
+          "textAd": {
+            "type": "object",
+            "properties": {
+              "headline": {
+                "type": "string",
+                "description": "At most 25 characters"
+              },
+              "description": {
+                "type": "string",
+                "description": "At most 75 characters"
+              },
+              "landingPage": {
+                "type": "string",
+                "description": "The https URL a click opens"
+              },
+              "image": {
+                "type": "string",
+                "description": "A 100x100 image's urn:li:image URN"
+              }
+            },
+            "required": [
+              "headline",
+              "description",
+              "landingPage"
+            ],
+            "additionalProperties": false,
+            "description": "A text ad (TEXT_AD campaigns)"
+          },
+          "name": {
+            "type": "string",
+            "description": "A name to find the ad by"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "DRAFT",
+              "PAUSED"
+            ],
+            "description": "ACTIVE (default: goes to review and serves when the campaign does), DRAFT or PAUSED"
+          }
+        },
+        "required": [
+          "campaignId"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "campaignId": "701234567",
+            "postUrn": "urn:li:ugcPost:7140000000000000000",
+            "name": "Stollen video"
+          },
+          {
+            "campaignId": "701234999",
+            "textAd": {
+              "headline": "Fresh stollen daily",
+              "description": "Order online, pick up warm in Berlin-Mitte.",
+              "landingPage": "https://examplebakery.test/stollen"
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "urn": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "campaignId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "urn",
+          "accountId",
+          "campaignId"
+        ],
+        "examples": [
+          {
+            "id": "801234567",
+            "urn": "urn:li:sponsoredCreative:801234567",
+            "accountId": "512345678",
+            "campaignId": "701234567",
+            "status": "ACTIVE"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getAdAnalytics",
+      "title": "Report ad performance",
+      "description": "Report impressions, clicks, spend, conversions and other metrics by campaign, creative, group, account or member demographics, over a date range.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "The ad account: its id (digits) or urn:li:sponsoredAccount URN. Leave it out when you can reach one account only.",
+            "examples": [
+              "512345678"
+            ]
+          },
+          "start": {
+            "type": "string",
+            "description": "The first day, YYYY-MM-DD (UTC)",
+            "examples": [
+              "2027-01-01"
+            ]
+          },
+          "end": {
+            "type": "string",
+            "description": "The last day, YYYY-MM-DD (default: today)",
+            "examples": [
+              "2027-01-31"
+            ]
+          },
+          "pivots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 3,
+            "description": "Group rows by 1 to 3 of ACCOUNT, CAMPAIGN_GROUP, CAMPAIGN (default), CREATIVE, CONVERSION, SERVING_LOCATION, PLACEMENT_NAME, IMPRESSION_DEVICE_TYPE, OBJECTIVE_TYPE, CARD_INDEX...; or one member pivot alone: MEMBER_COMPANY_SIZE, MEMBER_INDUSTRY, MEMBER_SENIORITY, MEMBER_JOB_TITLE, MEMBER_JOB_FUNCTION, MEMBER_COUNTRY_V2, MEMBER_REGION_V2, MEMBER_COMPANY",
+            "examples": [
+              [
+                "CAMPAIGN"
+              ]
+            ]
+          },
+          "timeGranularity": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "DAILY",
+              "MONTHLY",
+              "YEARLY"
+            ],
+            "description": "ALL (default: one row per pivot value), DAILY, MONTHLY or YEARLY"
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 18,
+            "description": "Up to 18 metrics (default: impressions, clicks, costInLocalCurrency, landingPageClicks, totalEngagements, externalWebsiteConversions, oneClickLeads), such as costInUsd, videoViews, videoCompletions, follows, likes, comments, shares, reactions, opens, sends, qualifiedLeads, conversionValueInLocalCurrency, approximateMemberReach"
+          },
+          "campaignIds": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Only these campaigns (instead of the whole account)"
+          },
+          "campaignGroupIds": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Only these campaign groups"
+          }
+        },
+        "required": [
+          "start"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "start": "2027-01-01",
+            "end": "2027-01-31"
+          },
+          {
+            "accountId": "512345678",
+            "start": "2027-01-01",
+            "pivots": [
+              "CREATIVE"
+            ],
+            "timeGranularity": "DAILY",
+            "campaignIds": [
+              "701234567"
+            ],
+            "metrics": [
+              "impressions",
+              "clicks",
+              "costInLocalCurrency",
+              "videoViews"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of costInLocalCurrency and conversionValueInLocalCurrency"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "pivots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "count": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "pivotValues": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "One URN or value per pivot"
+                },
+                "names": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "description": "The campaign, group or account name for each pivot value, when known"
+                }
+              },
+              "description": "The metrics asked for, plus start, end and the pivot values"
+            }
+          },
+          "totals": {
+            "type": "object",
+            "description": "Additive metrics summed over every row, with ctr, cpc and cpm when they can be computed"
+          }
+        },
+        "required": [
+          "accountId",
+          "pivots",
+          "count",
+          "rows",
+          "totals"
+        ],
+        "examples": [
+          {
+            "accountId": "512345678",
+            "currency": "USD",
+            "start": "2027-01-01",
+            "end": "2027-01-31",
+            "pivots": [
+              "CAMPAIGN"
+            ],
+            "count": 1,
+            "rows": [
+              {
+                "start": "2027-01-05",
+                "end": "2027-01-31",
+                "pivotValues": [
+                  "urn:li:sponsoredCampaign:701234567"
+                ],
+                "names": [
+                  "Winter menu - Berlin"
+                ],
+                "impressions": 54494,
+                "clicks": 177,
+                "costInLocalCurrency": "1342.17",
+                "landingPageClicks": 160,
+                "totalEngagements": 412,
+                "externalWebsiteConversions": 12,
+                "oneClickLeads": 0
+              }
+            ],
+            "totals": {
+              "impressions": 54494,
+              "clicks": 177,
+              "costInLocalCurrency": 1342.17,
+              "landingPageClicks": 160,
+              "totalEngagements": 412,
+              "externalWebsiteConversions": 12,
+              "oneClickLeads": 0,
+              "ctr": 0.003248,
+              "cpc": 7.5829,
+              "cpm": 24.6297
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findTargeting",
+      "title": "Find targeting facets and values",
+      "description": "List the targeting facets, or find a facet's values (locations, titles, industries, skills...) by name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "facet": {
+            "type": "string",
+            "description": "A facet name or adTargetingFacet URN; leave out to list the facets",
+            "examples": [
+              "locations"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "description": "Text to search the facet's values for (typeahead); leave out to list every value",
+            "examples": [
+              "berlin"
+            ]
+          },
+          "locale": {
+            "type": "string",
+            "description": "The language of the names, such as en_US (default)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "facet": "locations",
+            "query": "berlin"
+          },
+          {
+            "facet": "seniorities"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "facets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "urn": {
+                  "type": "string"
+                },
+                "finders": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "entityTypes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "facet": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "urn": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "facet": "urn:li:adTargetingFacet:locations",
+            "count": 2,
+            "values": [
+              {
+                "urn": "urn:li:geo:103035651",
+                "name": "Berlin, Germany"
+              },
+              {
+                "urn": "urn:li:geo:106967730",
+                "name": "Berlin Metropolitan Area"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "estimateAudience",
+      "title": "Estimate audience size and bids",
+      "description": "Estimate how many members a targeting reaches, and with a campaign type the suggested bid and daily budget limits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "targeting": {
+            "type": "object",
+            "properties": {
+              "include": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "minItems": 1,
+                "description": "Groups the member must ALL match; within a group, any value of any facet matches. Keys are facet names (locations, seniorities, industries, titles, skills, employers, staffCountRanges, jobFunctions, interfaceLocales...) or adTargetingFacet URNs; values are the entity URNs findTargeting gives.",
+                "examples": [
+                  [
+                    {
+                      "locations": [
+                        "urn:li:geo:103644278"
+                      ]
+                    },
+                    {
+                      "seniorities": [
+                        "urn:li:seniority:4",
+                        "urn:li:seniority:5"
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "exclude": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": "Facets whose members never see the ad: any value of any facet excludes",
+                "examples": [
+                  {
+                    "seniorities": [
+                      "urn:li:seniority:3"
+                    ]
+                  }
+                ]
+              }
+            },
+            "required": [
+              "include"
+            ],
+            "additionalProperties": false,
+            "description": "Who sees the ads. Without an interfaceLocales group, one is added from the campaign's locale."
+          },
+          "accountId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "The account whose currency the bids use (with campaignType)",
+            "examples": [
+              "512345678"
+            ]
+          },
+          "campaignType": {
+            "type": "string",
+            "enum": [
+              "TEXT_AD",
+              "SPONSORED_UPDATES",
+              "SPONSORED_INMAILS"
+            ],
+            "description": "Also suggest bids for this campaign type"
+          },
+          "bidType": {
+            "type": "string",
+            "enum": [
+              "CPM",
+              "CPC",
+              "CPV"
+            ],
+            "description": "The cost type to price (default CPM)"
+          },
+          "dailyBudget": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "The daily budget the suggestion assumes"
+          },
+          "objectiveType": {
+            "type": "string",
+            "description": "The objective to price, such as WEBSITE_VISIT or LEAD_GENERATION"
+          },
+          "optimizationTargetType": {
+            "type": "string",
+            "description": "The bidding to price, such as MAX_CLICK"
+          },
+          "audienceExpansion": {
+            "type": "boolean",
+            "description": "Price with audience expansion (default false)"
+          }
+        },
+        "required": [
+          "targeting"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "targeting": {
+              "include": [
+                {
+                  "locations": [
+                    "urn:li:geo:103035651"
+                  ]
+                },
+                {
+                  "seniorities": [
+                    "urn:li:seniority:4",
+                    "urn:li:seniority:5"
+                  ]
+                }
+              ]
+            },
+            "campaignType": "SPONSORED_UPDATES",
+            "dailyBudget": 50
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "Members matched, rounded; 0 when under 300 (too few to run)"
+          },
+          "active": {
+            "type": "integer",
+            "description": "Members likely to visit LinkedIn soon"
+          },
+          "runnable": {
+            "type": "boolean",
+            "description": "At least 300 members: enough to run a campaign"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "suggestedBid": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "string"
+              },
+              "default": {
+                "type": "string"
+              },
+              "max": {
+                "type": "string"
+              }
+            }
+          },
+          "bidLimits": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "string"
+              },
+              "max": {
+                "type": "string"
+              }
+            }
+          },
+          "dailyBudgetLimits": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "string"
+              },
+              "default": {
+                "type": "string"
+              },
+              "max": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "total",
+          "runnable"
+        ],
+        "examples": [
+          {
+            "total": 170000,
+            "active": 0,
+            "runnable": true,
+            "currency": "USD",
+            "suggestedBid": {
+              "min": "18.20",
+              "default": "24.50",
+              "max": "31.75"
+            },
+            "bidLimits": {
+              "min": "2",
+              "max": "200.0"
+            },
+            "dailyBudgetLimits": {
+              "min": "10.00",
+              "default": "25.00",
+              "max": "1000000.00"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

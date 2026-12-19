@@ -45,6 +45,7 @@ Google's remote `gmail` server only drafts.
 | [`campaign-monitor`](connectors/sales-marketing/marketing/campaign-monitor) | Campaign Monitor sign-in (OAuth 2.0, your app from Integrations > OAuth Registration) or an API key (`Authorization: Basic`, the key Base64-encoded with `:x`) | `getClient` (clients, time zone, lists with segments, templates), `getList` (stats, custom fields, segments), `createList` (with custom fields), `createSegment` (rule groups), `findSubscribers` (an email in a list with its history or across lists; a list or segment by state), `saveSubscriber` (add or update, custom fields, consent, new email), `removeSubscriber` (unsubscribe or delete), `listCampaigns` (sent, drafts, scheduled), `createCampaign` (draft from HTML at a URL or a template), `sendCampaign` (preview, send now, schedule, unschedule), `getCampaignReport` (summary with rates; opens, clicks, bounces, unsubscribes), `sendTransactionalEmail` (smart email with data, or classic), `getTransactionalEmails` (smart emails with their variables, groups, stats, messages) |
 | [`facebook-lead-ads`](connectors/sales-marketing/marketing/facebook-lead-ads) | Facebook Login (OAuth 2.0) or `Authorization: Bearer` (system user / Page token) | `listPages` (Pages with their lead forms), `listForms`, `getLeads` (by form or ad, since/until, answers keyed by question), `getLead`, `createForm`, `setFormStatus` (archive/reactivate), `leadWebhook` (leadgen subscription) |
 | [`google-ads`](connectors/sales-marketing/marketing/google-ads) | Google sign-in (OAuth 2.0) | `listAccounts`, `query` (GAQL), `performanceReport` (account, campaign, ad group, ad, keyword or search term; money in currency units), `updateCampaign` (pause, enable, remove, rename, daily budget), `manageKeywords` (add, pause, rebid, remove, negatives), `keywordIdeas`, `createSearchCampaign` (paused, one atomic mutate), `mutate` |
+| [`linkedin-ads`](connectors/sales-marketing/marketing/linkedin-ads) | LinkedIn sign-in (OAuth 2.0; 60-day tokens, no refresh for most apps) or `Authorization: Bearer` (a token from LinkedIn's token generator) | `listAdAccounts` (with your role), `listCampaigns` (with their campaign groups), `listCreatives` (review and serving), `createCampaignGroup`, `createCampaign` (draft; budgets in the account's currency, targeting with facets), `updateCampaign` (name, budgets, bid, end, targeting), `setStatus` (pause, activate, archive or delete groups, campaigns and creatives), `createCreative` (sponsor a post or a text ad), `getAdAnalytics` (up to 3 pivots, dates, names, totals with CTR, CPC, CPM), `findTargeting` (facets and their values), `estimateAudience` (audience size, suggested bid and budget) |
 
 ### Social media (`connectors/social-media/`)
 
@@ -590,7 +591,7 @@ connectors/
   productivity/communication/discord/
   productivity/documents/google-forms/
   productivity/email/{google-gmail,sendgrid}/
-  sales-marketing/marketing/{campaign-monitor,facebook-lead-ads,google-ads}/
+  sales-marketing/marketing/{campaign-monitor,facebook-lead-ads,google-ads,linkedin-ads}/
   social-media/social-media/{facebook-pages,instagram-business}/
 remote-connectors/
   productivity/cloud-storage/         group productivity, category cloud-storage
