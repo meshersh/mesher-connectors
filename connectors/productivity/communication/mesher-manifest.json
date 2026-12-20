@@ -4,6 +4,7 @@
   "group": "productivity",
   "category": "communication",
   "connectors": [
+    { "manifest": "connectors/productivity/communication/aircall/manifest.json" },
     { "manifest": "connectors/productivity/communication/discord/manifest.json" }
   ],
   "remotes": [

@@ -37,6 +37,7 @@ every IANA top-level domain but 34 right-to-left IDN ones, which an allowlist en
 
 | Connector | Key | Tools |
 | --- | --- | --- |
+| [`aircall`](connectors/productivity/communication/aircall) | API ID and API token (HTTP Basic, computed by mesher) | `findCalls` (by time, direction, agent, phone number, tags or missed), `getCall` (comments, tags, transfers, recording links, and with AI Assist the summary, topics, sentiments, action items or transcription), `annotateCall` (a comment and tags), `startCall` (from an agent's Aircall Workspace, or into their dialer), `findContacts` (by phone number or email), `saveContact` (update by id or phone number, else create; add or remove numbers and emails), `getAccount` (users with live availability, numbers, teams, tags) |
 | [`discord`](connectors/productivity/communication/discord) | Bot token (`Authorization: Bot`) | `listServers` (servers with their channels), `readMessages`, `sendMessage` (channel or DM; embeds, files, replies, safe mentions), `editMessage`, `deleteMessage`, `react`, `createThread` (thread or forum post), `editChannel`, `findMembers`, `manageRoles` |
 | [`freshdesk`](connectors/productivity/customer-support/freshdesk) | API key (HTTP Basic `<key>:X`, computed by mesher) and your Freshdesk subdomain | `findTickets` (filters by status, priority, agent, group, tags, type, dates or a filter query, or a requester's, company's or view's list), `getTicket` (with the whole conversation, requester, company and response times), `createTicket`, `updateTicket` (status, priority, agent, group, tags, fields, a reply and a note in one call), `findContacts`, `saveContact` (update by id or email, else create), `findCompanies`, `searchSolutions` (knowledge base articles as text), `getAccount` (agents, groups, statuses, types, custom fields) |
 | [`freshservice`](connectors/productivity/customer-support/freshservice) | API key (HTTP Basic `<key>:X`, computed by mesher) and your Freshservice subdomain | `findTickets` (incidents and service requests by status, priority, urgency, impact, agent, group, requester, tags, dates or a filter query, or a type's or view's list), `getTicket` (with the whole conversation, requester, response times and a service request's items), `createTicket` (incidents), `updateTicket` (status, priority, agent, group, category, tags, fields, a reply and a note in one call), `findCatalogItems` (with an item's request form), `requestCatalogItem`, `findAssets` (by user, serial number, asset tag, type or state), `findPeople` (requesters and agents), `findChanges` (changes and problems), `searchSolutions` (knowledge base articles as text), `getAccount` (agents, groups, departments, statuses, categories, custom fields, workspaces) |
@@ -624,7 +625,7 @@ connectors/
     openai-decisions/
     typesafe-jev/
   data/news/rss-feeds/
-  productivity/communication/discord/
+  productivity/communication/{aircall,discord}/
   productivity/customer-support/{freshdesk,freshservice,zendesk,zendesk-qa}/
   productivity/documents/{google-forms,microsoft-excel}/
   productivity/email/{google-gmail,sendgrid}/
