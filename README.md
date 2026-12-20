@@ -38,6 +38,7 @@ every IANA top-level domain but 34 right-to-left IDN ones, which an allowlist en
 | Connector | Key | Tools |
 | --- | --- | --- |
 | [`discord`](connectors/productivity/communication/discord) | Bot token (`Authorization: Bot`) | `listServers` (servers with their channels), `readMessages`, `sendMessage` (channel or DM; embeds, files, replies, safe mentions), `editMessage`, `deleteMessage`, `react`, `createThread` (thread or forum post), `editChannel`, `findMembers`, `manageRoles` |
+| [`freshdesk`](connectors/productivity/customer-support/freshdesk) | API key (HTTP Basic `<key>:X`, computed by mesher) and your Freshdesk subdomain | `findTickets` (filters by status, priority, agent, group, tags, type, dates or a filter query, or a requester's, company's or view's list), `getTicket` (with the whole conversation, requester, company and response times), `createTicket`, `updateTicket` (status, priority, agent, group, tags, fields, a reply and a note in one call), `findContacts`, `saveContact` (update by id or email, else create), `findCompanies`, `searchSolutions` (knowledge base articles as text), `getAccount` (agents, groups, statuses, types, custom fields) |
 | [`zendesk-qa`](connectors/productivity/customer-support/zendesk-qa) | Custom integration API token (`Authorization: Bearer`) and your Zendesk subdomain | `listWorkspaces` (with users and scorecards), `findUsers`, `listReviews` (by agent, reviewer, scorecard, pass/fail, score), `reviewStats` (IQS, pass rate and score range per agent, reviewer, scorecard or workspace), `listDisputes`, `listCalibrationSessions` (score spread), `listCsat`, `listAutoqa` (reviews, or ratings with averages by category), `searchConversations` (by customer email), `getQuizzes` (with the leaderboard), `importTickets` (tickets with comments, and users), `getImportedTicket`, `deleteImportedTickets` |
 | [`zendesk`](connectors/productivity/customer-support/zendesk) | Agent email and API token (HTTP Basic `<email>/token:<token>`, computed by mesher) and your Zendesk subdomain | `findTickets` (Zendesk search with status, assignee, requester, organization, tags and date filters, or a view by id or name), `getTicket` (with the latest comments and named people), `createTicket`, `updateTicket` (status, assignee, tags, fields, a public reply or an internal note, a macro by name, in one update), `findUsers`, `saveUser` (create or update by email), `findOrganizations`, `searchArticles` (Help Center), `getTalkStats` (queue, calls and agents today), `findCalls` (Talk call records) |
 | [`google-forms`](connectors/productivity/documents/google-forms) | Google sign-in (OAuth 2.0) | `createForm` (with its questions; optionally published), `getForm`, `addQuestions`, `updateFormInfo`, `updateQuestion` and `deleteQuestion` (by id or title), `publishForm`, `getResponses` (answers by question title; `since` filter, pages) |
@@ -321,7 +322,7 @@ Left out, with the reason: Cognito Forms, QuickBooks Online and WhatsApp
 Business (Meta) serve only the AI clients they list; Constant Contact
 (`https://mcp.apps.constantcontact.com/cc_public_api/mcp`) takes Client ID
 Metadata Documents only; Jobber documents no way to bring a client; Zendesk,
-Gravity Forms and WooCommerce serve one URL per account or site; Microsoft
+Freshdesk, Gravity Forms and WooCommerce serve one URL per account or site; Microsoft
 Work IQ (`https://workiq.svc.cloud.microsoft/mcp`: Outlook, OneDrive,
 SharePoint and Teams) names the authorization server
 `https://login.microsoftonline.com/organizations/v2.0`, whose metadata gives
@@ -623,7 +624,7 @@ connectors/
     typesafe-jev/
   data/news/rss-feeds/
   productivity/communication/discord/
-  productivity/customer-support/{zendesk,zendesk-qa}/
+  productivity/customer-support/{freshdesk,zendesk,zendesk-qa}/
   productivity/documents/{google-forms,microsoft-excel}/
   productivity/email/{google-gmail,sendgrid}/
   sales-marketing/marketing/{appfigures,campaign-monitor,chartbeat,facebook-lead-ads,google-ads,google-adsense,google-analytics,google-search-console,gosquared,linkedin-ads,matomo}/
