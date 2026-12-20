@@ -33,6 +33,12 @@ nor `openai-decisions`).
 every IANA top-level domain but 34 right-to-left IDN ones, which an allowlist entry cannot spell);
 `http://` addresses are read over https, and IP addresses and other ports cannot be reached.
 
+### Finance (`connectors/finance/`)
+
+| Connector | Key | Tools |
+| --- | --- | --- |
+| [`maxio`](connectors/finance/payments/maxio) | Maxio Advanced Billing API key (HTTP Basic `<key>:x`, computed by mesher) and your site's subdomain; US (`chargify.com`) or EU (`ebilling.maxio.com`) | `findSubscriptions` (by state, product, customer, coupon, text or a date range; or by reference), `getSubscription` (customer, product, masked payment profile, components with quantities and price points, and the next renewal's preview), `createSubscription` (for an existing or new customer, with components, coupons and collection method), `changeSubscription` (product or price point now or at renewal, component quantities, payment profile, billing date, collection method; steps done are named), `setSubscriptionState` (cancel now or at period end, stop a cancellation, pause, resume, reactivate), `findCustomers`, `getCustomer` (with subscriptions and masked payment profiles), `saveCustomer` (update by id or reference, else create), `findInvoices` (by status, subscription, customers, number or dates; one invoice by uid with lines and payments), `listCatalog` (site, products and components with their price points and tiers), `recordUsage` (metered or event usage on a component) |
+
 ### Productivity (`connectors/productivity/`)
 
 | Connector | Key | Tools |
@@ -626,6 +632,7 @@ connectors/
     openai-decisions/
     typesafe-jev/
   data/news/rss-feeds/
+  finance/payments/maxio/
   productivity/communication/{aircall,discord}/
   productivity/customer-support/{freshdesk,freshservice,nicereply,zendesk,zendesk-qa}/
   productivity/documents/{google-forms,microsoft-excel}/

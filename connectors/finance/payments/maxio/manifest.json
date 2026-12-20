@@ -1,0 +1,6152 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "maxio",
+  "group": "finance",
+  "category": "payments",
+  "title": "Maxio Advanced Billing",
+  "version": "0.1.0",
+  "description": "Maxio Advanced Billing (formerly Chargify) with a site API key: find, read, create and change subscriptions (product and price point changes, component quantities, cancel, pause, resume, reactivate), customers with their payment profiles, invoices, the product catalog with price points, and metered usage.",
+  "websiteUrl": "https://developers.maxio.com/http/advanced-billing-api/",
+  "instructions": "Maxio Advanced Billing (formerly Chargify): subscriptions, customers, invoices, the product catalog and metered usage, through the API at https://<subdomain>.chargify.com (US sites) or https://<subdomain>.ebilling.maxio.com (EU sites). Setup: make an API key in Advanced Billing under Config > Integrations > API Keys; mesher maxio tools auth login takes the key and your site's subdomain (the acme of acme.chargify.com), and mesher sends HTTP Basic <key>:x. An EU site sets the region input to eu in the connector's settings (or gives its subdomain as acme.ebilling.maxio.com). A key works on its own site only. Use: findSubscriptions and getSubscription (components, payment profile, next renewal preview) to read; createSubscription; changeSubscription for product or price point changes (at renewal, or now with proration), component quantities, the default payment profile and billing settings; setSubscriptionState to cancel now or at the period's end, stop a cancellation, pause, resume or reactivate; findCustomers, getCustomer (subscriptions and payment profiles) and saveCustomer; findInvoices; listCatalog for the product, price point and component handles and ids; recordUsage for metered usage. createSubscription, changeSubscription, setSubscriptionState and recordUsage can bill the customer: confirm with the user first. Money is in cents (fields ending InCents) or decimal strings on invoices. Errors quote Maxio. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://maxio/maxio-billing/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export maxio); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yMCAtMjAgMTY4IDE2OCI+PHJlY3QgeD0iLTIwIiB5PSItMjAiIHdpZHRoPSIxNjgiIGhlaWdodD0iMTY4IiByeD0iMzQiIGZpbGw9IiNmZmZmZmYiLz48cGF0aCBkPSJNMzcuNzU5MiAwTDMxLjcxMiA2LjAzNzgzTDUxLjA2MzIgMjUuMTkyN1Y0MS40MTE4TDQ5LjA3NyA0My4yMjMxTDIxLjY4NjkgMTYuMDQ3M0wxNS44MTE2IDIxLjkxMzVMNDMuMDI5OCA0OS4yNjFMNDEuMzg3NiA1MS4wNzIzSDI1LjMxNTJMNS45NjQwMyAzMS43NDU3TDAgMzcuNzAwNEwyMS44NTg5IDU5LjUyNTNINTkuNTM0OVYyMS41N0wzNy43NTkyIDBaIiBmaWxsPSIjMTExMTExIi8+PHBhdGggZD0iTTkwLjI0MDcgMEw5Ni4yODggNi4wMzc4M0w3Ni45MzY4IDI1LjE5MjdWNDEuNDExOEw3OC45MjI5IDQzLjIyMzFMMTA2LjMxMyAxNi4wNDczTDExMi4xODggMjEuOTEzNUw4NC45NzAyIDQ5LjI2MUw4Ni42MTI0IDUxLjA3MjNIMTAyLjY4NUwxMjIuMDM2IDMxLjc0NTdMMTI4IDM3LjcwMDRMMTA2LjE0MSA1OS41MjUzSDY4LjQ2NTFWMjEuNTdMOTAuMjQwNyAwWiIgZmlsbD0iIzExMTExMSIvPjxwYXRoIGQ9Ik0zNy43NTkyIDEyNy45OUwzMS43MTIgMTIxLjk1MUw1MS4wNjMyIDEwMi43OTNWODYuNTcxNUw0OS4wNzcgODQuNzU5OUwyMS42ODY5IDExMS45NEwxNS44MTE2IDEwNi4wNzNMNDMuMDI5OCA3OC43MjFMNDEuMzg3NiA3Ni45MDk0SDI1LjMxNTJMNS45NjQwMyA5Ni4yMzkxTDAgOTAuMjgzNEwyMS44NTg5IDY4LjQ1NTFINTkuNTM0OVYxMDYuNDE2TDM3Ljc1OTIgMTI3Ljk5WiIgZmlsbD0iIzExMTExMSIvPjxwYXRoIGQ9Ik05MC4yNDA3IDEyNy45OEw5Ni4yODggMTIxLjk0M0w3Ni45MzY4IDEwMi43ODhWODYuNTY4Nkw3OC45MjI5IDg0Ljc1NzJMMTA2LjMxMyAxMTEuOTMzTDExMi4xODggMTA2LjA2N0w4NC45NzAyIDc4LjcxOTRMODYuNjEyNCA3Ni45MDhIMTAyLjY4NUwxMjIuMDM2IDk2LjIzNDdMMTI4IDkwLjI3OTlMMTA2LjE0MSA2OC40NTUxSDY4LjQ2NTFWMTA2LjQxTDkwLjI0MDcgMTI3Ljk4WiIgZmlsbD0iIzExMTExMSIvPjwvc3ZnPg==",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "keyUrl": "https://developers.maxio.com/http/getting-started/authentication",
+    "schemes": [
+      {
+        "type": "basic",
+        "password": "x"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "token",
+      "title": "Maxio API key",
+      "description": "From Advanced Billing: Config > Integrations > API Keys",
+      "type": "string",
+      "secret": true
+    },
+    {
+      "name": "subdomain",
+      "title": "Site subdomain",
+      "description": "The acme of acme.chargify.com (or of acme.ebilling.maxio.com)",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "region",
+      "title": "Region",
+      "description": "us (sites at <subdomain>.chargify.com) or eu (sites at <subdomain>.ebilling.maxio.com)",
+      "type": "string",
+      "default": "us"
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the site's API is; {subdomain} stands for the subdomain input, it must be allowed below, and it wins over region when changed",
+      "type": "string",
+      "default": "https://{subdomain}.chargify.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://*.chargify.com",
+        "https://*.ebilling.maxio.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 300000,
+    "cli": {
+      "timeoutMs": 300000
+    }
+  },
+  "tools": [
+    {
+      "name": "findSubscriptions",
+      "title": "Find subscriptions",
+      "description": "Finds subscriptions by state, product, customer, coupon, a search (email, name, reference) or dates, or the one with your app's reference.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "description": "The subscription with this reference (exact; no other filters)",
+            "examples": [
+              "sub-brightlane-pro"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "active",
+              "trialing",
+              "past_due",
+              "unpaid",
+              "canceled",
+              "expired",
+              "on_hold",
+              "awaiting_signup",
+              "awaiting_signup_date",
+              "trial_ended",
+              "pending_cancellation",
+              "pending_renewal",
+              "suspended",
+              "expired_cards",
+              "prepaid_dunning"
+            ],
+            "description": "Only this state (pending_cancellation: canceling at the period's end)"
+          },
+          "product": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The product's id or exact name (not its handle)",
+            "examples": [
+              "Pro (monthly)",
+              6153291
+            ]
+          },
+          "customerId": {
+            "type": "integer",
+            "description": "Only this customer's subscriptions"
+          },
+          "query": {
+            "type": "string",
+            "description": "Search text: an email, a name, an organization or a reference",
+            "examples": [
+              "brightlane.io"
+            ]
+          },
+          "couponCode": {
+            "type": "string"
+          },
+          "dateField": {
+            "type": "string",
+            "enum": [
+              "createdAt",
+              "updatedAt",
+              "activatedAt",
+              "canceledAt",
+              "expiresAt",
+              "currentPeriodStartsAt",
+              "currentPeriodEndsAt",
+              "trialStartedAt",
+              "trialEndedAt"
+            ],
+            "default": "createdAt",
+            "description": "The date since and until apply to"
+          },
+          "since": {
+            "type": "string",
+            "description": "On or after a day: 2026-12-01, today, yesterday or 7daysAgo (the site's time zone)",
+            "examples": [
+              "30daysAgo"
+            ]
+          },
+          "until": {
+            "type": "string",
+            "description": "On or before a day: 2026-12-01, today, yesterday or 7daysAgo"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "signupDate",
+              "createdAt",
+              "updatedAt",
+              "periodEnd",
+              "nextAssessment",
+              "expiresAt",
+              "totalPayments",
+              "openBalance"
+            ],
+            "default": "signupDate"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20,
+            "description": "Per page (1 to 200)"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "description": "Which page, from 1"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "state": "past_due"
+          },
+          {
+            "query": "brightlane.io",
+            "sort": "updatedAt",
+            "direction": "desc",
+            "limit": 2
+          },
+          {
+            "reference": "sub-brightlane-pro"
+          },
+          {
+            "state": "canceled",
+            "dateField": "canceledAt",
+            "since": "30daysAgo"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "subscriptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "state": {
+                  "type": "string",
+                  "description": "active, trialing, past_due, soft_failure, unpaid, on_hold, canceled, expired, trial_ended, awaiting_signup, ..."
+                },
+                "reference": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Your app's id for the subscription"
+                },
+                "customer": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "firstName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "email": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "organization": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "reference": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Your app's id for the customer"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "product": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "handle": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "Null for a subscription built from components only"
+                },
+                "productPricePointId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "productPriceInCents": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "currency": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "balanceInCents": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "What the customer owes now (negative: credit)"
+                },
+                "totalRevenueInCents": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "paymentCollectionMethod": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "automatic (card or bank charged), remittance or invoice (pays invoices), prepaid"
+                },
+                "currentPeriodStartedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "currentPeriodEndsAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "nextAssessmentAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "When it renews (is billed) next"
+                },
+                "trialEndedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "activatedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "canceledAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "cancelAtEndOfPeriod": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "True while a cancellation at the period's end is scheduled"
+                },
+                "delayedCancelAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "scheduledCancellationAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "onHoldAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "automaticallyResumeAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "expiresAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "nextProductId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "The product a scheduled change moves to at renewal"
+                },
+                "nextProductPricePointId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "couponCodes": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "description": "The subscription in Maxio's app"
+                }
+              },
+              "required": [
+                "id",
+                "state",
+                "customer",
+                "url"
+              ]
+            }
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The next page's number, null on the last"
+          }
+        },
+        "required": [
+          "subscriptions",
+          "nextPage"
+        ],
+        "examples": [
+          {
+            "subscriptions": [
+              {
+                "id": 61811402,
+                "state": "past_due",
+                "reference": "sub-quillstack-biz",
+                "customer": {
+                  "id": 41055502,
+                  "firstName": "Omar",
+                  "lastName": "Haddad",
+                  "email": "omar@quillstack.example",
+                  "organization": "Quillstack",
+                  "reference": "quillstack-9"
+                },
+                "product": {
+                  "id": 6153302,
+                  "handle": "business-monthly",
+                  "name": "Business (monthly)"
+                },
+                "productPricePointId": 2104490,
+                "productPriceInCents": 9900,
+                "currency": "USD",
+                "balanceInCents": 9900,
+                "totalRevenueInCents": 19800,
+                "paymentCollectionMethod": "automatic",
+                "currentPeriodStartedAt": "2026-12-11T00:00:00-05:00",
+                "currentPeriodEndsAt": "2027-01-11T00:00:00-05:00",
+                "nextAssessmentAt": "2026-12-21T00:00:00-05:00",
+                "trialEndedAt": null,
+                "activatedAt": "2026-10-11T00:00:03-04:00",
+                "createdAt": "2026-10-11T00:00:00-04:00",
+                "canceledAt": null,
+                "cancelAtEndOfPeriod": false,
+                "delayedCancelAt": null,
+                "scheduledCancellationAt": null,
+                "onHoldAt": null,
+                "automaticallyResumeAt": null,
+                "expiresAt": null,
+                "nextProductId": null,
+                "nextProductPricePointId": null,
+                "couponCodes": [],
+                "url": "https://acme.chargify.com/subscriptions/61811402"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "subscriptions": [
+              {
+                "id": 61803398,
+                "state": "active",
+                "reference": "sub-brightlane-pro",
+                "customer": {
+                  "id": 41022871,
+                  "firstName": "Maya",
+                  "lastName": "Patel",
+                  "email": "maya.patel@brightlane.io",
+                  "organization": "Brightlane",
+                  "reference": "brightlane-001"
+                },
+                "product": {
+                  "id": 6153291,
+                  "handle": "pro-monthly",
+                  "name": "Pro (monthly)"
+                },
+                "productPricePointId": 2104475,
+                "productPriceInCents": 4900,
+                "currency": "USD",
+                "balanceInCents": 0,
+                "totalRevenueInCents": 58800,
+                "paymentCollectionMethod": "automatic",
+                "currentPeriodStartedAt": "2026-12-02T10:14:22-05:00",
+                "currentPeriodEndsAt": "2027-01-02T10:14:22-05:00",
+                "nextAssessmentAt": "2027-01-02T10:14:22-05:00",
+                "trialEndedAt": null,
+                "activatedAt": "2025-06-02T10:14:25-04:00",
+                "createdAt": "2025-06-02T10:14:22-04:00",
+                "canceledAt": null,
+                "cancelAtEndOfPeriod": false,
+                "delayedCancelAt": null,
+                "scheduledCancellationAt": null,
+                "onHoldAt": null,
+                "automaticallyResumeAt": null,
+                "expiresAt": null,
+                "nextProductId": null,
+                "nextProductPricePointId": null,
+                "couponCodes": [],
+                "url": "https://acme.chargify.com/subscriptions/61803398"
+              },
+              {
+                "id": 61820017,
+                "state": "active",
+                "reference": "sub-brightlane-starter",
+                "customer": {
+                  "id": 41022871,
+                  "firstName": "Maya",
+                  "lastName": "Patel",
+                  "email": "maya.patel@brightlane.io",
+                  "organization": "Brightlane",
+                  "reference": "brightlane-001"
+                },
+                "product": {
+                  "id": 6153280,
+                  "handle": "starter-monthly",
+                  "name": "Starter (monthly)"
+                },
+                "productPricePointId": 2104460,
+                "productPriceInCents": 1900,
+                "currency": "USD",
+                "balanceInCents": 0,
+                "totalRevenueInCents": 5700,
+                "paymentCollectionMethod": "automatic",
+                "currentPeriodStartedAt": "2026-12-20T13:00:00-05:00",
+                "currentPeriodEndsAt": "2027-01-20T13:00:00-05:00",
+                "nextAssessmentAt": "2027-01-20T13:00:00-05:00",
+                "trialEndedAt": null,
+                "activatedAt": "2026-09-20T13:00:02-04:00",
+                "createdAt": "2026-09-20T13:00:00-04:00",
+                "canceledAt": null,
+                "cancelAtEndOfPeriod": false,
+                "delayedCancelAt": null,
+                "scheduledCancellationAt": null,
+                "onHoldAt": null,
+                "automaticallyResumeAt": null,
+                "expiresAt": null,
+                "nextProductId": null,
+                "nextProductPricePointId": null,
+                "couponCodes": [],
+                "url": "https://acme.chargify.com/subscriptions/61820017"
+              }
+            ],
+            "nextPage": 2
+          },
+          {
+            "subscriptions": [
+              {
+                "id": 61803398,
+                "state": "active",
+                "reference": "sub-brightlane-pro",
+                "customer": {
+                  "id": 41022871,
+                  "firstName": "Maya",
+                  "lastName": "Patel",
+                  "email": "maya.patel@brightlane.io",
+                  "organization": "Brightlane",
+                  "reference": "brightlane-001"
+                },
+                "product": {
+                  "id": 6153291,
+                  "handle": "pro-monthly",
+                  "name": "Pro (monthly)"
+                },
+                "productPricePointId": 2104475,
+                "productPriceInCents": 4900,
+                "currency": "USD",
+                "balanceInCents": 0,
+                "totalRevenueInCents": 58800,
+                "paymentCollectionMethod": "automatic",
+                "currentPeriodStartedAt": "2026-12-02T10:14:22-05:00",
+                "currentPeriodEndsAt": "2027-01-02T10:14:22-05:00",
+                "nextAssessmentAt": "2027-01-02T10:14:22-05:00",
+                "trialEndedAt": null,
+                "activatedAt": "2025-06-02T10:14:25-04:00",
+                "createdAt": "2025-06-02T10:14:22-04:00",
+                "canceledAt": null,
+                "cancelAtEndOfPeriod": false,
+                "delayedCancelAt": null,
+                "scheduledCancellationAt": null,
+                "onHoldAt": null,
+                "automaticallyResumeAt": null,
+                "expiresAt": null,
+                "nextProductId": null,
+                "nextProductPricePointId": null,
+                "couponCodes": [],
+                "url": "https://acme.chargify.com/subscriptions/61803398"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "subscriptions": [
+              {
+                "id": 61837765,
+                "state": "canceled",
+                "reference": "sub-northwind-team",
+                "customer": {
+                  "id": 41388120,
+                  "firstName": "Jonas",
+                  "lastName": "Berg",
+                  "email": "jonas@northwind.example",
+                  "organization": "Northwind Freight",
+                  "reference": "northwind-77"
+                },
+                "product": {
+                  "id": 6153350,
+                  "handle": "team-annual",
+                  "name": "Team (annual)"
+                },
+                "productPricePointId": 2104612,
+                "productPriceInCents": 99000,
+                "currency": "USD",
+                "balanceInCents": 0,
+                "totalRevenueInCents": 99000,
+                "paymentCollectionMethod": "remittance",
+                "currentPeriodStartedAt": "2026-03-02T09:15:00-05:00",
+                "currentPeriodEndsAt": "2027-03-02T09:15:00-05:00",
+                "nextAssessmentAt": null,
+                "trialEndedAt": null,
+                "activatedAt": "2026-03-02T09:15:01-05:00",
+                "createdAt": "2026-03-02T09:15:00-05:00",
+                "canceledAt": "2026-12-18T16:20:00-05:00",
+                "cancelAtEndOfPeriod": false,
+                "delayedCancelAt": null,
+                "scheduledCancellationAt": null,
+                "onHoldAt": null,
+                "automaticallyResumeAt": null,
+                "expiresAt": null,
+                "nextProductId": null,
+                "nextProductPricePointId": null,
+                "couponCodes": [],
+                "url": "https://acme.chargify.com/subscriptions/61837765"
+              }
+            ],
+            "nextPage": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getSubscription",
+      "title": "Get a subscription",
+      "description": "Reads a subscription with its customer, product, payment profile, components (quantities and usage) and a preview of what the next renewal bills.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The subscription's id",
+            "examples": [
+              61803398
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "description": "The reference your app gave the subscription (instead of id)",
+            "examples": [
+              "sub-brightlane-pro"
+            ]
+          },
+          "renewal": {
+            "type": "boolean",
+            "default": true,
+            "description": "Preview the next renewal (one more request)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "id": 61803398
+          },
+          {
+            "reference": "sub-northwind-team"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string",
+            "description": "active, trialing, past_due, soft_failure, unpaid, on_hold, canceled, expired, trial_ended, awaiting_signup, ..."
+          },
+          "reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Your app's id for the subscription"
+          },
+          "customer": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "firstName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lastName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "organization": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reference": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Your app's id for the customer"
+              },
+              "phone": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "country": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "product": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "handle": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "interval": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "intervalUnit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "description": "Null for a subscription built from components only"
+          },
+          "productPricePointId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "productPriceInCents": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "balanceInCents": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "What the customer owes now (negative: credit)"
+          },
+          "totalRevenueInCents": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "paymentCollectionMethod": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "automatic (card or bank charged), remittance or invoice (pays invoices), prepaid"
+          },
+          "currentPeriodStartedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "currentPeriodEndsAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nextAssessmentAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When it renews (is billed) next"
+          },
+          "trialEndedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "activatedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "canceledAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cancelAtEndOfPeriod": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "True while a cancellation at the period's end is scheduled"
+          },
+          "delayedCancelAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scheduledCancellationAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "onHoldAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "automaticallyResumeAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expiresAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nextProductId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The product a scheduled change moves to at renewal"
+          },
+          "nextProductPricePointId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "couponCodes": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "url": {
+            "type": "string",
+            "description": "The subscription in Maxio's app"
+          },
+          "previousState": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "currentBillingAmountInCents": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "What a renewal bills now, before tax"
+          },
+          "creditBalanceInCents": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "prepaymentBalanceInCents": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "signupRevenue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "netTerms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Days an invoice is due after issue"
+          },
+          "snapDay": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "receivesInvoiceEmails": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "cancellationMessage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cancellationMethod": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reasonCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "paymentProfile": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "paymentType": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "credit_card, bank_account or paypal_account"
+              },
+              "firstName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lastName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "maskedCardNumber": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "cardType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expirationMonth": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "expirationYear": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "maskedBankAccountNumber": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "bankName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "bankAccountType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "billingCountry": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "currentVault": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The gateway vault that holds it"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "description": "The card or bank account it is charged to"
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "componentId": {
+                  "type": "integer"
+                },
+                "componentHandle": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "quantity_based_component, metered_component, on_off_component, prepaid_usage_component, event_based_component"
+                },
+                "unitName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "allocatedQuantity": {
+                  "type": [
+                    "number",
+                    "string",
+                    "null"
+                  ]
+                },
+                "unitBalance": {
+                  "type": [
+                    "number",
+                    "string",
+                    "null"
+                  ]
+                },
+                "enabled": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "pricePointId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "pricePointHandle": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "pricingScheme": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "archivedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "componentId",
+                "name",
+                "kind"
+              ]
+            }
+          },
+          "nextRenewal": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "What the next renewal bills at today's quantities (null when it does not renew or renewal is false)",
+            "properties": {
+              "nextAssessmentAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "subtotalInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "totalDiscountInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "totalTaxInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "totalInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "existingBalanceInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "totalAmountDueInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "uncalculatedTaxes": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "lineItems": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "memo": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "amountInCents": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "discountAmountInCents": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "productHandle": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "componentHandle": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "periodRangeStart": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "periodRangeEnd": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "errors": {
+            "type": "object",
+            "properties": {
+              "components": {
+                "type": "string"
+              },
+              "nextRenewal": {
+                "type": "string"
+              }
+            },
+            "description": "A part Maxio refused, quoted (the rest is answered)"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "customer",
+          "url",
+          "components",
+          "nextRenewal"
+        ],
+        "examples": [
+          {
+            "id": 61803398,
+            "state": "active",
+            "reference": "sub-brightlane-pro",
+            "customer": {
+              "id": 41022871,
+              "firstName": "Maya",
+              "lastName": "Patel",
+              "email": "maya.patel@brightlane.io",
+              "organization": "Brightlane",
+              "reference": "brightlane-001",
+              "phone": "+1 212 555 0187",
+              "country": "US"
+            },
+            "product": {
+              "id": 6153291,
+              "handle": "pro-monthly",
+              "name": "Pro (monthly)",
+              "interval": 1,
+              "intervalUnit": "month"
+            },
+            "productPricePointId": 2104475,
+            "productPriceInCents": 4900,
+            "currency": "USD",
+            "balanceInCents": 0,
+            "totalRevenueInCents": 58800,
+            "paymentCollectionMethod": "automatic",
+            "currentPeriodStartedAt": "2026-12-02T10:14:22-05:00",
+            "currentPeriodEndsAt": "2027-01-02T10:14:22-05:00",
+            "nextAssessmentAt": "2027-01-02T10:14:22-05:00",
+            "trialEndedAt": null,
+            "activatedAt": "2025-06-02T10:14:25-04:00",
+            "createdAt": "2025-06-02T10:14:22-04:00",
+            "canceledAt": null,
+            "cancelAtEndOfPeriod": false,
+            "delayedCancelAt": null,
+            "scheduledCancellationAt": null,
+            "onHoldAt": null,
+            "automaticallyResumeAt": null,
+            "expiresAt": null,
+            "nextProductId": null,
+            "nextProductPricePointId": null,
+            "couponCodes": [],
+            "url": "https://acme.chargify.com/subscriptions/61803398",
+            "previousState": "active",
+            "currentBillingAmountInCents": 6700,
+            "creditBalanceInCents": 0,
+            "prepaymentBalanceInCents": 0,
+            "signupRevenue": "49.00",
+            "netTerms": null,
+            "snapDay": null,
+            "receivesInvoiceEmails": true,
+            "cancellationMessage": null,
+            "cancellationMethod": null,
+            "reasonCode": null,
+            "paymentProfile": {
+              "id": 10293847,
+              "paymentType": "credit_card",
+              "firstName": "Maya",
+              "lastName": "Patel",
+              "maskedCardNumber": "XXXX-XXXX-XXXX-4242",
+              "cardType": "visa",
+              "expirationMonth": 8,
+              "expirationYear": 2028,
+              "maskedBankAccountNumber": null,
+              "bankName": null,
+              "bankAccountType": null,
+              "billingCountry": "US",
+              "currentVault": "stripe_connect"
+            },
+            "components": [
+              {
+                "componentId": 1873301,
+                "componentHandle": "seats",
+                "name": "Seats",
+                "kind": "quantity_based_component",
+                "unitName": "seat",
+                "allocatedQuantity": 12,
+                "unitBalance": 0,
+                "enabled": true,
+                "pricePointId": 2205001,
+                "pricePointHandle": "seats-standard",
+                "pricingScheme": "per_unit",
+                "archivedAt": null
+              },
+              {
+                "componentId": 1873355,
+                "componentHandle": "api-calls",
+                "name": "API calls",
+                "kind": "metered_component",
+                "unitName": "call",
+                "allocatedQuantity": 0,
+                "unitBalance": 18400,
+                "enabled": false,
+                "pricePointId": 2205030,
+                "pricePointHandle": "api-calls-standard",
+                "pricingScheme": "tiered",
+                "archivedAt": null
+              }
+            ],
+            "nextRenewal": {
+              "nextAssessmentAt": "2027-01-02T10:14:22-05:00",
+              "subtotalInCents": 6740,
+              "totalDiscountInCents": 0,
+              "totalTaxInCents": 598,
+              "totalInCents": 7338,
+              "existingBalanceInCents": 0,
+              "totalAmountDueInCents": 7338,
+              "uncalculatedTaxes": false,
+              "lineItems": [
+                {
+                  "kind": "baseline",
+                  "memo": "Pro (monthly) (01/02/2027 - 02/02/2027)",
+                  "amountInCents": 4900,
+                  "discountAmountInCents": 0,
+                  "productHandle": "pro-monthly",
+                  "componentHandle": null,
+                  "periodRangeStart": "01/02/2027",
+                  "periodRangeEnd": "02/02/2027"
+                },
+                {
+                  "kind": "quantity_based_component",
+                  "memo": "Seats: 12 seats",
+                  "amountInCents": 1800,
+                  "discountAmountInCents": 0,
+                  "productHandle": null,
+                  "componentHandle": "seats",
+                  "periodRangeStart": "01/02/2027",
+                  "periodRangeEnd": "02/02/2027"
+                },
+                {
+                  "kind": "metered_component",
+                  "memo": "API calls: 18400 calls",
+                  "amountInCents": 40,
+                  "discountAmountInCents": 0,
+                  "productHandle": null,
+                  "componentHandle": "api-calls",
+                  "periodRangeStart": "12/02/2026",
+                  "periodRangeEnd": "01/02/2027"
+                }
+              ]
+            }
+          },
+          {
+            "id": 61837765,
+            "state": "canceled",
+            "reference": "sub-northwind-team",
+            "customer": {
+              "id": 41388120,
+              "firstName": "Jonas",
+              "lastName": "Berg",
+              "email": "jonas@northwind.example",
+              "organization": "Northwind Freight",
+              "reference": "northwind-77",
+              "phone": null,
+              "country": "SE"
+            },
+            "product": {
+              "id": 6153350,
+              "handle": "team-annual",
+              "name": "Team (annual)",
+              "interval": 1,
+              "intervalUnit": "year"
+            },
+            "productPricePointId": 2104612,
+            "productPriceInCents": 99000,
+            "currency": "USD",
+            "balanceInCents": 0,
+            "totalRevenueInCents": 99000,
+            "paymentCollectionMethod": "remittance",
+            "currentPeriodStartedAt": "2026-03-02T09:15:00-05:00",
+            "currentPeriodEndsAt": "2027-03-02T09:15:00-05:00",
+            "nextAssessmentAt": null,
+            "trialEndedAt": null,
+            "activatedAt": "2026-03-02T09:15:01-05:00",
+            "createdAt": "2026-03-02T09:15:00-05:00",
+            "canceledAt": "2026-12-18T16:20:00-05:00",
+            "cancelAtEndOfPeriod": false,
+            "delayedCancelAt": null,
+            "scheduledCancellationAt": null,
+            "onHoldAt": null,
+            "automaticallyResumeAt": null,
+            "expiresAt": null,
+            "nextProductId": null,
+            "nextProductPricePointId": null,
+            "couponCodes": [],
+            "url": "https://acme.chargify.com/subscriptions/61837765",
+            "previousState": "active",
+            "currentBillingAmountInCents": 99000,
+            "creditBalanceInCents": 0,
+            "prepaymentBalanceInCents": 0,
+            "signupRevenue": "0.00",
+            "netTerms": 30,
+            "snapDay": null,
+            "receivesInvoiceEmails": true,
+            "cancellationMessage": "Budget freeze until Q1",
+            "cancellationMethod": "merchant_api",
+            "reasonCode": "budget",
+            "paymentProfile": null,
+            "components": [],
+            "nextRenewal": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createSubscription",
+      "title": "Create a subscription",
+      "description": "Signs a customer (existing, or new with their details) up to a product and price point, with components, coupons and billing settings; may charge the payment profile.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The product's handle or id (listCatalog lists them)",
+            "examples": [
+              "pro-monthly"
+            ]
+          },
+          "pricePoint": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The product price point's handle or id (default: the product's default)",
+            "examples": [
+              "annual-2026"
+            ]
+          },
+          "customerId": {
+            "type": "integer",
+            "description": "An existing customer's id"
+          },
+          "customerReference": {
+            "type": "string",
+            "description": "An existing customer's reference",
+            "examples": [
+              "brightlane-001"
+            ]
+          },
+          "customer": {
+            "type": "object",
+            "properties": {
+              "firstName": {
+                "type": "string"
+              },
+              "lastName": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "ccEmails": {
+                "type": "string",
+                "description": "Emails copied on everything, comma-separated"
+              },
+              "organization": {
+                "type": "string"
+              },
+              "reference": {
+                "type": "string",
+                "description": "Your app's id for the customer (unique)"
+              },
+              "phone": {
+                "type": "string"
+              },
+              "address": {
+                "type": "string"
+              },
+              "address2": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "description": "ISO 3166-2 code, such as NY"
+              },
+              "zip": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string",
+                "description": "ISO 3166-1 alpha-2 code, such as US"
+              },
+              "vatNumber": {
+                "type": "string"
+              },
+              "taxExempt": {
+                "type": "boolean"
+              },
+              "locale": {
+                "type": "string",
+                "description": "Invoice language, such as fr-FR"
+              },
+              "parentId": {
+                "type": "integer",
+                "description": "The parent customer's id (customer hierarchy)"
+              }
+            },
+            "required": [
+              "firstName",
+              "lastName",
+              "email"
+            ],
+            "description": "A new customer"
+          },
+          "paymentProfileId": {
+            "type": "integer",
+            "description": "An existing card or bank account of the customer's to charge"
+          },
+          "components": {
+            "type": "array",
+            "description": "Components and their quantities",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "component"
+              ],
+              "properties": {
+                "component": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "description": "The component's id or handle",
+                  "examples": [
+                    "seats"
+                  ]
+                },
+                "quantity": {
+                  "type": "number",
+                  "description": "Quantity-based: how many"
+                },
+                "enabled": {
+                  "type": "boolean",
+                  "description": "On/off components"
+                },
+                "pricePoint": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "description": "The component price point's id or handle"
+                }
+              }
+            }
+          },
+          "couponCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reference": {
+            "type": "string",
+            "description": "Your app's id for the subscription"
+          },
+          "paymentCollectionMethod": {
+            "type": "string",
+            "enum": [
+              "automatic",
+              "remittance",
+              "prepaid",
+              "invoice"
+            ],
+            "description": "automatic charges the payment profile; remittance (invoice on legacy sites) sends invoices to pay; prepaid draws on a prepayment balance"
+          },
+          "netTerms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 180,
+            "description": "Days an invoice is due after issue (remittance)"
+          },
+          "nextBillingAt": {
+            "type": "string",
+            "description": "First renewal date-time (ISO 8601), to align with an existing schedule"
+          },
+          "currency": {
+            "type": "string",
+            "description": "A non-default currency the site has enabled, such as EUR"
+          },
+          "metafields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Custom fields by name"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "product": "pro-monthly",
+            "customerReference": "brightlane-001",
+            "paymentProfileId": 10293847,
+            "components": [
+              {
+                "component": "seats",
+                "quantity": 12
+              }
+            ],
+            "couponCodes": [
+              "WELCOME20"
+            ]
+          },
+          {
+            "product": "team-annual",
+            "pricePoint": "annual-2026",
+            "customer": {
+              "firstName": "Jonas",
+              "lastName": "Berg",
+              "email": "jonas@northwind.example",
+              "organization": "Northwind Freight",
+              "reference": "northwind-77",
+              "country": "SE"
+            },
+            "paymentCollectionMethod": "remittance",
+            "netTerms": 30,
+            "reference": "sub-northwind-team"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "subscription": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "state": {
+                "type": "string",
+                "description": "active, trialing, past_due, soft_failure, unpaid, on_hold, canceled, expired, trial_ended, awaiting_signup, ..."
+              },
+              "reference": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Your app's id for the subscription"
+              },
+              "customer": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "firstName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "lastName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "organization": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "reference": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Your app's id for the customer"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "product": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "handle": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "description": "Null for a subscription built from components only"
+              },
+              "productPricePointId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "productPriceInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "currency": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "balanceInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "What the customer owes now (negative: credit)"
+              },
+              "totalRevenueInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "paymentCollectionMethod": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "automatic (card or bank charged), remittance or invoice (pays invoices), prepaid"
+              },
+              "currentPeriodStartedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "currentPeriodEndsAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nextAssessmentAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "When it renews (is billed) next"
+              },
+              "trialEndedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "activatedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "createdAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "canceledAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "cancelAtEndOfPeriod": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "True while a cancellation at the period's end is scheduled"
+              },
+              "delayedCancelAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "scheduledCancellationAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "onHoldAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "automaticallyResumeAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expiresAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nextProductId": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "The product a scheduled change moves to at renewal"
+              },
+              "nextProductPricePointId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "couponCodes": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "url": {
+                "type": "string",
+                "description": "The subscription in Maxio's app"
+              }
+            },
+            "required": [
+              "id",
+              "state",
+              "customer",
+              "url"
+            ]
+          }
+        },
+        "required": [
+          "subscription"
+        ],
+        "examples": [
+          {
+            "subscription": {
+              "id": 61837790,
+              "state": "active",
+              "reference": null,
+              "customer": {
+                "id": 41022871,
+                "firstName": "Maya",
+                "lastName": "Patel",
+                "email": "maya.patel@brightlane.io",
+                "organization": "Brightlane",
+                "reference": "brightlane-001"
+              },
+              "product": {
+                "id": 6153291,
+                "handle": "pro-monthly",
+                "name": "Pro (monthly)"
+              },
+              "productPricePointId": 2104475,
+              "productPriceInCents": 4900,
+              "currency": "USD",
+              "balanceInCents": 0,
+              "totalRevenueInCents": 5360,
+              "paymentCollectionMethod": "automatic",
+              "currentPeriodStartedAt": "2026-12-20T09:40:00-05:00",
+              "currentPeriodEndsAt": "2027-01-20T09:40:00-05:00",
+              "nextAssessmentAt": "2027-01-20T09:40:00-05:00",
+              "trialEndedAt": null,
+              "activatedAt": "2026-12-20T09:40:02-05:00",
+              "createdAt": "2026-12-20T09:40:00-05:00",
+              "canceledAt": null,
+              "cancelAtEndOfPeriod": false,
+              "delayedCancelAt": null,
+              "scheduledCancellationAt": null,
+              "onHoldAt": null,
+              "automaticallyResumeAt": null,
+              "expiresAt": null,
+              "nextProductId": null,
+              "nextProductPricePointId": null,
+              "couponCodes": [
+                "WELCOME20"
+              ],
+              "url": "https://acme.chargify.com/subscriptions/61837790"
+            }
+          },
+          {
+            "subscription": {
+              "id": 61837765,
+              "state": "active",
+              "reference": "sub-northwind-team",
+              "customer": {
+                "id": 41388120,
+                "firstName": "Jonas",
+                "lastName": "Berg",
+                "email": "jonas@northwind.example",
+                "organization": "Northwind Freight",
+                "reference": "northwind-77"
+              },
+              "product": {
+                "id": 6153350,
+                "handle": "team-annual",
+                "name": "Team (annual)"
+              },
+              "productPricePointId": 2104612,
+              "productPriceInCents": 99000,
+              "currency": "USD",
+              "balanceInCents": 99000,
+              "totalRevenueInCents": 0,
+              "paymentCollectionMethod": "remittance",
+              "currentPeriodStartedAt": "2026-12-20T09:15:00-05:00",
+              "currentPeriodEndsAt": "2027-12-20T09:15:00-05:00",
+              "nextAssessmentAt": "2027-12-20T09:15:00-05:00",
+              "trialEndedAt": null,
+              "activatedAt": "2026-12-20T09:15:01-05:00",
+              "createdAt": "2026-12-20T09:15:00-05:00",
+              "canceledAt": null,
+              "cancelAtEndOfPeriod": false,
+              "delayedCancelAt": null,
+              "scheduledCancellationAt": null,
+              "onHoldAt": null,
+              "automaticallyResumeAt": null,
+              "expiresAt": null,
+              "nextProductId": null,
+              "nextProductPricePointId": null,
+              "couponCodes": [],
+              "url": "https://acme.chargify.com/subscriptions/61837765"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "changeSubscription",
+      "title": "Change a subscription",
+      "description": "Changes a subscription's product or price point (at renewal, or now with proration), component quantities, default payment profile and billing settings, then reads it back.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The subscription's id",
+            "examples": [
+              61803398
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "description": "The reference your app gave the subscription (instead of id)",
+            "examples": [
+              "sub-brightlane-pro"
+            ]
+          },
+          "product": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The product to move to: handle or id",
+            "examples": [
+              "business-monthly"
+            ]
+          },
+          "pricePoint": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The product price point to move to: handle or id"
+          },
+          "when": {
+            "type": "string",
+            "enum": [
+              "renewal",
+              "now"
+            ],
+            "default": "renewal",
+            "description": "renewal: the change takes effect at the next renewal (nothing billed now); now: migrates at once (a product is required)"
+          },
+          "preservePeriod": {
+            "type": "boolean",
+            "default": true,
+            "description": "With when now: keep the billing date and charge or credit the prorated difference (false starts a new period and bills the full price)"
+          },
+          "cancelProductChange": {
+            "type": "boolean",
+            "description": "Cancel a change scheduled for renewal"
+          },
+          "components": {
+            "type": "array",
+            "description": "Quantities to set (quantity-based and on/off components: 1 on, 0 off)",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "componentId",
+                "quantity"
+              ],
+              "properties": {
+                "componentId": {
+                  "type": "integer",
+                  "description": "The component's id (listCatalog or getSubscription)",
+                  "examples": [
+                    1873301
+                  ]
+                },
+                "quantity": {
+                  "type": "number",
+                  "description": "The new quantity"
+                },
+                "pricePoint": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "description": "The component price point's id or handle"
+                }
+              }
+            }
+          },
+          "memo": {
+            "type": "string",
+            "description": "A note recorded with the quantity changes"
+          },
+          "paymentProfileId": {
+            "type": "integer",
+            "description": "Make this card or bank account of the customer's the default"
+          },
+          "nextBillingAt": {
+            "type": "string",
+            "description": "Move the next renewal to this date-time (ISO 8601)"
+          },
+          "paymentCollectionMethod": {
+            "type": "string",
+            "enum": [
+              "automatic",
+              "remittance",
+              "prepaid",
+              "invoice"
+            ],
+            "description": "automatic charges the payment profile; remittance (invoice on legacy sites) sends invoices to pay; prepaid draws on a prepayment balance"
+          },
+          "netTerms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 180
+          },
+          "newReference": {
+            "type": "string",
+            "description": "Set the subscription's reference"
+          },
+          "receivesInvoiceEmails": {
+            "type": "boolean"
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "When it expires (ISO 8601)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "id": 61803398,
+            "product": "business-monthly",
+            "when": "now",
+            "components": [
+              {
+                "componentId": 1873301,
+                "quantity": 20
+              }
+            ],
+            "memo": "Upgrade to Business, 20 seats"
+          },
+          {
+            "reference": "sub-brightlane-pro",
+            "product": "starter-monthly",
+            "nextBillingAt": "2027-01-01T00:00:00-05:00"
+          },
+          {
+            "id": 61803398,
+            "paymentProfileId": 10293999
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "subscription": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "state": {
+                "type": "string",
+                "description": "active, trialing, past_due, soft_failure, unpaid, on_hold, canceled, expired, trial_ended, awaiting_signup, ..."
+              },
+              "reference": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Your app's id for the subscription"
+              },
+              "customer": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "firstName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "lastName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "organization": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "reference": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Your app's id for the customer"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "product": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "handle": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "description": "Null for a subscription built from components only"
+              },
+              "productPricePointId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "productPriceInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "currency": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "balanceInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "What the customer owes now (negative: credit)"
+              },
+              "totalRevenueInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "paymentCollectionMethod": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "automatic (card or bank charged), remittance or invoice (pays invoices), prepaid"
+              },
+              "currentPeriodStartedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "currentPeriodEndsAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nextAssessmentAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "When it renews (is billed) next"
+              },
+              "trialEndedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "activatedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "createdAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "canceledAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "cancelAtEndOfPeriod": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "True while a cancellation at the period's end is scheduled"
+              },
+              "delayedCancelAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "scheduledCancellationAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "onHoldAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "automaticallyResumeAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expiresAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nextProductId": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "The product a scheduled change moves to at renewal"
+              },
+              "nextProductPricePointId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "couponCodes": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "url": {
+                "type": "string",
+                "description": "The subscription in Maxio's app"
+              }
+            },
+            "required": [
+              "id",
+              "state",
+              "customer",
+              "url"
+            ],
+            "description": "The subscription as read back (just its id, with readError, if that read was refused)"
+          },
+          "done": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The steps done, in order"
+          },
+          "allocations": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "The quantity changes Maxio made (null when none were asked)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "componentId": {
+                  "type": "integer"
+                },
+                "quantity": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "previousQuantity": {
+                  "type": [
+                    "number",
+                    "string",
+                    "null"
+                  ]
+                },
+                "pricePointId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "memo": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "timestamp": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "payment": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "A prorated payment taken at once"
+                }
+              }
+            }
+          },
+          "readError": {
+            "type": "string",
+            "description": "Why the final read was refused (the changes were made)"
+          }
+        },
+        "required": [
+          "subscription",
+          "done",
+          "allocations"
+        ],
+        "examples": [
+          {
+            "subscription": {
+              "id": 61803398,
+              "state": "active",
+              "reference": "sub-brightlane-pro",
+              "customer": {
+                "id": 41022871,
+                "firstName": "Maya",
+                "lastName": "Patel",
+                "email": "maya.patel@brightlane.io",
+                "organization": "Brightlane",
+                "reference": "brightlane-001"
+              },
+              "product": {
+                "id": 6153302,
+                "handle": "business-monthly",
+                "name": "Business (monthly)"
+              },
+              "productPricePointId": 2104490,
+              "productPriceInCents": 9900,
+              "currency": "USD",
+              "balanceInCents": 0,
+              "totalRevenueInCents": 63600,
+              "paymentCollectionMethod": "automatic",
+              "currentPeriodStartedAt": "2026-12-02T10:14:22-05:00",
+              "currentPeriodEndsAt": "2027-01-02T10:14:22-05:00",
+              "nextAssessmentAt": "2027-01-02T10:14:22-05:00",
+              "trialEndedAt": null,
+              "activatedAt": "2025-06-02T10:14:25-04:00",
+              "createdAt": "2025-06-02T10:14:22-04:00",
+              "canceledAt": null,
+              "cancelAtEndOfPeriod": false,
+              "delayedCancelAt": null,
+              "scheduledCancellationAt": null,
+              "onHoldAt": null,
+              "automaticallyResumeAt": null,
+              "expiresAt": null,
+              "nextProductId": null,
+              "nextProductPricePointId": null,
+              "couponCodes": [],
+              "url": "https://acme.chargify.com/subscriptions/61803398"
+            },
+            "done": [
+              "the product change now",
+              "the component quantities"
+            ],
+            "allocations": [
+              {
+                "componentId": 1873301,
+                "quantity": 20,
+                "previousQuantity": 12,
+                "pricePointId": 2205001,
+                "memo": "Upgrade to Business, 20 seats",
+                "timestamp": "2026-12-20T15:22:44Z",
+                "payment": {
+                  "id": 165473487,
+                  "amount_in_cents": 1032,
+                  "success": true,
+                  "memo": "Payment for: Prorated component allocation changes."
+                }
+              }
+            ]
+          },
+          {
+            "subscription": {
+              "id": 61803398,
+              "state": "active",
+              "reference": "sub-brightlane-pro",
+              "customer": {
+                "id": 41022871,
+                "firstName": "Maya",
+                "lastName": "Patel",
+                "email": "maya.patel@brightlane.io",
+                "organization": "Brightlane",
+                "reference": "brightlane-001"
+              },
+              "product": {
+                "id": 6153291,
+                "handle": "pro-monthly",
+                "name": "Pro (monthly)"
+              },
+              "productPricePointId": 2104475,
+              "productPriceInCents": 4900,
+              "currency": "USD",
+              "balanceInCents": 0,
+              "totalRevenueInCents": 58800,
+              "paymentCollectionMethod": "automatic",
+              "currentPeriodStartedAt": "2026-12-02T10:14:22-05:00",
+              "currentPeriodEndsAt": "2027-01-01T00:00:00-05:00",
+              "nextAssessmentAt": "2027-01-01T00:00:00-05:00",
+              "trialEndedAt": null,
+              "activatedAt": "2025-06-02T10:14:25-04:00",
+              "createdAt": "2025-06-02T10:14:22-04:00",
+              "canceledAt": null,
+              "cancelAtEndOfPeriod": false,
+              "delayedCancelAt": null,
+              "scheduledCancellationAt": null,
+              "onHoldAt": null,
+              "automaticallyResumeAt": null,
+              "expiresAt": null,
+              "nextProductId": 6153280,
+              "nextProductPricePointId": 2104460,
+              "couponCodes": [],
+              "url": "https://acme.chargify.com/subscriptions/61803398"
+            },
+            "done": [
+              "settings and the product change at renewal"
+            ],
+            "allocations": null
+          },
+          {
+            "subscription": {
+              "id": 61803398,
+              "state": "active",
+              "reference": "sub-brightlane-pro",
+              "customer": {
+                "id": 41022871,
+                "firstName": "Maya",
+                "lastName": "Patel",
+                "email": "maya.patel@brightlane.io",
+                "organization": "Brightlane",
+                "reference": "brightlane-001"
+              },
+              "product": {
+                "id": 6153291,
+                "handle": "pro-monthly",
+                "name": "Pro (monthly)"
+              },
+              "productPricePointId": 2104475,
+              "productPriceInCents": 4900,
+              "currency": "USD",
+              "balanceInCents": 0,
+              "totalRevenueInCents": 58800,
+              "paymentCollectionMethod": "automatic",
+              "currentPeriodStartedAt": "2026-12-02T10:14:22-05:00",
+              "currentPeriodEndsAt": "2027-01-02T10:14:22-05:00",
+              "nextAssessmentAt": "2027-01-02T10:14:22-05:00",
+              "trialEndedAt": null,
+              "activatedAt": "2025-06-02T10:14:25-04:00",
+              "createdAt": "2025-06-02T10:14:22-04:00",
+              "canceledAt": null,
+              "cancelAtEndOfPeriod": false,
+              "delayedCancelAt": null,
+              "scheduledCancellationAt": null,
+              "onHoldAt": null,
+              "automaticallyResumeAt": null,
+              "expiresAt": null,
+              "nextProductId": null,
+              "nextProductPricePointId": null,
+              "couponCodes": [],
+              "url": "https://acme.chargify.com/subscriptions/61803398"
+            },
+            "done": [
+              "the default payment profile"
+            ],
+            "allocations": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "setSubscriptionState",
+      "title": "Cancel, pause, resume or reactivate a subscription",
+      "description": "Cancels a subscription now or at the period's end, stops a scheduled cancellation, pauses (holds) or resumes it, or reactivates a canceled one, and answers its new state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The subscription's id",
+            "examples": [
+              61803398
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "description": "The reference your app gave the subscription (instead of id)",
+            "examples": [
+              "sub-brightlane-pro"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "cancelNow",
+              "cancelAtPeriodEnd",
+              "stopCancellation",
+              "pause",
+              "resume",
+              "reactivate"
+            ],
+            "description": "cancelNow ends it at once; cancelAtPeriodEnd schedules it for the period's end; stopCancellation undoes that; pause holds it (no renewals); resume ends a hold; reactivate restarts a canceled or trial-ended one"
+          },
+          "message": {
+            "type": "string",
+            "description": "Why it is canceled (internal note; cancel actions)"
+          },
+          "reasonCode": {
+            "type": "string",
+            "description": "A cancellation reason code set up on the site (cancel actions)"
+          },
+          "resumeAt": {
+            "type": "string",
+            "description": "Pause: resume automatically at this date-time (ISO 8601)"
+          },
+          "includeTrial": {
+            "type": "boolean",
+            "description": "Reactivate: start with the product's trial"
+          },
+          "preserveBalance": {
+            "type": "boolean",
+            "description": "Reactivate: keep the balance it had when canceled"
+          },
+          "couponCode": {
+            "type": "string",
+            "description": "Reactivate: apply this coupon"
+          },
+          "resumePeriod": {
+            "type": "boolean",
+            "description": "Reactivate: continue the billing period it was canceled in when still possible (no new charge for it)"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "action"
+        ],
+        "examples": [
+          {
+            "id": 61803398,
+            "action": "cancelAtPeriodEnd",
+            "message": "Moving to an in-house tool",
+            "reasonCode": "switching"
+          },
+          {
+            "id": 61803398,
+            "action": "stopCancellation"
+          },
+          {
+            "reference": "sub-northwind-team",
+            "action": "reactivate",
+            "resumePeriod": true
+          },
+          {
+            "id": 61803398,
+            "action": "pause",
+            "resumeAt": "2027-02-01T00:00:00-05:00"
+          },
+          {
+            "id": 61803398,
+            "action": "cancelNow"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Maxio's message for a scheduled cancellation change"
+          },
+          "subscription": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "state": {
+                "type": "string",
+                "description": "active, trialing, past_due, soft_failure, unpaid, on_hold, canceled, expired, trial_ended, awaiting_signup, ..."
+              },
+              "reference": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Your app's id for the subscription"
+              },
+              "customer": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "firstName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "lastName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "organization": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "reference": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Your app's id for the customer"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "product": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "handle": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "description": "Null for a subscription built from components only"
+              },
+              "productPricePointId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "productPriceInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "currency": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "balanceInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "What the customer owes now (negative: credit)"
+              },
+              "totalRevenueInCents": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "paymentCollectionMethod": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "automatic (card or bank charged), remittance or invoice (pays invoices), prepaid"
+              },
+              "currentPeriodStartedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "currentPeriodEndsAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nextAssessmentAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "When it renews (is billed) next"
+              },
+              "trialEndedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "activatedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "createdAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "canceledAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "cancelAtEndOfPeriod": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "True while a cancellation at the period's end is scheduled"
+              },
+              "delayedCancelAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "scheduledCancellationAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "onHoldAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "automaticallyResumeAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expiresAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nextProductId": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "The product a scheduled change moves to at renewal"
+              },
+              "nextProductPricePointId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "couponCodes": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "url": {
+                "type": "string",
+                "description": "The subscription in Maxio's app"
+              }
+            },
+            "required": [
+              "id",
+              "state",
+              "customer",
+              "url"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "message",
+          "subscription"
+        ],
+        "examples": [
+          {
+            "action": "cancelAtPeriodEnd",
+            "message": "This subscription will be canceled at the end of the current billing period",
+            "subscription": {
+              "id": 61803398,
+              "state": "active",
+              "reference": "sub-brightlane-pro",
+              "customer": {
+                "id": 41022871,
+                "firstName": "Maya",
+                "lastName": "Patel",
+                "email": "maya.patel@brightlane.io",
+                "organization": "Brightlane",
+                "reference": "brightlane-001"
+              },
+              "product": {
+                "id": 6153291,
+                "handle": "pro-monthly",
+                "name": "Pro (monthly)"
+              },
+              "productPricePointId": 2104475,
+              "productPriceInCents": 4900,
+              "currency": "USD",
+              "balanceInCents": 0,
+              "totalRevenueInCents": 58800,
+              "paymentCollectionMethod": "automatic",
+              "currentPeriodStartedAt": "2026-12-02T10:14:22-05:00",
+              "currentPeriodEndsAt": "2027-01-02T10:14:22-05:00",
+              "nextAssessmentAt": "2027-01-02T10:14:22-05:00",
+              "trialEndedAt": null,
+              "activatedAt": "2025-06-02T10:14:25-04:00",
+              "createdAt": "2025-06-02T10:14:22-04:00",
+              "canceledAt": null,
+              "cancelAtEndOfPeriod": true,
+              "delayedCancelAt": "2027-01-02T10:14:22-05:00",
+              "scheduledCancellationAt": null,
+              "onHoldAt": null,
+              "automaticallyResumeAt": null,
+              "expiresAt": null,
+              "nextProductId": null,
+              "nextProductPricePointId": null,
+              "couponCodes": [],
+              "url": "https://acme.chargify.com/subscriptions/61803398"
+            }
+          },
+          {
+            "action": "stopCancellation",
+            "message": "This subscription will no longer be canceled",
+            "subscription": {
+              "id": 61803398,
+              "state": "active",
+              "reference": "sub-brightlane-pro",
+              "customer": {
+                "id": 41022871,
+                "firstName": "Maya",
+                "lastName": "Patel",
+                "email": "maya.patel@brightlane.io",
+                "organization": "Brightlane",
+                "reference": "brightlane-001"
+              },
+              "product": {
+                "id": 6153291,
+                "handle": "pro-monthly",
+                "name": "Pro (monthly)"
+              },
+              "productPricePointId": 2104475,
+              "productPriceInCents": 4900,
+              "currency": "USD",
+              "balanceInCents": 0,
+              "totalRevenueInCents": 58800,
+              "paymentCollectionMethod": "automatic",
+              "currentPeriodStartedAt": "2026-12-02T10:14:22-05:00",
+              "currentPeriodEndsAt": "2027-01-02T10:14:22-05:00",
+              "nextAssessmentAt": "2027-01-02T10:14:22-05:00",
+              "trialEndedAt": null,
+              "activatedAt": "2025-06-02T10:14:25-04:00",
+              "createdAt": "2025-06-02T10:14:22-04:00",
+              "canceledAt": null,
+              "cancelAtEndOfPeriod": false,
+              "delayedCancelAt": null,
+              "scheduledCancellationAt": null,
+              "onHoldAt": null,
+              "automaticallyResumeAt": null,
+              "expiresAt": null,
+              "nextProductId": null,
+              "nextProductPricePointId": null,
+              "couponCodes": [],
+              "url": "https://acme.chargify.com/subscriptions/61803398"
+            }
+          },
+          {
+            "action": "reactivate",
+            "message": null,
+            "subscription": {
+              "id": 61837765,
+              "state": "active",
+              "reference": "sub-northwind-team",
+              "customer": {
+                "id": 41388120,
+                "firstName": "Jonas",
+                "lastName": "Berg",
+                "email": "jonas@northwind.example",
+                "organization": "Northwind Freight",
+                "reference": "northwind-77"
+              },
+              "product": {
+                "id": 6153350,
+                "handle": "team-annual",
+                "name": "Team (annual)"
+              },
+              "productPricePointId": 2104612,
+              "productPriceInCents": 99000,
+              "currency": "USD",
+              "balanceInCents": 0,
+              "totalRevenueInCents": 99000,
+              "paymentCollectionMethod": "remittance",
+              "currentPeriodStartedAt": "2026-03-02T09:15:00-05:00",
+              "currentPeriodEndsAt": "2027-03-02T09:15:00-05:00",
+              "nextAssessmentAt": "2027-03-02T09:15:00-05:00",
+              "trialEndedAt": null,
+              "activatedAt": "2026-03-02T09:15:01-05:00",
+              "createdAt": "2026-03-02T09:15:00-05:00",
+              "canceledAt": null,
+              "cancelAtEndOfPeriod": false,
+              "delayedCancelAt": null,
+              "scheduledCancellationAt": null,
+              "onHoldAt": null,
+              "automaticallyResumeAt": null,
+              "expiresAt": null,
+              "nextProductId": null,
+              "nextProductPricePointId": null,
+              "couponCodes": [],
+              "url": "https://acme.chargify.com/subscriptions/61837765"
+            }
+          },
+          {
+            "action": "pause",
+            "message": null,
+            "subscription": {
+              "id": 61803398,
+              "state": "on_hold",
+              "reference": "sub-brightlane-pro",
+              "customer": {
+                "id": 41022871,
+                "firstName": "Maya",
+                "lastName": "Patel",
+                "email": "maya.patel@brightlane.io",
+                "organization": "Brightlane",
+                "reference": "brightlane-001"
+              },
+              "product": {
+                "id": 6153291,
+                "handle": "pro-monthly",
+                "name": "Pro (monthly)"
+              },
+              "productPricePointId": 2104475,
+              "productPriceInCents": 4900,
+              "currency": "USD",
+              "balanceInCents": 0,
+              "totalRevenueInCents": 58800,
+              "paymentCollectionMethod": "automatic",
+              "currentPeriodStartedAt": "2026-12-02T10:14:22-05:00",
+              "currentPeriodEndsAt": "2027-01-02T10:14:22-05:00",
+              "nextAssessmentAt": "2027-01-02T10:14:22-05:00",
+              "trialEndedAt": null,
+              "activatedAt": "2025-06-02T10:14:25-04:00",
+              "createdAt": "2025-06-02T10:14:22-04:00",
+              "canceledAt": null,
+              "cancelAtEndOfPeriod": false,
+              "delayedCancelAt": null,
+              "scheduledCancellationAt": null,
+              "onHoldAt": "2026-12-20T11:10:00-05:00",
+              "automaticallyResumeAt": "2027-02-01T00:00:00-05:00",
+              "expiresAt": null,
+              "nextProductId": null,
+              "nextProductPricePointId": null,
+              "couponCodes": [],
+              "url": "https://acme.chargify.com/subscriptions/61803398"
+            }
+          },
+          {
+            "action": "cancelNow",
+            "message": null,
+            "subscription": {
+              "id": 61803398,
+              "state": "canceled",
+              "reference": "sub-brightlane-pro",
+              "customer": {
+                "id": 41022871,
+                "firstName": "Maya",
+                "lastName": "Patel",
+                "email": "maya.patel@brightlane.io",
+                "organization": "Brightlane",
+                "reference": "brightlane-001"
+              },
+              "product": {
+                "id": 6153291,
+                "handle": "pro-monthly",
+                "name": "Pro (monthly)"
+              },
+              "productPricePointId": 2104475,
+              "productPriceInCents": 4900,
+              "currency": "USD",
+              "balanceInCents": 0,
+              "totalRevenueInCents": 58800,
+              "paymentCollectionMethod": "automatic",
+              "currentPeriodStartedAt": "2026-12-02T10:14:22-05:00",
+              "currentPeriodEndsAt": "2027-01-02T10:14:22-05:00",
+              "nextAssessmentAt": null,
+              "trialEndedAt": null,
+              "activatedAt": "2025-06-02T10:14:25-04:00",
+              "createdAt": "2025-06-02T10:14:22-04:00",
+              "canceledAt": "2026-12-20T11:20:00-05:00",
+              "cancelAtEndOfPeriod": false,
+              "delayedCancelAt": null,
+              "scheduledCancellationAt": null,
+              "onHoldAt": null,
+              "automaticallyResumeAt": null,
+              "expiresAt": null,
+              "nextProductId": null,
+              "nextProductPricePointId": null,
+              "couponCodes": [],
+              "url": "https://acme.chargify.com/subscriptions/61803398"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findCustomers",
+      "title": "Find customers",
+      "description": "Finds customers by a search (email, name, organization, reference or id) or by when they were created or updated, or the one with your app's reference.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search text: an email, a name, an organization, a reference or an id",
+            "examples": [
+              "brightlane"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "description": "The customer with this reference (exact)",
+            "examples": [
+              "northwind-77"
+            ]
+          },
+          "dateField": {
+            "type": "string",
+            "enum": [
+              "createdAt",
+              "updatedAt"
+            ],
+            "default": "createdAt"
+          },
+          "since": {
+            "type": "string",
+            "description": "On or after a day: 2026-12-01, today, yesterday or 7daysAgo",
+            "examples": [
+              "7daysAgo"
+            ]
+          },
+          "until": {
+            "type": "string",
+            "description": "On or before a day: 2026-12-01, today, yesterday or 7daysAgo"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "By creation"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20,
+            "description": "Per page (1 to 200)"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "description": "Which page, from 1"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "query": "brightlane"
+          },
+          {
+            "reference": "northwind-77"
+          },
+          {
+            "since": "7daysAgo",
+            "direction": "desc",
+            "limit": 2
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "customers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "firstName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lastName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "ccEmails": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "organization": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "reference": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "phone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "address": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "address2": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "city": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "zip": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "country": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "vatNumber": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "taxExempt": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "locale": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "parentId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "updatedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "description": "The customer in Maxio's app"
+                }
+              },
+              "required": [
+                "id",
+                "url"
+              ]
+            }
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "customers",
+          "nextPage"
+        ],
+        "examples": [
+          {
+            "customers": [
+              {
+                "id": 41022871,
+                "firstName": "Maya",
+                "lastName": "Patel",
+                "email": "maya.patel@brightlane.io",
+                "ccEmails": "billing@brightlane.io",
+                "organization": "Brightlane",
+                "reference": "brightlane-001",
+                "phone": "+1 212 555 0187",
+                "address": "88 Hudson Street",
+                "address2": "Floor 4",
+                "city": "New York",
+                "state": "NY",
+                "zip": "10013",
+                "country": "US",
+                "vatNumber": null,
+                "taxExempt": false,
+                "locale": "en-US",
+                "parentId": null,
+                "createdAt": "2025-06-02T10:14:22-04:00",
+                "updatedAt": "2026-11-30T08:41:05-05:00",
+                "url": "https://acme.chargify.com/customers/41022871"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "customers": [
+              {
+                "id": 41388120,
+                "firstName": "Jonas",
+                "lastName": "Berg",
+                "email": "jonas@northwind.example",
+                "ccEmails": null,
+                "organization": "Northwind Freight",
+                "reference": "northwind-77",
+                "phone": null,
+                "address": null,
+                "address2": null,
+                "city": null,
+                "state": null,
+                "zip": null,
+                "country": "SE",
+                "vatNumber": null,
+                "taxExempt": false,
+                "locale": null,
+                "parentId": null,
+                "createdAt": "2026-12-14T09:02:11-05:00",
+                "updatedAt": "2026-12-14T09:02:11-05:00",
+                "url": "https://acme.chargify.com/customers/41388120"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "customers": [
+              {
+                "id": 41402233,
+                "firstName": "Lena",
+                "lastName": "Okafor",
+                "email": "lena@kitepoint.example",
+                "ccEmails": null,
+                "organization": "Kitepoint",
+                "reference": "kitepoint-12",
+                "phone": null,
+                "address": null,
+                "address2": null,
+                "city": null,
+                "state": null,
+                "zip": null,
+                "country": null,
+                "vatNumber": null,
+                "taxExempt": false,
+                "locale": null,
+                "parentId": null,
+                "createdAt": "2026-12-20T09:30:00-05:00",
+                "updatedAt": "2026-12-20T09:30:00-05:00",
+                "url": "https://acme.chargify.com/customers/41402233"
+              },
+              {
+                "id": 41388120,
+                "firstName": "Jonas",
+                "lastName": "Berg",
+                "email": "jonas@northwind.example",
+                "ccEmails": null,
+                "organization": "Northwind Freight",
+                "reference": "northwind-77",
+                "phone": null,
+                "address": null,
+                "address2": null,
+                "city": null,
+                "state": null,
+                "zip": null,
+                "country": "SE",
+                "vatNumber": null,
+                "taxExempt": false,
+                "locale": null,
+                "parentId": null,
+                "createdAt": "2026-12-14T09:02:11-05:00",
+                "updatedAt": "2026-12-14T09:02:11-05:00",
+                "url": "https://acme.chargify.com/customers/41388120"
+              }
+            ],
+            "nextPage": 2
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getCustomer",
+      "title": "Get a customer",
+      "description": "Reads a customer, by id or reference, with all their subscriptions and stored payment profiles (cards and bank accounts, masked).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The customer's id",
+            "examples": [
+              41022871
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "description": "The customer's reference (instead of id)",
+            "examples": [
+              "northwind-77"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "id": 41022871
+          },
+          {
+            "reference": "northwind-77"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "firstName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ccEmails": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "organization": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "address2": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zip": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vatNumber": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "taxExempt": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "locale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parentId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updatedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "description": "The customer in Maxio's app"
+          },
+          "subscriptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "state": {
+                  "type": "string",
+                  "description": "active, trialing, past_due, soft_failure, unpaid, on_hold, canceled, expired, trial_ended, awaiting_signup, ..."
+                },
+                "reference": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Your app's id for the subscription"
+                },
+                "customer": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "firstName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "email": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "organization": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "reference": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Your app's id for the customer"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "product": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "handle": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "description": "Null for a subscription built from components only"
+                },
+                "productPricePointId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "productPriceInCents": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "currency": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "balanceInCents": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "What the customer owes now (negative: credit)"
+                },
+                "totalRevenueInCents": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "paymentCollectionMethod": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "automatic (card or bank charged), remittance or invoice (pays invoices), prepaid"
+                },
+                "currentPeriodStartedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "currentPeriodEndsAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "nextAssessmentAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "When it renews (is billed) next"
+                },
+                "trialEndedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "activatedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "canceledAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "cancelAtEndOfPeriod": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "True while a cancellation at the period's end is scheduled"
+                },
+                "delayedCancelAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "scheduledCancellationAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "onHoldAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "automaticallyResumeAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "expiresAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "nextProductId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "The product a scheduled change moves to at renewal"
+                },
+                "nextProductPricePointId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "couponCodes": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "description": "The subscription in Maxio's app"
+                }
+              },
+              "required": [
+                "id",
+                "state",
+                "customer",
+                "url"
+              ]
+            }
+          },
+          "paymentProfiles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "paymentType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "credit_card, bank_account or paypal_account"
+                },
+                "firstName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lastName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "maskedCardNumber": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "cardType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "expirationMonth": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "expirationYear": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "maskedBankAccountNumber": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bankName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bankAccountType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "billingCountry": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "currentVault": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The gateway vault that holds it"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          },
+          "errors": {
+            "type": "object",
+            "properties": {
+              "subscriptions": {
+                "type": "string"
+              },
+              "paymentProfiles": {
+                "type": "string"
+              }
+            },
+            "description": "A part Maxio refused, quoted"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "subscriptions",
+          "paymentProfiles"
+        ],
+        "examples": [
+          {
+            "id": 41022871,
+            "firstName": "Maya",
+            "lastName": "Patel",
+            "email": "maya.patel@brightlane.io",
+            "ccEmails": "billing@brightlane.io",
+            "organization": "Brightlane",
+            "reference": "brightlane-001",
+            "phone": "+1 212 555 0187",
+            "address": "88 Hudson Street",
+            "address2": "Floor 4",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10013",
+            "country": "US",
+            "vatNumber": null,
+            "taxExempt": false,
+            "locale": "en-US",
+            "parentId": null,
+            "createdAt": "2025-06-02T10:14:22-04:00",
+            "updatedAt": "2026-11-30T08:41:05-05:00",
+            "url": "https://acme.chargify.com/customers/41022871",
+            "subscriptions": [
+              {
+                "id": 61803398,
+                "state": "active",
+                "reference": "sub-brightlane-pro",
+                "customer": {
+                  "id": 41022871,
+                  "firstName": "Maya",
+                  "lastName": "Patel",
+                  "email": "maya.patel@brightlane.io",
+                  "organization": "Brightlane",
+                  "reference": "brightlane-001"
+                },
+                "product": {
+                  "id": 6153291,
+                  "handle": "pro-monthly",
+                  "name": "Pro (monthly)"
+                },
+                "productPricePointId": 2104475,
+                "productPriceInCents": 4900,
+                "currency": "USD",
+                "balanceInCents": 0,
+                "totalRevenueInCents": 58800,
+                "paymentCollectionMethod": "automatic",
+                "currentPeriodStartedAt": "2026-12-02T10:14:22-05:00",
+                "currentPeriodEndsAt": "2027-01-02T10:14:22-05:00",
+                "nextAssessmentAt": "2027-01-02T10:14:22-05:00",
+                "trialEndedAt": null,
+                "activatedAt": "2025-06-02T10:14:25-04:00",
+                "createdAt": "2025-06-02T10:14:22-04:00",
+                "canceledAt": null,
+                "cancelAtEndOfPeriod": false,
+                "delayedCancelAt": null,
+                "scheduledCancellationAt": null,
+                "onHoldAt": null,
+                "automaticallyResumeAt": null,
+                "expiresAt": null,
+                "nextProductId": null,
+                "nextProductPricePointId": null,
+                "couponCodes": [],
+                "url": "https://acme.chargify.com/subscriptions/61803398"
+              },
+              {
+                "id": 61820017,
+                "state": "active",
+                "reference": "sub-brightlane-starter",
+                "customer": {
+                  "id": 41022871,
+                  "firstName": "Maya",
+                  "lastName": "Patel",
+                  "email": "maya.patel@brightlane.io",
+                  "organization": "Brightlane",
+                  "reference": "brightlane-001"
+                },
+                "product": {
+                  "id": 6153280,
+                  "handle": "starter-monthly",
+                  "name": "Starter (monthly)"
+                },
+                "productPricePointId": 2104460,
+                "productPriceInCents": 1900,
+                "currency": "USD",
+                "balanceInCents": 0,
+                "totalRevenueInCents": 5700,
+                "paymentCollectionMethod": "automatic",
+                "currentPeriodStartedAt": "2026-12-20T13:00:00-05:00",
+                "currentPeriodEndsAt": "2027-01-20T13:00:00-05:00",
+                "nextAssessmentAt": "2027-01-20T13:00:00-05:00",
+                "trialEndedAt": null,
+                "activatedAt": "2026-09-20T13:00:02-04:00",
+                "createdAt": "2026-09-20T13:00:00-04:00",
+                "canceledAt": null,
+                "cancelAtEndOfPeriod": false,
+                "delayedCancelAt": null,
+                "scheduledCancellationAt": null,
+                "onHoldAt": null,
+                "automaticallyResumeAt": null,
+                "expiresAt": null,
+                "nextProductId": null,
+                "nextProductPricePointId": null,
+                "couponCodes": [],
+                "url": "https://acme.chargify.com/subscriptions/61820017"
+              }
+            ],
+            "paymentProfiles": [
+              {
+                "id": 10293847,
+                "paymentType": "credit_card",
+                "firstName": "Maya",
+                "lastName": "Patel",
+                "maskedCardNumber": "XXXX-XXXX-XXXX-4242",
+                "cardType": "visa",
+                "expirationMonth": 8,
+                "expirationYear": 2028,
+                "maskedBankAccountNumber": null,
+                "bankName": null,
+                "bankAccountType": null,
+                "billingCountry": "US",
+                "currentVault": "stripe_connect"
+              },
+              {
+                "id": 10293999,
+                "paymentType": "bank_account",
+                "firstName": "Maya",
+                "lastName": "Patel",
+                "maskedCardNumber": null,
+                "cardType": null,
+                "expirationMonth": null,
+                "expirationYear": null,
+                "maskedBankAccountNumber": "XXXX6789",
+                "bankName": "First Hudson Bank",
+                "bankAccountType": "checking",
+                "billingCountry": "US",
+                "currentVault": "stripe_connect"
+              }
+            ]
+          },
+          {
+            "id": 41388120,
+            "firstName": "Jonas",
+            "lastName": "Berg",
+            "email": "jonas@northwind.example",
+            "ccEmails": null,
+            "organization": "Northwind Freight",
+            "reference": "northwind-77",
+            "phone": null,
+            "address": null,
+            "address2": null,
+            "city": null,
+            "state": null,
+            "zip": null,
+            "country": "SE",
+            "vatNumber": null,
+            "taxExempt": false,
+            "locale": null,
+            "parentId": null,
+            "createdAt": "2026-12-14T09:02:11-05:00",
+            "updatedAt": "2026-12-14T09:02:11-05:00",
+            "url": "https://acme.chargify.com/customers/41388120",
+            "subscriptions": [
+              {
+                "id": 61837765,
+                "state": "active",
+                "reference": "sub-northwind-team",
+                "customer": {
+                  "id": 41388120,
+                  "firstName": "Jonas",
+                  "lastName": "Berg",
+                  "email": "jonas@northwind.example",
+                  "organization": "Northwind Freight",
+                  "reference": "northwind-77"
+                },
+                "product": {
+                  "id": 6153350,
+                  "handle": "team-annual",
+                  "name": "Team (annual)"
+                },
+                "productPricePointId": 2104612,
+                "productPriceInCents": 99000,
+                "currency": "USD",
+                "balanceInCents": 99000,
+                "totalRevenueInCents": 0,
+                "paymentCollectionMethod": "remittance",
+                "currentPeriodStartedAt": "2026-12-20T09:15:00-05:00",
+                "currentPeriodEndsAt": "2027-12-20T09:15:00-05:00",
+                "nextAssessmentAt": "2027-12-20T09:15:00-05:00",
+                "trialEndedAt": null,
+                "activatedAt": "2026-12-20T09:15:01-05:00",
+                "createdAt": "2026-12-20T09:15:00-05:00",
+                "canceledAt": null,
+                "cancelAtEndOfPeriod": false,
+                "delayedCancelAt": null,
+                "scheduledCancellationAt": null,
+                "onHoldAt": null,
+                "automaticallyResumeAt": null,
+                "expiresAt": null,
+                "nextProductId": null,
+                "nextProductPricePointId": null,
+                "couponCodes": [],
+                "url": "https://acme.chargify.com/subscriptions/61837765"
+              }
+            ],
+            "paymentProfiles": []
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveCustomer",
+      "title": "Save a customer",
+      "description": "Updates a customer by id, or by your app's reference, or creates one when no customer has that reference (a new one needs firstName, lastName and email).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Update this customer"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "ccEmails": {
+            "type": "string",
+            "description": "Emails copied on everything, comma-separated"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string",
+            "description": "Your app's id for the customer (unique)"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "address2": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "description": "ISO 3166-2 code, such as NY"
+          },
+          "zip": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 code, such as US"
+          },
+          "vatNumber": {
+            "type": "string"
+          },
+          "taxExempt": {
+            "type": "boolean"
+          },
+          "locale": {
+            "type": "string",
+            "description": "Invoice language, such as fr-FR"
+          },
+          "parentId": {
+            "type": "integer",
+            "description": "The parent customer's id (customer hierarchy)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "reference": "northwind-77",
+            "phone": "+46 8 555 0142",
+            "ccEmails": "ap@northwind.example"
+          },
+          {
+            "firstName": "Lena",
+            "lastName": "Okafor",
+            "email": "lena@kitepoint.example",
+            "organization": "Kitepoint",
+            "reference": "kitepoint-12"
+          },
+          {
+            "id": 41022871,
+            "organization": "Brightlane Inc."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "created": {
+            "type": "boolean",
+            "description": "True when a new customer was made"
+          },
+          "customer": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "firstName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lastName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ccEmails": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "organization": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "phone": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "address": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "address2": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "city": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "state": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "zip": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "country": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "vatNumber": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "taxExempt": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "locale": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "parentId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "createdAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "updatedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "description": "The customer in Maxio's app"
+              }
+            },
+            "required": [
+              "id",
+              "url"
+            ]
+          }
+        },
+        "required": [
+          "created",
+          "customer"
+        ],
+        "examples": [
+          {
+            "created": false,
+            "customer": {
+              "id": 41388120,
+              "firstName": "Jonas",
+              "lastName": "Berg",
+              "email": "jonas@northwind.example",
+              "ccEmails": "ap@northwind.example",
+              "organization": "Northwind Freight",
+              "reference": "northwind-77",
+              "phone": "+46 8 555 0142",
+              "address": null,
+              "address2": null,
+              "city": null,
+              "state": null,
+              "zip": null,
+              "country": "SE",
+              "vatNumber": null,
+              "taxExempt": false,
+              "locale": null,
+              "parentId": null,
+              "createdAt": "2026-12-14T09:02:11-05:00",
+              "updatedAt": "2026-12-20T09:50:00-05:00",
+              "url": "https://acme.chargify.com/customers/41388120"
+            }
+          },
+          {
+            "created": true,
+            "customer": {
+              "id": 41402233,
+              "firstName": "Lena",
+              "lastName": "Okafor",
+              "email": "lena@kitepoint.example",
+              "ccEmails": null,
+              "organization": "Kitepoint",
+              "reference": "kitepoint-12",
+              "phone": null,
+              "address": null,
+              "address2": null,
+              "city": null,
+              "state": null,
+              "zip": null,
+              "country": null,
+              "vatNumber": null,
+              "taxExempt": false,
+              "locale": null,
+              "parentId": null,
+              "createdAt": "2026-12-20T09:30:00-05:00",
+              "updatedAt": "2026-12-20T09:30:00-05:00",
+              "url": "https://acme.chargify.com/customers/41402233"
+            }
+          },
+          {
+            "created": false,
+            "customer": {
+              "id": 41022871,
+              "firstName": "Maya",
+              "lastName": "Patel",
+              "email": "maya.patel@brightlane.io",
+              "ccEmails": "billing@brightlane.io",
+              "organization": "Brightlane Inc.",
+              "reference": "brightlane-001",
+              "phone": "+1 212 555 0187",
+              "address": "88 Hudson Street",
+              "address2": "Floor 4",
+              "city": "New York",
+              "state": "NY",
+              "zip": "10013",
+              "country": "US",
+              "vatNumber": null,
+              "taxExempt": false,
+              "locale": "en-US",
+              "parentId": null,
+              "createdAt": "2025-06-02T10:14:22-04:00",
+              "updatedAt": "2026-12-20T09:55:00-05:00",
+              "url": "https://acme.chargify.com/customers/41022871"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findInvoices",
+      "title": "Find invoices",
+      "description": "Finds invoices by status, subscription, customer, number or dates (with lines and payments on request), or reads one by its uid.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "Read this invoice (inv_...) with its lines and payments; no filters",
+            "examples": [
+              "inv_9kq3tz7wbx4m"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "open",
+              "pending",
+              "paid",
+              "voided",
+              "canceled",
+              "processing"
+            ],
+            "description": "open: issued and unpaid"
+          },
+          "subscriptionId": {
+            "type": "integer"
+          },
+          "customerId": {
+            "type": "integer"
+          },
+          "number": {
+            "type": "string",
+            "description": "The invoice number customers see",
+            "examples": [
+              "2291"
+            ]
+          },
+          "dateField": {
+            "type": "string",
+            "enum": [
+              "issueDate",
+              "dueDate",
+              "paidDate",
+              "createdAt",
+              "updatedAt"
+            ],
+            "default": "issueDate"
+          },
+          "since": {
+            "type": "string",
+            "description": "On or after a day: 2026-12-01, today, yesterday or 7daysAgo",
+            "examples": [
+              "2026-12-01"
+            ]
+          },
+          "until": {
+            "type": "string",
+            "description": "On or before a day: 2026-12-01, today, yesterday or 7daysAgo"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "number",
+              "issueDate",
+              "dueDate",
+              "totalAmount",
+              "dueAmount",
+              "status",
+              "createdAt",
+              "updatedAt"
+            ],
+            "default": "number"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "default": "desc"
+          },
+          "details": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include each invoice's lines and payments"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20,
+            "description": "Per page (1 to 200)"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "description": "Which page, from 1"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "status": "open",
+            "customerId": 41022871
+          },
+          {
+            "uid": "inv_9kq3tz7wbx4m"
+          },
+          {
+            "status": "paid",
+            "since": "2026-12-01",
+            "details": true,
+            "sort": "totalAmount",
+            "direction": "desc",
+            "limit": 10
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "invoices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string",
+                  "description": "The invoice's id (inv_...)"
+                },
+                "number": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "description": "draft, open, pending, paid, voided, canceled or processing"
+                },
+                "issueDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "dueDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "paidDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "subscriptionId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "customerId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "currency": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "collectionMethod": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "productName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "subtotalAmount": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Amounts are decimal strings in the invoice's currency"
+                },
+                "discountAmount": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "taxAmount": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "totalAmount": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "creditAmount": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "paidAmount": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "refundAmount": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "dueAmount": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "What is still owed"
+                },
+                "publicUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The invoice page the customer can open and pay"
+                },
+                "customer": {
+                  "type": "object",
+                  "properties": {
+                    "firstName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "organization": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "email": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "lineItems": {
+                  "type": "array",
+                  "description": "With details or uid",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "quantity": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "unitPrice": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "subtotalAmount": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "discountAmount": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "taxAmount": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "totalAmount": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "periodRangeStart": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "periodRangeEnd": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "productId": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "componentId": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pricePointId": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "payments": {
+                  "type": "array",
+                  "description": "With details or uid",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "transactionTime": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "memo": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "originalAmount": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "appliedAmount": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "transactionId": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "prepayment": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "credit_card, bank_account, external, ..."
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "uid",
+                "status",
+                "customer"
+              ]
+            }
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "invoices",
+          "nextPage"
+        ],
+        "examples": [
+          {
+            "invoices": [
+              {
+                "uid": "inv_9kq3tz7wbx4m",
+                "number": "2291",
+                "status": "open",
+                "issueDate": "2026-12-02",
+                "dueDate": "2026-12-17",
+                "paidDate": null,
+                "subscriptionId": 61803398,
+                "customerId": 41022871,
+                "currency": "USD",
+                "collectionMethod": "remittance",
+                "productName": "Pro (monthly)",
+                "subtotalAmount": "67.00",
+                "discountAmount": "0.0",
+                "taxAmount": "5.95",
+                "totalAmount": "72.95",
+                "creditAmount": "0.0",
+                "paidAmount": "0.0",
+                "refundAmount": "0.0",
+                "dueAmount": "72.95",
+                "publicUrl": "https://www.chargifypay.com/invoice/inv_9kq3tz7wbx4m?token=8v2mtk4wq9",
+                "customer": {
+                  "firstName": "Maya",
+                  "lastName": "Patel",
+                  "organization": "Brightlane",
+                  "email": "maya.patel@brightlane.io"
+                }
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "invoices": [
+              {
+                "uid": "inv_9kq3tz7wbx4m",
+                "number": "2291",
+                "status": "open",
+                "issueDate": "2026-12-02",
+                "dueDate": "2026-12-17",
+                "paidDate": null,
+                "subscriptionId": 61803398,
+                "customerId": 41022871,
+                "currency": "USD",
+                "collectionMethod": "remittance",
+                "productName": "Pro (monthly)",
+                "subtotalAmount": "67.00",
+                "discountAmount": "0.0",
+                "taxAmount": "5.95",
+                "totalAmount": "72.95",
+                "creditAmount": "0.0",
+                "paidAmount": "0.0",
+                "refundAmount": "0.0",
+                "dueAmount": "72.95",
+                "publicUrl": "https://www.chargifypay.com/invoice/inv_9kq3tz7wbx4m?token=8v2mtk4wq9",
+                "customer": {
+                  "firstName": "Maya",
+                  "lastName": "Patel",
+                  "organization": "Brightlane",
+                  "email": "maya.patel@brightlane.io"
+                },
+                "lineItems": [
+                  {
+                    "title": "Pro (monthly)",
+                    "description": "Dec 2, 2026 - Jan 2, 2027",
+                    "quantity": "1.0",
+                    "unitPrice": "49.0",
+                    "subtotalAmount": "49.0",
+                    "discountAmount": "0.0",
+                    "taxAmount": "4.35",
+                    "totalAmount": "53.35",
+                    "periodRangeStart": "2026-12-02",
+                    "periodRangeEnd": "2027-01-02",
+                    "productId": 6153291,
+                    "componentId": null,
+                    "pricePointId": 2104475
+                  },
+                  {
+                    "title": "Seats",
+                    "description": "Dec 2, 2026 - Jan 2, 2027",
+                    "quantity": "12.0",
+                    "unitPrice": "1.5",
+                    "subtotalAmount": "18.0",
+                    "discountAmount": "0.0",
+                    "taxAmount": "1.6",
+                    "totalAmount": "19.6",
+                    "periodRangeStart": "2026-12-02",
+                    "periodRangeEnd": "2027-01-02",
+                    "productId": 6153291,
+                    "componentId": 1873301,
+                    "pricePointId": 2205001
+                  }
+                ],
+                "payments": []
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "invoices": [
+              {
+                "uid": "inv_9jx2wq4hzt7p",
+                "number": "2288",
+                "status": "paid",
+                "issueDate": "2026-12-11",
+                "dueDate": "2026-12-11",
+                "paidDate": "2026-12-11",
+                "subscriptionId": 61811402,
+                "customerId": 41055502,
+                "currency": "USD",
+                "collectionMethod": "automatic",
+                "productName": "Business (monthly)",
+                "subtotalAmount": "99.0",
+                "discountAmount": "0.0",
+                "taxAmount": "8.79",
+                "totalAmount": "107.79",
+                "creditAmount": "0.0",
+                "paidAmount": "107.79",
+                "refundAmount": "0.0",
+                "dueAmount": "0.0",
+                "publicUrl": "https://www.chargifypay.com/invoice/inv_9jx2wq4hzt7p?token=c4n8pq2rx1",
+                "customer": {
+                  "firstName": "Omar",
+                  "lastName": "Haddad",
+                  "organization": "Quillstack",
+                  "email": "omar@quillstack.example"
+                },
+                "lineItems": [
+                  {
+                    "title": "Business (monthly)",
+                    "description": "Dec 11, 2026 - Jan 11, 2027",
+                    "quantity": "1.0",
+                    "unitPrice": "99.0",
+                    "subtotalAmount": "99.0",
+                    "discountAmount": "0.0",
+                    "taxAmount": "8.79",
+                    "totalAmount": "107.79",
+                    "periodRangeStart": "2026-12-11",
+                    "periodRangeEnd": "2027-01-11",
+                    "productId": 6153302,
+                    "componentId": null,
+                    "pricePointId": 2104490
+                  }
+                ],
+                "payments": [
+                  {
+                    "transactionTime": "2026-12-11T05:00:12Z",
+                    "memo": "Omar Haddad - Business (monthly): Renewal payment",
+                    "originalAmount": "107.79",
+                    "appliedAmount": "107.79",
+                    "transactionId": 253028955,
+                    "prepayment": false,
+                    "method": "credit_card"
+                  }
+                ]
+              }
+            ],
+            "nextPage": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listCatalog",
+      "title": "List the catalog",
+      "description": "Lists the site (name, currency, test mode) and its products and components, each with its price points: the handles and ids subscriptions are created and changed with.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "products",
+                "components"
+              ]
+            },
+            "minItems": 1,
+            "description": "Which parts (default: both)",
+            "examples": [
+              [
+                "components"
+              ]
+            ]
+          },
+          "includeArchived": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also archived products, components and price points"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "include": [
+              "components"
+            ],
+            "includeArchived": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "subdomain": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "test": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "True on a test site (no real money)"
+              },
+              "defaultPaymentCollectionMethod": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "scheduleSubscriptionCancellationEnabled": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Whether cancelAtPeriodEnd works on this site"
+              },
+              "relationshipInvoicingEnabled": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "handle": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "priceInCents": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "interval": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "intervalUnit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "defaultProductPricePointId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "archivedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "family": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "handle": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "pricePoints": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "handle": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "default or catalog"
+                      },
+                      "priceInCents": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "interval": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "intervalUnit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "trialPriceInCents": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "trialInterval": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "trialIntervalUnit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "initialChargeInCents": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "archivedAt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "handle": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "unitName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "pricingScheme": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "unitPrice": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "productFamilyId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "productFamilyHandle": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "defaultPricePointId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "recurring": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "archived": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "pricePoints": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "handle": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "default": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "pricingScheme": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "interval": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "intervalUnit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "archivedAt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "prices": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "startingQuantity": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "endingQuantity": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "unitPrice": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when a list passed 1,000 items and was cut"
+          }
+        },
+        "required": [
+          "site",
+          "truncated"
+        ],
+        "examples": [
+          {
+            "site": {
+              "id": 51288,
+              "name": "Acme Analytics",
+              "subdomain": "acme",
+              "currency": "USD",
+              "test": false,
+              "defaultPaymentCollectionMethod": "automatic",
+              "scheduleSubscriptionCancellationEnabled": true,
+              "relationshipInvoicingEnabled": true
+            },
+            "products": [
+              {
+                "id": 6153291,
+                "handle": "pro-monthly",
+                "name": "Pro (monthly)",
+                "description": "Pro (monthly) plan",
+                "priceInCents": 4900,
+                "interval": 1,
+                "intervalUnit": "month",
+                "defaultProductPricePointId": 2104475,
+                "archivedAt": null,
+                "family": {
+                  "id": 527890,
+                  "handle": "acme-analytics",
+                  "name": "Acme Analytics"
+                },
+                "pricePoints": [
+                  {
+                    "id": 2104475,
+                    "handle": "pro-monthly-default",
+                    "name": "Default",
+                    "type": "default",
+                    "priceInCents": 4900,
+                    "interval": 1,
+                    "intervalUnit": "month",
+                    "trialPriceInCents": 0,
+                    "trialInterval": 14,
+                    "trialIntervalUnit": "day",
+                    "initialChargeInCents": null,
+                    "archivedAt": null
+                  },
+                  {
+                    "id": 2104476,
+                    "handle": "pro-monthly-nonprofit",
+                    "name": "Nonprofit",
+                    "type": "catalog",
+                    "priceInCents": 2900,
+                    "interval": 1,
+                    "intervalUnit": "month",
+                    "trialPriceInCents": null,
+                    "trialInterval": null,
+                    "trialIntervalUnit": null,
+                    "initialChargeInCents": null,
+                    "archivedAt": null
+                  }
+                ]
+              },
+              {
+                "id": 6153302,
+                "handle": "business-monthly",
+                "name": "Business (monthly)",
+                "description": "Business (monthly) plan",
+                "priceInCents": 9900,
+                "interval": 1,
+                "intervalUnit": "month",
+                "defaultProductPricePointId": 2104490,
+                "archivedAt": null,
+                "family": {
+                  "id": 527890,
+                  "handle": "acme-analytics",
+                  "name": "Acme Analytics"
+                },
+                "pricePoints": [
+                  {
+                    "id": 2104490,
+                    "handle": "business-monthly-default",
+                    "name": "Default",
+                    "type": "default",
+                    "priceInCents": 9900,
+                    "interval": 1,
+                    "intervalUnit": "month",
+                    "trialPriceInCents": null,
+                    "trialInterval": null,
+                    "trialIntervalUnit": null,
+                    "initialChargeInCents": null,
+                    "archivedAt": null
+                  }
+                ]
+              }
+            ],
+            "components": [
+              {
+                "id": 1873301,
+                "handle": "seats",
+                "name": "Seats",
+                "kind": "quantity_based_component",
+                "unitName": "seat",
+                "pricingScheme": "per_unit",
+                "unitPrice": "1.5",
+                "productFamilyId": 527890,
+                "productFamilyHandle": "acme-analytics",
+                "defaultPricePointId": 2205001,
+                "recurring": true,
+                "archived": false,
+                "pricePoints": [
+                  {
+                    "id": 2205001,
+                    "handle": "seats-standard",
+                    "name": "Standard",
+                    "type": "default",
+                    "default": true,
+                    "pricingScheme": "per_unit",
+                    "interval": null,
+                    "intervalUnit": null,
+                    "archivedAt": null,
+                    "prices": [
+                      {
+                        "startingQuantity": 1,
+                        "endingQuantity": null,
+                        "unitPrice": "1.5"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": 1873355,
+                "handle": "api-calls",
+                "name": "API calls",
+                "kind": "metered_component",
+                "unitName": "call",
+                "pricingScheme": "tiered",
+                "unitPrice": null,
+                "productFamilyId": 527890,
+                "productFamilyHandle": "acme-analytics",
+                "defaultPricePointId": 2205030,
+                "recurring": false,
+                "archived": false,
+                "pricePoints": [
+                  {
+                    "id": 2205030,
+                    "handle": "api-calls-standard",
+                    "name": "Standard",
+                    "type": "default",
+                    "default": true,
+                    "pricingScheme": "tiered",
+                    "interval": null,
+                    "intervalUnit": null,
+                    "archivedAt": null,
+                    "prices": [
+                      {
+                        "startingQuantity": 1,
+                        "endingQuantity": 10000,
+                        "unitPrice": "0.0"
+                      },
+                      {
+                        "startingQuantity": 10001,
+                        "endingQuantity": null,
+                        "unitPrice": "0.005"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "truncated": false
+          },
+          {
+            "site": {
+              "id": 51288,
+              "name": "Acme Analytics",
+              "subdomain": "acme",
+              "currency": "USD",
+              "test": false,
+              "defaultPaymentCollectionMethod": "automatic",
+              "scheduleSubscriptionCancellationEnabled": true,
+              "relationshipInvoicingEnabled": true
+            },
+            "components": [
+              {
+                "id": 1873301,
+                "handle": "seats",
+                "name": "Seats",
+                "kind": "quantity_based_component",
+                "unitName": "seat",
+                "pricingScheme": "per_unit",
+                "unitPrice": "1.5",
+                "productFamilyId": 527890,
+                "productFamilyHandle": "acme-analytics",
+                "defaultPricePointId": 2205001,
+                "recurring": true,
+                "archived": false,
+                "pricePoints": [
+                  {
+                    "id": 2205001,
+                    "handle": "seats-standard",
+                    "name": "Standard",
+                    "type": "default",
+                    "default": true,
+                    "pricingScheme": "per_unit",
+                    "interval": null,
+                    "intervalUnit": null,
+                    "archivedAt": null,
+                    "prices": [
+                      {
+                        "startingQuantity": 1,
+                        "endingQuantity": null,
+                        "unitPrice": "1.5"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": 1873355,
+                "handle": "api-calls",
+                "name": "API calls",
+                "kind": "metered_component",
+                "unitName": "call",
+                "pricingScheme": "tiered",
+                "unitPrice": null,
+                "productFamilyId": 527890,
+                "productFamilyHandle": "acme-analytics",
+                "defaultPricePointId": 2205030,
+                "recurring": false,
+                "archived": false,
+                "pricePoints": [
+                  {
+                    "id": 2205030,
+                    "handle": "api-calls-standard",
+                    "name": "Standard",
+                    "type": "default",
+                    "default": true,
+                    "pricingScheme": "tiered",
+                    "interval": null,
+                    "intervalUnit": null,
+                    "archivedAt": null,
+                    "prices": [
+                      {
+                        "startingQuantity": 1,
+                        "endingQuantity": 10000,
+                        "unitPrice": "0.0"
+                      },
+                      {
+                        "startingQuantity": 10001,
+                        "endingQuantity": null,
+                        "unitPrice": "0.005"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": 1870010,
+                "handle": "legacy-exports",
+                "name": "Legacy exports",
+                "kind": "on_off_component",
+                "unitName": "on/off",
+                "pricingScheme": null,
+                "unitPrice": "10.0",
+                "productFamilyId": 527890,
+                "productFamilyHandle": "acme-analytics",
+                "defaultPricePointId": 2200400,
+                "recurring": false,
+                "archived": true,
+                "pricePoints": [
+                  {
+                    "id": 2200400,
+                    "handle": "legacy-exports-original",
+                    "name": "Original",
+                    "type": "default",
+                    "default": true,
+                    "pricingScheme": "per_unit",
+                    "interval": null,
+                    "intervalUnit": null,
+                    "archivedAt": "2026-04-01T09:00:00-04:00",
+                    "prices": [
+                      {
+                        "startingQuantity": 1,
+                        "endingQuantity": null,
+                        "unitPrice": "10.0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "truncated": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "recordUsage",
+      "title": "Record usage",
+      "description": "Records metered or prepaid usage of a component on a subscription, billed at its next renewal (a negative quantity deducts).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The subscription's id",
+            "examples": [
+              61803398
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "description": "The reference your app gave the subscription (instead of id)",
+            "examples": [
+              "sub-brightlane-pro"
+            ]
+          },
+          "component": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The component's id or handle",
+            "examples": [
+              "api-calls"
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "description": "Units used (decimals if the component allows; negative deducts, never below 0)",
+            "examples": [
+              1250
+            ]
+          },
+          "memo": {
+            "type": "string",
+            "description": "A note shown with the usage"
+          },
+          "pricePoint": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Bill at this component price point (id or handle; default: the subscription's)"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "component",
+          "quantity"
+        ],
+        "examples": [
+          {
+            "id": 61803398,
+            "component": "api-calls",
+            "quantity": 1250,
+            "memo": "API calls 2026-12-19"
+          },
+          {
+            "reference": "sub-brightlane-pro",
+            "component": 1873355,
+            "quantity": -200,
+            "memo": "Credit for duplicated import"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "usage": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "subscriptionId": {
+                "type": "integer"
+              },
+              "componentId": {
+                "type": "integer"
+              },
+              "componentHandle": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "quantity": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "memo": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pricePointId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "createdAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "usage"
+        ],
+        "examples": [
+          {
+            "usage": {
+              "id": 138522957,
+              "subscriptionId": 61803398,
+              "componentId": 1873355,
+              "componentHandle": "api-calls",
+              "quantity": 1250,
+              "memo": "API calls 2026-12-19",
+              "pricePointId": 2205030,
+              "createdAt": "2026-12-20T00:05:12-05:00"
+            }
+          },
+          {
+            "usage": {
+              "id": 138523004,
+              "subscriptionId": 61803398,
+              "componentId": 1873355,
+              "componentHandle": "api-calls",
+              "quantity": -200,
+              "memo": "Credit for duplicated import",
+              "pricePointId": 2205030,
+              "createdAt": "2026-12-20T00:07:40-05:00"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
