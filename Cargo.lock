@@ -296,6 +296,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "geckoboard-datasets"
+version = "0.1.0"
+dependencies = [
+ "mesher-connectors-kit",
+ "mesher-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "google-ads"
 version = "0.1.0"
 dependencies = [
