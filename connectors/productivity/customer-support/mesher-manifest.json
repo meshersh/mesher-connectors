@@ -6,6 +6,7 @@
   "connectors": [
     { "manifest": "connectors/productivity/customer-support/freshdesk/manifest.json" },
     { "manifest": "connectors/productivity/customer-support/freshservice/manifest.json" },
+    { "manifest": "connectors/productivity/customer-support/nicereply/manifest.json" },
     { "manifest": "connectors/productivity/customer-support/zendesk-qa/manifest.json" },
     { "manifest": "connectors/productivity/customer-support/zendesk/manifest.json" }
   ],
