@@ -4,6 +4,7 @@
   "group": "productivity",
   "category": "customer-support",
   "connectors": [
+    { "manifest": "connectors/productivity/customer-support/freshdesk/manifest.json" },
     { "manifest": "connectors/productivity/customer-support/zendesk-qa/manifest.json" },
     { "manifest": "connectors/productivity/customer-support/zendesk/manifest.json" }
   ],

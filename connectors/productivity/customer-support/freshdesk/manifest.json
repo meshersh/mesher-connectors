@@ -1,0 +1,3217 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "freshdesk",
+  "group": "productivity",
+  "category": "customer-support",
+  "title": "Freshdesk",
+  "version": "0.1.0",
+  "description": "Freshdesk with an agent's API key: find, read, create and update tickets (replies, private notes, status, assignment, tags, fields), contacts and companies, solution articles, and the agents, groups and ticket fields behind their ids.",
+  "websiteUrl": "https://developers.freshdesk.com/api/",
+  "instructions": "Freshdesk (tickets, conversations, contacts, companies, agents, groups and solution articles) through the API at https://<subdomain>.freshdesk.com/api/v2. Setup: copy your API key from your Freshdesk profile settings (View API key); mesher freshdesk tools auth login takes the key and your Freshdesk subdomain (the acme of acme.freshdesk.com; custom domains are not supported), and mesher sends HTTP Basic <key>:X. The calls act as that agent, with their role's permissions, and count against the plan's per-minute API limit. Use: findTickets (filters, or a requester's/company's/view's list) and getTicket (with the conversation) to read; createTicket; updateTicket to change status, priority, agent, group, tags or fields and send a reply or add a note in one call; findContacts and saveContact for customers; findCompanies; searchSolutions for knowledge base answers to send; getAccount for agent, group, status and custom field ids. Statuses, priorities and sources are names (open, pending, resolved, closed; low, medium, high, urgent); custom statuses are their numbers. Errors quote Freshdesk. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://freshdesk/freshdesk-helpdesk/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export freshdesk); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMC43NDk5OTUgOC4wMjU1OEMwLjc0OTk5NSA0LjAwNzY5IDMuOTU5MSAwLjc1IDcuOTE4MSAwLjc1SDEzLjQ3NDRDMTQuNDU0OCAwLjc1IDE1LjI1IDEuNTU3MDggMTUuMjUgMi41NTIyVjhDMTUuMjUgMTIuMDA0MSAxMi4wNTIxIDE1LjI1IDguMTA3MDkgMTUuMjVINy44Njc3MUMzLjkzNjcgMTUuMjUgMC43NDk5OTUgMTIuMDE1NSAwLjc0OTk5NSA4LjAyNTU4WiIgZmlsbD0iIzAwQUM0QyIvPjxwYXRoIGQ9Ik0xMC4wOTU5IDguOTY0OTlDMTAuMDg4MiA4Ljk1NzI4IDEwLjA4MDEgOC45NTAyNyAxMC4wNzI0IDguOTQyOTFDMTAuMDgzMyA4Ljk0MjkxIDEwLjA5MzggOC45NDM2MiAxMC4xMDQ2IDguOTQzNjJDMTAuOTE4NSA4Ljk0MzYyIDExLjY1NTUgOC42MTU1NiAxMi4xOTE0IDguMDg0MjNDMTEuNjU1OSA3LjU1MzI2IDEwLjkxODggNy4yMjQ4NSAxMC4xMDQ2IDcuMjI0ODVDMTAuMDkzOCA3LjIyNDg1IDEwLjA4MzMgNy4yMjU1NiAxMC4wNzI0IDcuMjI1NTZDMTAuMDgwMSA3LjIxNzg0IDEwLjA4ODIgNy4yMTA4NCAxMC4wOTU5IDcuMjAzNDhDMTAuNjcxNCA2LjYyNzk4IDEwLjk2MDUgNS44NzQ4IDEwLjk2MzcgNS4xMjA1NkMxMC4yMDk0IDUuMTIzNzIgOS40NTYyNSA1LjQxMjg3IDguODgwNzYgNS45ODgzNkM4Ljg3MzA1IDUuOTk2MDcgOC44NjYwNCA2LjAwNDEzIDguODU4NjggNi4wMTE4NEM4Ljg1ODY4IDYuMDAwOTcgOC44NTkzOCA1Ljk5MDQ2IDguODU5MzggNS45Nzk1OUM4Ljg1OTM4IDUuMTY1NzggOC41MzA5OCA0LjQyODcxIDggMy44OTI4M0M3LjQ2OTAyIDQuNDI4MzYgNy4xNDA2MiA1LjE2NTQzIDcuMTQwNjIgNS45Nzk1OUM3LjE0MDYyIDUuOTkwNDYgNy4xNDEzMiA2LjAwMDk3IDcuMTQxMzIgNi4wMTE4NEM3LjEzMzYxIDYuMDA0MTMgNy4xMjY2IDUuOTk2MDcgNy4xMTkyNCA1Ljk4ODM2QzYuNTQzNzUgNS40MTI4NyA1Ljc5MDU2IDUuMTIzNzIgNS4wMzYzMyA1LjEyMDU2QzUuMDM5NDggNS44NzQ4IDUuMzI4NjMgNi42Mjc5OCA1LjkwNDEyIDcuMjAzNDhDNS45MTE4MyA3LjIxMTE5IDUuOTE5ODkgNy4yMTgyIDUuOTI3NiA3LjIyNTU2QzUuOTE2NzQgNy4yMjU1NiA1LjkwNjIyIDcuMjI0ODUgNS44OTUzNiA3LjIyNDg1QzUuMDgxNTQgNy4yMjQ4NSA0LjM0NDQ4IDcuNTUzMjYgMy44MDg1OSA4LjA4NDIzQzQuMzQ0MTMgOC42MTUyMSA1LjA4MTE5IDguOTQzNjIgNS44OTUzNiA4Ljk0MzYyQzUuOTA2MjIgOC45NDM2MiA1LjkxNjc0IDguOTQyOTEgNS45Mjc2IDguOTQyOTFDNS45MTk4OSA4Ljk1MDI3IDUuOTExODMgOC45NTcyOCA1LjkwNDEyIDguOTY0OTlDNS4zMjg2MyA5LjU0MDQ4IDUuMDM5NDggMTAuMjkzNyA1LjAzNjMzIDExLjA0NzlDNS43OTA1NiAxMS4wNDQ4IDYuNTQzNzUgMTAuNzU1NiA3LjExOTI0IDEwLjE4MDFDNy4xMjY5NSAxMC4xNzI0IDcuMTMzOTYgMTAuMTY0MyA3LjE0MTMyIDEwLjE1NjZDNy4xNDEzMiAxMC4xNjc1IDcuMTQwNjIgMTAuMTc4IDcuMTQwNjIgMTAuMTg4OUM3LjE0MDYyIDExLjAwMjcgNy40NjkwMiAxMS43Mzk4IDggMTIuMjc1NkM4LjUzMDk4IDExLjc0MDEgOC44NTkzOCAxMS4wMDMgOC44NTkzOCAxMC4xODg5QzguODU5MzggMTAuMTc4IDguODU4NjggMTAuMTY3NSA4Ljg1ODY4IDEwLjE1NjZDOC44NjYzOSAxMC4xNjQzIDguODczNCAxMC4xNzI0IDguODgwNzYgMTAuMTgwMUM5LjQ1NjI1IDEwLjc1NTYgMTAuMjA5NCAxMS4wNDQ4IDEwLjk2MzcgMTEuMDQ3OUMxMC45NjA1IDEwLjI5MzcgMTAuNjcxNCA5LjU0MDQ4IDEwLjA5NTkgOC45NjQ5OVoiIGZpbGw9IndoaXRlIi8+PC9zdmc+",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "keyUrl": "https://support.freshdesk.com/support/solutions/articles/215517-how-to-find-your-api-key",
+    "schemes": [
+      {
+        "type": "basic",
+        "password": "X"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "token",
+      "title": "Freshdesk API key",
+      "description": "From your Freshdesk profile settings: View API key",
+      "type": "string",
+      "secret": true
+    },
+    {
+      "name": "subdomain",
+      "title": "Freshdesk subdomain",
+      "description": "The acme of acme.freshdesk.com",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where Freshdesk is (requests go to <base>/api/v2); {subdomain} stands for the subdomain input, and it must be allowed below",
+      "type": "string",
+      "default": "https://{subdomain}.freshdesk.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://*.freshdesk.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "findTickets",
+      "title": "Find tickets",
+      "description": "Finds tickets by status, priority, agent, group, tags, type, dates or a Freshdesk filter query, or lists a requester's, a company's or a view's tickets.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "open, pending, resolved, closed, unresolved (open, pending and custom statuses), or a custom status's number",
+            "examples": [
+              "unresolved",
+              "pending",
+              6
+            ]
+          },
+          "priority": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "low, medium, high or urgent"
+          },
+          "agent": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The assigned agent: me, none (unassigned), an id, an email or a name",
+            "examples": [
+              "me",
+              "none",
+              "priya@acme-support.com"
+            ]
+          },
+          "group": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The group: an id, a name, or none",
+            "examples": [
+              "Billing",
+              43000000201
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tickets with any of these tags"
+          },
+          "type": {
+            "type": "string",
+            "description": "The ticket type, such as Question or Incident (getAccount lists them)"
+          },
+          "createdSince": {
+            "type": "string",
+            "description": "Created on or after this day: 2026-12-01, today, yesterday or 7daysAgo",
+            "examples": [
+              "7daysAgo",
+              "2026-12-01"
+            ]
+          },
+          "updatedSince": {
+            "type": "string",
+            "description": "Updated on or after this day: 2026-12-01, today, yesterday or 7daysAgo"
+          },
+          "dueBefore": {
+            "type": "string",
+            "description": "Due on or before this day: 2026-12-01, today, yesterday or 7daysAgo"
+          },
+          "query": {
+            "type": "string",
+            "description": "More conditions in Freshdesk's filter syntax, ANDed in: field:value, field:'text', :> and :< for at least/at most, AND, OR, parentheses, custom fields by name",
+            "examples": [
+              "cf_plan:'Enterprise' AND fr_due_by:<'2026-12-20'"
+            ]
+          },
+          "requester": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "List this requester's tickets: an email, a contact id or a name (not with the filters above)",
+            "examples": [
+              "maya.patel@brightlane.io"
+            ]
+          },
+          "company": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "List this company's tickets: an id or a name (not with the filters above)"
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "new_and_my_open",
+              "watching",
+              "spam",
+              "deleted"
+            ],
+            "description": "List one of Freshdesk's predefined views"
+          },
+          "sortBy": {
+            "type": "string",
+            "enum": [
+              "createdAt",
+              "updatedAt",
+              "dueBy",
+              "status"
+            ],
+            "description": "Order of a list, newest first (filters keep Freshdesk's order)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 30,
+            "description": "Tickets per page of a list (1 to 100); filters always answer 30 a page"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "description": "Which page, from 1 (filters: up to 10)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "status": "unresolved",
+            "agent": "me"
+          },
+          {
+            "priority": "urgent",
+            "group": "Billing",
+            "tags": [
+              "refund",
+              "chargeback"
+            ],
+            "createdSince": "7daysAgo"
+          },
+          {
+            "requester": "maya.patel@brightlane.io"
+          },
+          {
+            "view": "new_and_my_open",
+            "sortBy": "updatedAt",
+            "limit": 2
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many tickets the filter matches in all (null for lists)"
+          },
+          "tickets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "subject": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "description": "open, pending, resolved, closed, or a custom status's number as text (getAccount names it)"
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    "urgent"
+                  ]
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "source": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "email, portal, phone, forum, twitter, facebook, chat, feedback_widget, outbound_email, or a number as text"
+                },
+                "requester": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "description": "The requester: id, with name and email when Freshdesk sent them"
+                },
+                "agentId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "The assigned agent (getAccount names it)"
+                },
+                "groupId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "companyId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "type": "string"
+                },
+                "dueBy": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "description": "The ticket in the agent portal"
+                }
+              },
+              "required": [
+                "id",
+                "status",
+                "priority",
+                "requester",
+                "url"
+              ]
+            }
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The page to ask for next, null when this is the last"
+          }
+        },
+        "required": [
+          "total",
+          "tickets",
+          "nextPage"
+        ],
+        "examples": [
+          {
+            "total": 2,
+            "tickets": [
+              {
+                "id": 4812,
+                "subject": "Refund for duplicate charge on invoice INV-2291",
+                "status": "open",
+                "priority": "high",
+                "type": "Question",
+                "source": "email",
+                "requester": {
+                  "id": 43000000301
+                },
+                "agentId": 43000000101,
+                "groupId": 43000000201,
+                "companyId": 43000000401,
+                "tags": [
+                  "billing",
+                  "refund"
+                ],
+                "createdAt": "2026-12-17T09:12:44Z",
+                "updatedAt": "2026-12-18T15:03:10Z",
+                "dueBy": "2026-12-20T09:12:44Z",
+                "url": "https://acme.freshdesk.com/a/tickets/4812"
+              },
+              {
+                "id": 4799,
+                "subject": "Export to CSV times out for large date ranges",
+                "status": "6",
+                "priority": "medium",
+                "type": "Problem",
+                "source": "portal",
+                "requester": {
+                  "id": 43000000302
+                },
+                "agentId": 43000000101,
+                "groupId": 43000000202,
+                "companyId": 43000000402,
+                "createdAt": "2026-12-14T16:40:02Z",
+                "updatedAt": "2026-12-18T10:22:31Z",
+                "dueBy": "2026-12-21T16:40:02Z",
+                "url": "https://acme.freshdesk.com/a/tickets/4799"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "total": 31,
+            "tickets": [
+              {
+                "id": 4812,
+                "subject": "Refund for duplicate charge on invoice INV-2291",
+                "status": "open",
+                "priority": "urgent",
+                "type": "Question",
+                "source": "email",
+                "requester": {
+                  "id": 43000000301
+                },
+                "agentId": 43000000101,
+                "groupId": 43000000201,
+                "companyId": 43000000401,
+                "tags": [
+                  "refund",
+                  "chargeback"
+                ],
+                "createdAt": "2026-12-17T09:12:44Z",
+                "updatedAt": "2026-12-18T15:03:10Z",
+                "dueBy": "2026-12-20T09:12:44Z",
+                "url": "https://acme.freshdesk.com/a/tickets/4812"
+              }
+            ],
+            "nextPage": 2
+          },
+          {
+            "total": null,
+            "tickets": [
+              {
+                "id": 4812,
+                "subject": "Refund for duplicate charge on invoice INV-2291",
+                "status": "open",
+                "priority": "high",
+                "type": "Question",
+                "source": "email",
+                "requester": {
+                  "id": 43000000301,
+                  "name": "Maya Patel",
+                  "email": "maya.patel@brightlane.io"
+                },
+                "agentId": 43000000101,
+                "groupId": 43000000201,
+                "companyId": 43000000401,
+                "tags": [
+                  "billing",
+                  "refund"
+                ],
+                "createdAt": "2026-12-17T09:12:44Z",
+                "updatedAt": "2026-12-18T15:03:10Z",
+                "dueBy": "2026-12-20T09:12:44Z",
+                "url": "https://acme.freshdesk.com/a/tickets/4812"
+              },
+              {
+                "id": 4655,
+                "subject": "Update billing contact",
+                "status": "closed",
+                "priority": "low",
+                "type": "Question",
+                "source": "email",
+                "requester": {
+                  "id": 43000000301,
+                  "name": "Maya Patel",
+                  "email": "maya.patel@brightlane.io"
+                },
+                "agentId": 43000000101,
+                "groupId": 43000000201,
+                "companyId": 43000000401,
+                "tags": [
+                  "billing"
+                ],
+                "createdAt": "2026-10-02T13:20:00Z",
+                "updatedAt": "2026-10-04T08:11:09Z",
+                "dueBy": "2026-10-05T13:20:00Z",
+                "url": "https://acme.freshdesk.com/a/tickets/4655"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "total": null,
+            "tickets": [
+              {
+                "id": 4812,
+                "subject": "Refund for duplicate charge on invoice INV-2291",
+                "status": "open",
+                "priority": "high",
+                "type": "Question",
+                "source": "email",
+                "requester": {
+                  "id": 43000000301,
+                  "name": "Maya Patel",
+                  "email": "maya.patel@brightlane.io"
+                },
+                "agentId": 43000000101,
+                "groupId": 43000000201,
+                "companyId": 43000000401,
+                "tags": [
+                  "billing",
+                  "refund"
+                ],
+                "createdAt": "2026-12-17T09:12:44Z",
+                "updatedAt": "2026-12-18T15:03:10Z",
+                "dueBy": "2026-12-20T09:12:44Z",
+                "url": "https://acme.freshdesk.com/a/tickets/4812"
+              },
+              {
+                "id": 4799,
+                "subject": "Export to CSV times out for large date ranges",
+                "status": "6",
+                "priority": "medium",
+                "type": "Problem",
+                "source": "portal",
+                "requester": {
+                  "id": 43000000302,
+                  "name": "Diego Alvarez",
+                  "email": "diego@northwind-labs.com"
+                },
+                "agentId": 43000000101,
+                "groupId": 43000000202,
+                "companyId": 43000000402,
+                "tags": [],
+                "createdAt": "2026-12-14T16:40:02Z",
+                "updatedAt": "2026-12-18T10:22:31Z",
+                "dueBy": "2026-12-21T16:40:02Z",
+                "url": "https://acme.freshdesk.com/a/tickets/4799"
+              }
+            ],
+            "nextPage": 2
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getTicket",
+      "title": "Read a ticket",
+      "description": "Reads a ticket with its description, requester, company, due dates, response times, custom fields and whole conversation (replies and notes).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The ticket's number",
+            "examples": [
+              4812
+            ]
+          },
+          "conversations": {
+            "type": "boolean",
+            "default": true,
+            "description": "Read the replies and notes too"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "id": 4812
+          },
+          {
+            "id": 4807,
+            "conversations": false
+          }
+        ],
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "open, pending, resolved, closed, or a custom status's number as text (getAccount names it)"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "email, portal, phone, forum, twitter, facebook, chat, feedback_widget, outbound_email, or a number as text"
+          },
+          "requester": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "phone": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mobile": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "agentId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The assigned agent (getAccount names it)"
+          },
+          "groupId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "companyId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "dueBy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "description": "The ticket in the agent portal"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "company": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          "ccEmails": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "frDueBy": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When the first response is due"
+          },
+          "isEscalated": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "firstRespondedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "resolvedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "closedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "customFields": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "contentType": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "integer"
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "conversations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "reply, note, tweet, survey, facebook, forward, phone, ecommerce"
+                },
+                "incoming": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "true when it came from the customer"
+                },
+                "private": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "true for a private note agents alone see"
+                },
+                "from": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "to": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "cc": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "userId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "body": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "contentType": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": "integer"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "body"
+              ]
+            },
+            "description": "Oldest first, up to 300"
+          },
+          "moreConversations": {
+            "type": "boolean",
+            "description": "true when the ticket has more than 300 entries"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "requester",
+          "url"
+        ],
+        "examples": [
+          {
+            "id": 4812,
+            "subject": "Refund for duplicate charge on invoice INV-2291",
+            "status": "open",
+            "priority": "high",
+            "type": "Question",
+            "source": "email",
+            "requester": {
+              "id": 43000000301,
+              "name": "Maya Patel",
+              "email": "maya.patel@brightlane.io",
+              "phone": "+1 212 555 0187",
+              "mobile": null
+            },
+            "agentId": 43000000101,
+            "groupId": 43000000201,
+            "companyId": 43000000401,
+            "tags": [
+              "billing",
+              "refund"
+            ],
+            "createdAt": "2026-12-17T09:12:44Z",
+            "updatedAt": "2026-12-18T15:03:10Z",
+            "dueBy": "2026-12-20T09:12:44Z",
+            "url": "https://acme.freshdesk.com/a/tickets/4812",
+            "description": "Hi, I was charged twice for invoice INV-2291 ($49.00).\nCan you refund one of them?",
+            "company": {
+              "id": 43000000401,
+              "name": "Brightlane"
+            },
+            "ccEmails": [
+              "ap@brightlane.io"
+            ],
+            "frDueBy": "2026-12-20T09:12:44Z",
+            "isEscalated": false,
+            "stats": {
+              "firstRespondedAt": "2026-12-17T10:02:11Z",
+              "resolvedAt": null,
+              "closedAt": null
+            },
+            "customFields": {
+              "cf_order_number": null,
+              "cf_plan": "Growth"
+            },
+            "attachments": [
+              {
+                "name": "INV-2291.pdf",
+                "contentType": "application/pdf",
+                "size": 48213,
+                "url": "https://acme.attachments.freshdesk.com/data/helpdesk/attachments/production/43000000771/original/INV-2291.pdf"
+              }
+            ],
+            "conversations": [
+              {
+                "id": 43000001001,
+                "kind": "reply",
+                "incoming": false,
+                "private": false,
+                "from": "Acme Support <support@acme.freshdesk.com>",
+                "to": [
+                  "maya.patel@brightlane.io"
+                ],
+                "cc": [],
+                "userId": 43000000101,
+                "body": "Hi Maya, thanks for the invoice. I'm checking with our billing team and will reply today.",
+                "createdAt": "2026-12-17T10:02:11Z",
+                "attachments": []
+              },
+              {
+                "id": 43000001002,
+                "kind": "note",
+                "incoming": false,
+                "private": true,
+                "from": null,
+                "to": [],
+                "cc": [],
+                "userId": 43000000101,
+                "body": "Stripe shows two captures for INV-2291; the second one is safe to refund.",
+                "createdAt": "2026-12-17T10:20:45Z",
+                "attachments": []
+              },
+              {
+                "id": 43000001003,
+                "kind": "reply",
+                "incoming": true,
+                "private": false,
+                "from": "maya.patel@brightlane.io",
+                "to": [
+                  "support@acme.freshdesk.com"
+                ],
+                "cc": [
+                  "ap@brightlane.io"
+                ],
+                "userId": 43000000301,
+                "body": "Thanks Tom! Any update on the refund?",
+                "createdAt": "2026-12-18T09:40:00Z",
+                "attachments": [
+                  {
+                    "name": "refund-confirmation.pdf",
+                    "contentType": "application/pdf",
+                    "size": 30122,
+                    "url": "https://acme.attachments.freshdesk.com/data/helpdesk/attachments/production/43000000772/original/refund-confirmation.pdf"
+                  }
+                ]
+              }
+            ],
+            "moreConversations": false
+          },
+          {
+            "id": 4807,
+            "subject": "Cannot sign in after password reset",
+            "status": "pending",
+            "priority": "medium",
+            "type": "Incident",
+            "source": "portal",
+            "requester": {
+              "id": 43000000302,
+              "name": "Diego Alvarez",
+              "email": "diego@northwind-labs.com",
+              "phone": null,
+              "mobile": null
+            },
+            "agentId": 43000000102,
+            "groupId": 43000000202,
+            "companyId": 43000000402,
+            "tags": [
+              "login",
+              "sso"
+            ],
+            "createdAt": "2026-12-16T18:25:03Z",
+            "updatedAt": "2026-12-18T11:47:52Z",
+            "dueBy": "2026-12-19T18:25:03Z",
+            "url": "https://acme.freshdesk.com/a/tickets/4807",
+            "description": "After resetting my password the login page says 'Invalid credentials'.",
+            "company": null,
+            "ccEmails": [],
+            "frDueBy": "2026-12-19T18:25:03Z",
+            "isEscalated": false,
+            "stats": {
+              "firstRespondedAt": "2026-12-16T19:02:00Z",
+              "resolvedAt": null,
+              "closedAt": null
+            },
+            "customFields": {
+              "cf_order_number": null,
+              "cf_plan": "Growth"
+            },
+            "attachments": []
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createTicket",
+      "title": "Create a ticket",
+      "description": "Creates a ticket for a requester named by email, contact id or phone, with its status, priority, type, agent, group, tags and custom fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "description": "The ticket's first message: text (line breaks kept) or HTML"
+          },
+          "email": {
+            "type": "string",
+            "description": "The requester's email; Freshdesk adds a contact when none has it"
+          },
+          "requesterId": {
+            "type": "integer",
+            "description": "An existing contact's id, instead of email"
+          },
+          "phone": {
+            "type": "string",
+            "description": "The requester's phone, instead of email (with name)"
+          },
+          "name": {
+            "type": "string",
+            "description": "The requester's name, for a new contact"
+          },
+          "status": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "default": "open",
+            "description": "open, pending, resolved, closed or a custom status's number"
+          },
+          "priority": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "default": "low",
+            "description": "low, medium, high or urgent"
+          },
+          "type": {
+            "type": "string",
+            "description": "The ticket type, such as Question (getAccount lists them)"
+          },
+          "source": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "default": "portal",
+            "description": "Where it came from: email, portal, phone, chat or feedback_widget"
+          },
+          "agent": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Assign to: me, an agent id, email or name"
+          },
+          "group": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Assign to a group: an id or a name"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ccEmails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "customFields": {
+            "type": "object",
+            "description": "Custom fields by name (cf_…), as getAccount lists them",
+            "examples": [
+              {
+                "cf_plan": "Growth"
+              }
+            ]
+          },
+          "companyId": {
+            "type": "integer",
+            "description": "The requester's company, when they belong to several"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "subject": "Refund for duplicate charge on invoice INV-2291 (follow-up)",
+            "description": "Hi Maya,\nWe've opened this ticket to track your second refund.",
+            "email": "maya.patel@brightlane.io",
+            "priority": "high",
+            "type": "Question",
+            "group": "Billing",
+            "tags": [
+              "refund"
+            ]
+          },
+          {
+            "subject": "Callback request: annual plan pricing",
+            "description": "Wants a call about moving to the annual plan before Friday.",
+            "phone": "+1 415 555 0142",
+            "name": "Jordan Lee",
+            "source": "phone",
+            "agent": "Priya Nair"
+          }
+        ],
+        "required": [
+          "subject",
+          "description"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "open, pending, resolved, closed, or a custom status's number as text (getAccount names it)"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "email, portal, phone, forum, twitter, facebook, chat, feedback_widget, outbound_email, or a number as text"
+          },
+          "requester": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "description": "The requester: id, with name and email when Freshdesk sent them"
+          },
+          "agentId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The assigned agent (getAccount names it)"
+          },
+          "groupId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "companyId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "dueBy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "description": "The ticket in the agent portal"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "priority",
+          "requester",
+          "url"
+        ],
+        "examples": [
+          {
+            "id": 4815,
+            "subject": "Refund for duplicate charge on invoice INV-2291 (follow-up)",
+            "status": "open",
+            "priority": "high",
+            "type": "Question",
+            "source": "portal",
+            "requester": {
+              "id": 43000000301
+            },
+            "agentId": null,
+            "groupId": 43000000201,
+            "companyId": 43000000401,
+            "tags": [
+              "refund"
+            ],
+            "createdAt": "2026-12-19T08:30:12Z",
+            "updatedAt": "2026-12-19T08:30:12Z",
+            "dueBy": "2026-12-22T08:30:12Z",
+            "url": "https://acme.freshdesk.com/a/tickets/4815"
+          },
+          {
+            "id": 4816,
+            "subject": "Callback request: annual plan pricing",
+            "status": "open",
+            "priority": "low",
+            "type": null,
+            "source": "phone",
+            "requester": {
+              "id": 43000000303
+            },
+            "agentId": 43000000102,
+            "groupId": null,
+            "companyId": null,
+            "tags": [],
+            "createdAt": "2026-12-19T08:41:55Z",
+            "updatedAt": "2026-12-19T08:41:55Z",
+            "dueBy": "2026-12-22T08:41:55Z",
+            "url": "https://acme.freshdesk.com/a/tickets/4816"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "updateTicket",
+      "title": "Update a ticket",
+      "description": "Changes a ticket's status, priority, type, agent, group, subject, tags or custom fields, and sends a reply to the requester and/or adds a note, in one call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The ticket's number"
+          },
+          "status": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "open, pending, resolved, closed or a custom status's number"
+          },
+          "priority": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "low, medium, high or urgent"
+          },
+          "type": {
+            "type": "string"
+          },
+          "agent": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Assign to: me, none (unassign), an agent id, email or name"
+          },
+          "group": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Move to a group: an id, a name, or none"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The whole new tag list"
+          },
+          "addTags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tags to add, keeping the others"
+          },
+          "removeTags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tags to remove, keeping the others"
+          },
+          "customFields": {
+            "type": "object",
+            "description": "Custom fields to change, by name (cf_…)"
+          },
+          "reply": {
+            "type": "string",
+            "description": "A reply emailed to the requester: text (line breaks kept) or HTML"
+          },
+          "replyCc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "replyBcc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string",
+            "description": "A note on the ticket, private unless notePublic"
+          },
+          "notePublic": {
+            "type": "boolean",
+            "default": false,
+            "description": "Let the requester see the note"
+          },
+          "notifyEmails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Agents to email about the note"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "id": 4812,
+            "status": "pending",
+            "addTags": [
+              "refunded"
+            ],
+            "reply": "Hi Maya,\n\nI've refunded the second charge of $49.00; it reaches your card in 5-10 days.\n\nTom"
+          },
+          {
+            "id": 4807,
+            "priority": "high",
+            "agent": "priya@acme-support.com",
+            "group": 43000000202,
+            "note": "Escalating to Priya: looks like the SSO bug from last week.",
+            "notifyEmails": [
+              "priya@acme-support.com"
+            ]
+          },
+          {
+            "id": 4799,
+            "note": "Called Diego: he will send the export logs by Monday.",
+            "notePublic": true
+          }
+        ],
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "ticket": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "subject": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "open, pending, resolved, closed, or a custom status's number as text (getAccount names it)"
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      "urgent"
+                    ]
+                  },
+                  "type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "email, portal, phone, forum, twitter, facebook, chat, feedback_widget, outbound_email, or a number as text"
+                  },
+                  "requester": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "description": "The requester: id, with name and email when Freshdesk sent them"
+                  },
+                  "agentId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "The assigned agent (getAccount names it)"
+                  },
+                  "groupId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "companyId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "createdAt": {
+                    "type": "string"
+                  },
+                  "updatedAt": {
+                    "type": "string"
+                  },
+                  "dueBy": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "The ticket in the agent portal"
+                  }
+                },
+                "required": [
+                  "id",
+                  "status",
+                  "priority",
+                  "requester",
+                  "url"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The ticket after the change, null when only a reply or note was added"
+          },
+          "reply": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "kind": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "reply, note, tweet, survey, facebook, forward, phone, ecommerce"
+                  },
+                  "incoming": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "true when it came from the customer"
+                  },
+                  "private": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "true for a private note agents alone see"
+                  },
+                  "from": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "to": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "cc": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "userId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "body": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "createdAt": {
+                    "type": "string"
+                  },
+                  "attachments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "contentType": {
+                          "type": "string"
+                        },
+                        "size": {
+                          "type": "integer"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "body"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "kind": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "reply, note, tweet, survey, facebook, forward, phone, ecommerce"
+                  },
+                  "incoming": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "true when it came from the customer"
+                  },
+                  "private": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "true for a private note agents alone see"
+                  },
+                  "from": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "to": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "cc": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "userId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "body": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "createdAt": {
+                    "type": "string"
+                  },
+                  "attachments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "contentType": {
+                          "type": "string"
+                        },
+                        "size": {
+                          "type": "integer"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "body"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "ticket",
+          "reply",
+          "note"
+        ],
+        "examples": [
+          {
+            "ticket": {
+              "id": 4812,
+              "subject": "Refund for duplicate charge on invoice INV-2291",
+              "status": "pending",
+              "priority": "high",
+              "type": "Question",
+              "source": "email",
+              "requester": {
+                "id": 43000000301
+              },
+              "agentId": 43000000101,
+              "groupId": 43000000201,
+              "companyId": 43000000401,
+              "tags": [
+                "billing",
+                "refund",
+                "refunded"
+              ],
+              "createdAt": "2026-12-17T09:12:44Z",
+              "updatedAt": "2026-12-19T09:05:30Z",
+              "dueBy": "2026-12-20T09:12:44Z",
+              "url": "https://acme.freshdesk.com/a/tickets/4812"
+            },
+            "reply": {
+              "id": 43000001010,
+              "kind": "reply",
+              "incoming": null,
+              "private": null,
+              "from": "Acme Support <support@acme.freshdesk.com>",
+              "to": null,
+              "cc": [],
+              "userId": 43000000101,
+              "body": "Hi Maya,\n\nI've refunded the second charge of $49.00; it reaches your card in 5-10 days.\n\nTom",
+              "createdAt": "2026-12-19T09:05:31Z",
+              "attachments": []
+            },
+            "note": null
+          },
+          {
+            "ticket": {
+              "id": 4807,
+              "subject": "Cannot sign in after password reset",
+              "status": "pending",
+              "priority": "high",
+              "type": "Incident",
+              "source": "portal",
+              "requester": {
+                "id": 43000000302
+              },
+              "agentId": 43000000102,
+              "groupId": 43000000202,
+              "companyId": 43000000402,
+              "tags": [
+                "login",
+                "sso"
+              ],
+              "createdAt": "2026-12-16T18:25:03Z",
+              "updatedAt": "2026-12-19T09:12:01Z",
+              "dueBy": "2026-12-19T18:25:03Z",
+              "url": "https://acme.freshdesk.com/a/tickets/4807"
+            },
+            "reply": null,
+            "note": {
+              "id": 43000001011,
+              "kind": "note",
+              "incoming": false,
+              "private": true,
+              "from": null,
+              "to": null,
+              "cc": null,
+              "userId": 43000000101,
+              "body": "Escalating to Priya: looks like the SSO bug from last week.",
+              "createdAt": "2026-12-19T09:12:02Z",
+              "attachments": []
+            }
+          },
+          {
+            "ticket": null,
+            "reply": null,
+            "note": {
+              "id": 43000001012,
+              "kind": "note",
+              "incoming": false,
+              "private": false,
+              "from": null,
+              "to": null,
+              "cc": null,
+              "userId": 43000000101,
+              "body": "Called Diego: he will send the export logs by Monday.",
+              "createdAt": "2026-12-19T09:20:40Z",
+              "attachments": []
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findContacts",
+      "title": "Find contacts",
+      "description": "Finds customers by id, name, email, phone, company, state or a Freshdesk filter query, with their emails, phones, company, tags and custom fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string",
+            "description": "A name or the start of one (each match is read: limit up to 10)"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "mobile": {
+            "type": "string"
+          },
+          "company": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Contacts of this company: an id or a name"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "unverified",
+              "blocked",
+              "deleted"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "description": "Freshdesk's contact filter syntax: active:true, company_id:…, tag:'vip', created_at:>'2026-12-01', custom fields by name",
+            "examples": [
+              "tag:'vip' AND active:true"
+            ]
+          },
+          "updatedSince": {
+            "type": "string",
+            "description": "Updated on or after: 2026-12-01, today, yesterday or 7daysAgo"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Per page of a list (default 30); name lookups: up to 10 (default 5)"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "email": "maya.patel@brightlane.io"
+          },
+          {
+            "name": "Diego"
+          },
+          {
+            "query": "company_id:43000000402 AND active:true"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many match in all (null for lists)"
+          },
+          "contacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "otherEmails": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "phone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "mobile": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "companyId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "jobTitle": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "active": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "customFields": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "updatedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "url"
+              ]
+            }
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The page to ask for next, null when this is the last"
+          }
+        },
+        "required": [
+          "total",
+          "contacts",
+          "nextPage"
+        ],
+        "examples": [
+          {
+            "total": null,
+            "contacts": [
+              {
+                "id": 43000000301,
+                "name": "Maya Patel",
+                "email": "maya.patel@brightlane.io",
+                "otherEmails": [],
+                "phone": "+1 212 555 0187",
+                "mobile": null,
+                "companyId": 43000000401,
+                "jobTitle": "Accounts payable",
+                "active": true,
+                "tags": [
+                  "billing-admin"
+                ],
+                "customFields": {
+                  "plan": "Growth",
+                  "region": "US"
+                },
+                "createdAt": "2026-03-11T14:02:51Z",
+                "updatedAt": "2026-12-17T09:12:44Z",
+                "url": "https://acme.freshdesk.com/a/contacts/43000000301"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "total": 1,
+            "contacts": [
+              {
+                "id": 43000000302,
+                "name": "Diego Alvarez",
+                "email": "diego@northwind-labs.com",
+                "otherEmails": [
+                  "d.alvarez@northwind-labs.com"
+                ],
+                "phone": null,
+                "mobile": "+34 612 345 678",
+                "companyId": 43000000402,
+                "jobTitle": "IT manager",
+                "active": true,
+                "tags": [],
+                "customFields": {
+                  "plan": "Growth",
+                  "region": "US"
+                },
+                "createdAt": "2026-03-11T14:02:51Z",
+                "updatedAt": "2026-12-17T09:12:44Z",
+                "url": "https://acme.freshdesk.com/a/contacts/43000000302"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "total": 1,
+            "contacts": [
+              {
+                "id": 43000000302,
+                "name": "Diego Alvarez",
+                "email": "diego@northwind-labs.com",
+                "otherEmails": [
+                  "d.alvarez@northwind-labs.com"
+                ],
+                "phone": null,
+                "mobile": "+34 612 345 678",
+                "companyId": 43000000402,
+                "jobTitle": "IT manager",
+                "active": true,
+                "tags": [],
+                "customFields": {
+                  "plan": "Growth",
+                  "region": "US"
+                },
+                "createdAt": "2026-03-11T14:02:51Z",
+                "updatedAt": "2026-12-17T09:12:44Z",
+                "url": "https://acme.freshdesk.com/a/contacts/43000000302"
+              }
+            ],
+            "nextPage": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveContact",
+      "title": "Save a contact",
+      "description": "Updates the contact an id or email names, or creates one when no contact has that email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The contact to update; else the email finds it"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "otherEmails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "phone": {
+            "type": "string"
+          },
+          "mobile": {
+            "type": "string"
+          },
+          "company": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The contact's company: an id or a name"
+          },
+          "jobTitle": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The whole tag list"
+          },
+          "customFields": {
+            "type": "object",
+            "description": "Custom contact fields by name"
+          },
+          "language": {
+            "type": "string",
+            "examples": [
+              "en",
+              "de"
+            ]
+          },
+          "timeZone": {
+            "type": "string",
+            "examples": [
+              "Eastern Time (US & Canada)"
+            ]
+          },
+          "twitterId": {
+            "type": "string"
+          },
+          "uniqueExternalId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "email": "maya.patel@brightlane.io",
+            "jobTitle": "Finance lead",
+            "tags": [
+              "billing-admin",
+              "vip"
+            ]
+          },
+          {
+            "name": "Jordan Lee",
+            "email": "jordan.lee@harborfresh.co",
+            "phone": "+1 415 555 0142",
+            "company": "Harbor Fresh"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "created": {
+            "type": "boolean",
+            "description": "true when a new contact was made"
+          },
+          "contact": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "otherEmails": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "phone": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mobile": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "companyId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "jobTitle": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "active": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "tags": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "customFields": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "createdAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "updatedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "url"
+            ]
+          }
+        },
+        "required": [
+          "created",
+          "contact"
+        ],
+        "examples": [
+          {
+            "created": false,
+            "contact": {
+              "id": 43000000301,
+              "name": "Maya Patel",
+              "email": "maya.patel@brightlane.io",
+              "otherEmails": [],
+              "phone": "+1 212 555 0187",
+              "mobile": null,
+              "companyId": 43000000401,
+              "jobTitle": "Finance lead",
+              "active": true,
+              "tags": [
+                "billing-admin",
+                "vip"
+              ],
+              "customFields": {
+                "plan": "Growth",
+                "region": "US"
+              },
+              "createdAt": "2026-03-11T14:02:51Z",
+              "updatedAt": "2026-12-19T09:30:00Z",
+              "url": "https://acme.freshdesk.com/a/contacts/43000000301"
+            }
+          },
+          {
+            "created": true,
+            "contact": {
+              "id": 43000000303,
+              "name": "Jordan Lee",
+              "email": "jordan.lee@harborfresh.co",
+              "otherEmails": [],
+              "phone": "+1 415 555 0142",
+              "mobile": null,
+              "companyId": 43000000403,
+              "jobTitle": null,
+              "active": true,
+              "tags": [],
+              "customFields": {
+                "plan": null,
+                "region": null
+              },
+              "createdAt": "2026-12-19T09:31:10Z",
+              "updatedAt": "2026-12-19T09:31:10Z",
+              "url": "https://acme.freshdesk.com/a/contacts/43000000303"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findCompanies",
+      "title": "Find companies",
+      "description": "Finds customer companies by id, name, domain or a Freshdesk filter query, or lists them, with their domains, health, tier, renewal date and custom fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string",
+            "description": "A name or the start of one (each match is read: limit up to 10)"
+          },
+          "domain": {
+            "type": "string",
+            "examples": [
+              "brightlane.io"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "description": "Freshdesk's company filter syntax: created_at:>'2026-12-01', custom fields by name"
+          },
+          "updatedSince": {
+            "type": "string",
+            "description": "List companies updated on or after: 2026-12-01, today, yesterday or 7daysAgo"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Per page of a list (default 30); name lookups: up to 10 (default 5)"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "Brightlane"
+          },
+          {
+            "domain": "northwind-labs.com"
+          },
+          {
+            "updatedSince": "2026-12-01",
+            "limit": 2
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many match in all (null for lists)"
+          },
+          "companies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "domains": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "healthScore": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "accountTier": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "renewalDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "industry": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "customFields": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "updatedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "url"
+              ]
+            }
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The page to ask for next, null when this is the last"
+          }
+        },
+        "required": [
+          "total",
+          "companies",
+          "nextPage"
+        ],
+        "examples": [
+          {
+            "total": 1,
+            "companies": [
+              {
+                "id": 43000000401,
+                "name": "Brightlane",
+                "description": "Logistics software, 40 seats on Growth",
+                "note": null,
+                "domains": [
+                  "brightlane.io"
+                ],
+                "healthScore": "Happy",
+                "accountTier": "Premium",
+                "renewalDate": "2027-03-31T00:00:00Z",
+                "industry": "Software",
+                "customFields": {
+                  "account_manager": "Tom Becker",
+                  "seats": 40
+                },
+                "createdAt": "2025-06-04T12:00:00Z",
+                "updatedAt": "2026-12-01T09:30:00Z",
+                "url": "https://acme.freshdesk.com/a/companies/43000000401"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "total": 1,
+            "companies": [
+              {
+                "id": 43000000402,
+                "name": "Northwind Labs",
+                "description": "Lab equipment maker",
+                "note": "SSO rollout in progress",
+                "domains": [
+                  "northwind-labs.com"
+                ],
+                "healthScore": "At risk",
+                "accountTier": "Basic",
+                "renewalDate": "2027-01-15T00:00:00Z",
+                "industry": "Manufacturing",
+                "customFields": {
+                  "account_manager": "Tom Becker",
+                  "seats": 40
+                },
+                "createdAt": "2025-06-04T12:00:00Z",
+                "updatedAt": "2026-12-01T09:30:00Z",
+                "url": "https://acme.freshdesk.com/a/companies/43000000402"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "total": null,
+            "companies": [
+              {
+                "id": 43000000401,
+                "name": "Brightlane",
+                "description": "Logistics software, 40 seats on Growth",
+                "note": null,
+                "domains": [
+                  "brightlane.io"
+                ],
+                "healthScore": "Happy",
+                "accountTier": "Premium",
+                "renewalDate": "2027-03-31T00:00:00Z",
+                "industry": "Software",
+                "customFields": {
+                  "account_manager": "Tom Becker",
+                  "seats": 40
+                },
+                "createdAt": "2025-06-04T12:00:00Z",
+                "updatedAt": "2026-12-01T09:30:00Z",
+                "url": "https://acme.freshdesk.com/a/companies/43000000401"
+              },
+              {
+                "id": 43000000402,
+                "name": "Northwind Labs",
+                "description": "Lab equipment maker",
+                "note": "SSO rollout in progress",
+                "domains": [
+                  "northwind-labs.com"
+                ],
+                "healthScore": "At risk",
+                "accountTier": "Basic",
+                "renewalDate": "2027-01-15T00:00:00Z",
+                "industry": "Manufacturing",
+                "customFields": {
+                  "account_manager": "Tom Becker",
+                  "seats": 40
+                },
+                "createdAt": "2025-06-04T12:00:00Z",
+                "updatedAt": "2026-12-01T09:30:00Z",
+                "url": "https://acme.freshdesk.com/a/companies/43000000402"
+              }
+            ],
+            "nextPage": 2
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "searchSolutions",
+      "title": "Search solution articles",
+      "description": "Finds knowledge base (solution) articles by words, or reads one by id, as plain text with their category, folder and portal link to send.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "description": "Words to find",
+            "examples": [
+              "refund"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "description": "An article's id, to read it"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 10,
+            "description": "Articles to show (1 to 30)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "term": "refund",
+            "limit": 5
+          },
+          {
+            "id": 43000000601
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "How many articles match"
+          },
+          "articles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "draft or published"
+                },
+                "category": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "folder": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The article as plain text"
+                },
+                "tags": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "updatedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "description": "The article in the customer portal"
+                },
+                "agentUrl": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "status",
+                "url"
+              ]
+            }
+          }
+        },
+        "required": [
+          "count",
+          "articles"
+        ],
+        "examples": [
+          {
+            "count": 2,
+            "articles": [
+              {
+                "id": 43000000601,
+                "title": "How refunds work",
+                "status": "published",
+                "category": {
+                  "id": 43000000501,
+                  "name": "Billing and plans"
+                },
+                "folder": {
+                  "id": 43000000551,
+                  "name": "Refunds"
+                },
+                "text": "Refunds go back to the original card within 5-10 business days.\nAnnual plans are refunded pro rata.",
+                "tags": [
+                  "billing"
+                ],
+                "updatedAt": "2026-11-20T10:00:00Z",
+                "url": "https://acme.freshdesk.com/support/solutions/articles/43000000601",
+                "agentUrl": "https://acme.freshdesk.com/a/solutions/articles/43000000601"
+              },
+              {
+                "id": 43000000602,
+                "title": "Duplicate charges",
+                "status": "draft",
+                "category": {
+                  "id": 43000000501,
+                  "name": "Billing and plans"
+                },
+                "folder": {
+                  "id": 43000000551,
+                  "name": "Refunds"
+                },
+                "text": "If a card was charged twice, refund the later capture from the billing console.",
+                "tags": [
+                  "billing"
+                ],
+                "updatedAt": "2026-11-20T10:00:00Z",
+                "url": "https://acme.freshdesk.com/support/solutions/articles/43000000602",
+                "agentUrl": "https://acme.freshdesk.com/a/solutions/articles/43000000602"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "articles": [
+              {
+                "id": 43000000601,
+                "title": "How refunds work",
+                "status": "published",
+                "category": {
+                  "id": 43000000501,
+                  "name": "Billing and plans"
+                },
+                "folder": {
+                  "id": 43000000551,
+                  "name": "Refunds"
+                },
+                "text": "Refunds go back to the original card within 5-10 business days.\nAnnual plans are refunded pro rata.",
+                "tags": [
+                  "billing"
+                ],
+                "updatedAt": "2026-11-20T10:00:00Z",
+                "url": "https://acme.freshdesk.com/support/solutions/articles/43000000601",
+                "agentUrl": "https://acme.freshdesk.com/a/solutions/articles/43000000601"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getAccount",
+      "title": "Read the account",
+      "description": "Reads who the API key signs in as, the agents and groups, and the ticket statuses (custom ones too), types, sources and custom fields that other tools take.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "examples": [
+          {}
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "me": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "groupIds": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "agents": {
+            "type": "array",
+            "description": "The first 100",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "available": {
+                  "type": "boolean"
+                },
+                "occasional": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "groups": {
+            "type": "array",
+            "description": "The first 100",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "customerLabel": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "ticketTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "choices": {},
+                "requiredForClosure": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "A section Freshdesk refused (agents, groups, ticketFields) and why"
+          }
+        },
+        "required": [
+          "me",
+          "agents",
+          "groups",
+          "statuses",
+          "ticketTypes",
+          "sources",
+          "customFields"
+        ],
+        "examples": [
+          {
+            "me": {
+              "id": 43000000101,
+              "name": "Tom Becker",
+              "email": "tom@acme-support.com",
+              "groupIds": [
+                43000000201
+              ]
+            },
+            "agents": [
+              {
+                "id": 43000000101,
+                "name": "Tom Becker",
+                "email": "tom@acme-support.com",
+                "available": true,
+                "occasional": false
+              },
+              {
+                "id": 43000000102,
+                "name": "Priya Nair",
+                "email": "priya@acme-support.com",
+                "available": false,
+                "occasional": false
+              }
+            ],
+            "groups": [
+              {
+                "id": 43000000201,
+                "name": "Billing",
+                "description": "Invoices, refunds and plans"
+              },
+              {
+                "id": 43000000202,
+                "name": "Technical support",
+                "description": "Product issues"
+              }
+            ],
+            "statuses": [
+              {
+                "id": 2,
+                "name": "Open",
+                "customerLabel": "Being Processed"
+              },
+              {
+                "id": 3,
+                "name": "Pending",
+                "customerLabel": "Awaiting your Reply"
+              },
+              {
+                "id": 4,
+                "name": "Resolved",
+                "customerLabel": "This ticket has been Resolved"
+              },
+              {
+                "id": 5,
+                "name": "Closed",
+                "customerLabel": "This ticket has been Closed"
+              },
+              {
+                "id": 6,
+                "name": "Waiting on Customer",
+                "customerLabel": "Awaiting your Reply"
+              }
+            ],
+            "ticketTypes": [
+              "Question",
+              "Incident",
+              "Problem",
+              "Feature Request",
+              "Refund"
+            ],
+            "sources": [
+              {
+                "id": 1,
+                "name": "Email"
+              },
+              {
+                "id": 2,
+                "name": "Portal"
+              },
+              {
+                "id": 3,
+                "name": "Phone"
+              },
+              {
+                "id": 7,
+                "name": "Chat"
+              },
+              {
+                "id": 9,
+                "name": "Feedback Widget"
+              },
+              {
+                "id": 10,
+                "name": "Outbound Email"
+              }
+            ],
+            "customFields": [
+              {
+                "name": "cf_plan",
+                "label": "Plan",
+                "type": "custom_dropdown",
+                "choices": [
+                  "Starter",
+                  "Growth",
+                  "Enterprise"
+                ],
+                "requiredForClosure": true
+              },
+              {
+                "name": "cf_order_number",
+                "label": "Order number",
+                "type": "custom_text",
+                "choices": null,
+                "requiredForClosure": false
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

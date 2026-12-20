@@ -1,0 +1,3094 @@
+{
+ "findTickets": [
+  {
+   "input": {
+    "status": "unresolved",
+    "agent": "me"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "available": true,
+      "occasional": false,
+      "signature": null,
+      "id": 43000000101,
+      "ticket_scope": 1,
+      "created_at": "2025-03-02T10:15:00Z",
+      "updated_at": "2026-12-18T08:01:22Z",
+      "available_since": null,
+      "type": "support_agent",
+      "group_ids": [
+       43000000201
+      ],
+      "role_ids": [
+       43000000011
+      ],
+      "contact": {
+       "active": true,
+       "email": "tom@acme-support.com",
+       "job_title": "Support specialist",
+       "language": "en",
+       "last_login_at": "2026-12-19T07:58:10Z",
+       "mobile": null,
+       "name": "Tom Becker",
+       "phone": null,
+       "time_zone": "Eastern Time (US & Canada)",
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-12-18T08:01:22Z"
+      },
+      "focus_mode": true
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "total": 2,
+      "results": [
+       {
+        "cc_emails": [],
+        "fwd_emails": [],
+        "reply_cc_emails": [],
+        "ticket_cc_emails": [],
+        "fr_escalated": false,
+        "spam": false,
+        "email_config_id": 43000000051,
+        "group_id": 43000000201,
+        "priority": 3,
+        "requester_id": 43000000301,
+        "responder_id": 43000000101,
+        "source": 1,
+        "company_id": 43000000401,
+        "status": 2,
+        "subject": "Refund for duplicate charge on invoice INV-2291",
+        "association_type": null,
+        "support_email": "support@acme.freshdesk.com",
+        "to_emails": [
+         "support@acme.freshdesk.com"
+        ],
+        "product_id": null,
+        "id": 4812,
+        "type": "Question",
+        "due_by": "2026-12-20T09:12:44Z",
+        "fr_due_by": "2026-12-20T09:12:44Z",
+        "is_escalated": false,
+        "custom_fields": {
+         "cf_order_number": null,
+         "cf_plan": "Growth"
+        },
+        "created_at": "2026-12-17T09:12:44Z",
+        "updated_at": "2026-12-18T15:03:10Z",
+        "associated_tickets_count": null,
+        "tags": [
+         "billing",
+         "refund"
+        ]
+       },
+       {
+        "cc_emails": [],
+        "fwd_emails": [],
+        "reply_cc_emails": [],
+        "ticket_cc_emails": [],
+        "fr_escalated": false,
+        "spam": false,
+        "email_config_id": 43000000051,
+        "group_id": 43000000202,
+        "priority": 2,
+        "requester_id": 43000000302,
+        "responder_id": 43000000101,
+        "source": 2,
+        "company_id": 43000000402,
+        "status": 6,
+        "subject": "Export to CSV times out for large date ranges",
+        "association_type": null,
+        "support_email": "support@acme.freshdesk.com",
+        "to_emails": [
+         "support@acme.freshdesk.com"
+        ],
+        "product_id": null,
+        "id": 4799,
+        "type": "Problem",
+        "due_by": "2026-12-21T16:40:02Z",
+        "fr_due_by": "2026-12-21T16:40:02Z",
+        "is_escalated": false,
+        "custom_fields": {
+         "cf_order_number": null,
+         "cf_plan": "Growth"
+        },
+        "created_at": "2026-12-14T16:40:02Z",
+        "updated_at": "2026-12-18T10:22:31Z",
+        "associated_tickets_count": null
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/agents/me"
+    },
+    {
+     "request": "GET /api/v2/search/tickets?query=%22agent_id%3A43000000101%20AND%20%28status%3A2%20OR%20status%3A3%20OR%20status%3A%3E6%29%22&page=1"
+    }
+   ],
+   "output": {
+    "total": 2,
+    "tickets": [
+     {
+      "id": 4812,
+      "subject": "Refund for duplicate charge on invoice INV-2291",
+      "status": "open",
+      "priority": "high",
+      "type": "Question",
+      "source": "email",
+      "requester": {
+       "id": 43000000301
+      },
+      "agentId": 43000000101,
+      "groupId": 43000000201,
+      "companyId": 43000000401,
+      "tags": [
+       "billing",
+       "refund"
+      ],
+      "createdAt": "2026-12-17T09:12:44Z",
+      "updatedAt": "2026-12-18T15:03:10Z",
+      "dueBy": "2026-12-20T09:12:44Z",
+      "url": "https://acme.freshdesk.com/a/tickets/4812"
+     },
+     {
+      "id": 4799,
+      "subject": "Export to CSV times out for large date ranges",
+      "status": "6",
+      "priority": "medium",
+      "type": "Problem",
+      "source": "portal",
+      "requester": {
+       "id": 43000000302
+      },
+      "agentId": 43000000101,
+      "groupId": 43000000202,
+      "companyId": 43000000402,
+      "createdAt": "2026-12-14T16:40:02Z",
+      "updatedAt": "2026-12-18T10:22:31Z",
+      "dueBy": "2026-12-21T16:40:02Z",
+      "url": "https://acme.freshdesk.com/a/tickets/4799"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "priority": "urgent",
+    "group": "Billing",
+    "tags": [
+     "refund",
+     "chargeback"
+    ],
+    "createdSince": "7daysAgo"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": 43000000201,
+       "name": "Billing",
+       "description": "Invoices, refunds and plans",
+       "escalate_to": null,
+       "unassigned_for": "30m",
+       "business_hour_id": null,
+       "auto_ticket_assign": 0,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-06-01T12:00:00Z"
+      },
+      {
+       "id": 43000000202,
+       "name": "Technical support",
+       "description": "Product issues",
+       "escalate_to": null,
+       "unassigned_for": "1h",
+       "business_hour_id": null,
+       "auto_ticket_assign": 0,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-06-01T12:00:00Z"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": {
+      "total": 31,
+      "results": [
+       {
+        "cc_emails": [],
+        "fwd_emails": [],
+        "reply_cc_emails": [],
+        "ticket_cc_emails": [],
+        "fr_escalated": false,
+        "spam": false,
+        "email_config_id": 43000000051,
+        "group_id": 43000000201,
+        "priority": 4,
+        "requester_id": 43000000301,
+        "responder_id": 43000000101,
+        "source": 1,
+        "company_id": 43000000401,
+        "status": 2,
+        "subject": "Refund for duplicate charge on invoice INV-2291",
+        "association_type": null,
+        "support_email": "support@acme.freshdesk.com",
+        "to_emails": [
+         "support@acme.freshdesk.com"
+        ],
+        "product_id": null,
+        "id": 4812,
+        "type": "Question",
+        "due_by": "2026-12-20T09:12:44Z",
+        "fr_due_by": "2026-12-20T09:12:44Z",
+        "is_escalated": false,
+        "custom_fields": {
+         "cf_order_number": null,
+         "cf_plan": "Growth"
+        },
+        "created_at": "2026-12-17T09:12:44Z",
+        "updated_at": "2026-12-18T15:03:10Z",
+        "associated_tickets_count": null,
+        "tags": [
+         "refund",
+         "chargeback"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/groups?per_page=100"
+    },
+    {
+     "request": "GET /api/v2/search/tickets?query=%22group_id%3A43000000201%20AND%20priority%3A4%20AND%20%28tag%3A%27refund%27%20OR%20tag%3A%27chargeback%27%29%20AND%20created_at%3A%3E%272026-12-12%27%22&page=1"
+    }
+   ],
+   "output": {
+    "total": 31,
+    "tickets": [
+     {
+      "id": 4812,
+      "subject": "Refund for duplicate charge on invoice INV-2291",
+      "status": "open",
+      "priority": "urgent",
+      "type": "Question",
+      "source": "email",
+      "requester": {
+       "id": 43000000301
+      },
+      "agentId": 43000000101,
+      "groupId": 43000000201,
+      "companyId": 43000000401,
+      "tags": [
+       "refund",
+       "chargeback"
+      ],
+      "createdAt": "2026-12-17T09:12:44Z",
+      "updatedAt": "2026-12-18T15:03:10Z",
+      "dueBy": "2026-12-20T09:12:44Z",
+      "url": "https://acme.freshdesk.com/a/tickets/4812"
+     }
+    ],
+    "nextPage": 2
+   }
+  },
+  {
+   "input": {
+    "requester": "maya.patel@brightlane.io"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "cc_emails": [],
+       "fwd_emails": [],
+       "reply_cc_emails": [],
+       "ticket_cc_emails": [],
+       "fr_escalated": false,
+       "spam": false,
+       "email_config_id": 43000000051,
+       "group_id": 43000000201,
+       "priority": 3,
+       "requester_id": 43000000301,
+       "responder_id": 43000000101,
+       "source": 1,
+       "company_id": 43000000401,
+       "status": 2,
+       "subject": "Refund for duplicate charge on invoice INV-2291",
+       "association_type": null,
+       "support_email": "support@acme.freshdesk.com",
+       "to_emails": [
+        "support@acme.freshdesk.com"
+       ],
+       "product_id": null,
+       "id": 4812,
+       "type": "Question",
+       "due_by": "2026-12-20T09:12:44Z",
+       "fr_due_by": "2026-12-20T09:12:44Z",
+       "is_escalated": false,
+       "custom_fields": {
+        "cf_order_number": null,
+        "cf_plan": "Growth"
+       },
+       "created_at": "2026-12-17T09:12:44Z",
+       "updated_at": "2026-12-18T15:03:10Z",
+       "associated_tickets_count": null,
+       "tags": [
+        "billing",
+        "refund"
+       ],
+       "requester": {
+        "id": 43000000301,
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "mobile": null,
+        "phone": "+1 212 555 0187"
+       }
+      },
+      {
+       "cc_emails": [],
+       "fwd_emails": [],
+       "reply_cc_emails": [],
+       "ticket_cc_emails": [],
+       "fr_escalated": false,
+       "spam": false,
+       "email_config_id": 43000000051,
+       "group_id": 43000000201,
+       "priority": 1,
+       "requester_id": 43000000301,
+       "responder_id": 43000000101,
+       "source": 1,
+       "company_id": 43000000401,
+       "status": 5,
+       "subject": "Update billing contact",
+       "association_type": null,
+       "support_email": "support@acme.freshdesk.com",
+       "to_emails": [
+        "support@acme.freshdesk.com"
+       ],
+       "product_id": null,
+       "id": 4655,
+       "type": "Question",
+       "due_by": "2026-10-05T13:20:00Z",
+       "fr_due_by": "2026-10-05T13:20:00Z",
+       "is_escalated": false,
+       "custom_fields": {
+        "cf_order_number": null,
+        "cf_plan": "Growth"
+       },
+       "created_at": "2026-10-02T13:20:00Z",
+       "updated_at": "2026-10-04T08:11:09Z",
+       "associated_tickets_count": null,
+       "tags": [
+        "billing"
+       ],
+       "requester": {
+        "id": 43000000301,
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "mobile": null,
+        "phone": "+1 212 555 0187"
+       }
+      }
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/tickets?email=maya.patel%40brightlane.io&updated_since=2000-01-01&include=requester&per_page=30&page=1"
+    }
+   ],
+   "output": {
+    "total": null,
+    "tickets": [
+     {
+      "id": 4812,
+      "subject": "Refund for duplicate charge on invoice INV-2291",
+      "status": "open",
+      "priority": "high",
+      "type": "Question",
+      "source": "email",
+      "requester": {
+       "id": 43000000301,
+       "name": "Maya Patel",
+       "email": "maya.patel@brightlane.io"
+      },
+      "agentId": 43000000101,
+      "groupId": 43000000201,
+      "companyId": 43000000401,
+      "tags": [
+       "billing",
+       "refund"
+      ],
+      "createdAt": "2026-12-17T09:12:44Z",
+      "updatedAt": "2026-12-18T15:03:10Z",
+      "dueBy": "2026-12-20T09:12:44Z",
+      "url": "https://acme.freshdesk.com/a/tickets/4812"
+     },
+     {
+      "id": 4655,
+      "subject": "Update billing contact",
+      "status": "closed",
+      "priority": "low",
+      "type": "Question",
+      "source": "email",
+      "requester": {
+       "id": 43000000301,
+       "name": "Maya Patel",
+       "email": "maya.patel@brightlane.io"
+      },
+      "agentId": 43000000101,
+      "groupId": 43000000201,
+      "companyId": 43000000401,
+      "tags": [
+       "billing"
+      ],
+      "createdAt": "2026-10-02T13:20:00Z",
+      "updatedAt": "2026-10-04T08:11:09Z",
+      "dueBy": "2026-10-05T13:20:00Z",
+      "url": "https://acme.freshdesk.com/a/tickets/4655"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "view": "new_and_my_open",
+    "sortBy": "updatedAt",
+    "limit": 2
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "cc_emails": [],
+       "fwd_emails": [],
+       "reply_cc_emails": [],
+       "ticket_cc_emails": [],
+       "fr_escalated": false,
+       "spam": false,
+       "email_config_id": 43000000051,
+       "group_id": 43000000201,
+       "priority": 3,
+       "requester_id": 43000000301,
+       "responder_id": 43000000101,
+       "source": 1,
+       "company_id": 43000000401,
+       "status": 2,
+       "subject": "Refund for duplicate charge on invoice INV-2291",
+       "association_type": null,
+       "support_email": "support@acme.freshdesk.com",
+       "to_emails": [
+        "support@acme.freshdesk.com"
+       ],
+       "product_id": null,
+       "id": 4812,
+       "type": "Question",
+       "due_by": "2026-12-20T09:12:44Z",
+       "fr_due_by": "2026-12-20T09:12:44Z",
+       "is_escalated": false,
+       "custom_fields": {
+        "cf_order_number": null,
+        "cf_plan": "Growth"
+       },
+       "created_at": "2026-12-17T09:12:44Z",
+       "updated_at": "2026-12-18T15:03:10Z",
+       "associated_tickets_count": null,
+       "tags": [
+        "billing",
+        "refund"
+       ],
+       "requester": {
+        "id": 43000000301,
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "mobile": null,
+        "phone": "+1 212 555 0187"
+       }
+      },
+      {
+       "cc_emails": [],
+       "fwd_emails": [],
+       "reply_cc_emails": [],
+       "ticket_cc_emails": [],
+       "fr_escalated": false,
+       "spam": false,
+       "email_config_id": 43000000051,
+       "group_id": 43000000202,
+       "priority": 2,
+       "requester_id": 43000000302,
+       "responder_id": 43000000101,
+       "source": 2,
+       "company_id": 43000000402,
+       "status": 6,
+       "subject": "Export to CSV times out for large date ranges",
+       "association_type": null,
+       "support_email": "support@acme.freshdesk.com",
+       "to_emails": [
+        "support@acme.freshdesk.com"
+       ],
+       "product_id": null,
+       "id": 4799,
+       "type": "Problem",
+       "due_by": "2026-12-21T16:40:02Z",
+       "fr_due_by": "2026-12-21T16:40:02Z",
+       "is_escalated": false,
+       "custom_fields": {
+        "cf_order_number": null,
+        "cf_plan": "Growth"
+       },
+       "created_at": "2026-12-14T16:40:02Z",
+       "updated_at": "2026-12-18T10:22:31Z",
+       "associated_tickets_count": null,
+       "tags": [],
+       "requester": {
+        "id": 43000000302,
+        "name": "Diego Alvarez",
+        "email": "diego@northwind-labs.com",
+        "mobile": null,
+        "phone": null
+       }
+      }
+     ],
+     "headers": {
+      "link": "<https://acme.freshdesk.com/api/v2/tickets?filter=new_and_my_open&order_by=updated_at&order_type=desc&include=requester&per_page=2&page=2>; rel=\"next\""
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/tickets?filter=new_and_my_open&order_by=updated_at&order_type=desc&include=requester&per_page=2&page=1"
+    }
+   ],
+   "output": {
+    "total": null,
+    "tickets": [
+     {
+      "id": 4812,
+      "subject": "Refund for duplicate charge on invoice INV-2291",
+      "status": "open",
+      "priority": "high",
+      "type": "Question",
+      "source": "email",
+      "requester": {
+       "id": 43000000301,
+       "name": "Maya Patel",
+       "email": "maya.patel@brightlane.io"
+      },
+      "agentId": 43000000101,
+      "groupId": 43000000201,
+      "companyId": 43000000401,
+      "tags": [
+       "billing",
+       "refund"
+      ],
+      "createdAt": "2026-12-17T09:12:44Z",
+      "updatedAt": "2026-12-18T15:03:10Z",
+      "dueBy": "2026-12-20T09:12:44Z",
+      "url": "https://acme.freshdesk.com/a/tickets/4812"
+     },
+     {
+      "id": 4799,
+      "subject": "Export to CSV times out for large date ranges",
+      "status": "6",
+      "priority": "medium",
+      "type": "Problem",
+      "source": "portal",
+      "requester": {
+       "id": 43000000302,
+       "name": "Diego Alvarez",
+       "email": "diego@northwind-labs.com"
+      },
+      "agentId": 43000000101,
+      "groupId": 43000000202,
+      "companyId": 43000000402,
+      "tags": [],
+      "createdAt": "2026-12-14T16:40:02Z",
+      "updatedAt": "2026-12-18T10:22:31Z",
+      "dueBy": "2026-12-21T16:40:02Z",
+      "url": "https://acme.freshdesk.com/a/tickets/4799"
+     }
+    ],
+    "nextPage": 2
+   }
+  }
+ ],
+ "getTicket": [
+  {
+   "input": {
+    "id": 4812
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "cc_emails": [
+       "ap@brightlane.io"
+      ],
+      "fwd_emails": [],
+      "reply_cc_emails": [],
+      "ticket_cc_emails": [],
+      "fr_escalated": false,
+      "spam": false,
+      "email_config_id": 43000000051,
+      "group_id": 43000000201,
+      "priority": 3,
+      "requester_id": 43000000301,
+      "responder_id": 43000000101,
+      "source": 1,
+      "company_id": 43000000401,
+      "status": 2,
+      "subject": "Refund for duplicate charge on invoice INV-2291",
+      "association_type": null,
+      "support_email": "support@acme.freshdesk.com",
+      "to_emails": [
+       "support@acme.freshdesk.com"
+      ],
+      "product_id": null,
+      "id": 4812,
+      "type": "Question",
+      "due_by": "2026-12-20T09:12:44Z",
+      "fr_due_by": "2026-12-20T09:12:44Z",
+      "is_escalated": false,
+      "custom_fields": {
+       "cf_order_number": null,
+       "cf_plan": "Growth"
+      },
+      "created_at": "2026-12-17T09:12:44Z",
+      "updated_at": "2026-12-18T15:03:10Z",
+      "associated_tickets_count": null,
+      "tags": [
+       "billing",
+       "refund"
+      ],
+      "description": "<div>Hi, I was charged twice for invoice INV-2291 ($49.00).<br>Can you refund one of them?</div>",
+      "description_text": "Hi, I was charged twice for invoice INV-2291 ($49.00).\nCan you refund one of them?",
+      "requester": {
+       "id": 43000000301,
+       "name": "Maya Patel",
+       "email": "maya.patel@brightlane.io",
+       "mobile": null,
+       "phone": "+1 212 555 0187"
+      },
+      "company": {
+       "id": 43000000401,
+       "name": "Brightlane"
+      },
+      "stats": {
+       "agent_responded_at": "2026-12-17T10:02:11Z",
+       "requester_responded_at": "2026-12-18T09:40:00Z",
+       "first_responded_at": "2026-12-17T10:02:11Z",
+       "status_updated_at": "2026-12-17T09:12:44Z",
+       "reopened_at": null,
+       "resolved_at": null,
+       "closed_at": null,
+       "pending_since": null
+      },
+      "attachments": [
+       {
+        "id": 43000000771,
+        "content_type": "application/pdf",
+        "file_size": 48213,
+        "name": "INV-2291.pdf",
+        "attachment_url": "https://acme.attachments.freshdesk.com/data/helpdesk/attachments/production/43000000771/original/INV-2291.pdf",
+        "created_at": "2026-12-17T09:12:44Z",
+        "updated_at": "2026-12-17T09:12:44Z"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "body": "<div>Hi Maya, thanks for the invoice. I'm checking with our billing team and will reply today.</div>",
+       "body_text": "Hi Maya, thanks for the invoice. I'm checking with our billing team and will reply today.",
+       "id": 43000001001,
+       "incoming": false,
+       "private": false,
+       "user_id": 43000000101,
+       "support_email": "support@acme.freshdesk.com",
+       "source": 0,
+       "category": 2,
+       "to_emails": [
+        "maya.patel@brightlane.io"
+       ],
+       "from_email": "Acme Support <support@acme.freshdesk.com>",
+       "cc_emails": [],
+       "bcc_emails": [],
+       "email_failure_count": null,
+       "outgoing_failures": null,
+       "thread_id": null,
+       "thread_message_id": null,
+       "created_at": "2026-12-17T10:02:11Z",
+       "updated_at": "2026-12-17T10:02:11Z",
+       "last_edited_at": null,
+       "last_edited_user_id": null,
+       "attachments": [],
+       "automation_id": null,
+       "automation_type_id": null,
+       "auto_response": false,
+       "ticket_id": 4812,
+       "source_additional_info": null
+      },
+      {
+       "body": "<div>Stripe shows two captures for INV-2291; the second one is safe to refund.</div>",
+       "body_text": "Stripe shows two captures for INV-2291; the second one is safe to refund.",
+       "id": 43000001002,
+       "incoming": false,
+       "private": true,
+       "user_id": 43000000101,
+       "support_email": null,
+       "source": 2,
+       "category": 2,
+       "to_emails": [],
+       "from_email": null,
+       "cc_emails": [],
+       "bcc_emails": [],
+       "email_failure_count": null,
+       "outgoing_failures": null,
+       "thread_id": null,
+       "thread_message_id": null,
+       "created_at": "2026-12-17T10:20:45Z",
+       "updated_at": "2026-12-17T10:20:45Z",
+       "last_edited_at": null,
+       "last_edited_user_id": null,
+       "attachments": [],
+       "automation_id": null,
+       "automation_type_id": null,
+       "auto_response": false,
+       "ticket_id": 4812,
+       "source_additional_info": null
+      },
+      {
+       "body": "<div>Thanks Tom! Any update on the refund?</div>",
+       "body_text": "Thanks Tom! Any update on the refund?",
+       "id": 43000001003,
+       "incoming": true,
+       "private": false,
+       "user_id": 43000000301,
+       "support_email": "support@acme.freshdesk.com",
+       "source": 0,
+       "category": 2,
+       "to_emails": [
+        "support@acme.freshdesk.com"
+       ],
+       "from_email": "maya.patel@brightlane.io",
+       "cc_emails": [
+        "ap@brightlane.io"
+       ],
+       "bcc_emails": [],
+       "email_failure_count": null,
+       "outgoing_failures": null,
+       "thread_id": null,
+       "thread_message_id": null,
+       "created_at": "2026-12-18T09:40:00Z",
+       "updated_at": "2026-12-18T09:40:00Z",
+       "last_edited_at": null,
+       "last_edited_user_id": null,
+       "attachments": [
+        {
+         "id": 43000000772,
+         "content_type": "application/pdf",
+         "size": 30122,
+         "name": "refund-confirmation.pdf",
+         "attachment_url": "https://acme.attachments.freshdesk.com/data/helpdesk/attachments/production/43000000772/original/refund-confirmation.pdf",
+         "created_at": "2026-12-18T15:03:10Z",
+         "updated_at": "2026-12-18T15:03:10Z"
+        }
+       ],
+       "automation_id": null,
+       "automation_type_id": null,
+       "auto_response": false,
+       "ticket_id": 4812,
+       "source_additional_info": null
+      }
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/tickets/4812?include=requester,company,stats"
+    },
+    {
+     "request": "GET /api/v2/tickets/4812/conversations?per_page=100&page=1"
+    }
+   ],
+   "output": {
+    "id": 4812,
+    "subject": "Refund for duplicate charge on invoice INV-2291",
+    "status": "open",
+    "priority": "high",
+    "type": "Question",
+    "source": "email",
+    "requester": {
+     "id": 43000000301,
+     "name": "Maya Patel",
+     "email": "maya.patel@brightlane.io",
+     "phone": "+1 212 555 0187",
+     "mobile": null
+    },
+    "agentId": 43000000101,
+    "groupId": 43000000201,
+    "companyId": 43000000401,
+    "tags": [
+     "billing",
+     "refund"
+    ],
+    "createdAt": "2026-12-17T09:12:44Z",
+    "updatedAt": "2026-12-18T15:03:10Z",
+    "dueBy": "2026-12-20T09:12:44Z",
+    "url": "https://acme.freshdesk.com/a/tickets/4812",
+    "description": "Hi, I was charged twice for invoice INV-2291 ($49.00).\nCan you refund one of them?",
+    "company": {
+     "id": 43000000401,
+     "name": "Brightlane"
+    },
+    "ccEmails": [
+     "ap@brightlane.io"
+    ],
+    "frDueBy": "2026-12-20T09:12:44Z",
+    "isEscalated": false,
+    "stats": {
+     "firstRespondedAt": "2026-12-17T10:02:11Z",
+     "resolvedAt": null,
+     "closedAt": null
+    },
+    "customFields": {
+     "cf_order_number": null,
+     "cf_plan": "Growth"
+    },
+    "attachments": [
+     {
+      "name": "INV-2291.pdf",
+      "contentType": "application/pdf",
+      "size": 48213,
+      "url": "https://acme.attachments.freshdesk.com/data/helpdesk/attachments/production/43000000771/original/INV-2291.pdf"
+     }
+    ],
+    "conversations": [
+     {
+      "id": 43000001001,
+      "kind": "reply",
+      "incoming": false,
+      "private": false,
+      "from": "Acme Support <support@acme.freshdesk.com>",
+      "to": [
+       "maya.patel@brightlane.io"
+      ],
+      "cc": [],
+      "userId": 43000000101,
+      "body": "Hi Maya, thanks for the invoice. I'm checking with our billing team and will reply today.",
+      "createdAt": "2026-12-17T10:02:11Z",
+      "attachments": []
+     },
+     {
+      "id": 43000001002,
+      "kind": "note",
+      "incoming": false,
+      "private": true,
+      "from": null,
+      "to": [],
+      "cc": [],
+      "userId": 43000000101,
+      "body": "Stripe shows two captures for INV-2291; the second one is safe to refund.",
+      "createdAt": "2026-12-17T10:20:45Z",
+      "attachments": []
+     },
+     {
+      "id": 43000001003,
+      "kind": "reply",
+      "incoming": true,
+      "private": false,
+      "from": "maya.patel@brightlane.io",
+      "to": [
+       "support@acme.freshdesk.com"
+      ],
+      "cc": [
+       "ap@brightlane.io"
+      ],
+      "userId": 43000000301,
+      "body": "Thanks Tom! Any update on the refund?",
+      "createdAt": "2026-12-18T09:40:00Z",
+      "attachments": [
+       {
+        "name": "refund-confirmation.pdf",
+        "contentType": "application/pdf",
+        "size": 30122,
+        "url": "https://acme.attachments.freshdesk.com/data/helpdesk/attachments/production/43000000772/original/refund-confirmation.pdf"
+       }
+      ]
+     }
+    ],
+    "moreConversations": false
+   }
+  },
+  {
+   "input": {
+    "id": 4807,
+    "conversations": false
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "cc_emails": [],
+      "fwd_emails": [],
+      "reply_cc_emails": [],
+      "ticket_cc_emails": [],
+      "fr_escalated": false,
+      "spam": false,
+      "email_config_id": 43000000051,
+      "group_id": 43000000202,
+      "priority": 2,
+      "requester_id": 43000000302,
+      "responder_id": 43000000102,
+      "source": 2,
+      "company_id": 43000000402,
+      "status": 3,
+      "subject": "Cannot sign in after password reset",
+      "association_type": null,
+      "support_email": "support@acme.freshdesk.com",
+      "to_emails": [
+       "support@acme.freshdesk.com"
+      ],
+      "product_id": null,
+      "id": 4807,
+      "type": "Incident",
+      "due_by": "2026-12-19T18:25:03Z",
+      "fr_due_by": "2026-12-19T18:25:03Z",
+      "is_escalated": false,
+      "custom_fields": {
+       "cf_order_number": null,
+       "cf_plan": "Growth"
+      },
+      "created_at": "2026-12-16T18:25:03Z",
+      "updated_at": "2026-12-18T11:47:52Z",
+      "associated_tickets_count": null,
+      "tags": [
+       "login",
+       "sso"
+      ],
+      "description": "<div>After resetting my password the login page says 'Invalid credentials'.</div>",
+      "description_text": "After resetting my password the login page says 'Invalid credentials'.",
+      "requester": {
+       "id": 43000000302,
+       "name": "Diego Alvarez",
+       "email": "diego@northwind-labs.com",
+       "mobile": null,
+       "phone": null
+      },
+      "company": null,
+      "stats": {
+       "first_responded_at": "2026-12-16T19:02:00Z",
+       "resolved_at": null,
+       "closed_at": null
+      },
+      "attachments": []
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/tickets/4807?include=requester,company,stats"
+    }
+   ],
+   "output": {
+    "id": 4807,
+    "subject": "Cannot sign in after password reset",
+    "status": "pending",
+    "priority": "medium",
+    "type": "Incident",
+    "source": "portal",
+    "requester": {
+     "id": 43000000302,
+     "name": "Diego Alvarez",
+     "email": "diego@northwind-labs.com",
+     "phone": null,
+     "mobile": null
+    },
+    "agentId": 43000000102,
+    "groupId": 43000000202,
+    "companyId": 43000000402,
+    "tags": [
+     "login",
+     "sso"
+    ],
+    "createdAt": "2026-12-16T18:25:03Z",
+    "updatedAt": "2026-12-18T11:47:52Z",
+    "dueBy": "2026-12-19T18:25:03Z",
+    "url": "https://acme.freshdesk.com/a/tickets/4807",
+    "description": "After resetting my password the login page says 'Invalid credentials'.",
+    "company": null,
+    "ccEmails": [],
+    "frDueBy": "2026-12-19T18:25:03Z",
+    "isEscalated": false,
+    "stats": {
+     "firstRespondedAt": "2026-12-16T19:02:00Z",
+     "resolvedAt": null,
+     "closedAt": null
+    },
+    "customFields": {
+     "cf_order_number": null,
+     "cf_plan": "Growth"
+    },
+    "attachments": []
+   }
+  }
+ ],
+ "createTicket": [
+  {
+   "input": {
+    "subject": "Refund for duplicate charge on invoice INV-2291 (follow-up)",
+    "description": "Hi Maya,\nWe've opened this ticket to track your second refund.",
+    "email": "maya.patel@brightlane.io",
+    "priority": "high",
+    "type": "Question",
+    "group": "Billing",
+    "tags": [
+     "refund"
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": 43000000201,
+       "name": "Billing",
+       "description": "Invoices, refunds and plans"
+      },
+      {
+       "id": 43000000202,
+       "name": "Technical support",
+       "description": "Product issues"
+      }
+     ]
+    },
+    {
+     "status": 201,
+     "body": {
+      "cc_emails": [],
+      "fwd_emails": [],
+      "reply_cc_emails": [],
+      "ticket_cc_emails": [],
+      "fr_escalated": false,
+      "spam": false,
+      "email_config_id": 43000000051,
+      "group_id": 43000000201,
+      "priority": 3,
+      "requester_id": 43000000301,
+      "responder_id": null,
+      "source": 2,
+      "company_id": 43000000401,
+      "status": 2,
+      "subject": "Refund for duplicate charge on invoice INV-2291 (follow-up)",
+      "association_type": null,
+      "support_email": "support@acme.freshdesk.com",
+      "to_emails": [
+       "support@acme.freshdesk.com"
+      ],
+      "product_id": null,
+      "id": 4815,
+      "type": "Question",
+      "due_by": "2026-12-22T08:30:12Z",
+      "fr_due_by": "2026-12-22T08:30:12Z",
+      "is_escalated": false,
+      "custom_fields": {
+       "cf_order_number": null,
+       "cf_plan": "Growth"
+      },
+      "created_at": "2026-12-19T08:30:12Z",
+      "updated_at": "2026-12-19T08:30:12Z",
+      "associated_tickets_count": null,
+      "tags": [
+       "refund"
+      ],
+      "description": "<div>Hi Maya,<br>We've opened this ticket to track your second refund.</div>",
+      "description_text": "Hi Maya,\nWe've opened this ticket to track your second refund."
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/groups?per_page=100"
+    },
+    {
+     "request": "POST /api/v2/tickets",
+     "body": {
+      "subject": "Refund for duplicate charge on invoice INV-2291 (follow-up)",
+      "description": "Hi Maya,<br>We've opened this ticket to track your second refund.",
+      "email": "maya.patel@brightlane.io",
+      "status": 2,
+      "priority": 3,
+      "source": 2,
+      "type": "Question",
+      "group_id": 43000000201,
+      "tags": [
+       "refund"
+      ]
+     }
+    }
+   ],
+   "output": {
+    "id": 4815,
+    "subject": "Refund for duplicate charge on invoice INV-2291 (follow-up)",
+    "status": "open",
+    "priority": "high",
+    "type": "Question",
+    "source": "portal",
+    "requester": {
+     "id": 43000000301
+    },
+    "agentId": null,
+    "groupId": 43000000201,
+    "companyId": 43000000401,
+    "tags": [
+     "refund"
+    ],
+    "createdAt": "2026-12-19T08:30:12Z",
+    "updatedAt": "2026-12-19T08:30:12Z",
+    "dueBy": "2026-12-22T08:30:12Z",
+    "url": "https://acme.freshdesk.com/a/tickets/4815"
+   }
+  },
+  {
+   "input": {
+    "subject": "Callback request: annual plan pricing",
+    "description": "Wants a call about moving to the annual plan before Friday.",
+    "phone": "+1 415 555 0142",
+    "name": "Jordan Lee",
+    "source": "phone",
+    "agent": "Priya Nair"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": 43000000102,
+       "name": "Priya Nair",
+       "email": "priya@acme-support.com",
+       "avatar": null
+      }
+     ]
+    },
+    {
+     "status": 201,
+     "body": {
+      "cc_emails": [],
+      "fwd_emails": [],
+      "reply_cc_emails": [],
+      "ticket_cc_emails": [],
+      "fr_escalated": false,
+      "spam": false,
+      "email_config_id": 43000000051,
+      "group_id": null,
+      "priority": 1,
+      "requester_id": 43000000303,
+      "responder_id": 43000000102,
+      "source": 3,
+      "company_id": null,
+      "status": 2,
+      "subject": "Callback request: annual plan pricing",
+      "association_type": null,
+      "support_email": "support@acme.freshdesk.com",
+      "to_emails": [
+       "support@acme.freshdesk.com"
+      ],
+      "product_id": null,
+      "id": 4816,
+      "type": null,
+      "due_by": "2026-12-22T08:41:55Z",
+      "fr_due_by": "2026-12-22T08:41:55Z",
+      "is_escalated": false,
+      "custom_fields": {
+       "cf_order_number": null,
+       "cf_plan": "Growth"
+      },
+      "created_at": "2026-12-19T08:41:55Z",
+      "updated_at": "2026-12-19T08:41:55Z",
+      "associated_tickets_count": null,
+      "tags": [],
+      "description": "<div>Wants a call about moving to the annual plan before Friday.</div>",
+      "description_text": "Wants a call about moving to the annual plan before Friday."
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/agents/autocomplete?term=Priya%20Nair"
+    },
+    {
+     "request": "POST /api/v2/tickets",
+     "body": {
+      "subject": "Callback request: annual plan pricing",
+      "description": "Wants a call about moving to the annual plan before Friday.",
+      "phone": "+1 415 555 0142",
+      "name": "Jordan Lee",
+      "status": 2,
+      "priority": 1,
+      "source": 3,
+      "responder_id": 43000000102
+     }
+    }
+   ],
+   "output": {
+    "id": 4816,
+    "subject": "Callback request: annual plan pricing",
+    "status": "open",
+    "priority": "low",
+    "type": null,
+    "source": "phone",
+    "requester": {
+     "id": 43000000303
+    },
+    "agentId": 43000000102,
+    "groupId": null,
+    "companyId": null,
+    "tags": [],
+    "createdAt": "2026-12-19T08:41:55Z",
+    "updatedAt": "2026-12-19T08:41:55Z",
+    "dueBy": "2026-12-22T08:41:55Z",
+    "url": "https://acme.freshdesk.com/a/tickets/4816"
+   }
+  }
+ ],
+ "updateTicket": [
+  {
+   "input": {
+    "id": 4812,
+    "status": "pending",
+    "addTags": [
+     "refunded"
+    ],
+    "reply": "Hi Maya,\n\nI've refunded the second charge of $49.00; it reaches your card in 5-10 days.\n\nTom"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "cc_emails": [],
+      "fwd_emails": [],
+      "reply_cc_emails": [],
+      "ticket_cc_emails": [],
+      "fr_escalated": false,
+      "spam": false,
+      "email_config_id": 43000000051,
+      "group_id": 43000000201,
+      "priority": 3,
+      "requester_id": 43000000301,
+      "responder_id": 43000000101,
+      "source": 1,
+      "company_id": 43000000401,
+      "status": 2,
+      "subject": "Refund for duplicate charge on invoice INV-2291",
+      "association_type": null,
+      "support_email": "support@acme.freshdesk.com",
+      "to_emails": [
+       "support@acme.freshdesk.com"
+      ],
+      "product_id": null,
+      "id": 4812,
+      "type": "Question",
+      "due_by": "2026-12-20T09:12:44Z",
+      "fr_due_by": "2026-12-20T09:12:44Z",
+      "is_escalated": false,
+      "custom_fields": {
+       "cf_order_number": null,
+       "cf_plan": "Growth"
+      },
+      "created_at": "2026-12-17T09:12:44Z",
+      "updated_at": "2026-12-18T15:03:10Z",
+      "associated_tickets_count": null,
+      "tags": [
+       "billing",
+       "refund"
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "cc_emails": [],
+      "fwd_emails": [],
+      "reply_cc_emails": [],
+      "ticket_cc_emails": [],
+      "fr_escalated": false,
+      "spam": false,
+      "email_config_id": 43000000051,
+      "group_id": 43000000201,
+      "priority": 3,
+      "requester_id": 43000000301,
+      "responder_id": 43000000101,
+      "source": 1,
+      "company_id": 43000000401,
+      "status": 3,
+      "subject": "Refund for duplicate charge on invoice INV-2291",
+      "association_type": null,
+      "support_email": "support@acme.freshdesk.com",
+      "to_emails": [
+       "support@acme.freshdesk.com"
+      ],
+      "product_id": null,
+      "id": 4812,
+      "type": "Question",
+      "due_by": "2026-12-20T09:12:44Z",
+      "fr_due_by": "2026-12-20T09:12:44Z",
+      "is_escalated": false,
+      "custom_fields": {
+       "cf_order_number": null,
+       "cf_plan": "Growth"
+      },
+      "created_at": "2026-12-17T09:12:44Z",
+      "updated_at": "2026-12-19T09:05:30Z",
+      "associated_tickets_count": null,
+      "tags": [
+       "billing",
+       "refund",
+       "refunded"
+      ]
+     }
+    },
+    {
+     "status": 201,
+     "body": {
+      "body_text": "Hi Maya,\n\nI've refunded the second charge of $49.00; it reaches your card in 5-10 days.\n\nTom",
+      "body": "<div>Hi Maya,<br><br>I've refunded the second charge of $49.00; it reaches your card in 5-10 days.<br><br>Tom</div>",
+      "id": 43000001010,
+      "user_id": 43000000101,
+      "from_email": "Acme Support <support@acme.freshdesk.com>",
+      "cc_emails": [],
+      "bcc_emails": [],
+      "ticket_id": 4812,
+      "replied_to": [
+       "maya.patel@brightlane.io"
+      ],
+      "attachments": [],
+      "created_at": "2026-12-19T09:05:31Z",
+      "updated_at": "2026-12-19T09:05:31Z"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/tickets/4812"
+    },
+    {
+     "request": "PUT /api/v2/tickets/4812",
+     "body": {
+      "status": 3,
+      "tags": [
+       "billing",
+       "refund",
+       "refunded"
+      ]
+     }
+    },
+    {
+     "request": "POST /api/v2/tickets/4812/reply",
+     "body": {
+      "body": "Hi Maya,<br><br>I've refunded the second charge of $49.00; it reaches your card in 5-10 days.<br><br>Tom"
+     }
+    }
+   ],
+   "output": {
+    "ticket": {
+     "id": 4812,
+     "subject": "Refund for duplicate charge on invoice INV-2291",
+     "status": "pending",
+     "priority": "high",
+     "type": "Question",
+     "source": "email",
+     "requester": {
+      "id": 43000000301
+     },
+     "agentId": 43000000101,
+     "groupId": 43000000201,
+     "companyId": 43000000401,
+     "tags": [
+      "billing",
+      "refund",
+      "refunded"
+     ],
+     "createdAt": "2026-12-17T09:12:44Z",
+     "updatedAt": "2026-12-19T09:05:30Z",
+     "dueBy": "2026-12-20T09:12:44Z",
+     "url": "https://acme.freshdesk.com/a/tickets/4812"
+    },
+    "reply": {
+     "id": 43000001010,
+     "kind": "reply",
+     "incoming": null,
+     "private": null,
+     "from": "Acme Support <support@acme.freshdesk.com>",
+     "to": null,
+     "cc": [],
+     "userId": 43000000101,
+     "body": "Hi Maya,\n\nI've refunded the second charge of $49.00; it reaches your card in 5-10 days.\n\nTom",
+     "createdAt": "2026-12-19T09:05:31Z",
+     "attachments": []
+    },
+    "note": null
+   }
+  },
+  {
+   "input": {
+    "id": 4807,
+    "priority": "high",
+    "agent": "priya@acme-support.com",
+    "group": 43000000202,
+    "note": "Escalating to Priya: looks like the SSO bug from last week.",
+    "notifyEmails": [
+     "priya@acme-support.com"
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "available": false,
+       "occasional": false,
+       "signature": null,
+       "id": 43000000102,
+       "ticket_scope": 1,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-12-18T08:01:22Z",
+       "available_since": null,
+       "type": "support_agent",
+       "group_ids": [
+        43000000202
+       ],
+       "role_ids": [
+        43000000011
+       ],
+       "contact": {
+        "active": true,
+        "email": "priya@acme-support.com",
+        "job_title": "Support specialist",
+        "language": "en",
+        "last_login_at": "2026-12-19T07:58:10Z",
+        "mobile": null,
+        "name": "Priya Nair",
+        "phone": null,
+        "time_zone": "Eastern Time (US & Canada)",
+        "created_at": "2025-03-02T10:15:00Z",
+        "updated_at": "2026-12-18T08:01:22Z"
+       },
+       "focus_mode": true
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": {
+      "cc_emails": [],
+      "fwd_emails": [],
+      "reply_cc_emails": [],
+      "ticket_cc_emails": [],
+      "fr_escalated": false,
+      "spam": false,
+      "email_config_id": 43000000051,
+      "group_id": 43000000202,
+      "priority": 3,
+      "requester_id": 43000000302,
+      "responder_id": 43000000102,
+      "source": 2,
+      "company_id": 43000000402,
+      "status": 3,
+      "subject": "Cannot sign in after password reset",
+      "association_type": null,
+      "support_email": "support@acme.freshdesk.com",
+      "to_emails": [
+       "support@acme.freshdesk.com"
+      ],
+      "product_id": null,
+      "id": 4807,
+      "type": "Incident",
+      "due_by": "2026-12-19T18:25:03Z",
+      "fr_due_by": "2026-12-19T18:25:03Z",
+      "is_escalated": false,
+      "custom_fields": {
+       "cf_order_number": null,
+       "cf_plan": "Growth"
+      },
+      "created_at": "2026-12-16T18:25:03Z",
+      "updated_at": "2026-12-19T09:12:01Z",
+      "associated_tickets_count": null,
+      "tags": [
+       "login",
+       "sso"
+      ]
+     }
+    },
+    {
+     "status": 201,
+     "body": {
+      "body_text": "Escalating to Priya: looks like the SSO bug from last week.",
+      "body": "<div>Escalating to Priya: looks like the SSO bug from last week.</div>",
+      "id": 43000001011,
+      "incoming": false,
+      "private": true,
+      "user_id": 43000000101,
+      "support_email": null,
+      "ticket_id": 4807,
+      "notified_to": [
+       "priya@acme-support.com"
+      ],
+      "attachments": [],
+      "created_at": "2026-12-19T09:12:02Z",
+      "updated_at": "2026-12-19T09:12:02Z"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/agents?email=priya%40acme-support.com"
+    },
+    {
+     "request": "PUT /api/v2/tickets/4807",
+     "body": {
+      "priority": 3,
+      "responder_id": 43000000102,
+      "group_id": 43000000202
+     }
+    },
+    {
+     "request": "POST /api/v2/tickets/4807/notes",
+     "body": {
+      "body": "Escalating to Priya: looks like the SSO bug from last week.",
+      "private": true,
+      "notify_emails": [
+       "priya@acme-support.com"
+      ]
+     }
+    }
+   ],
+   "output": {
+    "ticket": {
+     "id": 4807,
+     "subject": "Cannot sign in after password reset",
+     "status": "pending",
+     "priority": "high",
+     "type": "Incident",
+     "source": "portal",
+     "requester": {
+      "id": 43000000302
+     },
+     "agentId": 43000000102,
+     "groupId": 43000000202,
+     "companyId": 43000000402,
+     "tags": [
+      "login",
+      "sso"
+     ],
+     "createdAt": "2026-12-16T18:25:03Z",
+     "updatedAt": "2026-12-19T09:12:01Z",
+     "dueBy": "2026-12-19T18:25:03Z",
+     "url": "https://acme.freshdesk.com/a/tickets/4807"
+    },
+    "reply": null,
+    "note": {
+     "id": 43000001011,
+     "kind": "note",
+     "incoming": false,
+     "private": true,
+     "from": null,
+     "to": null,
+     "cc": null,
+     "userId": 43000000101,
+     "body": "Escalating to Priya: looks like the SSO bug from last week.",
+     "createdAt": "2026-12-19T09:12:02Z",
+     "attachments": []
+    }
+   }
+  },
+  {
+   "input": {
+    "id": 4799,
+    "note": "Called Diego: he will send the export logs by Monday.",
+    "notePublic": true
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "body_text": "Called Diego: he will send the export logs by Monday.",
+      "body": "<div>Called Diego: he will send the export logs by Monday.</div>",
+      "id": 43000001012,
+      "incoming": false,
+      "private": false,
+      "user_id": 43000000101,
+      "support_email": null,
+      "ticket_id": 4799,
+      "notified_to": [],
+      "attachments": [],
+      "created_at": "2026-12-19T09:20:40Z",
+      "updated_at": "2026-12-19T09:20:40Z"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST /api/v2/tickets/4799/notes",
+     "body": {
+      "body": "Called Diego: he will send the export logs by Monday.",
+      "private": false
+     }
+    }
+   ],
+   "output": {
+    "ticket": null,
+    "reply": null,
+    "note": {
+     "id": 43000001012,
+     "kind": "note",
+     "incoming": false,
+     "private": false,
+     "from": null,
+     "to": null,
+     "cc": null,
+     "userId": 43000000101,
+     "body": "Called Diego: he will send the export logs by Monday.",
+     "createdAt": "2026-12-19T09:20:40Z",
+     "attachments": []
+    }
+   }
+  }
+ ],
+ "findContacts": [
+  {
+   "input": {
+    "email": "maya.patel@brightlane.io"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "active": true,
+       "address": null,
+       "company_id": 43000000401,
+       "view_all_tickets": false,
+       "description": null,
+       "email": "maya.patel@brightlane.io",
+       "id": 43000000301,
+       "contact_type": "contact",
+       "job_title": "Accounts payable",
+       "language": "en",
+       "mobile": null,
+       "name": "Maya Patel",
+       "phone": "+1 212 555 0187",
+       "time_zone": "Eastern Time (US & Canada)",
+       "twitter_id": null,
+       "social_handler": [],
+       "other_emails": [],
+       "other_companies": [],
+       "facebook_id": null,
+       "unique_external_id": null,
+       "created_at": "2026-03-11T14:02:51Z",
+       "updated_at": "2026-12-17T09:12:44Z",
+       "custom_fields": {
+        "plan": "Growth",
+        "region": "US"
+       },
+       "tags": [
+        "billing-admin"
+       ],
+       "avatar": null
+      }
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/contacts?email=maya.patel%40brightlane.io&per_page=30&page=1"
+    }
+   ],
+   "output": {
+    "total": null,
+    "contacts": [
+     {
+      "id": 43000000301,
+      "name": "Maya Patel",
+      "email": "maya.patel@brightlane.io",
+      "otherEmails": [],
+      "phone": "+1 212 555 0187",
+      "mobile": null,
+      "companyId": 43000000401,
+      "jobTitle": "Accounts payable",
+      "active": true,
+      "tags": [
+       "billing-admin"
+      ],
+      "customFields": {
+       "plan": "Growth",
+       "region": "US"
+      },
+      "createdAt": "2026-03-11T14:02:51Z",
+      "updatedAt": "2026-12-17T09:12:44Z",
+      "url": "https://acme.freshdesk.com/a/contacts/43000000301"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "name": "Diego"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": 43000000302,
+       "name": "Diego Alvarez"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": {
+      "active": true,
+      "address": null,
+      "company_id": 43000000402,
+      "view_all_tickets": false,
+      "description": null,
+      "email": "diego@northwind-labs.com",
+      "id": 43000000302,
+      "contact_type": "contact",
+      "job_title": "IT manager",
+      "language": "en",
+      "mobile": "+34 612 345 678",
+      "name": "Diego Alvarez",
+      "phone": null,
+      "time_zone": "Eastern Time (US & Canada)",
+      "twitter_id": null,
+      "social_handler": [],
+      "other_emails": [
+       "d.alvarez@northwind-labs.com"
+      ],
+      "other_companies": [],
+      "facebook_id": null,
+      "unique_external_id": null,
+      "created_at": "2026-03-11T14:02:51Z",
+      "updated_at": "2026-12-17T09:12:44Z",
+      "custom_fields": {
+       "plan": "Growth",
+       "region": "US"
+      },
+      "tags": [],
+      "avatar": null
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/contacts/autocomplete?term=Diego"
+    },
+    {
+     "request": "GET /api/v2/contacts/43000000302"
+    }
+   ],
+   "output": {
+    "total": 1,
+    "contacts": [
+     {
+      "id": 43000000302,
+      "name": "Diego Alvarez",
+      "email": "diego@northwind-labs.com",
+      "otherEmails": [
+       "d.alvarez@northwind-labs.com"
+      ],
+      "phone": null,
+      "mobile": "+34 612 345 678",
+      "companyId": 43000000402,
+      "jobTitle": "IT manager",
+      "active": true,
+      "tags": [],
+      "customFields": {
+       "plan": "Growth",
+       "region": "US"
+      },
+      "createdAt": "2026-03-11T14:02:51Z",
+      "updatedAt": "2026-12-17T09:12:44Z",
+      "url": "https://acme.freshdesk.com/a/contacts/43000000302"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "query": "company_id:43000000402 AND active:true"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "total": 1,
+      "results": [
+       {
+        "active": true,
+        "address": null,
+        "company_id": 43000000402,
+        "view_all_tickets": false,
+        "description": null,
+        "email": "diego@northwind-labs.com",
+        "id": 43000000302,
+        "contact_type": "contact",
+        "job_title": "IT manager",
+        "language": "en",
+        "mobile": "+34 612 345 678",
+        "name": "Diego Alvarez",
+        "phone": null,
+        "time_zone": "Eastern Time (US & Canada)",
+        "twitter_id": null,
+        "social_handler": [],
+        "other_emails": [
+         "d.alvarez@northwind-labs.com"
+        ],
+        "other_companies": [],
+        "facebook_id": null,
+        "unique_external_id": null,
+        "created_at": "2026-03-11T14:02:51Z",
+        "updated_at": "2026-12-17T09:12:44Z",
+        "custom_fields": {
+         "plan": "Growth",
+         "region": "US"
+        },
+        "tags": [],
+        "avatar": null
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/search/contacts?query=%22%28company_id%3A43000000402%20AND%20active%3Atrue%29%22&page=1"
+    }
+   ],
+   "output": {
+    "total": 1,
+    "contacts": [
+     {
+      "id": 43000000302,
+      "name": "Diego Alvarez",
+      "email": "diego@northwind-labs.com",
+      "otherEmails": [
+       "d.alvarez@northwind-labs.com"
+      ],
+      "phone": null,
+      "mobile": "+34 612 345 678",
+      "companyId": 43000000402,
+      "jobTitle": "IT manager",
+      "active": true,
+      "tags": [],
+      "customFields": {
+       "plan": "Growth",
+       "region": "US"
+      },
+      "createdAt": "2026-03-11T14:02:51Z",
+      "updatedAt": "2026-12-17T09:12:44Z",
+      "url": "https://acme.freshdesk.com/a/contacts/43000000302"
+     }
+    ],
+    "nextPage": null
+   }
+  }
+ ],
+ "saveContact": [
+  {
+   "input": {
+    "email": "maya.patel@brightlane.io",
+    "jobTitle": "Finance lead",
+    "tags": [
+     "billing-admin",
+     "vip"
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "active": true,
+       "address": null,
+       "company_id": 43000000401,
+       "view_all_tickets": false,
+       "description": null,
+       "email": "maya.patel@brightlane.io",
+       "id": 43000000301,
+       "contact_type": "contact",
+       "job_title": "Accounts payable",
+       "language": "en",
+       "mobile": null,
+       "name": "Maya Patel",
+       "phone": "+1 212 555 0187",
+       "time_zone": "Eastern Time (US & Canada)",
+       "twitter_id": null,
+       "social_handler": [],
+       "other_emails": [],
+       "other_companies": [],
+       "facebook_id": null,
+       "unique_external_id": null,
+       "created_at": "2026-03-11T14:02:51Z",
+       "updated_at": "2026-12-17T09:12:44Z",
+       "custom_fields": {
+        "plan": "Growth",
+        "region": "US"
+       },
+       "tags": [
+        "billing-admin"
+       ],
+       "avatar": null
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": {
+      "active": true,
+      "address": null,
+      "company_id": 43000000401,
+      "view_all_tickets": false,
+      "description": null,
+      "email": "maya.patel@brightlane.io",
+      "id": 43000000301,
+      "contact_type": "contact",
+      "job_title": "Finance lead",
+      "language": "en",
+      "mobile": null,
+      "name": "Maya Patel",
+      "phone": "+1 212 555 0187",
+      "time_zone": "Eastern Time (US & Canada)",
+      "twitter_id": null,
+      "social_handler": [],
+      "other_emails": [],
+      "other_companies": [],
+      "facebook_id": null,
+      "unique_external_id": null,
+      "created_at": "2026-03-11T14:02:51Z",
+      "updated_at": "2026-12-19T09:30:00Z",
+      "custom_fields": {
+       "plan": "Growth",
+       "region": "US"
+      },
+      "tags": [
+       "billing-admin",
+       "vip"
+      ],
+      "avatar": null
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/contacts?email=maya.patel%40brightlane.io"
+    },
+    {
+     "request": "PUT /api/v2/contacts/43000000301",
+     "body": {
+      "email": "maya.patel@brightlane.io",
+      "job_title": "Finance lead",
+      "tags": [
+       "billing-admin",
+       "vip"
+      ]
+     }
+    }
+   ],
+   "output": {
+    "created": false,
+    "contact": {
+     "id": 43000000301,
+     "name": "Maya Patel",
+     "email": "maya.patel@brightlane.io",
+     "otherEmails": [],
+     "phone": "+1 212 555 0187",
+     "mobile": null,
+     "companyId": 43000000401,
+     "jobTitle": "Finance lead",
+     "active": true,
+     "tags": [
+      "billing-admin",
+      "vip"
+     ],
+     "customFields": {
+      "plan": "Growth",
+      "region": "US"
+     },
+     "createdAt": "2026-03-11T14:02:51Z",
+     "updatedAt": "2026-12-19T09:30:00Z",
+     "url": "https://acme.freshdesk.com/a/contacts/43000000301"
+    }
+   }
+  },
+  {
+   "input": {
+    "name": "Jordan Lee",
+    "email": "jordan.lee@harborfresh.co",
+    "phone": "+1 415 555 0142",
+    "company": "Harbor Fresh"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "companies": [
+       {
+        "id": 43000000403,
+        "name": "Harbor Fresh"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": []
+    },
+    {
+     "status": 201,
+     "body": {
+      "active": true,
+      "address": null,
+      "company_id": 43000000403,
+      "view_all_tickets": false,
+      "description": null,
+      "email": "jordan.lee@harborfresh.co",
+      "id": 43000000303,
+      "contact_type": "contact",
+      "job_title": null,
+      "language": "en",
+      "mobile": null,
+      "name": "Jordan Lee",
+      "phone": "+1 415 555 0142",
+      "time_zone": "Eastern Time (US & Canada)",
+      "twitter_id": null,
+      "social_handler": [],
+      "other_emails": [],
+      "other_companies": [],
+      "facebook_id": null,
+      "unique_external_id": null,
+      "created_at": "2026-12-19T09:31:10Z",
+      "updated_at": "2026-12-19T09:31:10Z",
+      "custom_fields": {
+       "plan": null,
+       "region": null
+      },
+      "tags": [],
+      "avatar": null
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/companies/autocomplete?name=Harbor%20Fresh"
+    },
+    {
+     "request": "GET /api/v2/contacts?email=jordan.lee%40harborfresh.co"
+    },
+    {
+     "request": "POST /api/v2/contacts",
+     "body": {
+      "name": "Jordan Lee",
+      "email": "jordan.lee@harborfresh.co",
+      "phone": "+1 415 555 0142",
+      "company_id": 43000000403
+     }
+    }
+   ],
+   "output": {
+    "created": true,
+    "contact": {
+     "id": 43000000303,
+     "name": "Jordan Lee",
+     "email": "jordan.lee@harborfresh.co",
+     "otherEmails": [],
+     "phone": "+1 415 555 0142",
+     "mobile": null,
+     "companyId": 43000000403,
+     "jobTitle": null,
+     "active": true,
+     "tags": [],
+     "customFields": {
+      "plan": null,
+      "region": null
+     },
+     "createdAt": "2026-12-19T09:31:10Z",
+     "updatedAt": "2026-12-19T09:31:10Z",
+     "url": "https://acme.freshdesk.com/a/contacts/43000000303"
+    }
+   }
+  }
+ ],
+ "findCompanies": [
+  {
+   "input": {
+    "name": "Brightlane"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "companies": [
+       {
+        "id": 43000000401,
+        "name": "Brightlane"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": 43000000401,
+      "name": "Brightlane",
+      "description": "Logistics software, 40 seats on Growth",
+      "note": null,
+      "domains": [
+       "brightlane.io"
+      ],
+      "created_at": "2025-06-04T12:00:00Z",
+      "updated_at": "2026-12-01T09:30:00Z",
+      "custom_fields": {
+       "account_manager": "Tom Becker",
+       "seats": 40
+      },
+      "health_score": "Happy",
+      "account_tier": "Premium",
+      "renewal_date": "2027-03-31T00:00:00Z",
+      "industry": "Software"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/companies/autocomplete?name=Brightlane"
+    },
+    {
+     "request": "GET /api/v2/companies/43000000401"
+    }
+   ],
+   "output": {
+    "total": 1,
+    "companies": [
+     {
+      "id": 43000000401,
+      "name": "Brightlane",
+      "description": "Logistics software, 40 seats on Growth",
+      "note": null,
+      "domains": [
+       "brightlane.io"
+      ],
+      "healthScore": "Happy",
+      "accountTier": "Premium",
+      "renewalDate": "2027-03-31T00:00:00Z",
+      "industry": "Software",
+      "customFields": {
+       "account_manager": "Tom Becker",
+       "seats": 40
+      },
+      "createdAt": "2025-06-04T12:00:00Z",
+      "updatedAt": "2026-12-01T09:30:00Z",
+      "url": "https://acme.freshdesk.com/a/companies/43000000401"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "domain": "northwind-labs.com"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "total": 1,
+      "results": [
+       {
+        "id": 43000000402,
+        "name": "Northwind Labs",
+        "description": "Lab equipment maker",
+        "note": "SSO rollout in progress",
+        "domains": [
+         "northwind-labs.com"
+        ],
+        "created_at": "2025-06-04T12:00:00Z",
+        "updated_at": "2026-12-01T09:30:00Z",
+        "custom_fields": {
+         "account_manager": "Tom Becker",
+         "seats": 40
+        },
+        "health_score": "At risk",
+        "account_tier": "Basic",
+        "renewal_date": "2027-01-15T00:00:00Z",
+        "industry": "Manufacturing"
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/search/companies?query=%22domain%3A%27northwind-labs.com%27%22&page=1"
+    }
+   ],
+   "output": {
+    "total": 1,
+    "companies": [
+     {
+      "id": 43000000402,
+      "name": "Northwind Labs",
+      "description": "Lab equipment maker",
+      "note": "SSO rollout in progress",
+      "domains": [
+       "northwind-labs.com"
+      ],
+      "healthScore": "At risk",
+      "accountTier": "Basic",
+      "renewalDate": "2027-01-15T00:00:00Z",
+      "industry": "Manufacturing",
+      "customFields": {
+       "account_manager": "Tom Becker",
+       "seats": 40
+      },
+      "createdAt": "2025-06-04T12:00:00Z",
+      "updatedAt": "2026-12-01T09:30:00Z",
+      "url": "https://acme.freshdesk.com/a/companies/43000000402"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "updatedSince": "2026-12-01",
+    "limit": 2
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": 43000000401,
+       "name": "Brightlane",
+       "description": "Logistics software, 40 seats on Growth",
+       "note": null,
+       "domains": [
+        "brightlane.io"
+       ],
+       "created_at": "2025-06-04T12:00:00Z",
+       "updated_at": "2026-12-01T09:30:00Z",
+       "custom_fields": {
+        "account_manager": "Tom Becker",
+        "seats": 40
+       },
+       "health_score": "Happy",
+       "account_tier": "Premium",
+       "renewal_date": "2027-03-31T00:00:00Z",
+       "industry": "Software"
+      },
+      {
+       "id": 43000000402,
+       "name": "Northwind Labs",
+       "description": "Lab equipment maker",
+       "note": "SSO rollout in progress",
+       "domains": [
+        "northwind-labs.com"
+       ],
+       "created_at": "2025-06-04T12:00:00Z",
+       "updated_at": "2026-12-01T09:30:00Z",
+       "custom_fields": {
+        "account_manager": "Tom Becker",
+        "seats": 40
+       },
+       "health_score": "At risk",
+       "account_tier": "Basic",
+       "renewal_date": "2027-01-15T00:00:00Z",
+       "industry": "Manufacturing"
+      }
+     ],
+     "headers": {
+      "link": "<https://acme.freshdesk.com/api/v2/companies?updated_since=2026-12-01&per_page=2&page=2>; rel=\"next\""
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/companies?updated_since=2026-12-01&per_page=2&page=1"
+    }
+   ],
+   "output": {
+    "total": null,
+    "companies": [
+     {
+      "id": 43000000401,
+      "name": "Brightlane",
+      "description": "Logistics software, 40 seats on Growth",
+      "note": null,
+      "domains": [
+       "brightlane.io"
+      ],
+      "healthScore": "Happy",
+      "accountTier": "Premium",
+      "renewalDate": "2027-03-31T00:00:00Z",
+      "industry": "Software",
+      "customFields": {
+       "account_manager": "Tom Becker",
+       "seats": 40
+      },
+      "createdAt": "2025-06-04T12:00:00Z",
+      "updatedAt": "2026-12-01T09:30:00Z",
+      "url": "https://acme.freshdesk.com/a/companies/43000000401"
+     },
+     {
+      "id": 43000000402,
+      "name": "Northwind Labs",
+      "description": "Lab equipment maker",
+      "note": "SSO rollout in progress",
+      "domains": [
+       "northwind-labs.com"
+      ],
+      "healthScore": "At risk",
+      "accountTier": "Basic",
+      "renewalDate": "2027-01-15T00:00:00Z",
+      "industry": "Manufacturing",
+      "customFields": {
+       "account_manager": "Tom Becker",
+       "seats": 40
+      },
+      "createdAt": "2025-06-04T12:00:00Z",
+      "updatedAt": "2026-12-01T09:30:00Z",
+      "url": "https://acme.freshdesk.com/a/companies/43000000402"
+     }
+    ],
+    "nextPage": 2
+   }
+  }
+ ],
+ "searchSolutions": [
+  {
+   "input": {
+    "term": "refund",
+    "limit": 5
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": 43000000601,
+       "type": 1,
+       "category_id": 43000000501,
+       "folder_id": 43000000551,
+       "hierarchy": [
+        {
+         "level": 0,
+         "type": "category",
+         "data": {
+          "id": 43000000501,
+          "name": "Billing and plans",
+          "language": "en"
+         }
+        },
+        {
+         "level": 1,
+         "type": "folder",
+         "data": {
+          "id": 43000000551,
+          "name": "Refunds",
+          "language": "en"
+         }
+        }
+       ],
+       "folder_visibility": 1,
+       "agent_id": 43000000101,
+       "path": "43000000601-how-refunds-work",
+       "modified_at": "2026-11-20T10:00:00Z",
+       "modified_by": 43000000101,
+       "language_id": 6,
+       "title": "How refunds work",
+       "status": 2,
+       "created_at": "2026-02-10T09:00:00Z",
+       "updated_at": "2026-11-20T10:00:00Z",
+       "description": "<p>Refunds go back to the original card within 5-10 business days.</p><p>Annual plans are refunded pro rata.</p>",
+       "tags": [
+        "billing"
+       ],
+       "description_text": "Refunds go back to the original card within 5-10 business days.\nAnnual plans are refunded pro rata.",
+       "category_name": "Billing and plans",
+       "folder_name": "Refunds"
+      },
+      {
+       "id": 43000000602,
+       "type": 1,
+       "category_id": 43000000501,
+       "folder_id": 43000000551,
+       "hierarchy": [
+        {
+         "level": 0,
+         "type": "category",
+         "data": {
+          "id": 43000000501,
+          "name": "Billing and plans",
+          "language": "en"
+         }
+        },
+        {
+         "level": 1,
+         "type": "folder",
+         "data": {
+          "id": 43000000551,
+          "name": "Refunds",
+          "language": "en"
+         }
+        }
+       ],
+       "folder_visibility": 1,
+       "agent_id": 43000000101,
+       "path": "43000000602-duplicate-charges",
+       "modified_at": "2026-11-20T10:00:00Z",
+       "modified_by": 43000000101,
+       "language_id": 6,
+       "title": "Duplicate charges",
+       "status": 1,
+       "created_at": "2026-02-10T09:00:00Z",
+       "updated_at": "2026-11-20T10:00:00Z",
+       "description": "<p>If a card was charged twice, refund the later capture from the billing console.</p>",
+       "tags": [
+        "billing"
+       ],
+       "category_name": "Billing and plans",
+       "folder_name": "Refunds"
+      }
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/search/solutions?term=refund"
+    }
+   ],
+   "output": {
+    "count": 2,
+    "articles": [
+     {
+      "id": 43000000601,
+      "title": "How refunds work",
+      "status": "published",
+      "category": {
+       "id": 43000000501,
+       "name": "Billing and plans"
+      },
+      "folder": {
+       "id": 43000000551,
+       "name": "Refunds"
+      },
+      "text": "Refunds go back to the original card within 5-10 business days.\nAnnual plans are refunded pro rata.",
+      "tags": [
+       "billing"
+      ],
+      "updatedAt": "2026-11-20T10:00:00Z",
+      "url": "https://acme.freshdesk.com/support/solutions/articles/43000000601",
+      "agentUrl": "https://acme.freshdesk.com/a/solutions/articles/43000000601"
+     },
+     {
+      "id": 43000000602,
+      "title": "Duplicate charges",
+      "status": "draft",
+      "category": {
+       "id": 43000000501,
+       "name": "Billing and plans"
+      },
+      "folder": {
+       "id": 43000000551,
+       "name": "Refunds"
+      },
+      "text": "If a card was charged twice, refund the later capture from the billing console.",
+      "tags": [
+       "billing"
+      ],
+      "updatedAt": "2026-11-20T10:00:00Z",
+      "url": "https://acme.freshdesk.com/support/solutions/articles/43000000602",
+      "agentUrl": "https://acme.freshdesk.com/a/solutions/articles/43000000602"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "id": 43000000601
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": 43000000601,
+      "type": 1,
+      "category_id": 43000000501,
+      "folder_id": 43000000551,
+      "hierarchy": [
+       {
+        "level": 0,
+        "type": "category",
+        "data": {
+         "id": 43000000501,
+         "name": "Billing and plans",
+         "language": "en"
+        }
+       },
+       {
+        "level": 1,
+        "type": "folder",
+        "data": {
+         "id": 43000000551,
+         "name": "Refunds",
+         "language": "en"
+        }
+       }
+      ],
+      "folder_visibility": 1,
+      "agent_id": 43000000101,
+      "path": "43000000601-how-refunds-work",
+      "modified_at": "2026-11-20T10:00:00Z",
+      "modified_by": 43000000101,
+      "language_id": 6,
+      "title": "How refunds work",
+      "status": 2,
+      "created_at": "2026-02-10T09:00:00Z",
+      "updated_at": "2026-11-20T10:00:00Z",
+      "description": "<p>Refunds go back to the original card within 5-10 business days.</p><p>Annual plans are refunded pro rata.</p>",
+      "tags": [
+       "billing"
+      ],
+      "description_text": "Refunds go back to the original card within 5-10 business days.\nAnnual plans are refunded pro rata."
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/solutions/articles/43000000601"
+    }
+   ],
+   "output": {
+    "count": 1,
+    "articles": [
+     {
+      "id": 43000000601,
+      "title": "How refunds work",
+      "status": "published",
+      "category": {
+       "id": 43000000501,
+       "name": "Billing and plans"
+      },
+      "folder": {
+       "id": 43000000551,
+       "name": "Refunds"
+      },
+      "text": "Refunds go back to the original card within 5-10 business days.\nAnnual plans are refunded pro rata.",
+      "tags": [
+       "billing"
+      ],
+      "updatedAt": "2026-11-20T10:00:00Z",
+      "url": "https://acme.freshdesk.com/support/solutions/articles/43000000601",
+      "agentUrl": "https://acme.freshdesk.com/a/solutions/articles/43000000601"
+     }
+    ]
+   }
+  }
+ ],
+ "getAccount": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "available": true,
+      "occasional": false,
+      "signature": null,
+      "id": 43000000101,
+      "ticket_scope": 1,
+      "created_at": "2025-03-02T10:15:00Z",
+      "updated_at": "2026-12-18T08:01:22Z",
+      "available_since": null,
+      "type": "support_agent",
+      "group_ids": [
+       43000000201
+      ],
+      "role_ids": [
+       43000000011
+      ],
+      "contact": {
+       "active": true,
+       "email": "tom@acme-support.com",
+       "job_title": "Support specialist",
+       "language": "en",
+       "last_login_at": "2026-12-19T07:58:10Z",
+       "mobile": null,
+       "name": "Tom Becker",
+       "phone": null,
+       "time_zone": "Eastern Time (US & Canada)",
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-12-18T08:01:22Z"
+      },
+      "focus_mode": true
+     }
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "available": true,
+       "occasional": false,
+       "signature": null,
+       "id": 43000000101,
+       "ticket_scope": 1,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-12-18T08:01:22Z",
+       "available_since": null,
+       "type": "support_agent",
+       "group_ids": [
+        43000000201
+       ],
+       "role_ids": [
+        43000000011
+       ],
+       "contact": {
+        "active": true,
+        "email": "tom@acme-support.com",
+        "job_title": "Support specialist",
+        "language": "en",
+        "last_login_at": "2026-12-19T07:58:10Z",
+        "mobile": null,
+        "name": "Tom Becker",
+        "phone": null,
+        "time_zone": "Eastern Time (US & Canada)",
+        "created_at": "2025-03-02T10:15:00Z",
+        "updated_at": "2026-12-18T08:01:22Z"
+       },
+       "focus_mode": true
+      },
+      {
+       "available": false,
+       "occasional": false,
+       "signature": null,
+       "id": 43000000102,
+       "ticket_scope": 1,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-12-18T08:01:22Z",
+       "available_since": null,
+       "type": "support_agent",
+       "group_ids": [
+        43000000202
+       ],
+       "role_ids": [
+        43000000011
+       ],
+       "contact": {
+        "active": true,
+        "email": "priya@acme-support.com",
+        "job_title": "Support specialist",
+        "language": "en",
+        "last_login_at": "2026-12-19T07:58:10Z",
+        "mobile": null,
+        "name": "Priya Nair",
+        "phone": null,
+        "time_zone": "Eastern Time (US & Canada)",
+        "created_at": "2025-03-02T10:15:00Z",
+        "updated_at": "2026-12-18T08:01:22Z"
+       },
+       "focus_mode": true
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": 43000000201,
+       "name": "Billing",
+       "description": "Invoices, refunds and plans",
+       "escalate_to": null,
+       "unassigned_for": "30m",
+       "business_hour_id": null,
+       "auto_ticket_assign": 0,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-06-01T12:00:00Z"
+      },
+      {
+       "id": 43000000202,
+       "name": "Technical support",
+       "description": "Product issues",
+       "escalate_to": null,
+       "unassigned_for": "1h",
+       "business_hour_id": null,
+       "auto_ticket_assign": 0,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-06-01T12:00:00Z"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "default": true,
+       "required_for_closure": false,
+       "required_for_agents": false,
+       "required_for_customers": false,
+       "customers_can_edit": false,
+       "displayed_to_customers": true,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-06-01T12:00:00Z",
+       "position": 1,
+       "description": "",
+       "id": 43000000901,
+       "name": "requester",
+       "label": "Search a requester",
+       "label_for_customers": "Search a requester",
+       "type": "default_requester"
+      },
+      {
+       "default": true,
+       "required_for_closure": false,
+       "required_for_agents": false,
+       "required_for_customers": false,
+       "customers_can_edit": false,
+       "displayed_to_customers": true,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-06-01T12:00:00Z",
+       "position": 1,
+       "description": "",
+       "id": 43000000902,
+       "name": "subject",
+       "label": "Subject",
+       "label_for_customers": "Subject",
+       "type": "default_subject"
+      },
+      {
+       "default": true,
+       "required_for_closure": false,
+       "required_for_agents": false,
+       "required_for_customers": false,
+       "customers_can_edit": false,
+       "displayed_to_customers": true,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-06-01T12:00:00Z",
+       "position": 1,
+       "description": "",
+       "id": 43000000903,
+       "name": "ticket_type",
+       "label": "Type",
+       "label_for_customers": "Type",
+       "type": "default_ticket_type",
+       "choices": [
+        "Question",
+        "Incident",
+        "Problem",
+        "Feature Request",
+        "Refund"
+       ]
+      },
+      {
+       "default": true,
+       "required_for_closure": false,
+       "required_for_agents": false,
+       "required_for_customers": false,
+       "customers_can_edit": false,
+       "displayed_to_customers": true,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-06-01T12:00:00Z",
+       "position": 1,
+       "description": "",
+       "id": 43000000904,
+       "name": "source",
+       "label": "Source",
+       "label_for_customers": "Source",
+       "type": "default_source",
+       "choices": {
+        "Email": 1,
+        "Portal": 2,
+        "Phone": 3,
+        "Chat": 7,
+        "Feedback Widget": 9,
+        "Outbound Email": 10
+       }
+      },
+      {
+       "default": true,
+       "required_for_closure": false,
+       "required_for_agents": false,
+       "required_for_customers": false,
+       "customers_can_edit": false,
+       "displayed_to_customers": true,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-06-01T12:00:00Z",
+       "position": 1,
+       "description": "",
+       "id": 43000000905,
+       "name": "status",
+       "label": "Status",
+       "label_for_customers": "Status",
+       "type": "default_status",
+       "choices": {
+        "2": [
+         "Open",
+         "Being Processed"
+        ],
+        "3": [
+         "Pending",
+         "Awaiting your Reply"
+        ],
+        "4": [
+         "Resolved",
+         "This ticket has been Resolved"
+        ],
+        "5": [
+         "Closed",
+         "This ticket has been Closed"
+        ],
+        "6": [
+         "Waiting on Customer",
+         "Awaiting your Reply"
+        ]
+       }
+      },
+      {
+       "default": true,
+       "required_for_closure": false,
+       "required_for_agents": false,
+       "required_for_customers": false,
+       "customers_can_edit": false,
+       "displayed_to_customers": true,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-06-01T12:00:00Z",
+       "position": 1,
+       "description": "",
+       "id": 43000000906,
+       "name": "priority",
+       "label": "Priority",
+       "label_for_customers": "Priority",
+       "type": "default_priority",
+       "choices": {
+        "Low": 1,
+        "Medium": 2,
+        "High": 3,
+        "Urgent": 4
+       }
+      },
+      {
+       "default": true,
+       "required_for_closure": false,
+       "required_for_agents": false,
+       "required_for_customers": false,
+       "customers_can_edit": false,
+       "displayed_to_customers": true,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-06-01T12:00:00Z",
+       "position": 1,
+       "description": "",
+       "id": 43000000907,
+       "name": "group",
+       "label": "Group",
+       "label_for_customers": "Group",
+       "type": "default_group",
+       "choices": {
+        "Billing": 43000000201,
+        "Technical support": 43000000202
+       }
+      },
+      {
+       "default": false,
+       "required_for_closure": true,
+       "required_for_agents": false,
+       "required_for_customers": false,
+       "customers_can_edit": false,
+       "displayed_to_customers": true,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-06-01T12:00:00Z",
+       "position": 1,
+       "description": "",
+       "id": 43000000911,
+       "name": "cf_plan",
+       "label": "Plan",
+       "label_for_customers": "Plan",
+       "type": "custom_dropdown",
+       "choices": [
+        "Starter",
+        "Growth",
+        "Enterprise"
+       ]
+      },
+      {
+       "default": false,
+       "required_for_closure": false,
+       "required_for_agents": false,
+       "required_for_customers": false,
+       "customers_can_edit": false,
+       "displayed_to_customers": true,
+       "created_at": "2025-03-02T10:15:00Z",
+       "updated_at": "2026-06-01T12:00:00Z",
+       "position": 1,
+       "description": "",
+       "id": 43000000912,
+       "name": "cf_order_number",
+       "label": "Order number",
+       "label_for_customers": "Order number",
+       "type": "custom_text"
+      }
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/agents/me"
+    },
+    {
+     "request": "GET /api/v2/agents?per_page=100"
+    },
+    {
+     "request": "GET /api/v2/groups?per_page=100"
+    },
+    {
+     "request": "GET /api/v2/ticket_fields"
+    }
+   ],
+   "output": {
+    "me": {
+     "id": 43000000101,
+     "name": "Tom Becker",
+     "email": "tom@acme-support.com",
+     "groupIds": [
+      43000000201
+     ]
+    },
+    "agents": [
+     {
+      "id": 43000000101,
+      "name": "Tom Becker",
+      "email": "tom@acme-support.com",
+      "available": true,
+      "occasional": false
+     },
+     {
+      "id": 43000000102,
+      "name": "Priya Nair",
+      "email": "priya@acme-support.com",
+      "available": false,
+      "occasional": false
+     }
+    ],
+    "groups": [
+     {
+      "id": 43000000201,
+      "name": "Billing",
+      "description": "Invoices, refunds and plans"
+     },
+     {
+      "id": 43000000202,
+      "name": "Technical support",
+      "description": "Product issues"
+     }
+    ],
+    "statuses": [
+     {
+      "id": 2,
+      "name": "Open",
+      "customerLabel": "Being Processed"
+     },
+     {
+      "id": 3,
+      "name": "Pending",
+      "customerLabel": "Awaiting your Reply"
+     },
+     {
+      "id": 4,
+      "name": "Resolved",
+      "customerLabel": "This ticket has been Resolved"
+     },
+     {
+      "id": 5,
+      "name": "Closed",
+      "customerLabel": "This ticket has been Closed"
+     },
+     {
+      "id": 6,
+      "name": "Waiting on Customer",
+      "customerLabel": "Awaiting your Reply"
+     }
+    ],
+    "ticketTypes": [
+     "Question",
+     "Incident",
+     "Problem",
+     "Feature Request",
+     "Refund"
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "name": "Email"
+     },
+     {
+      "id": 2,
+      "name": "Portal"
+     },
+     {
+      "id": 3,
+      "name": "Phone"
+     },
+     {
+      "id": 7,
+      "name": "Chat"
+     },
+     {
+      "id": 9,
+      "name": "Feedback Widget"
+     },
+     {
+      "id": 10,
+      "name": "Outbound Email"
+     }
+    ],
+    "customFields": [
+     {
+      "name": "cf_plan",
+      "label": "Plan",
+      "type": "custom_dropdown",
+      "choices": [
+       "Starter",
+       "Growth",
+       "Enterprise"
+      ],
+      "requiredForClosure": true
+     },
+     {
+      "name": "cf_order_number",
+      "label": "Order number",
+      "type": "custom_text",
+      "choices": null,
+      "requiredForClosure": false
+     }
+    ]
+   }
+  }
+ ]
+}
