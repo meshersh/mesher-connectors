@@ -1,0 +1,2492 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "aircall",
+  "group": "productivity",
+  "category": "communication",
+  "title": "Aircall",
+  "version": "0.1.0",
+  "description": "Aircall with an API key: find calls and read them with comments, tags, transcription, summary, topics, sentiments and action items; comment and tag calls, start calls from an agent's Aircall Workspace, find and save contacts, and read users with live availability, numbers, teams and tags.",
+  "websiteUrl": "https://developer.aircall.io/api-references/",
+  "instructions": "Aircall (calls, call comments and tags, conversation intelligence, contacts, users, numbers, teams) through the Public API at https://api.aircall.io. Setup: an Aircall admin makes an API key in Dashboard > Integrations > API keys; mesher aircall tools auth login takes its API ID, then its API token, and mesher sends HTTP Basic <API ID>:<API token>. The key acts for the whole company (every user, call and contact), and the company may send 120 requests a minute. Use: findCalls (by time, direction, user, phone number, tags or missed) and getCall (comments, tags, and with AI Assist the summary, topics, sentiments, action items or transcription) to read calls; annotateCall to add a comment or tags; startCall to call a number from an agent's Aircall Workspace; findContacts and saveContact for contacts; getAccount for users (with live availability), numbers, teams and tag ids. Times are ISO 8601 UTC. Aircall keeps six months of calls and pages through the first 10,000 calls or contacts of a query. Errors quote Aircall. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://aircall/aircall-phone/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export aircall); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDBCMzg4IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjMuNDUxIDUuOTA2YTYuOTc4IDYuOTc4IDAgMCAwLTUuMzc1LTUuMzlDMTYuNzI3LjIwNCAxNC41MDggMCAxMiAwUzcuMjczLjIwNCA1LjkyNC41MTZhNi45NzggNi45NzggMCAwIDAtNS4zNzUgNS4zOUMuMjM3IDcuMjYuMDM0IDkuNDg1LjAzNCAxMnMuMjAzIDQuNzQuNTE1IDYuMDk0YTYuOTc4IDYuOTc4IDAgMCAwIDUuMzc1IDUuMzlDNy4yNzMgMjMuNzk2IDkuNDkyIDI0IDEyIDI0czQuNzI3LS4yMDQgNi4wNzYtLjUxNmE2Ljk3OCA2Ljk3OCAwIDAgMCA1LjM3NS01LjM5Yy4zMTEtMS4zNTQuNTE1LTMuNTc4LjUxNS02LjA5NCAwLTIuNTE1LS4yMDMtNC43NC0uNTE1LTYuMDk0em0tNS44NzMgMTIuMzk2bC0uMDAzLjAwMWMtLjQyOC4xNTItMS4xNjUuMjgzLTIuMTAyLjM3N2wtLjE0Ny4wMTRhLjQ0NC40NDQgMCAwIDEtLjQ1LS4yNzEgMS44MTYgMS44MTYgMCAwIDAtMS4yOTYtMS4wNzRjLS4zNTEtLjA4MS0uOTI4LS4xMzQtMS41OC0uMTM0cy0xLjIyOS4wNTMtMS41OC4xMzRhMS44MTcgMS44MTcgMCAwIDAtMS4yOTEgMS4wNjIuNDY2LjQ2NiAwIDAgMS0uNDcxLjI4MSA4IDggMCAwIDAtLjEyOS0uMDEyYy0uOTM4LS4wOTQtMS42NzYtLjIyNC0yLjEwNS0uMzc3bC0uMDAzLS4wMDFhLjc2Ljc2IDAgMCAxLS40OTItLjcxM2MwLS4wMzIuMDAzLS4wNjYuMDA1LS4wOTguMDczLS45NzkuNjY2LTMuMjcyIDEuNTUyLTUuODlDOC41IDguNjA5IDkuNTU5IDYuMTg3IDEwLjAzNyA1LjcxNGExLjAyOSAxLjAyOSAwIDAgMSAuNDA0LS4yNmwuMDA0LS4wMDJjLjMxNC0uMTA2Ljg5Mi0uMTc4IDEuNTU0LS4xNzguNjYzIDAgMS4yNDEuMDcxIDEuNTU0LjE3OGwuMDA1LjAwMmExLjAyNSAxLjAyNSAwIDAgMSAuNDA1LjI2Yy40NzguNDcyIDEuNTM3IDIuODk1IDIuNTQ5IDUuODg3Ljg4NiAyLjYxNyAxLjQ3OSA0LjkxIDEuNTUyIDUuODkuMDAyLjAzMi4wMDUuMDY2LjAwNS4wOThhLjc2Ljc2IDAgMCAxLS40OTEuNzEzeiIvPjwvc3ZnPg==",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "keyUrl": "https://developer.aircall.io/docs/authentication",
+    "schemes": [
+      {
+        "type": "basic"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "token",
+      "title": "Aircall API ID",
+      "description": "From Dashboard > Integrations > API keys: the key's API ID",
+      "type": "string",
+      "secret": true
+    },
+    {
+      "name": "second_token",
+      "title": "API token",
+      "description": "The same key's API token, shown once when it is made",
+      "type": "string",
+      "secret": true
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where Aircall's API is (requests go to <base>/v1 and <base>/v2); it must be allowed below",
+      "type": "string",
+      "default": "https://api.aircall.io"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://api.aircall.io"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "findCalls",
+      "title": "Find calls",
+      "description": "Finds calls, newest first, by time, direction, user, phone number, tags or missed, with their contact, line, agent and tags.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Calls started at or after: Unix seconds, ISO 8601, a day (2026-12-01), today, yesterday or 7daysAgo",
+            "examples": [
+              "yesterday",
+              "2026-12-01T09:00:00Z"
+            ]
+          },
+          "to": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Calls started at or before; a day means its end"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "inbound",
+              "outbound"
+            ]
+          },
+          "user": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The agent who made or took the calls: an id or an email"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "description": "A number on the call, in E.164 (+18001231234; spaces and dashes are taken out)"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "description": "Tag ids or names; a call must have them all"
+          },
+          "missed": {
+            "type": "boolean",
+            "description": "true keeps the page's missed calls, false the others (filtered after the page is read: total counts both)"
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "oldest"
+            ],
+            "description": "Defaults to newest"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Calls a page, 20 by default"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "from": "yesterday",
+            "direction": "inbound",
+            "missed": true
+          },
+          {
+            "user": "maya.patel@northwind.io",
+            "tags": [
+              "Billing"
+            ],
+            "from": "2026-12-01",
+            "to": "2026-12-18",
+            "limit": 2
+          },
+          {
+            "from": "today",
+            "order": "oldest",
+            "limit": 5
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "Items in this answer"
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Pass as page for more; null when none"
+          },
+          "calls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "inbound",
+                    "outbound"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "description": "initial, answered or done"
+                },
+                "startedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "answeredAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "endedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "duration": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "talkSeconds": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "missed": {
+                  "type": "boolean"
+                },
+                "missedReason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "externalNumber": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "contact": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "company": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "number": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "digits": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "user": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "email": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "hasRecording": {
+                  "type": "boolean"
+                },
+                "hasVoicemail": {
+                  "type": "boolean"
+                },
+                "archived": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "commentCount": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "count",
+          "page",
+          "nextPage",
+          "calls"
+        ],
+        "examples": [
+          {
+            "count": 2,
+            "total": 3,
+            "page": 1,
+            "nextPage": null,
+            "calls": [
+              {
+                "id": 814,
+                "direction": "inbound",
+                "status": "done",
+                "startedAt": "2026-12-18T16:45:30Z",
+                "answeredAt": null,
+                "endedAt": "2026-12-18T16:46:30Z",
+                "duration": 60,
+                "talkSeconds": null,
+                "missed": true,
+                "missedReason": "out_of_opening_hours",
+                "externalNumber": "+44 7700 900123",
+                "contact": null,
+                "number": {
+                  "id": 2345,
+                  "name": "UK Sales",
+                  "digits": "+44 20 7946 0000"
+                },
+                "user": null,
+                "tags": [],
+                "commentCount": 0,
+                "hasRecording": false,
+                "hasVoicemail": true,
+                "archived": false
+              },
+              {
+                "id": 813,
+                "direction": "inbound",
+                "status": "done",
+                "startedAt": "2026-12-18T10:02:11Z",
+                "answeredAt": null,
+                "endedAt": "2026-12-18T10:02:31Z",
+                "duration": 20,
+                "talkSeconds": null,
+                "missed": true,
+                "missedReason": "no_available_agent",
+                "externalNumber": "+1 628-555-0199",
+                "contact": null,
+                "number": {
+                  "id": 1234,
+                  "name": "US Support",
+                  "digits": "+1 415-555-0100"
+                },
+                "user": null,
+                "tags": [],
+                "commentCount": 0,
+                "hasRecording": false,
+                "hasVoicemail": false,
+                "archived": false
+              }
+            ]
+          },
+          {
+            "count": 2,
+            "total": 14,
+            "page": 1,
+            "nextPage": 2,
+            "calls": [
+              {
+                "id": 812,
+                "direction": "inbound",
+                "status": "done",
+                "startedAt": "2026-12-18T09:14:02Z",
+                "answeredAt": "2026-12-18T09:14:10Z",
+                "endedAt": "2026-12-18T09:20:40Z",
+                "duration": 398,
+                "talkSeconds": 390,
+                "missed": false,
+                "missedReason": null,
+                "externalNumber": "+1 900-111-2222",
+                "contact": {
+                  "id": 710,
+                  "name": "Gary Jennings",
+                  "company": "Acme Corp"
+                },
+                "number": {
+                  "id": 1234,
+                  "name": "US Support",
+                  "digits": "+1 415-555-0100"
+                },
+                "user": {
+                  "id": 456,
+                  "name": "Maya Patel",
+                  "email": "maya.patel@northwind.io"
+                },
+                "tags": [
+                  "Billing"
+                ],
+                "commentCount": 1,
+                "hasRecording": true,
+                "hasVoicemail": false,
+                "archived": false
+              },
+              {
+                "id": 815,
+                "direction": "outbound",
+                "status": "done",
+                "startedAt": "2026-12-18T03:53:20Z",
+                "answeredAt": "2026-12-18T03:53:32Z",
+                "endedAt": "2026-12-18T03:58:20Z",
+                "duration": 300,
+                "talkSeconds": 288,
+                "missed": false,
+                "missedReason": null,
+                "externalNumber": "+1 212-555-0187",
+                "contact": null,
+                "number": {
+                  "id": 1234,
+                  "name": "US Support",
+                  "digits": "+1 415-555-0100"
+                },
+                "user": {
+                  "id": 456,
+                  "name": "Maya Patel",
+                  "email": "maya.patel@northwind.io"
+                },
+                "tags": [
+                  "Billing",
+                  "Follow-up"
+                ],
+                "commentCount": 0,
+                "hasRecording": true,
+                "hasVoicemail": false,
+                "archived": false
+              }
+            ]
+          },
+          {
+            "count": 0,
+            "total": 0,
+            "page": 1,
+            "nextPage": null,
+            "calls": []
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getCall",
+      "title": "Read a call",
+      "description": "Reads a call with its comments, tags, teams and recording links, and its summary, topics, sentiments, action items or transcription.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The call's id"
+          },
+          "include": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "summary",
+                "topics",
+                "sentiments",
+                "actionItems",
+                "transcription"
+              ]
+            },
+            "description": "Conversation intelligence to read (one request each): summary, topics, sentiments and actionItems when left out; [] for none"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "id": 812,
+            "include": [
+              "summary",
+              "actionItems",
+              "transcription"
+            ]
+          },
+          {
+            "id": "813"
+          },
+          {
+            "id": 815,
+            "include": [
+              "summary",
+              "topics"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "call": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "inbound",
+                  "outbound"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "description": "initial, answered or done"
+              },
+              "startedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "answeredAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "endedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "duration": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "talkSeconds": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "missed": {
+                "type": "boolean"
+              },
+              "missedReason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "externalNumber": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "contact": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "company": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "number": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "digits": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "user": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "hasRecording": {
+                "type": "boolean"
+              },
+              "hasVoicemail": {
+                "type": "boolean"
+              },
+              "archived": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "taggedBy": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "comments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "content": {
+                      "type": "string"
+                    },
+                    "postedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "postedBy": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "assignedTo": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "transferredBy": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "transferredTo": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "teams": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "participants": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "recording": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "voicemail": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "asset": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "topics": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "sentiments": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "speaker": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "actionItems": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "aiGenerated": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "transcription": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "language": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "utterances": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "speaker": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "insightsSkipped": {
+            "type": "string",
+            "description": "Why no insight was read: the call is still going, or was missed with no voicemail"
+          },
+          "errors": {
+            "type": "object",
+            "description": "Refused sections by name (insights: the AI Assist package is missing)",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "call"
+        ],
+        "examples": [
+          {
+            "call": {
+              "id": 812,
+              "direction": "inbound",
+              "status": "done",
+              "startedAt": "2026-12-18T09:14:02Z",
+              "answeredAt": "2026-12-18T09:14:10Z",
+              "endedAt": "2026-12-18T09:20:40Z",
+              "duration": 398,
+              "talkSeconds": 390,
+              "missed": false,
+              "missedReason": null,
+              "externalNumber": "+1 900-111-2222",
+              "contact": {
+                "id": 710,
+                "name": "Gary Jennings",
+                "company": "Acme Corp"
+              },
+              "number": {
+                "id": 1234,
+                "name": "US Support",
+                "digits": "+1 415-555-0100"
+              },
+              "user": {
+                "id": 456,
+                "name": "Maya Patel",
+                "email": "maya.patel@northwind.io"
+              },
+              "tags": [
+                {
+                  "id": 679,
+                  "name": "Billing",
+                  "taggedBy": "Maya Patel"
+                }
+              ],
+              "hasRecording": true,
+              "hasVoicemail": false,
+              "archived": false,
+              "comments": [
+                {
+                  "id": 735,
+                  "content": "Customer wants a quote for 40 seats.",
+                  "postedAt": "2026-12-18T09:21:40Z",
+                  "postedBy": "Maya Patel"
+                }
+              ],
+              "assignedTo": null,
+              "transferredBy": null,
+              "transferredTo": null,
+              "teams": [
+                {
+                  "id": 90,
+                  "name": "Support Tier 1"
+                }
+              ],
+              "participants": [
+                {
+                  "name": "Maya Patel",
+                  "id": 456,
+                  "type": "user"
+                },
+                {
+                  "name": "Gary Jennings",
+                  "phone_number": "+1 900-111-2222",
+                  "id": 710,
+                  "type": "contact"
+                }
+              ],
+              "recording": "https://recordings.aircall.io/812.mp3?Expires=1797689200",
+              "voicemail": null,
+              "asset": "https://assets.aircall.io/recording/812"
+            },
+            "summary": "Gary Jennings (Acme Corp) asked for a quote for 40 seats on the annual plan; Maya will email it today.",
+            "actionItems": [
+              {
+                "content": "Email Gary the annual-plan quote for 40 seats.",
+                "aiGenerated": true,
+                "createdAt": "2026-12-18T09:21:30.000Z"
+              }
+            ],
+            "transcription": {
+              "type": "call",
+              "language": "en",
+              "utterances": [
+                {
+                  "start": 3.2,
+                  "speaker": "Maya Patel",
+                  "text": "Northwind support, this is Maya."
+                },
+                {
+                  "start": 6.4,
+                  "speaker": "Gary Jennings (+19001112222)",
+                  "text": "Hi, I'd like a quote for forty seats on the annual plan."
+                },
+                {
+                  "start": 12.5,
+                  "speaker": "Maya Patel",
+                  "text": "Sure, I'll email it to you today."
+                }
+              ]
+            }
+          },
+          {
+            "call": {
+              "id": 813,
+              "direction": "inbound",
+              "status": "done",
+              "startedAt": "2026-12-18T10:02:11Z",
+              "answeredAt": null,
+              "endedAt": "2026-12-18T10:02:31Z",
+              "duration": 20,
+              "talkSeconds": null,
+              "missed": true,
+              "missedReason": "no_available_agent",
+              "externalNumber": "+1 628-555-0199",
+              "contact": null,
+              "number": {
+                "id": 1234,
+                "name": "US Support",
+                "digits": "+1 415-555-0100"
+              },
+              "user": null,
+              "tags": [],
+              "hasRecording": false,
+              "hasVoicemail": false,
+              "archived": false,
+              "comments": [],
+              "assignedTo": null,
+              "transferredBy": null,
+              "transferredTo": null,
+              "teams": [],
+              "participants": [],
+              "recording": null,
+              "voicemail": null,
+              "asset": null
+            },
+            "insightsSkipped": "the call was not answered and left no voicemail"
+          },
+          {
+            "call": {
+              "id": 815,
+              "direction": "outbound",
+              "status": "done",
+              "startedAt": "2026-12-18T03:53:20Z",
+              "answeredAt": "2026-12-18T03:53:32Z",
+              "endedAt": "2026-12-18T03:58:20Z",
+              "duration": 300,
+              "talkSeconds": 288,
+              "missed": false,
+              "missedReason": null,
+              "externalNumber": "+1 212-555-0187",
+              "contact": null,
+              "number": {
+                "id": 1234,
+                "name": "US Support",
+                "digits": "+1 415-555-0100"
+              },
+              "user": {
+                "id": 456,
+                "name": "Maya Patel",
+                "email": "maya.patel@northwind.io"
+              },
+              "tags": [
+                {
+                  "id": 679,
+                  "name": "Billing",
+                  "taggedBy": "Maya Patel"
+                },
+                {
+                  "id": 678,
+                  "name": "Follow-up",
+                  "taggedBy": "Maya Patel"
+                }
+              ],
+              "hasRecording": true,
+              "hasVoicemail": false,
+              "archived": false,
+              "comments": [],
+              "assignedTo": null,
+              "transferredBy": null,
+              "transferredTo": null,
+              "teams": [],
+              "participants": [],
+              "recording": "https://recordings.aircall.io/815.mp3?Expires=1797689200",
+              "voicemail": null,
+              "asset": "https://assets.aircall.io/recording/815"
+            },
+            "errors": {
+              "insights": "Aircall answered 403: Forbidden: Forbidden access: company is not active (conversation intelligence needs Aircall's AI Assist package)"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "annotateCall",
+      "title": "Comment and tag a call",
+      "description": "Adds a comment (a note), tags or both to a call, then answers the call's comments and tags.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The call's id"
+          },
+          "comment": {
+            "type": "string",
+            "description": "A note for the team; a call takes 5 at most, and they cannot be edited or deleted"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "description": "Tag ids or names (getAccount lists them) to add"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "id": 812,
+            "comment": "Sent the updated quote by email.",
+            "tags": [
+              "Follow-up"
+            ]
+          },
+          {
+            "id": 815,
+            "tags": [
+              680
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "commented": {
+            "type": "boolean"
+          },
+          "tagsAdded": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "comments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "content": {
+                  "type": "string"
+                },
+                "postedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "postedBy": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "taggedBy": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "commented",
+          "tagsAdded",
+          "comments",
+          "tags"
+        ],
+        "examples": [
+          {
+            "id": 812,
+            "commented": true,
+            "tagsAdded": [
+              678
+            ],
+            "comments": [
+              {
+                "id": 735,
+                "content": "Customer wants a quote for 40 seats.",
+                "postedAt": "2026-12-18T09:21:40Z",
+                "postedBy": "Maya Patel"
+              },
+              {
+                "id": 736,
+                "content": "Sent the updated quote by email.",
+                "postedAt": "2026-12-19T12:00:00Z",
+                "postedBy": null
+              }
+            ],
+            "tags": [
+              {
+                "id": 679,
+                "name": "Billing",
+                "taggedBy": "Maya Patel"
+              },
+              {
+                "id": 678,
+                "name": "Follow-up",
+                "taggedBy": null
+              }
+            ]
+          },
+          {
+            "id": 815,
+            "commented": false,
+            "tagsAdded": [
+              680
+            ],
+            "comments": [],
+            "tags": [
+              {
+                "id": 679,
+                "name": "Billing",
+                "taggedBy": "Maya Patel"
+              },
+              {
+                "id": 678,
+                "name": "Follow-up",
+                "taggedBy": "Maya Patel"
+              },
+              {
+                "id": 680,
+                "name": "Spam Call",
+                "taggedBy": null
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "startCall",
+      "title": "Start a call",
+      "description": "Starts a call to a number from a user's Aircall Workspace (with a line), or puts the number in their dialer (without one).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The agent: an id or an email"
+          },
+          "to": {
+            "type": "string",
+            "description": "The number to call, in E.164 (+18001231234; spaces and dashes are taken out)"
+          },
+          "numberId": {
+            "type": "integer",
+            "description": "The Aircall line to call from (getAccount numbers): starts the call; left out, the user picks the line in their dialer"
+          }
+        },
+        "required": [
+          "user",
+          "to"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "user": "maya.patel@northwind.io",
+            "to": "+1 (415) 555-0142",
+            "numberId": 1234
+          },
+          {
+            "user": 457,
+            "to": "+442079460123"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "integer"
+          },
+          "to": {
+            "type": "string"
+          },
+          "numberId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "call",
+              "dial"
+            ],
+            "description": "call: Aircall Workspace is calling; dial: the number waits in the dialer"
+          }
+        },
+        "required": [
+          "userId",
+          "to",
+          "numberId",
+          "mode"
+        ],
+        "examples": [
+          {
+            "userId": 456,
+            "to": "+14155550142",
+            "numberId": 1234,
+            "mode": "call"
+          },
+          {
+            "userId": 457,
+            "to": "+442079460123",
+            "numberId": null,
+            "mode": "dial"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findContacts",
+      "title": "Find contacts",
+      "description": "Finds the company's shared contacts by phone number or email, reads one by id, or lists them, recently updated first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Read this contact"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "description": "A number the contact has"
+          },
+          "email": {
+            "type": "string",
+            "description": "An email the contact has"
+          },
+          "createdSince": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Contacts created at or after (Unix seconds, ISO 8601, a day, today, yesterday or 7daysAgo)"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "recentlyUpdated",
+              "recentlyCreated",
+              "oldest"
+            ],
+            "description": "Defaults to recentlyUpdated"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "phoneNumber": "+1 900-111-2222"
+          },
+          {
+            "createdSince": "7daysAgo",
+            "sort": "recentlyCreated",
+            "limit": 2
+          },
+          {
+            "id": 710
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "Items in this answer"
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "page": {
+            "type": "integer"
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Pass as page for more; null when none"
+          },
+          "contacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "firstName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lastName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "companyName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "information": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "phoneNumbers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "emails": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "createdAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "updatedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          }
+        },
+        "required": [
+          "count",
+          "page",
+          "nextPage",
+          "contacts"
+        ],
+        "examples": [
+          {
+            "count": 1,
+            "total": 1,
+            "page": 1,
+            "nextPage": null,
+            "contacts": [
+              {
+                "id": 710,
+                "name": "Gary Jennings",
+                "firstName": "Gary",
+                "lastName": "Jennings",
+                "companyName": "Acme Corp",
+                "information": "crm_id:87123",
+                "phoneNumbers": [
+                  {
+                    "id": 3367,
+                    "label": "Work",
+                    "value": "+19001112222"
+                  }
+                ],
+                "emails": [
+                  {
+                    "id": 3200,
+                    "label": "Office",
+                    "value": "gary.jennings@acme.com"
+                  },
+                  {
+                    "id": 3201,
+                    "label": "Old",
+                    "value": "gary@old-acme.com"
+                  }
+                ],
+                "createdAt": "2026-12-12T00:00:00Z",
+                "updatedAt": "2026-12-18T09:20:40Z"
+              }
+            ]
+          },
+          {
+            "count": 2,
+            "total": 5,
+            "page": 1,
+            "nextPage": 2,
+            "contacts": [
+              {
+                "id": 711,
+                "name": "Ana Souza",
+                "firstName": "Ana",
+                "lastName": "Souza",
+                "companyName": null,
+                "information": null,
+                "phoneNumbers": [
+                  {
+                    "id": 3368,
+                    "label": "Mobile",
+                    "value": "+5511987654321"
+                  }
+                ],
+                "emails": [],
+                "createdAt": "2026-12-18T00:00:00Z",
+                "updatedAt": "2026-12-18T00:00:00Z"
+              },
+              {
+                "id": 710,
+                "name": "Gary Jennings",
+                "firstName": "Gary",
+                "lastName": "Jennings",
+                "companyName": "Acme Corp",
+                "information": "crm_id:87123",
+                "phoneNumbers": [
+                  {
+                    "id": 3367,
+                    "label": "Work",
+                    "value": "+19001112222"
+                  }
+                ],
+                "emails": [
+                  {
+                    "id": 3200,
+                    "label": "Office",
+                    "value": "gary.jennings@acme.com"
+                  },
+                  {
+                    "id": 3201,
+                    "label": "Old",
+                    "value": "gary@old-acme.com"
+                  }
+                ],
+                "createdAt": "2026-12-12T00:00:00Z",
+                "updatedAt": "2026-12-18T09:20:40Z"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "total": 1,
+            "page": 1,
+            "nextPage": null,
+            "contacts": [
+              {
+                "id": 710,
+                "name": "Gary Jennings",
+                "firstName": "Gary",
+                "lastName": "Jennings",
+                "companyName": "Acme Corp",
+                "information": "crm_id:87123",
+                "phoneNumbers": [
+                  {
+                    "id": 3367,
+                    "label": "Work",
+                    "value": "+19001112222"
+                  }
+                ],
+                "emails": [
+                  {
+                    "id": 3200,
+                    "label": "Office",
+                    "value": "gary.jennings@acme.com"
+                  },
+                  {
+                    "id": 3201,
+                    "label": "Old",
+                    "value": "gary@old-acme.com"
+                  }
+                ],
+                "createdAt": "2026-12-12T00:00:00Z",
+                "updatedAt": "2026-12-18T09:20:40Z"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveContact",
+      "title": "Save a contact",
+      "description": "Updates the contact an id or its first phone number finds (fields, numbers and emails to add or remove), or creates one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The contact to update; else the first phone number finds it"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "companyName": {
+            "type": "string"
+          },
+          "information": {
+            "type": "string",
+            "description": "Free text, such as an id in another system"
+          },
+          "phoneNumbers": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string",
+                      "description": "Defaults to Work"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "description": "Numbers to add (or, for a new contact, its numbers): \"+1...\" or {label, value}"
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string",
+                      "description": "Defaults to Work"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "description": "Emails to add: \"a@b.com\" or {label, value}"
+          },
+          "removePhoneNumbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Numbers to take off (with id)"
+          },
+          "removeEmails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Emails to take off (with id)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "firstName": "Lena",
+            "lastName": "Fischer",
+            "companyName": "Brightlane GmbH",
+            "phoneNumbers": [
+              {
+                "label": "Mobile",
+                "value": "+49 151 12345678"
+              }
+            ],
+            "emails": [
+              "lena.fischer@brightlane.de"
+            ]
+          },
+          {
+            "id": 710,
+            "companyName": "Acme Holdings",
+            "phoneNumbers": [
+              {
+                "label": "Mobile",
+                "value": "+1 900-333-4444"
+              }
+            ],
+            "removeEmails": [
+              "gary@old-acme.com"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "created": {
+            "type": "boolean",
+            "description": "true when a new contact was made"
+          },
+          "contact": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "firstName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lastName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "companyName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "information": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "phoneNumbers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "label": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "emails": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "label": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "createdAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "updatedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "created",
+          "contact"
+        ],
+        "examples": [
+          {
+            "created": true,
+            "contact": {
+              "id": 719,
+              "name": "Lena Fischer",
+              "firstName": "Lena",
+              "lastName": "Fischer",
+              "companyName": "Brightlane GmbH",
+              "information": null,
+              "phoneNumbers": [
+                {
+                  "id": 9171,
+                  "label": "Mobile",
+                  "value": "+4915112345678"
+                }
+              ],
+              "emails": [
+                {
+                  "id": 9170,
+                  "label": "Work",
+                  "value": "lena.fischer@brightlane.de"
+                }
+              ],
+              "createdAt": "2026-12-19T12:00:00Z",
+              "updatedAt": "2026-12-19T12:00:00Z"
+            }
+          },
+          {
+            "created": false,
+            "contact": {
+              "id": 710,
+              "name": "Gary Jennings",
+              "firstName": "Gary",
+              "lastName": "Jennings",
+              "companyName": "Acme Holdings",
+              "information": "crm_id:87123",
+              "phoneNumbers": [
+                {
+                  "id": 3367,
+                  "label": "Work",
+                  "value": "+19001112222"
+                },
+                {
+                  "id": 5200,
+                  "label": "Mobile",
+                  "value": "+19003334444"
+                }
+              ],
+              "emails": [
+                {
+                  "id": 3200,
+                  "label": "Office",
+                  "value": "gary.jennings@acme.com"
+                }
+              ],
+              "createdAt": "2026-12-12T00:00:00Z",
+              "updatedAt": "2026-12-19T12:00:00Z"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getAccount",
+      "title": "Read the account",
+      "description": "Reads the company, its users with their live availability, its numbers (lines), teams and call tags.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "users",
+                "numbers",
+                "teams",
+                "tags"
+              ]
+            },
+            "description": "Parts to read; all when left out"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {
+            "include": [
+              "users"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "usersCount": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "numbersCount": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "availability": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "available, in_call, after_call_work, do_not_disturb, offline or a custom status"
+                },
+                "availabilityStatus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "substatus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "extension": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "timeZone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "language": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "wrapUpTime": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "numbers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "digits": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "country": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "timeZone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "open": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "availabilityStatus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "isIvr": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "liveRecording": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "teams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "users": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "color": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "truncated": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Lists cut at 1,000 items"
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "company"
+        ],
+        "examples": [
+          {
+            "company": {
+              "name": "Northwind Supply",
+              "usersCount": 2,
+              "numbersCount": 2
+            },
+            "users": [
+              {
+                "id": 456,
+                "name": "Maya Patel",
+                "email": "maya.patel@northwind.io",
+                "availability": "in_call",
+                "availabilityStatus": "available",
+                "substatus": "always_opened",
+                "extension": "101",
+                "timeZone": "America/Los_Angeles",
+                "language": "en-US",
+                "wrapUpTime": 30,
+                "createdAt": "2025-02-03T09:12:44.000Z"
+              },
+              {
+                "id": 457,
+                "name": "Jordan Lee",
+                "email": "jordan.lee@northwind.io",
+                "availability": "do_not_disturb",
+                "availabilityStatus": "unavailable",
+                "substatus": "out_for_lunch",
+                "extension": "102",
+                "timeZone": "Europe/London",
+                "language": "en-GB",
+                "wrapUpTime": 0,
+                "createdAt": "2025-06-17T14:30:00.000Z"
+              }
+            ],
+            "numbers": [
+              {
+                "id": 1234,
+                "name": "US Support",
+                "digits": "+1 415-555-0100",
+                "country": "US",
+                "timeZone": "America/Los_Angeles",
+                "open": true,
+                "availabilityStatus": "custom",
+                "isIvr": true,
+                "liveRecording": true,
+                "createdAt": "2025-01-20T08:00:00.000Z"
+              },
+              {
+                "id": 2345,
+                "name": "UK Sales",
+                "digits": "+44 20 7946 0000",
+                "country": "GB",
+                "timeZone": "Europe/London",
+                "open": true,
+                "availabilityStatus": "open",
+                "isIvr": false,
+                "liveRecording": false,
+                "createdAt": "2025-03-02T10:15:00.000Z"
+              }
+            ],
+            "teams": [
+              {
+                "id": 90,
+                "name": "Support Tier 1",
+                "users": [
+                  {
+                    "id": 456,
+                    "name": "Maya Patel"
+                  },
+                  {
+                    "id": 457,
+                    "name": "Jordan Lee"
+                  }
+                ]
+              }
+            ],
+            "tags": [
+              {
+                "id": 678,
+                "name": "Follow-up",
+                "color": "#0662B5",
+                "description": null
+              },
+              {
+                "id": 679,
+                "name": "Billing",
+                "color": "#008f6c",
+                "description": "Invoices, refunds and plan changes"
+              },
+              {
+                "id": 680,
+                "name": "Spam Call",
+                "color": "#FCBB26",
+                "description": null
+              }
+            ]
+          },
+          {
+            "company": {
+              "name": "Northwind Supply",
+              "usersCount": 2,
+              "numbersCount": 2
+            },
+            "users": [
+              {
+                "id": 456,
+                "name": "Maya Patel",
+                "email": "maya.patel@northwind.io",
+                "availability": "in_call",
+                "availabilityStatus": "available",
+                "substatus": "always_opened",
+                "extension": "101",
+                "timeZone": "America/Los_Angeles",
+                "language": "en-US",
+                "wrapUpTime": 30,
+                "createdAt": "2025-02-03T09:12:44.000Z"
+              },
+              {
+                "id": 457,
+                "name": "Jordan Lee",
+                "email": "jordan.lee@northwind.io",
+                "availability": "do_not_disturb",
+                "availabilityStatus": "unavailable",
+                "substatus": "out_for_lunch",
+                "extension": "102",
+                "timeZone": "Europe/London",
+                "language": "en-GB",
+                "wrapUpTime": 0,
+                "createdAt": "2025-06-17T14:30:00.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

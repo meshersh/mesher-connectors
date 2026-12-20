@@ -1,0 +1,24 @@
+[package]
+name = "aircall"
+version = "0.1.0"
+description = "Aircall for mesher.sh: find calls (by date, user, number, direction, tag or missed) and read one with its comments, tags, transcription, summary, topics, sentiments and action items; comment and tag calls, start a call from a user's Aircall Workspace, find and save contacts, and read the company's users (with live availability), numbers, teams and tags"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"] # cdylib for the component, rlib for host tests
+
+[dependencies]
+mesher-connectors-kit.workspace = true
+mesher-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mesher-connectors-kit = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true
