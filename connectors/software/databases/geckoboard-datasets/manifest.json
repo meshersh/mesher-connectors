@@ -1,0 +1,660 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "geckoboard-datasets",
+  "group": "software",
+  "category": "databases",
+  "title": "Geckoboard Datasets",
+  "version": "0.1.0",
+  "description": "Push data to Geckoboard dashboards with an API key: add, upsert or replace the rows of a dataset (created from its fields when needed, rows checked before sending, more than 500 split into several requests), define or redefine a dataset's fields, delete a dataset and check the key.",
+  "websiteUrl": "https://developer.geckoboard.com/",
+  "instructions": "Geckoboard Datasets: the datasets behind Geckoboard dashboard widgets, written through the Datasets API at https://api.geckoboard.com (the read-only geckoboard remote reads metrics instead). Setup: copy the API key from Geckoboard (your initials at the top right, then Account, then API Key); mesher geckoboard-datasets tools auth login takes it, and mesher sends HTTP Basic with the key as username and an empty password. Use: pushRows to add, upsert or replace a dataset's rows (with fields it creates the dataset first and checks every row; mode replace with no rows clears it); defineDataset to create a dataset or, with recreate, change its fields; deleteDataset; checkKey. The API cannot list datasets or read rows back: keep the dataset ids and fields you use. Limits: 60 requests a minute per key, 500 rows a request (pushRows splits), 5000 rows and 80 fields a dataset, 200 datasets an account. pushRows replace, defineDataset recreate and deleteDataset remove rows: confirm with the user first. Errors quote Geckoboard. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://geckoboard-datasets/geckoboard-datasets/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export geckoboard-datasets); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii05LjE0IDEuNSAzMiAzMiI+PHJlY3QgeD0iLTkuMTQiIHk9IjEuNSIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBmZDM1NCIvPjxwYXRoIGZpbGw9IiMwYjFmMTQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTEzLjA3NCAxNS45NDJWNS44NDdIOS41MTd2Ljg5MmMtLjg1OC0uNzctMi4wMTUtMS4yMjQtMy40NTEtMS4yMjRDMy4xMjIgNS41MTUuNjM0IDcuOTEuNjM0IDExLjQxczIuNDg4IDUuODc5IDUuNDMyIDUuODc5YzEuNDM2IDAgMi41NzUtLjQzOCAzLjQ1MS0xLjIwOHY2Ljg5M2MwIC43LS41MjUgMi45NzUtMi45NzggMi45NzUtMi44NTYgMC0yLjk3OS0yLjgxNy0yLjk3OS0yLjk3NS0uMDE3LTEuNDE3LjU5Ni0xLjQzNC44OTQtMS40MTdhLjc1Ljc1IDAgMCAxIC41MDguMjhjLjEzLjE5MS4xNjEuNDMuMDg4LjY0OGExLjc4NCAxLjc4NCAwIDAgMCAxLjM4NCAyLjA5OSAxLjc3IDEuNzcgMCAwIDAgMi4xLTEuMzU4di0uMDA3YTQuMjcgNC4yNyAwIDAgMC0uODIzLTMuNjIxIDQuMzEgNC4zMSAwIDAgMC0zLjI1OS0xLjU5MmMtMi42NjMgMC00LjQ1IDEuOTk0LTQuNDUgNC45NjhTMi4wMzQgMjkuNSA2LjUzNyAyOS41czYuNTUzLTMuOTAxIDYuNTUzLTYuNTI2YzAtMS42NzktLjAxOC03LjAzMi0uMDE4LTcuMDMyek02LjgwMiAxNC4yOGMtMS41NiAwLTIuNjk5LTEuMTM4LTIuNjk5LTIuODdzMS4xNC0yLjg4NiAyLjY5OS0yLjg4NiAyLjcxNSAxLjE3MiAyLjcxNSAyLjg4Ni0xLjI3OSAyLjg3LTIuNzE1IDIuODciLz48L3N2Zz4=",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "keyUrl": "https://developer.geckoboard.com/",
+    "schemes": [
+      {
+        "type": "basic",
+        "password": ""
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "token",
+      "title": "Geckoboard API key",
+      "description": "From Geckoboard: your initials at the top right, then Account, then API Key",
+      "type": "string",
+      "secret": true
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where the Datasets API is",
+      "type": "string",
+      "default": "https://api.geckoboard.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://api.geckoboard.com"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "pushRows",
+      "title": "Push rows to a dataset",
+      "description": "Adds rows to a Geckoboard dataset (upserting by its unique key) or replaces all its rows, creating it from fields first when given; up to 5000 rows, checked before sending.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "pattern": "^[0-9a-z][0-9a-z._-]+[0-9a-z]$",
+            "description": "The dataset's id: lowercase letters, digits, dots, hyphens and underscores, at least 3, starting and ending with a letter or digit",
+            "examples": [
+              "sales.by_day"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "append",
+              "replace"
+            ],
+            "description": "append: add the rows (update rows with the same uniqueBy values); replace: every row becomes these (no rows clears the dataset)"
+          },
+          "rows": {
+            "type": "array",
+            "maxItems": 5000,
+            "items": {
+              "type": "object",
+              "description": "A row: field key to value (null when optional)"
+            },
+            "description": "The rows, at most 5000 (a dataset keeps 5000). Values: date \"2026-12-20\", datetime \"2026-12-20T09:30:00Z\", money an integer in cents, percentage 0.35 for 35%, string up to 256 characters"
+          },
+          "fields": {
+            "type": "object",
+            "description": "The dataset's fields: the dataset is found or created with them first and every row is checked against them. Leave out to push to a dataset that exists",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "date",
+                    "datetime",
+                    "duration",
+                    "money",
+                    "number",
+                    "percentage",
+                    "string"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name dashboards show (default: the key)"
+                },
+                "optional": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Whether rows may leave it null"
+                },
+                "currencyCode": {
+                  "type": "string",
+                  "description": "money only: an ISO 4217 code",
+                  "examples": [
+                    "USD"
+                  ]
+                },
+                "timeUnit": {
+                  "type": "string",
+                  "enum": [
+                    "milliseconds",
+                    "seconds",
+                    "minutes",
+                    "hours"
+                  ],
+                  "description": "duration only"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false
+            },
+            "minProperties": 1,
+            "maxProperties": 80
+          },
+          "uniqueBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With fields: the fields (string, date or datetime) whose values together identify a row, so an append updates rows instead of adding them"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "append only: the date or datetime field whose oldest rows go first when the dataset passes 5000 rows (default: the oldest added)"
+          }
+        },
+        "required": [
+          "dataset",
+          "mode",
+          "rows"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "dataset": "sales.by_day",
+            "mode": "append",
+            "fields": {
+              "day": {
+                "type": "date",
+                "name": "Day"
+              },
+              "region": {
+                "type": "string",
+                "name": "Region"
+              },
+              "revenue": {
+                "type": "money",
+                "name": "Revenue",
+                "currencyCode": "USD"
+              },
+              "orders": {
+                "type": "number",
+                "name": "Orders"
+              }
+            },
+            "uniqueBy": [
+              "day",
+              "region"
+            ],
+            "deleteBy": "day",
+            "rows": [
+              {
+                "day": "2026-12-19",
+                "region": "EMEA",
+                "revenue": 1284050,
+                "orders": 312
+              },
+              {
+                "day": "2026-12-19",
+                "region": "Americas",
+                "revenue": 2210375,
+                "orders": 540
+              },
+              {
+                "day": "2026-12-20",
+                "region": "EMEA",
+                "revenue": 402200,
+                "orders": 97
+              }
+            ]
+          },
+          {
+            "dataset": "support.tickets_by_agent",
+            "mode": "replace",
+            "rows": [
+              {
+                "agent": "Priya Shah",
+                "solved": 48,
+                "csat": 0.94,
+                "updated_at": "2026-12-20T09:30:00Z"
+              },
+              {
+                "agent": "Tom Becker",
+                "solved": 37,
+                "csat": 0.89,
+                "updated_at": "2026-12-20T09:30:00Z"
+              }
+            ]
+          },
+          {
+            "dataset": "support.tickets_by_agent",
+            "mode": "replace",
+            "rows": []
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "append",
+              "replace"
+            ]
+          },
+          "rowsSent": {
+            "type": "integer",
+            "description": "Rows Geckoboard took"
+          },
+          "requests": {
+            "type": "integer",
+            "description": "Requests made (each counts toward 60 a minute)"
+          },
+          "defined": {
+            "type": "boolean",
+            "description": "Whether fields were given and the dataset found or created with them"
+          }
+        },
+        "required": [
+          "dataset",
+          "mode",
+          "rowsSent",
+          "requests",
+          "defined"
+        ],
+        "examples": [
+          {
+            "dataset": "sales.by_day",
+            "mode": "append",
+            "rowsSent": 3,
+            "requests": 2,
+            "defined": true
+          },
+          {
+            "dataset": "support.tickets_by_agent",
+            "mode": "replace",
+            "rowsSent": 2,
+            "requests": 1,
+            "defined": false
+          },
+          {
+            "dataset": "support.tickets_by_agent",
+            "mode": "replace",
+            "rowsSent": 0,
+            "requests": 1,
+            "defined": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "defineDataset",
+      "title": "Define a dataset",
+      "description": "Finds or creates a Geckoboard dataset with these fields and unique key; with recreate, replaces one that has other fields (deleting its rows).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "pattern": "^[0-9a-z][0-9a-z._-]+[0-9a-z]$",
+            "description": "The dataset's id: lowercase letters, digits, dots, hyphens and underscores, at least 3, starting and ending with a letter or digit",
+            "examples": [
+              "sales.by_day"
+            ]
+          },
+          "fields": {
+            "type": "object",
+            "description": "The dataset's fields (1 to 80), by key: lowercase letters, digits and underscores",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "date",
+                    "datetime",
+                    "duration",
+                    "money",
+                    "number",
+                    "percentage",
+                    "string"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name dashboards show (default: the key)"
+                },
+                "optional": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Whether rows may leave it null"
+                },
+                "currencyCode": {
+                  "type": "string",
+                  "description": "money only: an ISO 4217 code",
+                  "examples": [
+                    "USD"
+                  ]
+                },
+                "timeUnit": {
+                  "type": "string",
+                  "enum": [
+                    "milliseconds",
+                    "seconds",
+                    "minutes",
+                    "hours"
+                  ],
+                  "description": "duration only"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false
+            },
+            "minProperties": 1,
+            "maxProperties": 80
+          },
+          "uniqueBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Fields (string, date or datetime) whose values together identify a row: an append updates the row with the same values instead of adding one"
+          },
+          "recreate": {
+            "type": "boolean",
+            "default": false,
+            "description": "When the dataset exists with other fields: delete it (and its rows) and create it with these"
+          }
+        },
+        "required": [
+          "dataset",
+          "fields"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "dataset": "sales.by_day",
+            "fields": {
+              "day": {
+                "type": "date",
+                "name": "Day"
+              },
+              "region": {
+                "type": "string",
+                "name": "Region"
+              },
+              "revenue": {
+                "type": "money",
+                "name": "Revenue",
+                "currencyCode": "USD"
+              },
+              "orders": {
+                "type": "number",
+                "name": "Orders"
+              }
+            },
+            "uniqueBy": [
+              "day",
+              "region"
+            ]
+          },
+          {
+            "dataset": "support.response_times",
+            "fields": {
+              "week": {
+                "type": "date",
+                "name": "Week"
+              },
+              "agent": {
+                "type": "string",
+                "name": "Agent"
+              },
+              "first_reply": {
+                "type": "duration",
+                "name": "First reply",
+                "timeUnit": "minutes"
+              },
+              "csat": {
+                "type": "percentage",
+                "name": "CSAT"
+              },
+              "checked_at": {
+                "type": "datetime",
+                "name": "Checked at",
+                "optional": true
+              }
+            },
+            "recreate": true
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "optional": {
+                  "type": "boolean"
+                },
+                "currencyCode": {
+                  "type": "string"
+                },
+                "timeUnit": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "uniqueBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "recreated": {
+            "type": "boolean",
+            "description": "Whether a dataset with other fields was deleted first"
+          }
+        },
+        "required": [
+          "dataset",
+          "fields",
+          "uniqueBy",
+          "recreated"
+        ],
+        "examples": [
+          {
+            "dataset": "sales.by_day",
+            "fields": {
+              "day": {
+                "type": "date",
+                "name": "Day",
+                "optional": false
+              },
+              "region": {
+                "type": "string",
+                "name": "Region",
+                "optional": false
+              },
+              "revenue": {
+                "type": "money",
+                "name": "Revenue",
+                "optional": false,
+                "currencyCode": "USD"
+              },
+              "orders": {
+                "type": "number",
+                "name": "Orders",
+                "optional": false
+              }
+            },
+            "uniqueBy": [
+              "day",
+              "region"
+            ],
+            "recreated": false
+          },
+          {
+            "dataset": "support.response_times",
+            "fields": {
+              "week": {
+                "type": "date",
+                "name": "Week",
+                "optional": false
+              },
+              "agent": {
+                "type": "string",
+                "name": "Agent",
+                "optional": false
+              },
+              "first_reply": {
+                "type": "duration",
+                "name": "First reply",
+                "optional": false,
+                "timeUnit": "minutes"
+              },
+              "csat": {
+                "type": "percentage",
+                "name": "CSAT",
+                "optional": false
+              },
+              "checked_at": {
+                "type": "datetime",
+                "name": "Checked at",
+                "optional": true
+              }
+            },
+            "uniqueBy": [],
+            "recreated": true
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "deleteDataset",
+      "title": "Delete a dataset",
+      "description": "Deletes a Geckoboard dataset and all its rows; widgets built on it stop updating.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "pattern": "^[0-9a-z][0-9a-z._-]+[0-9a-z]$",
+            "description": "The dataset's id: lowercase letters, digits, dots, hyphens and underscores, at least 3, starting and ending with a letter or digit",
+            "examples": [
+              "sales.by_day"
+            ]
+          }
+        },
+        "required": [
+          "dataset"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "dataset": "support.response_times"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string"
+          },
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "dataset",
+          "deleted"
+        ],
+        "examples": [
+          {
+            "dataset": "support.response_times",
+            "deleted": true
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "checkKey",
+      "title": "Check the API key",
+      "description": "Checks that Geckoboard takes the stored API key: valid, or the reason it refused.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "examples": [
+          {},
+          {}
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "valid": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the key was refused"
+          }
+        },
+        "required": [
+          "valid"
+        ],
+        "examples": [
+          {
+            "valid": true
+          },
+          {
+            "valid": false,
+            "reason": "Geckoboard answered 401: The API key you provided is invalid. You need to provide your API key as the username in a Basic Auth request. You do not need to specify a password. Visit https://developer.geckoboard.com/api-reference/curl/#authentication for more details. The API key was refused: copy it from Geckoboard (your initials at the top right, then Account, then API Key; https://developer.geckoboard.com/), then run mesher geckoboard-datasets tools auth logout and auth login again"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[package]
+name = "geckoboard-datasets"
+version = "0.1.0"
+description = "Geckoboard Datasets API for mesher.sh: push rows to the datasets behind Geckoboard dashboards (append, upsert by unique key, replace or clear; more than 500 rows split into several requests; rows checked against the fields first), define or redefine a dataset's fields, delete a dataset and check the API key"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"] # cdylib for the component, rlib for host tests
+
+[dependencies]
+mesher-connectors-kit.workspace = true
+mesher-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mesher-connectors-kit = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

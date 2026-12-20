@@ -1,0 +1,619 @@
+{
+ "pushRows": [
+  {
+   "input": {
+    "dataset": "sales.by_day",
+    "mode": "append",
+    "fields": {
+     "day": {
+      "type": "date",
+      "name": "Day"
+     },
+     "region": {
+      "type": "string",
+      "name": "Region"
+     },
+     "revenue": {
+      "type": "money",
+      "name": "Revenue",
+      "currencyCode": "USD"
+     },
+     "orders": {
+      "type": "number",
+      "name": "Orders"
+     }
+    },
+    "uniqueBy": [
+     "day",
+     "region"
+    ],
+    "deleteBy": "day",
+    "rows": [
+     {
+      "day": "2026-12-19",
+      "region": "EMEA",
+      "revenue": 1284050,
+      "orders": 312
+     },
+     {
+      "day": "2026-12-19",
+      "region": "Americas",
+      "revenue": 2210375,
+      "orders": 540
+     },
+     {
+      "day": "2026-12-20",
+      "region": "EMEA",
+      "revenue": 402200,
+      "orders": 97
+     }
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "sales.by_day",
+      "fields": {
+       "day": {
+        "type": "date",
+        "name": "Day",
+        "optional": false
+       },
+       "region": {
+        "type": "string",
+        "name": "Region",
+        "optional": false
+       },
+       "revenue": {
+        "type": "money",
+        "name": "Revenue",
+        "optional": false,
+        "currency_code": "USD"
+       },
+       "orders": {
+        "type": "number",
+        "name": "Orders",
+        "optional": false
+       }
+      },
+      "unique_by": [
+       "day",
+       "region"
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {}
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT /datasets/sales.by_day",
+     "body": {
+      "fields": {
+       "day": {
+        "type": "date",
+        "name": "Day",
+        "optional": false
+       },
+       "region": {
+        "type": "string",
+        "name": "Region",
+        "optional": false
+       },
+       "revenue": {
+        "type": "money",
+        "name": "Revenue",
+        "optional": false,
+        "currency_code": "USD"
+       },
+       "orders": {
+        "type": "number",
+        "name": "Orders",
+        "optional": false
+       }
+      },
+      "unique_by": [
+       "day",
+       "region"
+      ]
+     }
+    },
+    {
+     "request": "POST /datasets/sales.by_day/data",
+     "body": {
+      "data": [
+       {
+        "day": "2026-12-19",
+        "region": "EMEA",
+        "revenue": 1284050,
+        "orders": 312
+       },
+       {
+        "day": "2026-12-19",
+        "region": "Americas",
+        "revenue": 2210375,
+        "orders": 540
+       },
+       {
+        "day": "2026-12-20",
+        "region": "EMEA",
+        "revenue": 402200,
+        "orders": 97
+       }
+      ],
+      "delete_by": "day"
+     }
+    }
+   ],
+   "output": {
+    "dataset": "sales.by_day",
+    "mode": "append",
+    "rowsSent": 3,
+    "requests": 2,
+    "defined": true
+   }
+  },
+  {
+   "input": {
+    "dataset": "support.tickets_by_agent",
+    "mode": "replace",
+    "rows": [
+     {
+      "agent": "Priya Shah",
+      "solved": 48,
+      "csat": 0.94,
+      "updated_at": "2026-12-20T09:30:00Z"
+     },
+     {
+      "agent": "Tom Becker",
+      "solved": 37,
+      "csat": 0.89,
+      "updated_at": "2026-12-20T09:30:00Z"
+     }
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {}
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT /datasets/support.tickets_by_agent/data",
+     "body": {
+      "data": [
+       {
+        "agent": "Priya Shah",
+        "solved": 48,
+        "csat": 0.94,
+        "updated_at": "2026-12-20T09:30:00Z"
+       },
+       {
+        "agent": "Tom Becker",
+        "solved": 37,
+        "csat": 0.89,
+        "updated_at": "2026-12-20T09:30:00Z"
+       }
+      ]
+     }
+    }
+   ],
+   "output": {
+    "dataset": "support.tickets_by_agent",
+    "mode": "replace",
+    "rowsSent": 2,
+    "requests": 1,
+    "defined": false
+   }
+  },
+  {
+   "input": {
+    "dataset": "support.tickets_by_agent",
+    "mode": "replace",
+    "rows": []
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {}
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT /datasets/support.tickets_by_agent/data",
+     "body": {
+      "data": []
+     }
+    }
+   ],
+   "output": {
+    "dataset": "support.tickets_by_agent",
+    "mode": "replace",
+    "rowsSent": 0,
+    "requests": 1,
+    "defined": false
+   }
+  }
+ ],
+ "defineDataset": [
+  {
+   "input": {
+    "dataset": "sales.by_day",
+    "fields": {
+     "day": {
+      "type": "date",
+      "name": "Day"
+     },
+     "region": {
+      "type": "string",
+      "name": "Region"
+     },
+     "revenue": {
+      "type": "money",
+      "name": "Revenue",
+      "currencyCode": "USD"
+     },
+     "orders": {
+      "type": "number",
+      "name": "Orders"
+     }
+    },
+    "uniqueBy": [
+     "day",
+     "region"
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "sales.by_day",
+      "fields": {
+       "day": {
+        "type": "date",
+        "name": "Day",
+        "optional": false
+       },
+       "region": {
+        "type": "string",
+        "name": "Region",
+        "optional": false
+       },
+       "revenue": {
+        "type": "money",
+        "name": "Revenue",
+        "optional": false,
+        "currency_code": "USD"
+       },
+       "orders": {
+        "type": "number",
+        "name": "Orders",
+        "optional": false
+       }
+      },
+      "unique_by": [
+       "day",
+       "region"
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT /datasets/sales.by_day",
+     "body": {
+      "fields": {
+       "day": {
+        "type": "date",
+        "name": "Day",
+        "optional": false
+       },
+       "region": {
+        "type": "string",
+        "name": "Region",
+        "optional": false
+       },
+       "revenue": {
+        "type": "money",
+        "name": "Revenue",
+        "optional": false,
+        "currency_code": "USD"
+       },
+       "orders": {
+        "type": "number",
+        "name": "Orders",
+        "optional": false
+       }
+      },
+      "unique_by": [
+       "day",
+       "region"
+      ]
+     }
+    }
+   ],
+   "output": {
+    "dataset": "sales.by_day",
+    "fields": {
+     "day": {
+      "type": "date",
+      "name": "Day",
+      "optional": false
+     },
+     "region": {
+      "type": "string",
+      "name": "Region",
+      "optional": false
+     },
+     "revenue": {
+      "type": "money",
+      "name": "Revenue",
+      "optional": false,
+      "currencyCode": "USD"
+     },
+     "orders": {
+      "type": "number",
+      "name": "Orders",
+      "optional": false
+     }
+    },
+    "uniqueBy": [
+     "day",
+     "region"
+    ],
+    "recreated": false
+   }
+  },
+  {
+   "input": {
+    "dataset": "support.response_times",
+    "fields": {
+     "week": {
+      "type": "date",
+      "name": "Week"
+     },
+     "agent": {
+      "type": "string",
+      "name": "Agent"
+     },
+     "first_reply": {
+      "type": "duration",
+      "name": "First reply",
+      "timeUnit": "minutes"
+     },
+     "csat": {
+      "type": "percentage",
+      "name": "CSAT"
+     },
+     "checked_at": {
+      "type": "datetime",
+      "name": "Checked at",
+      "optional": true
+     }
+    },
+    "recreate": true
+   },
+   "answers": [
+    {
+     "status": 409,
+     "body": {
+      "error": {
+       "message": "Dataset already exists with different fields"
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {}
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": "support.response_times",
+      "fields": {
+       "week": {
+        "type": "date",
+        "name": "Week",
+        "optional": false
+       },
+       "agent": {
+        "type": "string",
+        "name": "Agent",
+        "optional": false
+       },
+       "first_reply": {
+        "type": "duration",
+        "name": "First reply",
+        "optional": false,
+        "time_unit": "minutes"
+       },
+       "csat": {
+        "type": "percentage",
+        "name": "CSAT",
+        "optional": false
+       },
+       "checked_at": {
+        "type": "datetime",
+        "name": "Checked at",
+        "optional": true
+       }
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT /datasets/support.response_times",
+     "body": {
+      "fields": {
+       "week": {
+        "type": "date",
+        "name": "Week",
+        "optional": false
+       },
+       "agent": {
+        "type": "string",
+        "name": "Agent",
+        "optional": false
+       },
+       "first_reply": {
+        "type": "duration",
+        "name": "First reply",
+        "optional": false,
+        "time_unit": "minutes"
+       },
+       "csat": {
+        "type": "percentage",
+        "name": "CSAT",
+        "optional": false
+       },
+       "checked_at": {
+        "type": "datetime",
+        "name": "Checked at",
+        "optional": true
+       }
+      }
+     }
+    },
+    {
+     "request": "DELETE /datasets/support.response_times"
+    },
+    {
+     "request": "PUT /datasets/support.response_times",
+     "body": {
+      "fields": {
+       "week": {
+        "type": "date",
+        "name": "Week",
+        "optional": false
+       },
+       "agent": {
+        "type": "string",
+        "name": "Agent",
+        "optional": false
+       },
+       "first_reply": {
+        "type": "duration",
+        "name": "First reply",
+        "optional": false,
+        "time_unit": "minutes"
+       },
+       "csat": {
+        "type": "percentage",
+        "name": "CSAT",
+        "optional": false
+       },
+       "checked_at": {
+        "type": "datetime",
+        "name": "Checked at",
+        "optional": true
+       }
+      }
+     }
+    }
+   ],
+   "output": {
+    "dataset": "support.response_times",
+    "fields": {
+     "week": {
+      "type": "date",
+      "name": "Week",
+      "optional": false
+     },
+     "agent": {
+      "type": "string",
+      "name": "Agent",
+      "optional": false
+     },
+     "first_reply": {
+      "type": "duration",
+      "name": "First reply",
+      "optional": false,
+      "timeUnit": "minutes"
+     },
+     "csat": {
+      "type": "percentage",
+      "name": "CSAT",
+      "optional": false
+     },
+     "checked_at": {
+      "type": "datetime",
+      "name": "Checked at",
+      "optional": true
+     }
+    },
+    "uniqueBy": [],
+    "recreated": true
+   }
+  }
+ ],
+ "deleteDataset": [
+  {
+   "input": {
+    "dataset": "support.response_times"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {}
+    }
+   ],
+   "requests": [
+    {
+     "request": "DELETE /datasets/support.response_times"
+    }
+   ],
+   "output": {
+    "dataset": "support.response_times",
+    "deleted": true
+   }
+  }
+ ],
+ "checkKey": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {}
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /"
+    }
+   ],
+   "output": {
+    "valid": true
+   }
+  },
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 401,
+     "body": {
+      "errors": [
+       {
+        "message": "The API key you provided is invalid. You need to provide your API key as the username in a Basic Auth request. You do not need to specify a password. Visit https://developer.geckoboard.com/api-reference/curl/#authentication for more details."
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /"
+    }
+   ],
+   "output": {
+    "valid": false,
+    "reason": "Geckoboard answered 401: The API key you provided is invalid. You need to provide your API key as the username in a Basic Auth request. You do not need to specify a password. Visit https://developer.geckoboard.com/api-reference/curl/#authentication for more details. The API key was refused: copy it from Geckoboard (your initials at the top right, then Account, then API Key; https://developer.geckoboard.com/), then run mesher geckoboard-datasets tools auth logout and auth login again"
+   }
+  }
+ ]
+}

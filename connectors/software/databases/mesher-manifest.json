@@ -4,6 +4,7 @@
   "group": "software",
   "category": "databases",
   "connectors": [
+    { "manifest": "connectors/software/databases/geckoboard-datasets/manifest.json" },
     { "manifest": "connectors/software/databases/redash/manifest.json" },
     { "manifest": "connectors/software/databases/snowflake/manifest.json" }
   ],
