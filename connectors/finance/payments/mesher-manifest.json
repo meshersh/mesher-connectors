@@ -3,6 +3,9 @@
   "manifestVersion": 1,
   "group": "finance",
   "category": "payments",
+  "connectors": [
+    { "manifest": "connectors/finance/payments/maxio/manifest.json" }
+  ],
   "remotes": [
     { "file": "remote-connectors/finance/payments/airwallex-developer/remote-connector.json" },
     { "file": "remote-connectors/finance/payments/cashfree/remote-connector.json" },
