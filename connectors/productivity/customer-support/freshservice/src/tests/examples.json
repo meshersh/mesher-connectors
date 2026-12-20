@@ -1,0 +1,3479 @@
+{
+ "findTickets": [
+  {
+   "input": {
+    "status": [
+     "open",
+     "pending"
+    ],
+    "group": "Network"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "groups": [
+       {
+        "id": 14000000201,
+        "name": "Network Team",
+        "description": "VPN, Wi-Fi and firewall",
+        "business_hours_id": null,
+        "escalate_to": null,
+        "unassigned_for": "30m",
+        "workspace_id": 2,
+        "members": [
+         14000000101
+        ],
+        "observers": [],
+        "restricted": false,
+        "approval_required": false,
+        "leaders": [],
+        "auto_ticket_assign": true,
+        "created_at": "2025-03-02T08:00:00Z",
+        "updated_at": "2026-06-11T09:30:00Z"
+       },
+       {
+        "id": 14000000202,
+        "name": "Service Desk",
+        "description": "First line",
+        "business_hours_id": null,
+        "escalate_to": null,
+        "unassigned_for": "30m",
+        "workspace_id": 2,
+        "members": [
+         14000000102
+        ],
+        "observers": [],
+        "restricted": false,
+        "approval_required": false,
+        "leaders": [],
+        "auto_ticket_assign": false,
+        "created_at": "2025-03-02T08:00:00Z",
+        "updated_at": "2026-06-11T09:30:00Z"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "tickets": [
+       {
+        "cc_emails": [],
+        "fwd_emails": [],
+        "reply_cc_emails": [],
+        "fr_escalated": false,
+        "spam": false,
+        "email_config_id": null,
+        "group_id": 14000000201,
+        "priority": 3,
+        "requester_id": 14000000301,
+        "requested_for_id": 14000000301,
+        "responder_id": 14000000101,
+        "source": 2,
+        "status": 2,
+        "subject": "VPN drops every few minutes from home",
+        "to_emails": null,
+        "department_id": 14000000401,
+        "id": 4812,
+        "type": "Incident",
+        "due_by": "2026-12-21T17:00:00Z",
+        "fr_due_by": "2026-12-20T13:00:00Z",
+        "is_escalated": false,
+        "description": "<div>Since this morning the VPN disconnects every 5 minutes.<br>I am on Wi-Fi at home.</div>",
+        "description_text": "Since this morning the VPN disconnects every 5 minutes.\nI am on Wi-Fi at home.",
+        "category": "Network",
+        "sub_category": "VPN",
+        "item_category": null,
+        "custom_fields": {
+         "office_location": "Berlin",
+         "laptop_model": null
+        },
+        "created_at": "2026-12-19T09:12:44Z",
+        "updated_at": "2026-12-19T15:03:10Z",
+        "urgency": 2,
+        "impact": 2,
+        "attachments": [],
+        "workspace_id": 2,
+        "resolution_notes": null,
+        "resolution_notes_html": null
+       },
+       {
+        "cc_emails": [],
+        "fwd_emails": [],
+        "reply_cc_emails": [],
+        "fr_escalated": false,
+        "spam": false,
+        "email_config_id": null,
+        "group_id": 14000000201,
+        "priority": 2,
+        "requester_id": 14000000302,
+        "requested_for_id": 14000000302,
+        "responder_id": null,
+        "source": 1,
+        "status": 3,
+        "subject": "Outlook keeps asking for my password",
+        "to_emails": null,
+        "department_id": null,
+        "id": 4809,
+        "type": "Incident",
+        "due_by": "2026-12-22T11:40:02Z",
+        "fr_due_by": "2026-12-20T13:00:00Z",
+        "is_escalated": false,
+        "description": "<div>Since this morning the VPN disconnects every 5 minutes.<br>I am on Wi-Fi at home.</div>",
+        "description_text": "Since this morning the VPN disconnects every 5 minutes.\nI am on Wi-Fi at home.",
+        "category": "Software",
+        "sub_category": "Email",
+        "item_category": null,
+        "custom_fields": {
+         "office_location": "Berlin",
+         "laptop_model": null
+        },
+        "created_at": "2026-12-18T11:40:02Z",
+        "updated_at": "2026-12-19T08:15:30Z",
+        "urgency": 1,
+        "impact": 1,
+        "attachments": [],
+        "workspace_id": 2,
+        "resolution_notes": null,
+        "resolution_notes_html": null
+       }
+      ],
+      "total": 2
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/groups?per_page=100"
+    },
+    {
+     "request": "GET /api/v2/tickets/filter?query=%22group_id%3A14000000201%20AND%20%28status%3A2%20OR%20status%3A3%29%22&page=1"
+    }
+   ],
+   "output": {
+    "total": 2,
+    "tickets": [
+     {
+      "id": 4812,
+      "subject": "VPN drops every few minutes from home",
+      "type": "Incident",
+      "status": "open",
+      "priority": "high",
+      "urgency": "medium",
+      "impact": "medium",
+      "source": "portal",
+      "requesterId": 14000000301,
+      "requestedForId": 14000000301,
+      "agentId": 14000000101,
+      "groupId": 14000000201,
+      "departmentId": 14000000401,
+      "category": "Network",
+      "subCategory": "VPN",
+      "itemCategory": null,
+      "workspaceId": 2,
+      "createdAt": "2026-12-19T09:12:44Z",
+      "updatedAt": "2026-12-19T15:03:10Z",
+      "dueBy": "2026-12-21T17:00:00Z",
+      "url": "https://acme.freshservice.com/helpdesk/tickets/4812"
+     },
+     {
+      "id": 4809,
+      "subject": "Outlook keeps asking for my password",
+      "type": "Incident",
+      "status": "pending",
+      "priority": "medium",
+      "urgency": "low",
+      "impact": "low",
+      "source": "email",
+      "requesterId": 14000000302,
+      "requestedForId": 14000000302,
+      "agentId": null,
+      "groupId": 14000000201,
+      "departmentId": null,
+      "category": "Software",
+      "subCategory": "Email",
+      "itemCategory": null,
+      "workspaceId": 2,
+      "createdAt": "2026-12-18T11:40:02Z",
+      "updatedAt": "2026-12-19T08:15:30Z",
+      "dueBy": "2026-12-22T11:40:02Z",
+      "url": "https://acme.freshservice.com/helpdesk/tickets/4809"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "requester": "maya.patel@brightlane.io",
+    "createdSince": "30daysAgo"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "tickets": [
+       {
+        "cc_emails": [],
+        "fwd_emails": [],
+        "reply_cc_emails": [],
+        "fr_escalated": false,
+        "spam": false,
+        "email_config_id": null,
+        "group_id": 14000000201,
+        "priority": 3,
+        "requester_id": 14000000301,
+        "requested_for_id": 14000000301,
+        "responder_id": 14000000101,
+        "source": 2,
+        "status": 2,
+        "subject": "VPN drops every few minutes from home",
+        "to_emails": null,
+        "department_id": 14000000401,
+        "id": 4812,
+        "type": "Incident",
+        "due_by": "2026-12-21T17:00:00Z",
+        "fr_due_by": "2026-12-20T13:00:00Z",
+        "is_escalated": false,
+        "description": "<div>Since this morning the VPN disconnects every 5 minutes.<br>I am on Wi-Fi at home.</div>",
+        "description_text": "Since this morning the VPN disconnects every 5 minutes.\nI am on Wi-Fi at home.",
+        "category": "Network",
+        "sub_category": "VPN",
+        "item_category": null,
+        "custom_fields": {
+         "office_location": "Berlin",
+         "laptop_model": null
+        },
+        "created_at": "2026-12-19T09:12:44Z",
+        "updated_at": "2026-12-19T15:03:10Z",
+        "urgency": 2,
+        "impact": 2,
+        "attachments": [],
+        "workspace_id": 2,
+        "resolution_notes": null,
+        "resolution_notes_html": null
+       }
+      ],
+      "total": 1
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/tickets/filter?query=%22email%3A%27maya.patel%40brightlane.io%27%20AND%20created_at%3A%3E%272026-11-20%27%22&page=1"
+    }
+   ],
+   "output": {
+    "total": 1,
+    "tickets": [
+     {
+      "id": 4812,
+      "subject": "VPN drops every few minutes from home",
+      "type": "Incident",
+      "status": "open",
+      "priority": "high",
+      "urgency": "medium",
+      "impact": "medium",
+      "source": "portal",
+      "requesterId": 14000000301,
+      "requestedForId": 14000000301,
+      "agentId": 14000000101,
+      "groupId": 14000000201,
+      "departmentId": 14000000401,
+      "category": "Network",
+      "subCategory": "VPN",
+      "itemCategory": null,
+      "workspaceId": 2,
+      "createdAt": "2026-12-19T09:12:44Z",
+      "updatedAt": "2026-12-19T15:03:10Z",
+      "dueBy": "2026-12-21T17:00:00Z",
+      "url": "https://acme.freshservice.com/helpdesk/tickets/4812"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "view": "new_and_my_open",
+    "type": "serviceRequest",
+    "limit": 10
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "tickets": [
+       {
+        "cc_emails": [],
+        "fwd_emails": [],
+        "reply_cc_emails": [],
+        "fr_escalated": false,
+        "spam": false,
+        "email_config_id": null,
+        "group_id": 14000000202,
+        "priority": 2,
+        "requester_id": 14000000301,
+        "requested_for_id": 14000000301,
+        "responder_id": null,
+        "source": 2,
+        "status": 2,
+        "subject": "Request for Maya Patel: MacBook Pro 14",
+        "to_emails": null,
+        "department_id": 14000000401,
+        "id": 4815,
+        "type": "Service Request",
+        "due_by": "2026-12-24T10:02:11Z",
+        "fr_due_by": "2026-12-20T13:00:00Z",
+        "is_escalated": false,
+        "description": "",
+        "description_text": "",
+        "category": null,
+        "sub_category": null,
+        "item_category": null,
+        "custom_fields": {
+         "office_location": null,
+         "laptop_model": null
+        },
+        "created_at": "2026-12-19T10:02:11Z",
+        "updated_at": "2026-12-19T10:02:11Z",
+        "urgency": 1,
+        "impact": 1,
+        "attachments": [],
+        "workspace_id": 2,
+        "resolution_notes": null,
+        "resolution_notes_html": null,
+        "approval_status": null,
+        "approval_status_name": "Not Requested"
+       }
+      ]
+     },
+     "headers": {
+      "link": "<https://acme.freshservice.com/api/v2/tickets?filter=new_and_my_open&page=2&per_page=10>; rel=\"next\""
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/tickets?filter=new_and_my_open&type=Service%20Request&per_page=10&page=1"
+    }
+   ],
+   "output": {
+    "total": null,
+    "tickets": [
+     {
+      "id": 4815,
+      "subject": "Request for Maya Patel: MacBook Pro 14",
+      "type": "Service Request",
+      "status": "open",
+      "priority": "medium",
+      "urgency": "low",
+      "impact": "low",
+      "source": "portal",
+      "requesterId": 14000000301,
+      "requestedForId": 14000000301,
+      "agentId": null,
+      "groupId": 14000000202,
+      "departmentId": 14000000401,
+      "category": null,
+      "subCategory": null,
+      "itemCategory": null,
+      "workspaceId": 2,
+      "createdAt": "2026-12-19T10:02:11Z",
+      "updatedAt": "2026-12-19T10:02:11Z",
+      "dueBy": "2026-12-24T10:02:11Z",
+      "url": "https://acme.freshservice.com/helpdesk/tickets/4815"
+     }
+    ],
+    "nextPage": 2
+   }
+  }
+ ],
+ "getTicket": [
+  {
+   "input": {
+    "id": 4812
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "ticket": {
+       "cc_emails": [],
+       "fwd_emails": [],
+       "reply_cc_emails": [],
+       "fr_escalated": false,
+       "spam": false,
+       "email_config_id": null,
+       "group_id": 14000000201,
+       "priority": 3,
+       "requester_id": 14000000301,
+       "requested_for_id": 14000000301,
+       "responder_id": 14000000101,
+       "source": 2,
+       "status": 2,
+       "subject": "VPN drops every few minutes from home",
+       "to_emails": null,
+       "department_id": 14000000401,
+       "id": 4812,
+       "type": "Incident",
+       "due_by": "2026-12-21T17:00:00Z",
+       "fr_due_by": "2026-12-20T13:00:00Z",
+       "is_escalated": false,
+       "description": "<div>Since this morning the VPN disconnects every 5 minutes.<br>I am on Wi-Fi at home.</div>",
+       "description_text": "Since this morning the VPN disconnects every 5 minutes.\nI am on Wi-Fi at home.",
+       "category": "Network",
+       "sub_category": "VPN",
+       "item_category": null,
+       "custom_fields": {
+        "office_location": "Berlin",
+        "laptop_model": null
+       },
+       "created_at": "2026-12-19T09:12:44Z",
+       "updated_at": "2026-12-19T15:03:10Z",
+       "urgency": 2,
+       "impact": 2,
+       "attachments": [],
+       "workspace_id": 2,
+       "resolution_notes": null,
+       "resolution_notes_html": null,
+       "tags": [
+        "vpn",
+        "remote"
+       ],
+       "requester": {
+        "id": 14000000301,
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "mobile": "+49 151 5550 187",
+        "phone": null
+       },
+       "stats": {
+        "resolved_at": null,
+        "closed_at": null,
+        "first_responded_at": "2026-12-19T10:01:12Z",
+        "agent_responded_at": "2026-12-19T14:55:03Z",
+        "requester_responded_at": "2026-12-19T11:20:40Z",
+        "status_updated_at": "2026-12-19T09:12:44Z"
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "conversations": [
+       {
+        "id": 14000050001,
+        "body": "<div>Could you send a screenshot of the VPN client when it drops?</div>",
+        "body_text": "Could you send a screenshot of the VPN client when it drops?",
+        "incoming": false,
+        "private": false,
+        "created_at": "2026-12-19T10:01:12Z",
+        "updated_at": "2026-12-19T10:01:12Z",
+        "user_id": 14000000101,
+        "support_email": "helpdesk@acme.freshservice.com",
+        "source": 0,
+        "ticket_id": 4812,
+        "to_emails": [
+         "maya.patel@brightlane.io"
+        ],
+        "from_email": "helpdesk@acme.freshservice.com",
+        "cc_emails": [],
+        "bcc_emails": null,
+        "attachments": []
+       },
+       {
+        "id": 14000050002,
+        "body": "<div>Here it is.</div>",
+        "body_text": "Here it is.",
+        "incoming": true,
+        "private": false,
+        "created_at": "2026-12-19T11:20:40Z",
+        "updated_at": "2026-12-19T11:20:40Z",
+        "user_id": 14000000301,
+        "support_email": null,
+        "source": 0,
+        "ticket_id": 4812,
+        "to_emails": [
+         "helpdesk@acme.freshservice.com"
+        ],
+        "from_email": "maya.patel@brightlane.io",
+        "cc_emails": [],
+        "bcc_emails": null,
+        "attachments": [
+         {
+          "id": 14000060001,
+          "content_type": "image/png",
+          "size": 115399,
+          "name": "vpn-error.png",
+          "attachment_url": "https://acme.attachments.freshservice.com/data/helpdesk/attachments/production/14000060001/original/vpn-error.png",
+          "created_at": "2026-12-19T11:20:40Z",
+          "updated_at": "2026-12-19T11:20:40Z"
+         }
+        ]
+       },
+       {
+        "id": 14000050003,
+        "body": "<div>Same symptom as INC-4790: the split-tunnel profile. Pushing the new profile.</div>",
+        "body_text": "Same symptom as INC-4790: the split-tunnel profile. Pushing the new profile.",
+        "incoming": false,
+        "private": true,
+        "created_at": "2026-12-19T14:55:03Z",
+        "updated_at": "2026-12-19T14:55:03Z",
+        "user_id": 14000000101,
+        "support_email": null,
+        "source": 2,
+        "ticket_id": 4812,
+        "to_emails": [],
+        "from_email": null,
+        "cc_emails": [],
+        "bcc_emails": null,
+        "attachments": []
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/tickets/4812?include=requester,stats,tags"
+    },
+    {
+     "request": "GET /api/v2/tickets/4812/conversations?per_page=100&page=1"
+    }
+   ],
+   "output": {
+    "id": 4812,
+    "subject": "VPN drops every few minutes from home",
+    "type": "Incident",
+    "status": "open",
+    "priority": "high",
+    "urgency": "medium",
+    "impact": "medium",
+    "source": "portal",
+    "requesterId": 14000000301,
+    "requestedForId": 14000000301,
+    "agentId": 14000000101,
+    "groupId": 14000000201,
+    "departmentId": 14000000401,
+    "category": "Network",
+    "subCategory": "VPN",
+    "itemCategory": null,
+    "workspaceId": 2,
+    "tags": [
+     "vpn",
+     "remote"
+    ],
+    "createdAt": "2026-12-19T09:12:44Z",
+    "updatedAt": "2026-12-19T15:03:10Z",
+    "dueBy": "2026-12-21T17:00:00Z",
+    "url": "https://acme.freshservice.com/helpdesk/tickets/4812",
+    "requester": {
+     "id": 14000000301,
+     "name": "Maya Patel",
+     "email": "maya.patel@brightlane.io",
+     "phone": null,
+     "mobile": "+49 151 5550 187"
+    },
+    "description": "Since this morning the VPN disconnects every 5 minutes.\nI am on Wi-Fi at home.",
+    "ccEmails": [],
+    "frDueBy": "2026-12-20T13:00:00Z",
+    "isEscalated": false,
+    "approvalStatusName": null,
+    "resolutionNotes": null,
+    "stats": {
+     "firstRespondedAt": "2026-12-19T10:01:12Z",
+     "resolvedAt": null,
+     "closedAt": null
+    },
+    "customFields": {
+     "office_location": "Berlin",
+     "laptop_model": null
+    },
+    "attachments": [],
+    "conversations": [
+     {
+      "id": 14000050001,
+      "kind": "email",
+      "incoming": false,
+      "private": false,
+      "from": "helpdesk@acme.freshservice.com",
+      "to": [
+       "maya.patel@brightlane.io"
+      ],
+      "cc": [],
+      "userId": 14000000101,
+      "body": "Could you send a screenshot of the VPN client when it drops?",
+      "createdAt": "2026-12-19T10:01:12Z",
+      "attachments": []
+     },
+     {
+      "id": 14000050002,
+      "kind": "email",
+      "incoming": true,
+      "private": false,
+      "from": "maya.patel@brightlane.io",
+      "to": [
+       "helpdesk@acme.freshservice.com"
+      ],
+      "cc": [],
+      "userId": 14000000301,
+      "body": "Here it is.",
+      "createdAt": "2026-12-19T11:20:40Z",
+      "attachments": [
+       {
+        "name": "vpn-error.png",
+        "contentType": "image/png",
+        "size": 115399,
+        "url": "https://acme.attachments.freshservice.com/data/helpdesk/attachments/production/14000060001/original/vpn-error.png"
+       }
+      ]
+     },
+     {
+      "id": 14000050003,
+      "kind": "note",
+      "incoming": false,
+      "private": true,
+      "from": null,
+      "to": [],
+      "cc": [],
+      "userId": 14000000101,
+      "body": "Same symptom as INC-4790: the split-tunnel profile. Pushing the new profile.",
+      "createdAt": "2026-12-19T14:55:03Z",
+      "attachments": []
+     }
+    ],
+    "moreConversations": false
+   }
+  },
+  {
+   "input": {
+    "id": 4815,
+    "conversations": false
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "ticket": {
+       "cc_emails": [],
+       "fwd_emails": [],
+       "reply_cc_emails": [],
+       "fr_escalated": false,
+       "spam": false,
+       "email_config_id": null,
+       "group_id": 14000000202,
+       "priority": 2,
+       "requester_id": 14000000301,
+       "requested_for_id": 14000000301,
+       "responder_id": null,
+       "source": 2,
+       "status": 2,
+       "subject": "Request for Maya Patel: MacBook Pro 14",
+       "to_emails": null,
+       "department_id": 14000000401,
+       "id": 4815,
+       "type": "Service Request",
+       "due_by": "2026-12-24T10:02:11Z",
+       "fr_due_by": "2026-12-20T13:00:00Z",
+       "is_escalated": false,
+       "description": "",
+       "description_text": "",
+       "category": null,
+       "sub_category": null,
+       "item_category": null,
+       "custom_fields": {
+        "office_location": null,
+        "laptop_model": null
+       },
+       "created_at": "2026-12-19T10:02:11Z",
+       "updated_at": "2026-12-19T10:02:11Z",
+       "urgency": 1,
+       "impact": 1,
+       "attachments": [],
+       "workspace_id": 2,
+       "resolution_notes": null,
+       "resolution_notes_html": null,
+       "approval_status": null,
+       "approval_status_name": "Not Requested",
+       "tags": [],
+       "requester": {
+        "id": 14000000301,
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "mobile": "+49 151 5550 187",
+        "phone": null
+       },
+       "stats": {
+        "resolved_at": null,
+        "closed_at": null,
+        "first_responded_at": null
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "requested_items": [
+       {
+        "custom_fields": {
+         "keyboard_layout": "German",
+         "business_reason": "Replacing a 2019 laptop"
+        },
+        "id": 14000065001,
+        "created_at": "2026-12-19T10:02:11Z",
+        "updated_at": "2026-12-19T10:02:11Z",
+        "quantity": 1,
+        "stage": 1,
+        "loaned": false,
+        "cost_per_request": 2499,
+        "remarks": null,
+        "delivery_time": 72,
+        "is_parent": true,
+        "service_item_id": 12,
+        "attachments": []
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/tickets/4815?include=requester,stats,tags"
+    },
+    {
+     "request": "GET /api/v2/tickets/4815/requested_items"
+    }
+   ],
+   "output": {
+    "id": 4815,
+    "subject": "Request for Maya Patel: MacBook Pro 14",
+    "type": "Service Request",
+    "status": "open",
+    "priority": "medium",
+    "urgency": "low",
+    "impact": "low",
+    "source": "portal",
+    "requesterId": 14000000301,
+    "requestedForId": 14000000301,
+    "agentId": null,
+    "groupId": 14000000202,
+    "departmentId": 14000000401,
+    "category": null,
+    "subCategory": null,
+    "itemCategory": null,
+    "workspaceId": 2,
+    "tags": [],
+    "createdAt": "2026-12-19T10:02:11Z",
+    "updatedAt": "2026-12-19T10:02:11Z",
+    "dueBy": "2026-12-24T10:02:11Z",
+    "url": "https://acme.freshservice.com/helpdesk/tickets/4815",
+    "requester": {
+     "id": 14000000301,
+     "name": "Maya Patel",
+     "email": "maya.patel@brightlane.io",
+     "phone": null,
+     "mobile": "+49 151 5550 187"
+    },
+    "description": "",
+    "ccEmails": [],
+    "frDueBy": "2026-12-20T13:00:00Z",
+    "isEscalated": false,
+    "approvalStatusName": "Not Requested",
+    "resolutionNotes": null,
+    "stats": {
+     "firstRespondedAt": null,
+     "resolvedAt": null,
+     "closedAt": null
+    },
+    "customFields": {
+     "office_location": null,
+     "laptop_model": null
+    },
+    "attachments": [],
+    "requestedItems": [
+     {
+      "id": 14000065001,
+      "serviceItemId": 12,
+      "stage": "requested",
+      "quantity": 1,
+      "costPerRequest": 2499,
+      "deliveryTime": 72,
+      "remarks": null,
+      "isParent": true,
+      "customFields": {
+       "keyboard_layout": "German",
+       "business_reason": "Replacing a 2019 laptop"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "createTicket": [
+  {
+   "input": {
+    "subject": "Laptop will not power on",
+    "description": "Pressed the power button for 30 seconds: nothing.\nCharger LED is on.",
+    "email": "omar.haddad@brightlane.io",
+    "priority": "high",
+    "urgency": "high",
+    "impact": "medium",
+    "group": 14000000202,
+    "category": "Hardware",
+    "subCategory": "Computer",
+    "tags": [
+     "hardware"
+    ],
+    "customFields": {
+     "office_location": "Lisbon"
+    }
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "ticket": {
+       "cc_emails": [],
+       "fwd_emails": [],
+       "reply_cc_emails": [],
+       "fr_escalated": false,
+       "spam": false,
+       "email_config_id": null,
+       "group_id": 14000000202,
+       "priority": 3,
+       "requester_id": 14000000302,
+       "requested_for_id": 14000000302,
+       "responder_id": null,
+       "source": 2,
+       "status": 2,
+       "subject": "Laptop will not power on",
+       "to_emails": null,
+       "department_id": null,
+       "id": 4821,
+       "type": "Incident",
+       "due_by": "2026-12-20T16:30:00Z",
+       "fr_due_by": "2026-12-20T09:30:00Z",
+       "is_escalated": false,
+       "description": "<div>Pressed the power button for 30 seconds: nothing.<br>Charger LED is on.</div>",
+       "description_text": "Pressed the power button for 30 seconds: nothing.\nCharger LED is on.",
+       "category": "Hardware",
+       "sub_category": "Computer",
+       "item_category": null,
+       "custom_fields": {
+        "office_location": "Lisbon",
+        "laptop_model": null
+       },
+       "created_at": "2026-12-20T08:30:00Z",
+       "updated_at": "2026-12-20T08:30:00Z",
+       "urgency": 3,
+       "impact": 2,
+       "attachments": [],
+       "workspace_id": 2,
+       "resolution_notes": null,
+       "resolution_notes_html": null,
+       "tags": [
+        "hardware"
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST /api/v2/tickets",
+     "body": {
+      "subject": "Laptop will not power on",
+      "description": "Pressed the power button for 30 seconds: nothing.<br>Charger LED is on.",
+      "email": "omar.haddad@brightlane.io",
+      "source": 2,
+      "status": 2,
+      "priority": 3,
+      "urgency": 3,
+      "impact": 2,
+      "category": "Hardware",
+      "sub_category": "Computer",
+      "custom_fields": {
+       "office_location": "Lisbon"
+      },
+      "group_id": 14000000202,
+      "tags": [
+       "hardware"
+      ]
+     }
+    }
+   ],
+   "output": {
+    "id": 4821,
+    "subject": "Laptop will not power on",
+    "type": "Incident",
+    "status": "open",
+    "priority": "high",
+    "urgency": "high",
+    "impact": "medium",
+    "source": "portal",
+    "requesterId": 14000000302,
+    "requestedForId": 14000000302,
+    "agentId": null,
+    "groupId": 14000000202,
+    "departmentId": null,
+    "category": "Hardware",
+    "subCategory": "Computer",
+    "itemCategory": null,
+    "workspaceId": 2,
+    "tags": [
+     "hardware"
+    ],
+    "createdAt": "2026-12-20T08:30:00Z",
+    "updatedAt": "2026-12-20T08:30:00Z",
+    "dueBy": "2026-12-20T16:30:00Z",
+    "url": "https://acme.freshservice.com/helpdesk/tickets/4821"
+   }
+  },
+  {
+   "input": {
+    "subject": "Badge reader at door 3 is offline",
+    "description": "Badge reader at door 3 is offline since 7:00.",
+    "requesterId": 14000000301,
+    "agent": "sam.lee@acme.com"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "agents": [
+       {
+        "active": true,
+        "address": "",
+        "background_information": "",
+        "can_see_all_tickets_from_associated_departments": false,
+        "created_at": "2025-03-02T08:00:00Z",
+        "custom_fields": {},
+        "department_ids": [],
+        "email": "sam.lee@acme.com",
+        "external_id": null,
+        "first_name": "Sam",
+        "has_logged_in": true,
+        "id": 14000000101,
+        "job_title": "Network Engineer",
+        "language": "en",
+        "last_active_at": "2026-12-19T15:00:00Z",
+        "last_login_at": "2026-12-19T08:01:00Z",
+        "last_name": "Lee",
+        "location_id": null,
+        "mobile_phone_number": null,
+        "occasional": false,
+        "reporting_manager_id": null,
+        "scoreboard_level_id": 1,
+        "signature": "<p>Sam</p>",
+        "time_format": "24h",
+        "time_zone": "Berlin",
+        "updated_at": "2026-11-02T10:00:00Z",
+        "work_phone_number": "+49 30 5550 101",
+        "member_of": [
+         14000000201
+        ],
+        "observer_of": []
+       }
+      ]
+     }
+    },
+    {
+     "status": 201,
+     "body": {
+      "ticket": {
+       "cc_emails": [],
+       "fwd_emails": [],
+       "reply_cc_emails": [],
+       "fr_escalated": false,
+       "spam": false,
+       "email_config_id": null,
+       "group_id": null,
+       "priority": 1,
+       "requester_id": 14000000301,
+       "requested_for_id": 14000000301,
+       "responder_id": 14000000101,
+       "source": 2,
+       "status": 2,
+       "subject": "Badge reader at door 3 is offline",
+       "to_emails": null,
+       "department_id": 14000000401,
+       "id": 4822,
+       "type": "Incident",
+       "due_by": "2026-12-23T08:41:00Z",
+       "fr_due_by": "2026-12-21T08:41:00Z",
+       "is_escalated": false,
+       "description": "Badge reader at door 3 is offline since 7:00.",
+       "description_text": "Badge reader at door 3 is offline since 7:00.",
+       "category": null,
+       "sub_category": null,
+       "item_category": null,
+       "custom_fields": {
+        "office_location": null,
+        "laptop_model": null
+       },
+       "created_at": "2026-12-20T08:41:00Z",
+       "updated_at": "2026-12-20T08:41:00Z",
+       "urgency": null,
+       "impact": null,
+       "attachments": [],
+       "workspace_id": 2,
+       "resolution_notes": null,
+       "resolution_notes_html": null
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/agents?email=sam.lee%40acme.com"
+    },
+    {
+     "request": "POST /api/v2/tickets",
+     "body": {
+      "subject": "Badge reader at door 3 is offline",
+      "description": "Badge reader at door 3 is offline since 7:00.",
+      "requester_id": 14000000301,
+      "source": 2,
+      "status": 2,
+      "priority": 1,
+      "responder_id": 14000000101
+     }
+    }
+   ],
+   "output": {
+    "id": 4822,
+    "subject": "Badge reader at door 3 is offline",
+    "type": "Incident",
+    "status": "open",
+    "priority": "low",
+    "urgency": null,
+    "impact": null,
+    "source": "portal",
+    "requesterId": 14000000301,
+    "requestedForId": 14000000301,
+    "agentId": 14000000101,
+    "groupId": null,
+    "departmentId": 14000000401,
+    "category": null,
+    "subCategory": null,
+    "itemCategory": null,
+    "workspaceId": 2,
+    "createdAt": "2026-12-20T08:41:00Z",
+    "updatedAt": "2026-12-20T08:41:00Z",
+    "dueBy": "2026-12-23T08:41:00Z",
+    "url": "https://acme.freshservice.com/helpdesk/tickets/4822"
+   }
+  }
+ ],
+ "updateTicket": [
+  {
+   "input": {
+    "id": 4812,
+    "status": "resolved",
+    "reply": "The new VPN profile is pushed: please restart the client.\nReopen this ticket if it drops again."
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "ticket": {
+       "cc_emails": [],
+       "fwd_emails": [],
+       "reply_cc_emails": [],
+       "fr_escalated": false,
+       "spam": false,
+       "email_config_id": null,
+       "group_id": 14000000201,
+       "priority": 3,
+       "requester_id": 14000000301,
+       "requested_for_id": 14000000301,
+       "responder_id": 14000000101,
+       "source": 2,
+       "status": 4,
+       "subject": "VPN drops every few minutes from home",
+       "to_emails": null,
+       "department_id": 14000000401,
+       "id": 4812,
+       "type": "Incident",
+       "due_by": "2026-12-21T17:00:00Z",
+       "fr_due_by": "2026-12-20T13:00:00Z",
+       "is_escalated": false,
+       "description": "<div>Since this morning the VPN disconnects every 5 minutes.<br>I am on Wi-Fi at home.</div>",
+       "description_text": "Since this morning the VPN disconnects every 5 minutes.\nI am on Wi-Fi at home.",
+       "category": "Network",
+       "sub_category": "VPN",
+       "item_category": null,
+       "custom_fields": {
+        "office_location": "Berlin",
+        "laptop_model": null
+       },
+       "created_at": "2026-12-19T09:12:44Z",
+       "updated_at": "2026-12-20T09:05:00Z",
+       "urgency": 2,
+       "impact": 2,
+       "attachments": [],
+       "workspace_id": 2,
+       "resolution_notes": null,
+       "resolution_notes_html": null
+      }
+     }
+    },
+    {
+     "status": 201,
+     "body": {
+      "conversation": {
+       "id": 14000050010,
+       "user_id": 14000000102,
+       "from_email": "helpdesk@acme.freshservice.com",
+       "cc_emails": [],
+       "bcc_emails": [],
+       "body": "<div>The new VPN profile is pushed: please restart the client.<br>Reopen this ticket if it drops again.</div>",
+       "body_text": "The new VPN profile is pushed: please restart the client.\nReopen this ticket if it drops again.",
+       "ticket_id": 4812,
+       "to_emails": [
+        "maya.patel@brightlane.io"
+       ],
+       "attachments": [],
+       "created_at": "2026-12-20T09:05:02Z",
+       "updated_at": "2026-12-20T09:05:02Z"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "PUT /api/v2/tickets/4812",
+     "body": {
+      "status": 4
+     }
+    },
+    {
+     "request": "POST /api/v2/tickets/4812/reply",
+     "body": {
+      "body": "The new VPN profile is pushed: please restart the client.<br>Reopen this ticket if it drops again."
+     }
+    }
+   ],
+   "output": {
+    "ticket": {
+     "id": 4812,
+     "subject": "VPN drops every few minutes from home",
+     "type": "Incident",
+     "status": "resolved",
+     "priority": "high",
+     "urgency": "medium",
+     "impact": "medium",
+     "source": "portal",
+     "requesterId": 14000000301,
+     "requestedForId": 14000000301,
+     "agentId": 14000000101,
+     "groupId": 14000000201,
+     "departmentId": 14000000401,
+     "category": "Network",
+     "subCategory": "VPN",
+     "itemCategory": null,
+     "workspaceId": 2,
+     "createdAt": "2026-12-19T09:12:44Z",
+     "updatedAt": "2026-12-20T09:05:00Z",
+     "dueBy": "2026-12-21T17:00:00Z",
+     "url": "https://acme.freshservice.com/helpdesk/tickets/4812"
+    },
+    "reply": {
+     "id": 14000050010,
+     "kind": "email",
+     "incoming": null,
+     "private": null,
+     "from": "helpdesk@acme.freshservice.com",
+     "to": [
+      "maya.patel@brightlane.io"
+     ],
+     "cc": [],
+     "userId": 14000000102,
+     "body": "The new VPN profile is pushed: please restart the client.\nReopen this ticket if it drops again.",
+     "createdAt": "2026-12-20T09:05:02Z",
+     "attachments": []
+    },
+    "note": null
+   }
+  },
+  {
+   "input": {
+    "id": 4812,
+    "agent": "Sam Lee",
+    "addTags": [
+     "known-issue"
+    ],
+    "note": "Linked to problem 9 (recurring VPN disconnects)."
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "agents": [
+       {
+        "active": true,
+        "address": "",
+        "background_information": "",
+        "can_see_all_tickets_from_associated_departments": false,
+        "created_at": "2025-03-02T08:00:00Z",
+        "custom_fields": {},
+        "department_ids": [],
+        "email": "sam.lee@acme.com",
+        "external_id": null,
+        "first_name": "Sam",
+        "has_logged_in": true,
+        "id": 14000000101,
+        "job_title": "Network Engineer",
+        "language": "en",
+        "last_active_at": "2026-12-19T15:00:00Z",
+        "last_login_at": "2026-12-19T08:01:00Z",
+        "last_name": "Lee",
+        "location_id": null,
+        "mobile_phone_number": null,
+        "occasional": false,
+        "reporting_manager_id": null,
+        "scoreboard_level_id": 1,
+        "signature": "<p>Sam</p>",
+        "time_format": "24h",
+        "time_zone": "Berlin",
+        "updated_at": "2026-11-02T10:00:00Z",
+        "work_phone_number": "+49 30 5550 101",
+        "member_of": [
+         14000000201
+        ],
+        "observer_of": []
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "ticket": {
+       "cc_emails": [],
+       "fwd_emails": [],
+       "reply_cc_emails": [],
+       "fr_escalated": false,
+       "spam": false,
+       "email_config_id": null,
+       "group_id": 14000000201,
+       "priority": 3,
+       "requester_id": 14000000301,
+       "requested_for_id": 14000000301,
+       "responder_id": 14000000101,
+       "source": 2,
+       "status": 2,
+       "subject": "VPN drops every few minutes from home",
+       "to_emails": null,
+       "department_id": 14000000401,
+       "id": 4812,
+       "type": "Incident",
+       "due_by": "2026-12-21T17:00:00Z",
+       "fr_due_by": "2026-12-20T13:00:00Z",
+       "is_escalated": false,
+       "description": "<div>Since this morning the VPN disconnects every 5 minutes.<br>I am on Wi-Fi at home.</div>",
+       "description_text": "Since this morning the VPN disconnects every 5 minutes.\nI am on Wi-Fi at home.",
+       "category": "Network",
+       "sub_category": "VPN",
+       "item_category": null,
+       "custom_fields": {
+        "office_location": "Berlin",
+        "laptop_model": null
+       },
+       "created_at": "2026-12-19T09:12:44Z",
+       "updated_at": "2026-12-19T15:03:10Z",
+       "urgency": 2,
+       "impact": 2,
+       "attachments": [],
+       "workspace_id": 2,
+       "resolution_notes": null,
+       "resolution_notes_html": null,
+       "tags": [
+        "vpn",
+        "remote"
+       ],
+       "requester": {
+        "id": 14000000301,
+        "name": "Maya Patel",
+        "email": "maya.patel@brightlane.io",
+        "mobile": "+49 151 5550 187",
+        "phone": null
+       },
+       "stats": {
+        "resolved_at": null,
+        "closed_at": null,
+        "first_responded_at": "2026-12-19T10:01:12Z",
+        "agent_responded_at": "2026-12-19T14:55:03Z",
+        "requester_responded_at": "2026-12-19T11:20:40Z",
+        "status_updated_at": "2026-12-19T09:12:44Z"
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "ticket": {
+       "cc_emails": [],
+       "fwd_emails": [],
+       "reply_cc_emails": [],
+       "fr_escalated": false,
+       "spam": false,
+       "email_config_id": null,
+       "group_id": 14000000201,
+       "priority": 3,
+       "requester_id": 14000000301,
+       "requested_for_id": 14000000301,
+       "responder_id": 14000000101,
+       "source": 2,
+       "status": 2,
+       "subject": "VPN drops every few minutes from home",
+       "to_emails": null,
+       "department_id": 14000000401,
+       "id": 4812,
+       "type": "Incident",
+       "due_by": "2026-12-21T17:00:00Z",
+       "fr_due_by": "2026-12-20T13:00:00Z",
+       "is_escalated": false,
+       "description": "<div>Since this morning the VPN disconnects every 5 minutes.<br>I am on Wi-Fi at home.</div>",
+       "description_text": "Since this morning the VPN disconnects every 5 minutes.\nI am on Wi-Fi at home.",
+       "category": "Network",
+       "sub_category": "VPN",
+       "item_category": null,
+       "custom_fields": {
+        "office_location": "Berlin",
+        "laptop_model": null
+       },
+       "created_at": "2026-12-19T09:12:44Z",
+       "updated_at": "2026-12-20T09:10:00Z",
+       "urgency": 2,
+       "impact": 2,
+       "attachments": [],
+       "workspace_id": 2,
+       "resolution_notes": null,
+       "resolution_notes_html": null,
+       "tags": [
+        "vpn",
+        "remote",
+        "known-issue"
+       ]
+      }
+     }
+    },
+    {
+     "status": 201,
+     "body": {
+      "conversation": {
+       "id": 14000050011,
+       "incoming": false,
+       "private": true,
+       "user_id": 14000000102,
+       "body": "<div>Linked to problem 9 (recurring VPN disconnects).</div>",
+       "body_text": "Linked to problem 9 (recurring VPN disconnects).",
+       "created_at": "2026-12-20T09:10:03Z",
+       "updated_at": "2026-12-20T09:10:03Z",
+       "attachments": [],
+       "to_emails": [],
+       "ticket_id": 4812
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/agents?query=%22~%5Bname%5D%3A%27Sam%20Lee%27%22"
+    },
+    {
+     "request": "GET /api/v2/tickets/4812?include=tags"
+    },
+    {
+     "request": "PUT /api/v2/tickets/4812",
+     "body": {
+      "responder_id": 14000000101,
+      "tags": [
+       "vpn",
+       "remote",
+       "known-issue"
+      ]
+     }
+    },
+    {
+     "request": "POST /api/v2/tickets/4812/notes",
+     "body": {
+      "body": "Linked to problem 9 (recurring VPN disconnects).",
+      "private": true
+     }
+    }
+   ],
+   "output": {
+    "ticket": {
+     "id": 4812,
+     "subject": "VPN drops every few minutes from home",
+     "type": "Incident",
+     "status": "open",
+     "priority": "high",
+     "urgency": "medium",
+     "impact": "medium",
+     "source": "portal",
+     "requesterId": 14000000301,
+     "requestedForId": 14000000301,
+     "agentId": 14000000101,
+     "groupId": 14000000201,
+     "departmentId": 14000000401,
+     "category": "Network",
+     "subCategory": "VPN",
+     "itemCategory": null,
+     "workspaceId": 2,
+     "tags": [
+      "vpn",
+      "remote",
+      "known-issue"
+     ],
+     "createdAt": "2026-12-19T09:12:44Z",
+     "updatedAt": "2026-12-20T09:10:00Z",
+     "dueBy": "2026-12-21T17:00:00Z",
+     "url": "https://acme.freshservice.com/helpdesk/tickets/4812"
+    },
+    "reply": null,
+    "note": {
+     "id": 14000050011,
+     "kind": "note",
+     "incoming": false,
+     "private": true,
+     "from": null,
+     "to": [],
+     "cc": null,
+     "userId": 14000000102,
+     "body": "Linked to problem 9 (recurring VPN disconnects).",
+     "createdAt": "2026-12-20T09:10:03Z",
+     "attachments": []
+    }
+   }
+  }
+ ],
+ "findCatalogItems": [
+  {
+   "input": {
+    "term": "laptop"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "service_items": [
+       {
+        "id": 14000070012,
+        "created_at": "2025-04-01T08:00:00Z",
+        "updated_at": "2026-09-15T10:00:00Z",
+        "name": "MacBook Pro 14",
+        "delivery_time": 72,
+        "display_id": 12,
+        "category_id": 14000080001,
+        "product_id": null,
+        "quantity": null,
+        "deleted": false,
+        "icon_name": "service-catalog-laptop",
+        "group_visibility": 1,
+        "item_type": 1,
+        "ci_type_id": null,
+        "cost_visibility": true,
+        "delivery_time_visibility": true,
+        "configs": {
+         "subject": "Request for {{requested_for}}: {{item.name}}"
+        },
+        "botified": false,
+        "visibility": 2,
+        "allow_attachments": false,
+        "allow_quantity": true,
+        "is_bundle": false,
+        "create_child": false,
+        "short_description": "M4 Pro, 24 GB, 1 TB, for engineering and finance",
+        "cost": "2499.00",
+        "workspace_id": 2
+       },
+       {
+        "id": 14000070013,
+        "created_at": "2025-04-01T08:00:00Z",
+        "updated_at": "2026-09-15T10:00:00Z",
+        "name": "Dell Latitude 7450",
+        "delivery_time": 48,
+        "display_id": 13,
+        "category_id": 14000080001,
+        "product_id": null,
+        "quantity": null,
+        "deleted": false,
+        "icon_name": "service-catalog-laptop",
+        "group_visibility": 1,
+        "item_type": 1,
+        "ci_type_id": null,
+        "cost_visibility": true,
+        "delivery_time_visibility": true,
+        "configs": {
+         "subject": "Request for {{requested_for}}: {{item.name}}"
+        },
+        "botified": false,
+        "visibility": 2,
+        "allow_attachments": false,
+        "allow_quantity": true,
+        "is_bundle": false,
+        "create_child": false,
+        "short_description": "Standard Windows laptop",
+        "cost": "1399.00",
+        "workspace_id": 2
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/service_catalog/items/search?search_term=laptop&per_page=30&page=1"
+    }
+   ],
+   "output": {
+    "items": [
+     {
+      "displayId": 12,
+      "name": "MacBook Pro 14",
+      "shortDescription": "M4 Pro, 24 GB, 1 TB, for engineering and finance",
+      "categoryId": 14000080001,
+      "cost": "2499.00",
+      "deliveryTimeHours": 72,
+      "allowQuantity": true,
+      "workspaceId": 2,
+      "published": true
+     },
+     {
+      "displayId": 13,
+      "name": "Dell Latitude 7450",
+      "shortDescription": "Standard Windows laptop",
+      "categoryId": 14000080001,
+      "cost": "1399.00",
+      "deliveryTimeHours": 48,
+      "allowQuantity": true,
+      "workspaceId": 2,
+      "published": true
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "id": 12
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "service_item": {
+       "id": 14000070012,
+       "created_at": "2025-04-01T08:00:00Z",
+       "updated_at": "2026-09-15T10:00:00Z",
+       "name": "MacBook Pro 14",
+       "delivery_time": 72,
+       "display_id": 12,
+       "category_id": 14000080001,
+       "product_id": null,
+       "quantity": null,
+       "deleted": false,
+       "icon_name": "service-catalog-laptop",
+       "group_visibility": 1,
+       "item_type": 1,
+       "ci_type_id": null,
+       "cost_visibility": true,
+       "delivery_time_visibility": true,
+       "configs": {
+        "subject": "Request for {{requested_for}}: {{item.name}}"
+       },
+       "botified": false,
+       "visibility": 2,
+       "allow_attachments": false,
+       "allow_quantity": true,
+       "is_bundle": false,
+       "create_child": false,
+       "short_description": "M4 Pro, 24 GB, 1 TB, for engineering and finance",
+       "cost": "2499.00",
+       "workspace_id": 2,
+       "description": "<p>Apple MacBook Pro 14-inch.</p><p>Shipped to your office within 3 days.</p>",
+       "custom_fields": [
+        {
+         "id": "5a1c0f2e-3b77-4c1e-9d0a-0c5f3e9b2a11",
+         "name": "keyboard_layout",
+         "label": "Keyboard layout",
+         "placeholder": "",
+         "required": true,
+         "field_options": {
+          "displayed_to_requester": true,
+          "requester_can_edit": true
+         },
+         "choices": [
+          {
+           "value": "US"
+          },
+          {
+           "value": "German"
+          },
+          {
+           "value": "UK"
+          }
+         ],
+         "field_type": "custom_dropdown"
+        },
+        {
+         "id": "7d4e8a90-11c2-4f3a-b6de-5b2f9e1c7d22",
+         "name": "business_reason",
+         "label": "Business reason",
+         "placeholder": "Why do you need it?",
+         "required": false,
+         "field_options": {
+          "displayed_to_requester": true,
+          "requester_can_edit": true
+         },
+         "choices": [],
+         "field_type": "custom_paragraph"
+        }
+       ],
+       "child_items": [],
+       "icon_url": "https://acme.freshservice.com/images/service-catalog-laptop.png"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/service_catalog/items/12"
+    }
+   ],
+   "output": {
+    "items": [
+     {
+      "displayId": 12,
+      "name": "MacBook Pro 14",
+      "shortDescription": "M4 Pro, 24 GB, 1 TB, for engineering and finance",
+      "categoryId": 14000080001,
+      "cost": "2499.00",
+      "deliveryTimeHours": 72,
+      "allowQuantity": true,
+      "workspaceId": 2,
+      "published": true,
+      "description": "Apple MacBook Pro 14-inch.\nShipped to your office within 3 days.",
+      "allowAttachments": false,
+      "isBundle": false,
+      "fields": [
+       {
+        "name": "keyboard_layout",
+        "label": "Keyboard layout",
+        "type": "custom_dropdown",
+        "required": true,
+        "choices": [
+         "US",
+         "German",
+         "UK"
+        ]
+       },
+       {
+        "name": "business_reason",
+        "label": "Business reason",
+        "type": "custom_paragraph",
+        "required": false,
+        "choices": []
+       }
+      ],
+      "childItems": []
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "category": "Hardware",
+    "limit": 2
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "service_categories": [
+       {
+        "description": "",
+        "id": 14000080001,
+        "created_at": "2025-04-01T08:00:00Z",
+        "updated_at": "2025-04-01T08:00:00Z",
+        "name": "Hardware Provisioning",
+        "position": 1,
+        "workspace_id": 2,
+        "parent_id": null
+       },
+       {
+        "description": "",
+        "id": 14000080002,
+        "created_at": "2025-04-01T08:00:00Z",
+        "updated_at": "2025-04-01T08:00:00Z",
+        "name": "Software Installation",
+        "position": 2,
+        "workspace_id": 2,
+        "parent_id": null
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "service_items": [
+       {
+        "id": 14000070012,
+        "created_at": "2025-04-01T08:00:00Z",
+        "updated_at": "2026-09-15T10:00:00Z",
+        "name": "MacBook Pro 14",
+        "delivery_time": 72,
+        "display_id": 12,
+        "category_id": 14000080001,
+        "product_id": null,
+        "quantity": null,
+        "deleted": false,
+        "icon_name": "service-catalog-laptop",
+        "group_visibility": 1,
+        "item_type": 1,
+        "ci_type_id": null,
+        "cost_visibility": true,
+        "delivery_time_visibility": true,
+        "configs": {
+         "subject": "Request for {{requested_for}}: {{item.name}}"
+        },
+        "botified": false,
+        "visibility": 2,
+        "allow_attachments": false,
+        "allow_quantity": true,
+        "is_bundle": false,
+        "create_child": false,
+        "short_description": "M4 Pro, 24 GB, 1 TB, for engineering and finance",
+        "cost": "2499.00",
+        "workspace_id": 2
+       },
+       {
+        "id": 14000070013,
+        "created_at": "2025-04-01T08:00:00Z",
+        "updated_at": "2026-09-15T10:00:00Z",
+        "name": "Dell Latitude 7450",
+        "delivery_time": 48,
+        "display_id": 13,
+        "category_id": 14000080001,
+        "product_id": null,
+        "quantity": null,
+        "deleted": false,
+        "icon_name": "service-catalog-laptop",
+        "group_visibility": 1,
+        "item_type": 1,
+        "ci_type_id": null,
+        "cost_visibility": true,
+        "delivery_time_visibility": true,
+        "configs": {
+         "subject": "Request for {{requested_for}}: {{item.name}}"
+        },
+        "botified": false,
+        "visibility": 2,
+        "allow_attachments": false,
+        "allow_quantity": true,
+        "is_bundle": false,
+        "create_child": false,
+        "short_description": "Standard Windows laptop",
+        "cost": "1399.00",
+        "workspace_id": 2
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/service_catalog/categories"
+    },
+    {
+     "request": "GET /api/v2/service_catalog/items?category_id=14000080001&per_page=2&page=1"
+    }
+   ],
+   "output": {
+    "items": [
+     {
+      "displayId": 12,
+      "name": "MacBook Pro 14",
+      "shortDescription": "M4 Pro, 24 GB, 1 TB, for engineering and finance",
+      "categoryId": 14000080001,
+      "cost": "2499.00",
+      "deliveryTimeHours": 72,
+      "allowQuantity": true,
+      "workspaceId": 2,
+      "published": true
+     },
+     {
+      "displayId": 13,
+      "name": "Dell Latitude 7450",
+      "shortDescription": "Standard Windows laptop",
+      "categoryId": 14000080001,
+      "cost": "1399.00",
+      "deliveryTimeHours": 48,
+      "allowQuantity": true,
+      "workspaceId": 2,
+      "published": true
+     }
+    ],
+    "nextPage": 2
+   }
+  }
+ ],
+ "requestCatalogItem": [
+  {
+   "input": {
+    "item": "MacBook Pro 14",
+    "email": "omar.haddad@brightlane.io",
+    "requestedFor": "maya.patel@brightlane.io",
+    "customFields": {
+     "keyboard_layout": "German",
+     "business_reason": "Replacing a 2019 laptop"
+    }
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "service_items": [
+       {
+        "id": 14000070012,
+        "created_at": "2025-04-01T08:00:00Z",
+        "updated_at": "2026-09-15T10:00:00Z",
+        "name": "MacBook Pro 14",
+        "delivery_time": 72,
+        "display_id": 12,
+        "category_id": 14000080001,
+        "product_id": null,
+        "quantity": null,
+        "deleted": false,
+        "icon_name": "service-catalog-laptop",
+        "group_visibility": 1,
+        "item_type": 1,
+        "ci_type_id": null,
+        "cost_visibility": true,
+        "delivery_time_visibility": true,
+        "configs": {
+         "subject": "Request for {{requested_for}}: {{item.name}}"
+        },
+        "botified": false,
+        "visibility": 2,
+        "allow_attachments": false,
+        "allow_quantity": true,
+        "is_bundle": false,
+        "create_child": false,
+        "short_description": "M4 Pro, 24 GB, 1 TB, for engineering and finance",
+        "cost": "2499.00",
+        "workspace_id": 2
+       }
+      ]
+     }
+    },
+    {
+     "status": 201,
+     "body": {
+      "service_request": {
+       "cc_emails": [],
+       "fwd_emails": [],
+       "reply_cc_emails": [],
+       "fr_escalated": false,
+       "spam": false,
+       "email_config_id": null,
+       "group_id": 14000000202,
+       "priority": 2,
+       "requester_id": 14000000302,
+       "requested_for_id": 14000000301,
+       "responder_id": null,
+       "source": 2,
+       "status": 2,
+       "subject": "Request for Maya Patel: MacBook Pro 14",
+       "to_emails": null,
+       "department_id": 14000000401,
+       "id": 4823,
+       "type": "Service Request",
+       "due_by": "2026-12-23T09:20:00Z",
+       "fr_due_by": "2026-12-20T13:00:00Z",
+       "is_escalated": false,
+       "description": "",
+       "description_text": "",
+       "category": null,
+       "sub_category": null,
+       "item_category": null,
+       "custom_fields": {
+        "office_location": null,
+        "laptop_model": null
+       },
+       "created_at": "2026-12-20T09:20:00Z",
+       "updated_at": "2026-12-20T09:20:00Z",
+       "urgency": 1,
+       "impact": 1,
+       "attachments": [],
+       "workspace_id": 2,
+       "resolution_notes": null,
+       "resolution_notes_html": null,
+       "approval_status": null,
+       "approval_status_name": "Requested"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/service_catalog/items/search?search_term=MacBook%20Pro%2014"
+    },
+    {
+     "request": "POST /api/v2/service_catalog/items/12/place_request",
+     "body": {
+      "email": "omar.haddad@brightlane.io",
+      "requested_for": "maya.patel@brightlane.io",
+      "custom_fields": {
+       "keyboard_layout": "German",
+       "business_reason": "Replacing a 2019 laptop"
+      }
+     }
+    }
+   ],
+   "output": {
+    "id": 4823,
+    "subject": "Request for Maya Patel: MacBook Pro 14",
+    "type": "Service Request",
+    "status": "open",
+    "priority": "medium",
+    "urgency": "low",
+    "impact": "low",
+    "source": "portal",
+    "requesterId": 14000000302,
+    "requestedForId": 14000000301,
+    "agentId": null,
+    "groupId": 14000000202,
+    "departmentId": 14000000401,
+    "category": null,
+    "subCategory": null,
+    "itemCategory": null,
+    "workspaceId": 2,
+    "createdAt": "2026-12-20T09:20:00Z",
+    "updatedAt": "2026-12-20T09:20:00Z",
+    "dueBy": "2026-12-23T09:20:00Z",
+    "url": "https://acme.freshservice.com/helpdesk/tickets/4823",
+    "approvalStatus": "Requested",
+    "item": {
+     "displayId": 12,
+     "name": "MacBook Pro 14"
+    }
+   }
+  },
+  {
+   "input": {
+    "item": 13,
+    "quantity": 2
+   },
+   "answers": [
+    {
+     "status": 201,
+     "body": {
+      "service_request": {
+       "cc_emails": [],
+       "fwd_emails": [],
+       "reply_cc_emails": [],
+       "fr_escalated": false,
+       "spam": false,
+       "email_config_id": null,
+       "group_id": 14000000202,
+       "priority": 2,
+       "requester_id": 14000000102,
+       "requested_for_id": 14000000102,
+       "responder_id": null,
+       "source": 2,
+       "status": 2,
+       "subject": "Request for Priya Nair: Dell Latitude 7450",
+       "to_emails": null,
+       "department_id": 14000000401,
+       "id": 4824,
+       "type": "Service Request",
+       "due_by": "2026-12-22T09:25:00Z",
+       "fr_due_by": "2026-12-20T13:00:00Z",
+       "is_escalated": false,
+       "description": "",
+       "description_text": "",
+       "category": null,
+       "sub_category": null,
+       "item_category": null,
+       "custom_fields": {
+        "office_location": null,
+        "laptop_model": null
+       },
+       "created_at": "2026-12-20T09:25:00Z",
+       "updated_at": "2026-12-20T09:25:00Z",
+       "urgency": 1,
+       "impact": 1,
+       "attachments": [],
+       "workspace_id": 2,
+       "resolution_notes": null,
+       "resolution_notes_html": null,
+       "approval_status": null,
+       "approval_status_name": "Not Requested"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "POST /api/v2/service_catalog/items/13/place_request",
+     "body": {
+      "quantity": 2
+     }
+    }
+   ],
+   "output": {
+    "id": 4824,
+    "subject": "Request for Priya Nair: Dell Latitude 7450",
+    "type": "Service Request",
+    "status": "open",
+    "priority": "medium",
+    "urgency": "low",
+    "impact": "low",
+    "source": "portal",
+    "requesterId": 14000000102,
+    "requestedForId": 14000000102,
+    "agentId": null,
+    "groupId": 14000000202,
+    "departmentId": 14000000401,
+    "category": null,
+    "subCategory": null,
+    "itemCategory": null,
+    "workspaceId": 2,
+    "createdAt": "2026-12-20T09:25:00Z",
+    "updatedAt": "2026-12-20T09:25:00Z",
+    "dueBy": "2026-12-22T09:25:00Z",
+    "url": "https://acme.freshservice.com/helpdesk/tickets/4824",
+    "approvalStatus": "Not Requested",
+    "item": {
+     "displayId": 13,
+     "name": null
+    }
+   }
+  }
+ ],
+ "findAssets": [
+  {
+   "input": {
+    "user": "maya.patel@brightlane.io"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "requesters": [
+       {
+        "active": true,
+        "address": "",
+        "background_information": "",
+        "can_see_all_tickets_from_associated_departments": false,
+        "created_at": "2025-05-14T09:00:00Z",
+        "custom_fields": {
+         "employee_id": "E-1042"
+        },
+        "department_ids": [
+         14000000401
+        ],
+        "external_id": null,
+        "first_name": "Maya",
+        "has_logged_in": true,
+        "id": 14000000301,
+        "job_title": "Financial Analyst",
+        "language": "en",
+        "last_name": "Patel",
+        "location_id": 14000000501,
+        "mobile_phone_number": "+49 151 5550 187",
+        "primary_email": "maya.patel@brightlane.io",
+        "reporting_manager_id": null,
+        "secondary_emails": [],
+        "time_format": "24h",
+        "time_zone": "Berlin",
+        "updated_at": "2026-10-01T12:00:00Z",
+        "work_phone_number": null
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "assets": [
+       {
+        "id": 14000090311,
+        "display_id": 311,
+        "name": "MacBook Pro - Maya Patel",
+        "description": "Issued 2025-05",
+        "asset_type_id": 14000000611,
+        "impact": "medium",
+        "author_type": "User",
+        "usage_type": "permanent",
+        "asset_tag": "ASSET-311",
+        "user_id": 14000000301,
+        "department_id": 14000000401,
+        "location_id": 14000000501,
+        "agent_id": 14000000102,
+        "group_id": 14000000202,
+        "assigned_on": "2025-05-20T09:00:00Z",
+        "created_at": "2025-05-19T16:00:00Z",
+        "updated_at": "2026-11-03T10:12:00Z",
+        "workspace_id": 2
+       },
+       {
+        "id": 14000090342,
+        "display_id": 342,
+        "name": "Dell U2723QE - Maya Patel",
+        "description": null,
+        "asset_type_id": 14000000612,
+        "impact": "low",
+        "author_type": "User",
+        "usage_type": "permanent",
+        "asset_tag": "ASSET-342",
+        "user_id": 14000000301,
+        "department_id": 14000000401,
+        "location_id": 14000000501,
+        "agent_id": 14000000102,
+        "group_id": 14000000202,
+        "assigned_on": "2025-05-20T09:05:00Z",
+        "created_at": "2025-05-19T16:05:00Z",
+        "updated_at": "2025-05-20T09:05:00Z",
+        "workspace_id": 2
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/requesters?email=maya.patel%40brightlane.io"
+    },
+    {
+     "request": "GET /api/v2/assets?filter=%22user_id%3A14000000301%22&page=1"
+    }
+   ],
+   "output": {
+    "assets": [
+     {
+      "displayId": 311,
+      "id": 14000090311,
+      "name": "MacBook Pro - Maya Patel",
+      "assetTag": "ASSET-311",
+      "assetTypeId": 14000000611,
+      "impact": "medium",
+      "usageType": "permanent",
+      "userId": 14000000301,
+      "agentId": 14000000102,
+      "groupId": 14000000202,
+      "departmentId": 14000000401,
+      "locationId": 14000000501,
+      "assignedOn": "2025-05-20T09:00:00Z",
+      "description": "Issued 2025-05",
+      "workspaceId": 2,
+      "createdAt": "2025-05-19T16:00:00Z",
+      "updatedAt": "2026-11-03T10:12:00Z"
+     },
+     {
+      "displayId": 342,
+      "id": 14000090342,
+      "name": "Dell U2723QE - Maya Patel",
+      "assetTag": "ASSET-342",
+      "assetTypeId": 14000000612,
+      "impact": "low",
+      "usageType": "permanent",
+      "userId": 14000000301,
+      "agentId": 14000000102,
+      "groupId": 14000000202,
+      "departmentId": 14000000401,
+      "locationId": 14000000501,
+      "assignedOn": "2025-05-20T09:05:00Z",
+      "description": null,
+      "workspaceId": 2,
+      "createdAt": "2025-05-19T16:05:00Z",
+      "updatedAt": "2025-05-20T09:05:00Z"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "serialNumber": "C02XK1Q4MD6T"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "assets": [
+       {
+        "id": 14000090311,
+        "display_id": 311,
+        "name": "MacBook Pro - Maya Patel",
+        "description": "Issued 2025-05",
+        "asset_type_id": 14000000611,
+        "impact": "medium",
+        "author_type": "User",
+        "usage_type": "permanent",
+        "asset_tag": "ASSET-311",
+        "user_id": 14000000301,
+        "department_id": 14000000401,
+        "location_id": 14000000501,
+        "agent_id": 14000000102,
+        "group_id": 14000000202,
+        "assigned_on": "2025-05-20T09:00:00Z",
+        "created_at": "2025-05-19T16:00:00Z",
+        "updated_at": "2026-11-03T10:12:00Z",
+        "workspace_id": 2
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/assets?search=%22serial_number%3A%27C02XK1Q4MD6T%27%22&page=1"
+    }
+   ],
+   "output": {
+    "assets": [
+     {
+      "displayId": 311,
+      "id": 14000090311,
+      "name": "MacBook Pro - Maya Patel",
+      "assetTag": "ASSET-311",
+      "assetTypeId": 14000000611,
+      "impact": "medium",
+      "usageType": "permanent",
+      "userId": 14000000301,
+      "agentId": 14000000102,
+      "groupId": 14000000202,
+      "departmentId": 14000000401,
+      "locationId": 14000000501,
+      "assignedOn": "2025-05-20T09:00:00Z",
+      "description": "Issued 2025-05",
+      "workspaceId": 2,
+      "createdAt": "2025-05-19T16:00:00Z",
+      "updatedAt": "2026-11-03T10:12:00Z"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "id": 311
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "asset": {
+       "id": 14000090311,
+       "display_id": 311,
+       "name": "MacBook Pro - Maya Patel",
+       "description": "Issued 2025-05",
+       "asset_type_id": 14000000611,
+       "impact": "medium",
+       "author_type": "User",
+       "usage_type": "permanent",
+       "asset_tag": "ASSET-311",
+       "user_id": 14000000301,
+       "department_id": 14000000401,
+       "location_id": 14000000501,
+       "agent_id": 14000000102,
+       "group_id": 14000000202,
+       "assigned_on": "2025-05-20T09:00:00Z",
+       "created_at": "2025-05-19T16:00:00Z",
+       "updated_at": "2026-11-03T10:12:00Z",
+       "workspace_id": 2,
+       "type_fields": {
+        "product_611": 14000000701,
+        "vendor_611": 14000000801,
+        "cost_611": 2499,
+        "warranty_611": 36,
+        "acquisition_date_611": "2025-05-19T00:00:00Z",
+        "warranty_expiry_date_611": "2028-05-19T00:00:00Z",
+        "asset_state_611": "In Use",
+        "serial_number_611": "C02XK1Q4MD6T",
+        "last_audit_date_611": null
+       }
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/assets/311?include=type_fields"
+    }
+   ],
+   "output": {
+    "assets": [
+     {
+      "displayId": 311,
+      "id": 14000090311,
+      "name": "MacBook Pro - Maya Patel",
+      "assetTag": "ASSET-311",
+      "assetTypeId": 14000000611,
+      "impact": "medium",
+      "usageType": "permanent",
+      "userId": 14000000301,
+      "agentId": 14000000102,
+      "groupId": 14000000202,
+      "departmentId": 14000000401,
+      "locationId": 14000000501,
+      "assignedOn": "2025-05-20T09:00:00Z",
+      "description": "Issued 2025-05",
+      "workspaceId": 2,
+      "createdAt": "2025-05-19T16:00:00Z",
+      "updatedAt": "2026-11-03T10:12:00Z",
+      "typeFields": {
+       "product_611": 14000000701,
+       "vendor_611": 14000000801,
+       "cost_611": 2499,
+       "warranty_611": 36,
+       "acquisition_date_611": "2025-05-19T00:00:00Z",
+       "warranty_expiry_date_611": "2028-05-19T00:00:00Z",
+       "asset_state_611": "In Use",
+       "serial_number_611": "C02XK1Q4MD6T",
+       "last_audit_date_611": null
+      }
+     }
+    ],
+    "nextPage": null
+   }
+  }
+ ],
+ "findPeople": [
+  {
+   "input": {
+    "name": "maya"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "requesters": [
+       {
+        "active": true,
+        "address": "",
+        "background_information": "",
+        "can_see_all_tickets_from_associated_departments": false,
+        "created_at": "2025-05-14T09:00:00Z",
+        "custom_fields": {
+         "employee_id": "E-1042"
+        },
+        "department_ids": [
+         14000000401
+        ],
+        "external_id": null,
+        "first_name": "Maya",
+        "has_logged_in": true,
+        "id": 14000000301,
+        "job_title": "Financial Analyst",
+        "language": "en",
+        "last_name": "Patel",
+        "location_id": 14000000501,
+        "mobile_phone_number": "+49 151 5550 187",
+        "primary_email": "maya.patel@brightlane.io",
+        "reporting_manager_id": null,
+        "secondary_emails": [],
+        "time_format": "24h",
+        "time_zone": "Berlin",
+        "updated_at": "2026-10-01T12:00:00Z",
+        "work_phone_number": null
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "agents": []
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/requesters?query=%22~%5Bfirst_name%7Clast_name%5D%3A%27maya%27%22&page=1"
+    },
+    {
+     "request": "GET /api/v2/agents?query=%22~%5Bfirst_name%7Clast_name%5D%3A%27maya%27%22&page=1"
+    }
+   ],
+   "output": {
+    "people": [
+     {
+      "id": 14000000301,
+      "kind": "requester",
+      "name": "Maya Patel",
+      "email": "maya.patel@brightlane.io",
+      "otherEmails": [],
+      "jobTitle": "Financial Analyst",
+      "workPhone": null,
+      "mobilePhone": "+49 151 5550 187",
+      "departmentIds": [
+       14000000401
+      ],
+      "locationId": 14000000501,
+      "reportingManagerId": null,
+      "active": true,
+      "timeZone": "Berlin",
+      "language": "en",
+      "createdAt": "2025-05-14T09:00:00Z",
+      "updatedAt": "2026-10-01T12:00:00Z",
+      "customFields": {
+       "employee_id": "E-1042"
+      }
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "email": "sam.lee@acme.com",
+    "kind": "agent"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "agents": [
+       {
+        "active": true,
+        "address": "",
+        "background_information": "",
+        "can_see_all_tickets_from_associated_departments": false,
+        "created_at": "2025-03-02T08:00:00Z",
+        "custom_fields": {},
+        "department_ids": [],
+        "email": "sam.lee@acme.com",
+        "external_id": null,
+        "first_name": "Sam",
+        "has_logged_in": true,
+        "id": 14000000101,
+        "job_title": "Network Engineer",
+        "language": "en",
+        "last_active_at": "2026-12-19T15:00:00Z",
+        "last_login_at": "2026-12-19T08:01:00Z",
+        "last_name": "Lee",
+        "location_id": null,
+        "mobile_phone_number": null,
+        "occasional": false,
+        "reporting_manager_id": null,
+        "scoreboard_level_id": 1,
+        "signature": "<p>Sam</p>",
+        "time_format": "24h",
+        "time_zone": "Berlin",
+        "updated_at": "2026-11-02T10:00:00Z",
+        "work_phone_number": "+49 30 5550 101",
+        "member_of": [
+         14000000201
+        ],
+        "observer_of": []
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/agents?query=%22email%3A%27sam.lee%40acme.com%27%22&page=1"
+    }
+   ],
+   "output": {
+    "people": [
+     {
+      "id": 14000000101,
+      "kind": "agent",
+      "name": "Sam Lee",
+      "email": "sam.lee@acme.com",
+      "otherEmails": [],
+      "jobTitle": "Network Engineer",
+      "workPhone": "+49 30 5550 101",
+      "mobilePhone": null,
+      "departmentIds": [],
+      "locationId": null,
+      "reportingManagerId": null,
+      "active": true,
+      "timeZone": "Berlin",
+      "language": "en",
+      "occasional": false,
+      "groupIds": [
+       14000000201
+      ],
+      "createdAt": "2025-03-02T08:00:00Z",
+      "updatedAt": "2026-11-02T10:00:00Z",
+      "customFields": {}
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "id": 14000000302
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "requester": {
+       "active": true,
+       "address": "",
+       "background_information": "",
+       "can_see_all_tickets_from_associated_departments": false,
+       "created_at": "2025-05-14T09:00:00Z",
+       "custom_fields": {
+        "employee_id": "E-1107"
+       },
+       "department_ids": [],
+       "external_id": null,
+       "first_name": "Omar",
+       "has_logged_in": true,
+       "id": 14000000302,
+       "job_title": "Account Manager",
+       "language": "en",
+       "last_name": "Haddad",
+       "location_id": 14000000502,
+       "mobile_phone_number": null,
+       "primary_email": "omar.haddad@brightlane.io",
+       "reporting_manager_id": null,
+       "secondary_emails": [],
+       "time_format": "24h",
+       "time_zone": "Lisbon",
+       "updated_at": "2026-10-01T12:00:00Z",
+       "work_phone_number": "+351 21 555 0144"
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/requesters/14000000302"
+    }
+   ],
+   "output": {
+    "people": [
+     {
+      "id": 14000000302,
+      "kind": "requester",
+      "name": "Omar Haddad",
+      "email": "omar.haddad@brightlane.io",
+      "otherEmails": [],
+      "jobTitle": "Account Manager",
+      "workPhone": "+351 21 555 0144",
+      "mobilePhone": null,
+      "departmentIds": [],
+      "locationId": 14000000502,
+      "reportingManagerId": null,
+      "active": true,
+      "timeZone": "Lisbon",
+      "language": "en",
+      "createdAt": "2025-05-14T09:00:00Z",
+      "updatedAt": "2026-10-01T12:00:00Z",
+      "customFields": {
+       "employee_id": "E-1107"
+      }
+     }
+    ],
+    "nextPage": null
+   }
+  }
+ ],
+ "findChanges": [
+  {
+   "input": {
+    "status": [
+     "planning",
+     "awaiting_approval"
+    ],
+    "risk": [
+     "high",
+     "very_high"
+    ]
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "changes": [
+       {
+        "id": 61,
+        "agent_id": 14000000101,
+        "description": "",
+        "description_text": "",
+        "workspace_id": 2,
+        "requester_id": 14000000101,
+        "group_id": 14000000201,
+        "priority": 2,
+        "impact": 2,
+        "status": 2,
+        "risk": 4,
+        "change_type": 2,
+        "approval_status": 0,
+        "planned_start_date": "2027-01-05T21:00:00Z",
+        "planned_end_date": "2027-01-05T23:00:00Z",
+        "subject": "Upgrade the VPN concentrator firmware",
+        "department_id": null,
+        "category": "Network",
+        "sub_category": "VPN",
+        "item_category": null,
+        "created_at": "2026-12-17T08:30:00Z",
+        "updated_at": "2026-12-19T09:10:00Z",
+        "custom_fields": {
+         "rollback_plan": "Swap the old pair back in",
+         "cab_date": "2026-12-22"
+        },
+        "assets": [],
+        "impacted_services": [],
+        "maintenance_window": {},
+        "blackout_window": {}
+       },
+       {
+        "id": 57,
+        "agent_id": 14000000101,
+        "description": "<div>Replace the core firewall pair in Berlin with the new model.</div>",
+        "description_text": "Replace the core firewall pair in Berlin with the new model.",
+        "workspace_id": 2,
+        "requester_id": 14000000101,
+        "group_id": 14000000201,
+        "priority": 3,
+        "impact": 3,
+        "status": 3,
+        "risk": 3,
+        "change_type": 3,
+        "approval_status": 0,
+        "planned_start_date": "2026-12-28T22:00:00Z",
+        "planned_end_date": "2026-12-29T02:00:00Z",
+        "subject": "Replace Berlin core firewalls",
+        "department_id": null,
+        "category": "Network",
+        "sub_category": "Firewall",
+        "item_category": null,
+        "created_at": "2026-12-10T09:00:00Z",
+        "updated_at": "2026-12-18T16:20:00Z",
+        "custom_fields": {
+         "rollback_plan": "Swap the old pair back in",
+         "cab_date": "2026-12-22"
+        },
+        "assets": [],
+        "impacted_services": [],
+        "maintenance_window": {},
+        "blackout_window": {}
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/changes?query=%22%28status%3A2%20OR%20status%3A3%29%20AND%20%28risk%3A3%20OR%20risk%3A4%29%22&page=1"
+    }
+   ],
+   "output": {
+    "records": [
+     {
+      "id": 61,
+      "kind": "change",
+      "subject": "Upgrade the VPN concentrator firmware",
+      "status": "planning",
+      "priority": "medium",
+      "impact": "medium",
+      "risk": "very_high",
+      "changeType": "standard",
+      "plannedStartDate": "2027-01-05T21:00:00Z",
+      "plannedEndDate": "2027-01-05T23:00:00Z",
+      "agentId": 14000000101,
+      "groupId": 14000000201,
+      "requesterId": 14000000101,
+      "departmentId": null,
+      "category": "Network",
+      "subCategory": "VPN",
+      "itemCategory": null,
+      "workspaceId": 2,
+      "createdAt": "2026-12-17T08:30:00Z",
+      "updatedAt": "2026-12-19T09:10:00Z",
+      "url": "https://acme.freshservice.com/itil/changes/61"
+     },
+     {
+      "id": 57,
+      "kind": "change",
+      "subject": "Replace Berlin core firewalls",
+      "status": "awaiting_approval",
+      "priority": "high",
+      "impact": "high",
+      "risk": "high",
+      "changeType": "major",
+      "plannedStartDate": "2026-12-28T22:00:00Z",
+      "plannedEndDate": "2026-12-29T02:00:00Z",
+      "agentId": 14000000101,
+      "groupId": 14000000201,
+      "requesterId": 14000000101,
+      "departmentId": null,
+      "category": "Network",
+      "subCategory": "Firewall",
+      "itemCategory": null,
+      "workspaceId": 2,
+      "createdAt": "2026-12-10T09:00:00Z",
+      "updatedAt": "2026-12-18T16:20:00Z",
+      "url": "https://acme.freshservice.com/itil/changes/57"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "kind": "problem"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "problems": [
+       {
+        "id": 9,
+        "agent_id": 14000000101,
+        "requester_id": 14000000101,
+        "description": "<div>VPN clients disconnect every few minutes on home Wi-Fi.</div>",
+        "description_text": "VPN clients disconnect every few minutes on home Wi-Fi.",
+        "due_by": "2026-12-23T17:00:00Z",
+        "subject": "Recurring VPN disconnects",
+        "group_id": 14000000201,
+        "priority": 3,
+        "impact": 2,
+        "status": 1,
+        "known_error": true,
+        "department_id": null,
+        "category": "Network",
+        "sub_category": "VPN",
+        "item_category": null,
+        "assets": [],
+        "created_at": "2026-12-19T15:10:00Z",
+        "updated_at": "2026-12-19T15:10:00Z",
+        "workspace_id": 2
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/problems?per_page=30&page=1"
+    }
+   ],
+   "output": {
+    "records": [
+     {
+      "id": 9,
+      "kind": "problem",
+      "subject": "Recurring VPN disconnects",
+      "status": "open",
+      "priority": "high",
+      "impact": "medium",
+      "knownError": true,
+      "dueBy": "2026-12-23T17:00:00Z",
+      "agentId": 14000000101,
+      "groupId": 14000000201,
+      "requesterId": 14000000101,
+      "departmentId": null,
+      "category": "Network",
+      "subCategory": "VPN",
+      "itemCategory": null,
+      "workspaceId": 2,
+      "createdAt": "2026-12-19T15:10:00Z",
+      "updatedAt": "2026-12-19T15:10:00Z",
+      "url": "https://acme.freshservice.com/itil/problems/9"
+     }
+    ],
+    "nextPage": null
+   }
+  },
+  {
+   "input": {
+    "id": 57
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "change": {
+       "id": 57,
+       "agent_id": 14000000101,
+       "description": "<div>Replace the core firewall pair in Berlin with the new model.</div>",
+       "description_text": "Replace the core firewall pair in Berlin with the new model.",
+       "workspace_id": 2,
+       "requester_id": 14000000101,
+       "group_id": 14000000201,
+       "priority": 3,
+       "impact": 3,
+       "status": 3,
+       "risk": 3,
+       "change_type": 3,
+       "approval_status": 0,
+       "planned_start_date": "2026-12-28T22:00:00Z",
+       "planned_end_date": "2026-12-29T02:00:00Z",
+       "subject": "Replace Berlin core firewalls",
+       "department_id": null,
+       "category": "Network",
+       "sub_category": "Firewall",
+       "item_category": null,
+       "created_at": "2026-12-10T09:00:00Z",
+       "updated_at": "2026-12-18T16:20:00Z",
+       "custom_fields": {
+        "rollback_plan": "Swap the old pair back in",
+        "cab_date": "2026-12-22"
+       },
+       "assets": [],
+       "impacted_services": [],
+       "maintenance_window": {},
+       "blackout_window": {}
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/changes/57"
+    }
+   ],
+   "output": {
+    "records": [
+     {
+      "id": 57,
+      "kind": "change",
+      "subject": "Replace Berlin core firewalls",
+      "status": "awaiting_approval",
+      "priority": "high",
+      "impact": "high",
+      "risk": "high",
+      "changeType": "major",
+      "plannedStartDate": "2026-12-28T22:00:00Z",
+      "plannedEndDate": "2026-12-29T02:00:00Z",
+      "agentId": 14000000101,
+      "groupId": 14000000201,
+      "requesterId": 14000000101,
+      "departmentId": null,
+      "category": "Network",
+      "subCategory": "Firewall",
+      "itemCategory": null,
+      "workspaceId": 2,
+      "createdAt": "2026-12-10T09:00:00Z",
+      "updatedAt": "2026-12-18T16:20:00Z",
+      "url": "https://acme.freshservice.com/itil/changes/57",
+      "description": "Replace the core firewall pair in Berlin with the new model.",
+      "customFields": {
+       "rollback_plan": "Swap the old pair back in",
+       "cab_date": "2026-12-22"
+      }
+     }
+    ],
+    "nextPage": null
+   }
+  }
+ ],
+ "searchSolutions": [
+  {
+   "input": {
+    "term": "vpn drops"
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "articles": [
+       {
+        "description": "<p>1. Open the VPN client.</p><p>2. Choose <b>Settings &gt; Profiles</b> and pick <i>Home (full tunnel)</i>.</p>",
+        "group_folder_group_ids": [],
+        "folder_department_ids": [],
+        "group_folder_requester_group_ids": [],
+        "group_folder_department_ids": [],
+        "attachments": [],
+        "folder_visibility": 1,
+        "id": 14000003001,
+        "created_at": "2026-02-11T10:00:00Z",
+        "updated_at": "2026-11-20T14:30:00Z",
+        "title": "Fix VPN drops on home Wi-Fi",
+        "status": 2,
+        "user_id": 14000000101,
+        "approval_status": null,
+        "position": 1,
+        "folder_id": 14000004001,
+        "category_id": 14000005001,
+        "thumbs_up": 41,
+        "thumbs_down": 2,
+        "modified_by": 14000000101,
+        "modified_at": "2026-11-20T14:30:00Z",
+        "inserted_into_tickets": 17,
+        "url": null,
+        "article_type": 1,
+        "views": 830,
+        "description_text": " 1. Open the VPN client. 2. Choose Settings > Profiles and pick Home (full tunnel). ",
+        "keywords": [
+         "vpn",
+         "wifi"
+        ],
+        "review_date": null,
+        "workspace_id": 2
+       }
+      ],
+      "meta": {
+       "total_items": 1,
+       "total_pages": 1,
+       "current_page": 1
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/solutions/articles/search?search_term=vpn%20drops&per_page=10"
+    }
+   ],
+   "output": {
+    "total": 1,
+    "articles": [
+     {
+      "id": 14000003001,
+      "title": "Fix VPN drops on home Wi-Fi",
+      "text": "1. Open the VPN client. 2. Choose Settings > Profiles and pick Home (full tunnel).",
+      "status": "published",
+      "folderId": 14000004001,
+      "folderName": null,
+      "categoryId": 14000005001,
+      "categoryName": null,
+      "tags": null,
+      "keywords": [
+       "vpn",
+       "wifi"
+      ],
+      "views": 830,
+      "thumbsUp": 41,
+      "thumbsDown": 2,
+      "updatedAt": "2026-11-20T14:30:00Z",
+      "url": "https://acme.freshservice.com/support/solutions/articles/14000003001"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "id": 14000003001
+   },
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "article": {
+       "description": "<p>1. Open the VPN client.</p><p>2. Choose <b>Settings &gt; Profiles</b> and pick <i>Home (full tunnel)</i>.</p>",
+       "group_folder_group_ids": [],
+       "folder_department_ids": [],
+       "group_folder_requester_group_ids": [],
+       "group_folder_department_ids": [],
+       "attachments": [],
+       "folder_visibility": 1,
+       "id": 14000003001,
+       "created_at": "2026-02-11T10:00:00Z",
+       "updated_at": "2026-11-20T14:30:00Z",
+       "title": "Fix VPN drops on home Wi-Fi",
+       "status": 2,
+       "user_id": 14000000101,
+       "approval_status": null,
+       "position": 1,
+       "folder_id": 14000004001,
+       "category_id": 14000005001,
+       "thumbs_up": 41,
+       "thumbs_down": 2,
+       "modified_by": 14000000101,
+       "modified_at": "2026-11-20T14:30:00Z",
+       "inserted_into_tickets": 17,
+       "url": null,
+       "article_type": 1,
+       "views": 830,
+       "description_text": " 1. Open the VPN client. 2. Choose Settings > Profiles and pick Home (full tunnel). ",
+       "keywords": [
+        "vpn",
+        "wifi"
+       ],
+       "review_date": null,
+       "workspace_id": 2,
+       "folder_name": "Remote work",
+       "category_name": "Network",
+       "tags": [
+        "vpn"
+       ],
+       "author": {
+        "id": 14000000101,
+        "name": "Sam Lee"
+       }
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/solutions/articles/14000003001"
+    }
+   ],
+   "output": {
+    "total": 1,
+    "articles": [
+     {
+      "id": 14000003001,
+      "title": "Fix VPN drops on home Wi-Fi",
+      "text": "1. Open the VPN client. 2. Choose Settings > Profiles and pick Home (full tunnel).",
+      "status": "published",
+      "folderId": 14000004001,
+      "folderName": "Remote work",
+      "categoryId": 14000005001,
+      "categoryName": "Network",
+      "tags": [
+       "vpn"
+      ],
+      "keywords": [
+       "vpn",
+       "wifi"
+      ],
+      "views": 830,
+      "thumbsUp": 41,
+      "thumbsDown": 2,
+      "updatedAt": "2026-11-20T14:30:00Z",
+      "url": "https://acme.freshservice.com/support/solutions/articles/14000003001"
+     }
+    ]
+   }
+  }
+ ],
+ "getAccount": [
+  {
+   "input": {},
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "ticket_fields": [
+       {
+        "id": 54268,
+        "label": "Requester",
+        "description": "Ticket requester",
+        "field_type": "default_requester",
+        "name": "requester",
+        "default_field": true,
+        "required_for_agents": true,
+        "required_for_closure": false,
+        "choices": [],
+        "nested_fields": [],
+        "workspace_id": null
+       },
+       {
+        "id": 54270,
+        "label": "Source",
+        "description": "Ticket source",
+        "field_type": "default_source",
+        "name": "source",
+        "default_field": true,
+        "required_for_agents": false,
+        "required_for_closure": false,
+        "choices": [
+         {
+          "id": 1,
+          "value": "Email"
+         },
+         {
+          "id": 2,
+          "value": "Portal"
+         },
+         {
+          "id": 3,
+          "value": "Phone"
+         },
+         {
+          "id": 4,
+          "value": "Chat"
+         }
+        ],
+        "nested_fields": [],
+        "workspace_id": null
+       },
+       {
+        "id": 54272,
+        "label": "Status",
+        "description": "Ticket status",
+        "field_type": "default_status",
+        "name": "status",
+        "default_field": true,
+        "required_for_agents": true,
+        "required_for_closure": false,
+        "choices": [
+         {
+          "id": 2,
+          "value": "Open",
+          "requester_display_value": "Being Processed"
+         },
+         {
+          "id": 3,
+          "value": "Pending",
+          "requester_display_value": "Awaiting your Reply"
+         },
+         {
+          "id": 4,
+          "value": "Resolved",
+          "requester_display_value": "This ticket has been Resolved"
+         },
+         {
+          "id": 5,
+          "value": "Closed",
+          "requester_display_value": "This ticket has been Closed"
+         },
+         {
+          "id": 6,
+          "value": "Waiting on Vendor",
+          "requester_display_value": "Being Processed"
+         }
+        ],
+        "nested_fields": [],
+        "workspace_id": null
+       },
+       {
+        "id": 54275,
+        "label": "Group",
+        "description": "Ticket group",
+        "field_type": "default_group",
+        "name": "group",
+        "default_field": true,
+        "required_for_agents": false,
+        "required_for_closure": false,
+        "choices": [
+         {
+          "id": 14000000201,
+          "value": "Network Team"
+         },
+         {
+          "id": 14000000202,
+          "value": "Service Desk"
+         }
+        ],
+        "nested_fields": [],
+        "workspace_id": null
+       },
+       {
+        "id": 54276,
+        "label": "Agent",
+        "description": "Ticket agent",
+        "field_type": "default_agent",
+        "name": "agent",
+        "default_field": true,
+        "required_for_agents": false,
+        "required_for_closure": false,
+        "choices": [
+         {
+          "id": 14000000101,
+          "value": "Sam Lee"
+         },
+         {
+          "id": 14000000102,
+          "value": "Priya Nair (Me)"
+         },
+         {
+          "id": 14000000103,
+          "value": "Jon Weber (Deactivated)"
+         }
+        ],
+        "nested_fields": [],
+        "workspace_id": null
+       },
+       {
+        "id": 54277,
+        "label": "Department",
+        "description": "Ticket department",
+        "field_type": "default_department",
+        "name": "department",
+        "default_field": true,
+        "required_for_agents": false,
+        "required_for_closure": false,
+        "choices": [
+         {
+          "id": 14000000401,
+          "value": "Finance"
+         },
+         {
+          "id": 14000000402,
+          "value": "Engineering"
+         }
+        ],
+        "nested_fields": [],
+        "workspace_id": null
+       },
+       {
+        "id": 54279,
+        "label": "Category",
+        "description": "Ticket category",
+        "field_type": "default_category",
+        "name": "category",
+        "default_field": true,
+        "required_for_agents": false,
+        "required_for_closure": true,
+        "choices": [
+         {
+          "id": 53978,
+          "display_id": 1,
+          "value": "Hardware",
+          "nested_options": [
+           {
+            "id": 53979,
+            "display_id": 2,
+            "value": "Computer",
+            "nested_options": [
+             {
+              "id": 53980,
+              "display_id": 3,
+              "value": "Mac"
+             },
+             {
+              "id": 53981,
+              "display_id": 4,
+              "value": "PC"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": 53990,
+          "display_id": 9,
+          "value": "Network",
+          "nested_options": [
+           {
+            "id": 53991,
+            "display_id": 10,
+            "value": "VPN"
+           }
+          ]
+         }
+        ],
+        "nested_fields": [],
+        "workspace_id": null
+       },
+       {
+        "id": 54301,
+        "label": "Office location",
+        "description": "",
+        "field_type": "custom_dropdown",
+        "name": "office_location",
+        "default_field": false,
+        "required_for_agents": false,
+        "required_for_closure": true,
+        "choices": [
+         {
+          "id": 54047,
+          "display_id": 7,
+          "value": "Berlin"
+         },
+         {
+          "id": 54048,
+          "display_id": 8,
+          "value": "Lisbon"
+         }
+        ],
+        "nested_fields": [],
+        "workspace_id": null
+       },
+       {
+        "id": 54302,
+        "label": "Laptop model",
+        "description": "",
+        "field_type": "custom_text",
+        "name": "laptop_model",
+        "default_field": false,
+        "required_for_agents": false,
+        "required_for_closure": false,
+        "choices": [],
+        "nested_fields": [],
+        "workspace_id": 2
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "workspaces": [
+       {
+        "created_at": "2025-03-02T08:00:00Z",
+        "description": null,
+        "id": 2,
+        "name": "IT",
+        "primary": true,
+        "restricted": false,
+        "state": "active",
+        "template_name": "it",
+        "type": "workspace",
+        "updated_at": "2025-03-02T08:00:00Z"
+       },
+       {
+        "created_at": "2025-06-10T08:00:00Z",
+        "description": "",
+        "id": 3,
+        "name": "HR",
+        "primary": false,
+        "restricted": false,
+        "state": "active",
+        "template_name": "hr",
+        "type": "workspace",
+        "updated_at": "2025-06-10T08:00:00Z"
+       }
+      ]
+     }
+    }
+   ],
+   "requests": [
+    {
+     "request": "GET /api/v2/ticket_form_fields"
+    },
+    {
+     "request": "GET /api/v2/workspaces"
+    }
+   ],
+   "output": {
+    "me": {
+     "id": 14000000102,
+     "name": "Priya Nair"
+    },
+    "agents": [
+     {
+      "id": 14000000101,
+      "name": "Sam Lee",
+      "active": true
+     },
+     {
+      "id": 14000000102,
+      "name": "Priya Nair",
+      "active": true
+     },
+     {
+      "id": 14000000103,
+      "name": "Jon Weber",
+      "active": false
+     }
+    ],
+    "groups": [
+     {
+      "id": 14000000201,
+      "name": "Network Team"
+     },
+     {
+      "id": 14000000202,
+      "name": "Service Desk"
+     }
+    ],
+    "departments": [
+     {
+      "id": 14000000401,
+      "name": "Finance"
+     },
+     {
+      "id": 14000000402,
+      "name": "Engineering"
+     }
+    ],
+    "statuses": [
+     {
+      "id": 2,
+      "name": "Open",
+      "customerName": "Being Processed"
+     },
+     {
+      "id": 3,
+      "name": "Pending",
+      "customerName": "Awaiting your Reply"
+     },
+     {
+      "id": 4,
+      "name": "Resolved",
+      "customerName": "This ticket has been Resolved"
+     },
+     {
+      "id": 5,
+      "name": "Closed",
+      "customerName": "This ticket has been Closed"
+     },
+     {
+      "id": 6,
+      "name": "Waiting on Vendor",
+      "customerName": "Being Processed"
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "name": "Email"
+     },
+     {
+      "id": 2,
+      "name": "Portal"
+     },
+     {
+      "id": 3,
+      "name": "Phone"
+     },
+     {
+      "id": 4,
+      "name": "Chat"
+     }
+    ],
+    "categories": [
+     "Hardware",
+     "Hardware > Computer",
+     "Hardware > Computer > Mac",
+     "Hardware > Computer > PC",
+     "Network",
+     "Network > VPN"
+    ],
+    "customFields": [
+     {
+      "name": "office_location",
+      "label": "Office location",
+      "type": "custom_dropdown",
+      "required": false,
+      "requiredForClosure": true,
+      "choices": [
+       "Berlin",
+       "Lisbon"
+      ]
+     },
+     {
+      "name": "laptop_model",
+      "label": "Laptop model",
+      "type": "custom_text",
+      "required": false,
+      "requiredForClosure": false,
+      "choices": []
+     }
+    ],
+    "workspaces": [
+     {
+      "id": 2,
+      "name": "IT",
+      "primary": true,
+      "state": "active"
+     },
+     {
+      "id": 3,
+      "name": "HR",
+      "primary": false,
+      "state": "active"
+     }
+    ]
+   }
+  }
+ ]
+}

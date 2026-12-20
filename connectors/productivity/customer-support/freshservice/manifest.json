@@ -1,0 +1,4407 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "freshservice",
+  "group": "productivity",
+  "category": "customer-support",
+  "title": "Freshservice",
+  "version": "0.1.0",
+  "description": "Freshservice IT service management with an agent's API key: find, read, create and update tickets (incidents and service requests, replies, notes, status, assignment, tags, fields), request service catalog items, and find assets, requesters and agents, changes and problems, and solution articles.",
+  "websiteUrl": "https://api.freshservice.com/",
+  "instructions": "Freshservice (tickets, service requests, the service catalog, assets, requesters and agents, changes, problems and solution articles) through the API at https://<subdomain>.freshservice.com/api/v2. Setup: copy your API key from your Freshservice profile settings (Your API Key); mesher freshservice tools auth login takes the key and your Freshservice subdomain (the acme of acme.freshservice.com; custom domains are not supported), and mesher sends HTTP Basic <key>:X. The calls act as that agent, with their role's permissions, and count against the plan's per-minute API limit. Use: findTickets (filters, or a type's or view's list) and getTicket (with the conversation and a service request's items) to read; createTicket for incidents; updateTicket to change status, priority, agent, group, tags or fields and send a reply or add a note in one call; findCatalogItems and requestCatalogItem for service requests; findAssets for hardware and software assets; findPeople for requesters and agents; findChanges for changes and problems; searchSolutions for knowledge base answers to send; getAccount for agent, group, department, status, category and custom field ids. Statuses, priorities, urgency and impact are names (open, pending, resolved, closed; low, medium, high, urgent); custom statuses are their numbers. Errors quote Freshservice. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://freshservice/freshservice-itsm/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export freshservice); read it before the first call.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMC43NDk5ODcgOC4wMjU1OEMwLjc0OTk4NyA0LjAwNzY5IDMuOTU5MSAwLjc1IDcuOTE4MSAwLjc1SDEzLjQ3NDRDMTQuNDU0OSAwLjc1IDE1LjI1IDEuNTU3MDggMTUuMjUgMi41NTIyVjhDMTUuMjUgMTIuMDA0MSAxMi4wNTIxIDE1LjI1IDguMTA3MDkgMTUuMjVINy44Njc3MUMzLjkzNjcgMTUuMjUgMC43NDk5ODcgMTIuMDE1NSAwLjc0OTk4NyA4LjAyNTU4WiIgZmlsbD0iIzAzODdGRiIvPjxwYXRoIGQ9Ik04LjM3ODM0IDcuNzA2MjVWMy44OTI4M0g4LjIxMjI1QzcuNjg5MTUgNi4wNjQyMyA1Ljk3OTk5IDcuNzczMzggMy44MDg1OSA4LjI5NjEzVjguNDYyMjJINy42MjIwMVYxMi4yNzU2SDcuNzg4MUM4LjMxMTIgMTAuMTA0MiAxMC4wMiA4LjM5NTA4IDEyLjE5MTQgNy44NzIzNFY3LjcwNjI1SDguMzc3OTlIOC4zNzgzNFoiIGZpbGw9IndoaXRlIi8+PC9zdmc+",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "keyUrl": "https://support.freshservice.com/support/solutions/articles/50000000306-where-do-i-find-my-api-key-",
+    "schemes": [
+      {
+        "type": "basic",
+        "password": "X"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "token",
+      "title": "Freshservice API key",
+      "description": "From your Freshservice profile settings: Your API Key",
+      "type": "string",
+      "secret": true
+    },
+    {
+      "name": "subdomain",
+      "title": "Freshservice subdomain",
+      "description": "The acme of acme.freshservice.com",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where Freshservice is (requests go to <base>/api/v2); {subdomain} stands for the subdomain input, and it must be allowed below",
+      "type": "string",
+      "default": "https://{subdomain}.freshservice.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://*.freshservice.com"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "findTickets",
+      "title": "Find tickets",
+      "description": "Finds incidents and service requests by status, priority, urgency, impact, agent, group, requester, tags, dates or a Freshservice filter query, or lists a type's or a view's tickets.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                }
+              }
+            ],
+            "description": "Status: open, pending, resolved, closed (or a number); a list matches any",
+            "examples": [
+              [
+                "open",
+                "pending"
+              ]
+            ]
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                }
+              }
+            ],
+            "description": "Priority: low, medium, high, urgent (or a number); a list matches any",
+            "examples": [
+              "urgent"
+            ]
+          },
+          "urgency": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                }
+              }
+            ],
+            "description": "Urgency: low, medium, high (or a number); a list matches any"
+          },
+          "impact": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                }
+              }
+            ],
+            "description": "Impact: low, medium, high (or a number); a list matches any"
+          },
+          "agent": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The assigned agent: id, email, name, or none for unassigned",
+            "examples": [
+              "none"
+            ]
+          },
+          "group": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The group: id, name, or none",
+            "examples": [
+              "Network Team"
+            ]
+          },
+          "requester": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The requester: id or email",
+            "examples": [
+              "maya.patel@brightlane.io"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "description": "Tickets with any of these tags",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdSince": {
+            "type": "string",
+            "description": "Created on or after this day. A day: 2026-12-01, today, yesterday or 7daysAgo",
+            "examples": [
+              "7daysAgo"
+            ]
+          },
+          "updatedSince": {
+            "type": "string",
+            "description": "Updated on or after this day. A day: 2026-12-01, today, yesterday or 7daysAgo"
+          },
+          "dueBefore": {
+            "type": "string",
+            "description": "Due on or before this day. A day: 2026-12-01, today, yesterday or 7daysAgo"
+          },
+          "query": {
+            "type": "string",
+            "description": "More conditions in Freshservice's filter syntax, ANDed with the rest: field:value, field:'text', :> at least, :< at most, AND, OR, parentheses; custom fields by name",
+            "examples": [
+              "office_location:'Berlin'"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "description": "List only incidents or service requests (the ticket list; not with field filters)",
+            "enum": [
+              "incident",
+              "serviceRequest"
+            ]
+          },
+          "view": {
+            "type": "string",
+            "description": "A predefined list (not with field filters)",
+            "enum": [
+              "new_and_my_open",
+              "watching",
+              "spam",
+              "deleted"
+            ]
+          },
+          "workspace": {
+            "type": "integer",
+            "description": "The workspace (default: the primary one; 0: all)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Lists only: tickets per page, 1 to 100 (default 30); filters answer 30 a page",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "page": {
+            "type": "integer",
+            "description": "The page, from 1 (nextPage)",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "status": [
+              "open",
+              "pending"
+            ],
+            "group": "Network"
+          },
+          {
+            "requester": "maya.patel@brightlane.io",
+            "createdSince": "30daysAgo"
+          },
+          {
+            "view": "new_and_my_open",
+            "type": "serviceRequest",
+            "limit": 10
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Filters: how many tickets match in all; lists: null"
+          },
+          "tickets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "subject": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "examples": [
+                    "Incident",
+                    "Service Request"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "description": "open, pending, resolved, closed, or a custom status's number as text (getAccount names it)"
+                },
+                "priority": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    "urgent",
+                    null
+                  ]
+                },
+                "urgency": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    null
+                  ]
+                },
+                "impact": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    null
+                  ]
+                },
+                "source": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "email, portal, phone, chat, feedback_widget, yammer, aws_cloudwatch, pagerduty, walkup, slack, chatbot, workplace, employee_onboarding, alerts, ms_teams, employee_offboarding, or a number as text"
+                },
+                "requesterId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "requestedForId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Who a service request is for"
+                },
+                "agentId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "The assigned agent (getAccount names it)"
+                },
+                "groupId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "departmentId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "category": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "subCategory": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "itemCategory": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "workspaceId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "type": "string"
+                },
+                "dueBy": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "description": "The ticket in the agent portal"
+                }
+              }
+            }
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The page to ask for next, null at the end"
+          }
+        },
+        "examples": [
+          {
+            "total": 2,
+            "tickets": [
+              {
+                "id": 4812,
+                "subject": "VPN drops every few minutes from home",
+                "type": "Incident",
+                "status": "open",
+                "priority": "high",
+                "urgency": "medium",
+                "impact": "medium",
+                "source": "portal",
+                "requesterId": 14000000301,
+                "requestedForId": 14000000301,
+                "agentId": 14000000101,
+                "groupId": 14000000201,
+                "departmentId": 14000000401,
+                "category": "Network",
+                "subCategory": "VPN",
+                "itemCategory": null,
+                "workspaceId": 2,
+                "createdAt": "2026-12-19T09:12:44Z",
+                "updatedAt": "2026-12-19T15:03:10Z",
+                "dueBy": "2026-12-21T17:00:00Z",
+                "url": "https://acme.freshservice.com/helpdesk/tickets/4812"
+              },
+              {
+                "id": 4809,
+                "subject": "Outlook keeps asking for my password",
+                "type": "Incident",
+                "status": "pending",
+                "priority": "medium",
+                "urgency": "low",
+                "impact": "low",
+                "source": "email",
+                "requesterId": 14000000302,
+                "requestedForId": 14000000302,
+                "agentId": null,
+                "groupId": 14000000201,
+                "departmentId": null,
+                "category": "Software",
+                "subCategory": "Email",
+                "itemCategory": null,
+                "workspaceId": 2,
+                "createdAt": "2026-12-18T11:40:02Z",
+                "updatedAt": "2026-12-19T08:15:30Z",
+                "dueBy": "2026-12-22T11:40:02Z",
+                "url": "https://acme.freshservice.com/helpdesk/tickets/4809"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "total": 1,
+            "tickets": [
+              {
+                "id": 4812,
+                "subject": "VPN drops every few minutes from home",
+                "type": "Incident",
+                "status": "open",
+                "priority": "high",
+                "urgency": "medium",
+                "impact": "medium",
+                "source": "portal",
+                "requesterId": 14000000301,
+                "requestedForId": 14000000301,
+                "agentId": 14000000101,
+                "groupId": 14000000201,
+                "departmentId": 14000000401,
+                "category": "Network",
+                "subCategory": "VPN",
+                "itemCategory": null,
+                "workspaceId": 2,
+                "createdAt": "2026-12-19T09:12:44Z",
+                "updatedAt": "2026-12-19T15:03:10Z",
+                "dueBy": "2026-12-21T17:00:00Z",
+                "url": "https://acme.freshservice.com/helpdesk/tickets/4812"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "total": null,
+            "tickets": [
+              {
+                "id": 4815,
+                "subject": "Request for Maya Patel: MacBook Pro 14",
+                "type": "Service Request",
+                "status": "open",
+                "priority": "medium",
+                "urgency": "low",
+                "impact": "low",
+                "source": "portal",
+                "requesterId": 14000000301,
+                "requestedForId": 14000000301,
+                "agentId": null,
+                "groupId": 14000000202,
+                "departmentId": 14000000401,
+                "category": null,
+                "subCategory": null,
+                "itemCategory": null,
+                "workspaceId": 2,
+                "createdAt": "2026-12-19T10:02:11Z",
+                "updatedAt": "2026-12-19T10:02:11Z",
+                "dueBy": "2026-12-24T10:02:11Z",
+                "url": "https://acme.freshservice.com/helpdesk/tickets/4815"
+              }
+            ],
+            "nextPage": 2
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getTicket",
+      "title": "Read a ticket",
+      "description": "Reads a ticket with its description, requester, due dates, response times, custom fields, whole conversation (replies and notes) and, for a service request, the requested items and their stage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The ticket's number",
+            "examples": [
+              4812
+            ]
+          },
+          "conversations": {
+            "type": "boolean",
+            "description": "Read the replies and notes too",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "id": 4812
+          },
+          {
+            "id": 4815,
+            "conversations": false
+          }
+        ],
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "Incident",
+              "Service Request"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "open, pending, resolved, closed, or a custom status's number as text (getAccount names it)"
+          },
+          "priority": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent",
+              null
+            ]
+          },
+          "urgency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              null
+            ]
+          },
+          "impact": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              null
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "email, portal, phone, chat, feedback_widget, yammer, aws_cloudwatch, pagerduty, walkup, slack, chatbot, workplace, employee_onboarding, alerts, ms_teams, employee_offboarding, or a number as text"
+          },
+          "requesterId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "requestedForId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Who a service request is for"
+          },
+          "agentId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The assigned agent (getAccount names it)"
+          },
+          "groupId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "departmentId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subCategory": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "itemCategory": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workspaceId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "dueBy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "description": "The ticket in the agent portal"
+          },
+          "requester": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "phone": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mobile": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Plain text"
+          },
+          "ccEmails": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "frDueBy": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When the first response is due"
+          },
+          "isEscalated": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "approvalStatusName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Service requests: Not Requested, Requested, Approved, Rejected"
+          },
+          "resolutionNotes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "firstRespondedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "resolvedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "closedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "customFields": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "contentType": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "integer"
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "requestedItems": {
+            "type": "array",
+            "description": "Service requests only: what was requested and where each item is",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "serviceItemId": {
+                  "type": "integer",
+                  "description": "The catalog item's display id"
+                },
+                "stage": {
+                  "type": "string",
+                  "description": "requested, delivered, cancelled, fulfilled, partially_fulfilled"
+                },
+                "quantity": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "costPerRequest": {
+                  "type": [
+                    "number",
+                    "string",
+                    "null"
+                  ]
+                },
+                "deliveryTime": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Hours"
+                },
+                "remarks": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "isParent": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "customFields": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "conversations": {
+            "type": "array",
+            "description": "Replies, incoming emails and notes, oldest first (up to 300)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "email (a reply or an incoming email), note, form, status, meta, feedback, forward"
+                },
+                "incoming": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "Came from the requester"
+                },
+                "private": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "A note only agents see"
+                },
+                "from": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "to": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "cc": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "userId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "body": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Plain text"
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "contentType": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": "integer"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "moreConversations": {
+            "type": "boolean",
+            "description": "More than 300 entries: the rest were left out"
+          }
+        },
+        "examples": [
+          {
+            "id": 4812,
+            "subject": "VPN drops every few minutes from home",
+            "type": "Incident",
+            "status": "open",
+            "priority": "high",
+            "urgency": "medium",
+            "impact": "medium",
+            "source": "portal",
+            "requesterId": 14000000301,
+            "requestedForId": 14000000301,
+            "agentId": 14000000101,
+            "groupId": 14000000201,
+            "departmentId": 14000000401,
+            "category": "Network",
+            "subCategory": "VPN",
+            "itemCategory": null,
+            "workspaceId": 2,
+            "tags": [
+              "vpn",
+              "remote"
+            ],
+            "createdAt": "2026-12-19T09:12:44Z",
+            "updatedAt": "2026-12-19T15:03:10Z",
+            "dueBy": "2026-12-21T17:00:00Z",
+            "url": "https://acme.freshservice.com/helpdesk/tickets/4812",
+            "requester": {
+              "id": 14000000301,
+              "name": "Maya Patel",
+              "email": "maya.patel@brightlane.io",
+              "phone": null,
+              "mobile": "+49 151 5550 187"
+            },
+            "description": "Since this morning the VPN disconnects every 5 minutes.\nI am on Wi-Fi at home.",
+            "ccEmails": [],
+            "frDueBy": "2026-12-20T13:00:00Z",
+            "isEscalated": false,
+            "approvalStatusName": null,
+            "resolutionNotes": null,
+            "stats": {
+              "firstRespondedAt": "2026-12-19T10:01:12Z",
+              "resolvedAt": null,
+              "closedAt": null
+            },
+            "customFields": {
+              "office_location": "Berlin",
+              "laptop_model": null
+            },
+            "attachments": [],
+            "conversations": [
+              {
+                "id": 14000050001,
+                "kind": "email",
+                "incoming": false,
+                "private": false,
+                "from": "helpdesk@acme.freshservice.com",
+                "to": [
+                  "maya.patel@brightlane.io"
+                ],
+                "cc": [],
+                "userId": 14000000101,
+                "body": "Could you send a screenshot of the VPN client when it drops?",
+                "createdAt": "2026-12-19T10:01:12Z",
+                "attachments": []
+              },
+              {
+                "id": 14000050002,
+                "kind": "email",
+                "incoming": true,
+                "private": false,
+                "from": "maya.patel@brightlane.io",
+                "to": [
+                  "helpdesk@acme.freshservice.com"
+                ],
+                "cc": [],
+                "userId": 14000000301,
+                "body": "Here it is.",
+                "createdAt": "2026-12-19T11:20:40Z",
+                "attachments": [
+                  {
+                    "name": "vpn-error.png",
+                    "contentType": "image/png",
+                    "size": 115399,
+                    "url": "https://acme.attachments.freshservice.com/data/helpdesk/attachments/production/14000060001/original/vpn-error.png"
+                  }
+                ]
+              },
+              {
+                "id": 14000050003,
+                "kind": "note",
+                "incoming": false,
+                "private": true,
+                "from": null,
+                "to": [],
+                "cc": [],
+                "userId": 14000000101,
+                "body": "Same symptom as INC-4790: the split-tunnel profile. Pushing the new profile.",
+                "createdAt": "2026-12-19T14:55:03Z",
+                "attachments": []
+              }
+            ],
+            "moreConversations": false
+          },
+          {
+            "id": 4815,
+            "subject": "Request for Maya Patel: MacBook Pro 14",
+            "type": "Service Request",
+            "status": "open",
+            "priority": "medium",
+            "urgency": "low",
+            "impact": "low",
+            "source": "portal",
+            "requesterId": 14000000301,
+            "requestedForId": 14000000301,
+            "agentId": null,
+            "groupId": 14000000202,
+            "departmentId": 14000000401,
+            "category": null,
+            "subCategory": null,
+            "itemCategory": null,
+            "workspaceId": 2,
+            "tags": [],
+            "createdAt": "2026-12-19T10:02:11Z",
+            "updatedAt": "2026-12-19T10:02:11Z",
+            "dueBy": "2026-12-24T10:02:11Z",
+            "url": "https://acme.freshservice.com/helpdesk/tickets/4815",
+            "requester": {
+              "id": 14000000301,
+              "name": "Maya Patel",
+              "email": "maya.patel@brightlane.io",
+              "phone": null,
+              "mobile": "+49 151 5550 187"
+            },
+            "description": "",
+            "ccEmails": [],
+            "frDueBy": "2026-12-20T13:00:00Z",
+            "isEscalated": false,
+            "approvalStatusName": "Not Requested",
+            "resolutionNotes": null,
+            "stats": {
+              "firstRespondedAt": null,
+              "resolvedAt": null,
+              "closedAt": null
+            },
+            "customFields": {
+              "office_location": null,
+              "laptop_model": null
+            },
+            "attachments": [],
+            "requestedItems": [
+              {
+                "id": 14000065001,
+                "serviceItemId": 12,
+                "stage": "requested",
+                "quantity": 1,
+                "costPerRequest": 2499,
+                "deliveryTime": 72,
+                "remarks": null,
+                "isParent": true,
+                "customFields": {
+                  "keyboard_layout": "German",
+                  "business_reason": "Replacing a 2019 laptop"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createTicket",
+      "title": "Create a ticket",
+      "description": "Creates an incident for a requester named by email, id or phone, with its status, priority, urgency, impact, agent, group, department, category, tags and custom fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "examples": [
+              "Laptop will not power on"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Plain text (line breaks kept) or HTML"
+          },
+          "email": {
+            "type": "string",
+            "description": "The requester's email; a new email adds a requester"
+          },
+          "requesterId": {
+            "type": "integer",
+            "description": "The requester's id (findPeople)"
+          },
+          "phone": {
+            "type": "string",
+            "description": "The requester's phone (with name when there is no email)"
+          },
+          "name": {
+            "type": "string",
+            "description": "The requester's name"
+          },
+          "status": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Status (default open): open, pending, resolved, closed (or a number)"
+          },
+          "priority": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Priority (default low): low, medium, high, urgent (or a number)"
+          },
+          "urgency": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Urgency: low, medium, high (or a number)"
+          },
+          "impact": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Impact: low, medium, high (or a number)"
+          },
+          "source": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Where it came from (default portal): email, portal, phone, chat, feedback_widget, walkup, slack (or a number)"
+          },
+          "agent": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The agent to assign: id, email or name"
+          },
+          "group": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The group to assign: id or name"
+          },
+          "department": {
+            "type": "integer",
+            "description": "The department's id (getAccount)"
+          },
+          "category": {
+            "type": "string",
+            "description": "Category (getAccount lists the paths)"
+          },
+          "subCategory": {
+            "type": "string"
+          },
+          "itemCategory": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ccEmails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "customFields": {
+            "type": "object",
+            "description": "Custom fields by name (getAccount)",
+            "examples": [
+              {
+                "office_location": "Lisbon"
+              }
+            ]
+          },
+          "workspace": {
+            "type": "integer",
+            "description": "The workspace (default: the primary one)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "subject": "Laptop will not power on",
+            "description": "Pressed the power button for 30 seconds: nothing.\nCharger LED is on.",
+            "email": "omar.haddad@brightlane.io",
+            "priority": "high",
+            "urgency": "high",
+            "impact": "medium",
+            "group": 14000000202,
+            "category": "Hardware",
+            "subCategory": "Computer",
+            "tags": [
+              "hardware"
+            ],
+            "customFields": {
+              "office_location": "Lisbon"
+            }
+          },
+          {
+            "subject": "Badge reader at door 3 is offline",
+            "description": "Badge reader at door 3 is offline since 7:00.",
+            "requesterId": 14000000301,
+            "agent": "sam.lee@acme.com"
+          }
+        ],
+        "required": [
+          "subject",
+          "description"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "Incident",
+              "Service Request"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "open, pending, resolved, closed, or a custom status's number as text (getAccount names it)"
+          },
+          "priority": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent",
+              null
+            ]
+          },
+          "urgency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              null
+            ]
+          },
+          "impact": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              null
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "email, portal, phone, chat, feedback_widget, yammer, aws_cloudwatch, pagerduty, walkup, slack, chatbot, workplace, employee_onboarding, alerts, ms_teams, employee_offboarding, or a number as text"
+          },
+          "requesterId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "requestedForId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Who a service request is for"
+          },
+          "agentId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The assigned agent (getAccount names it)"
+          },
+          "groupId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "departmentId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subCategory": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "itemCategory": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workspaceId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "dueBy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "description": "The ticket in the agent portal"
+          }
+        },
+        "examples": [
+          {
+            "id": 4821,
+            "subject": "Laptop will not power on",
+            "type": "Incident",
+            "status": "open",
+            "priority": "high",
+            "urgency": "high",
+            "impact": "medium",
+            "source": "portal",
+            "requesterId": 14000000302,
+            "requestedForId": 14000000302,
+            "agentId": null,
+            "groupId": 14000000202,
+            "departmentId": null,
+            "category": "Hardware",
+            "subCategory": "Computer",
+            "itemCategory": null,
+            "workspaceId": 2,
+            "tags": [
+              "hardware"
+            ],
+            "createdAt": "2026-12-20T08:30:00Z",
+            "updatedAt": "2026-12-20T08:30:00Z",
+            "dueBy": "2026-12-20T16:30:00Z",
+            "url": "https://acme.freshservice.com/helpdesk/tickets/4821"
+          },
+          {
+            "id": 4822,
+            "subject": "Badge reader at door 3 is offline",
+            "type": "Incident",
+            "status": "open",
+            "priority": "low",
+            "urgency": null,
+            "impact": null,
+            "source": "portal",
+            "requesterId": 14000000301,
+            "requestedForId": 14000000301,
+            "agentId": 14000000101,
+            "groupId": null,
+            "departmentId": 14000000401,
+            "category": null,
+            "subCategory": null,
+            "itemCategory": null,
+            "workspaceId": 2,
+            "createdAt": "2026-12-20T08:41:00Z",
+            "updatedAt": "2026-12-20T08:41:00Z",
+            "dueBy": "2026-12-23T08:41:00Z",
+            "url": "https://acme.freshservice.com/helpdesk/tickets/4822"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "updateTicket",
+      "title": "Update a ticket",
+      "description": "Changes a ticket's status, priority, urgency, impact, agent, group, department, category, subject, tags or custom fields, and sends a reply to the requester and/or adds a note, in one call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The ticket's number"
+          },
+          "status": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Status: open, pending, resolved, closed (or a number)",
+            "examples": [
+              "resolved"
+            ]
+          },
+          "priority": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Priority: low, medium, high, urgent (or a number)"
+          },
+          "urgency": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Urgency: low, medium, high (or a number)"
+          },
+          "impact": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Impact: low, medium, high (or a number)"
+          },
+          "agent": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The agent to assign: id, email, name, or none to unassign"
+          },
+          "group": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The group: id, name, or none"
+          },
+          "department": {
+            "type": "integer",
+            "description": "The department's id"
+          },
+          "category": {
+            "type": "string"
+          },
+          "subCategory": {
+            "type": "string"
+          },
+          "itemCategory": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "description": "The whole new tag list",
+            "items": {
+              "type": "string"
+            }
+          },
+          "addTags": {
+            "type": "array",
+            "description": "Tags to add, keeping the rest",
+            "items": {
+              "type": "string"
+            }
+          },
+          "removeTags": {
+            "type": "array",
+            "description": "Tags to remove, keeping the rest",
+            "items": {
+              "type": "string"
+            }
+          },
+          "customFields": {
+            "type": "object",
+            "description": "Custom fields by name"
+          },
+          "reply": {
+            "type": "string",
+            "description": "A reply emailed to the requester: plain text (line breaks kept) or HTML"
+          },
+          "replyCc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "replyBcc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string",
+            "description": "A note on the ticket: private unless notePublic"
+          },
+          "notePublic": {
+            "type": "boolean",
+            "description": "Let the requester see the note",
+            "default": false
+          },
+          "notifyEmails": {
+            "type": "array",
+            "description": "Agents to notify of the note",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "id": 4812,
+            "status": "resolved",
+            "reply": "The new VPN profile is pushed: please restart the client.\nReopen this ticket if it drops again."
+          },
+          {
+            "id": 4812,
+            "agent": "Sam Lee",
+            "addTags": [
+              "known-issue"
+            ],
+            "note": "Linked to problem 9 (recurring VPN disconnects)."
+          }
+        ],
+        "required": [
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "ticket": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The ticket after the change (fields as findTickets shows them), null when only a reply or note was sent",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "subject": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "examples": [
+                  "Incident",
+                  "Service Request"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "description": "open, pending, resolved, closed, or a custom status's number as text (getAccount names it)"
+              },
+              "priority": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  "urgent",
+                  null
+                ]
+              },
+              "urgency": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  null
+                ]
+              },
+              "impact": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  null
+                ]
+              },
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "email, portal, phone, chat, feedback_widget, yammer, aws_cloudwatch, pagerduty, walkup, slack, chatbot, workplace, employee_onboarding, alerts, ms_teams, employee_offboarding, or a number as text"
+              },
+              "requesterId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "requestedForId": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Who a service request is for"
+              },
+              "agentId": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "The assigned agent (getAccount names it)"
+              },
+              "groupId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "departmentId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "category": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "subCategory": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "itemCategory": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "workspaceId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "type": "string"
+              },
+              "dueBy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "description": "The ticket in the agent portal"
+              }
+            }
+          },
+          "reply": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The reply sent, or null",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "kind": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "email (a reply or an incoming email), note, form, status, meta, feedback, forward"
+              },
+              "incoming": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Came from the requester"
+              },
+              "private": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "A note only agents see"
+              },
+              "from": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "to": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cc": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "userId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "body": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Plain text"
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "contentType": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "note": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The note added, or null",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "kind": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "email (a reply or an incoming email), note, form, status, meta, feedback, forward"
+              },
+              "incoming": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Came from the requester"
+              },
+              "private": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "A note only agents see"
+              },
+              "from": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "to": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cc": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "userId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "body": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Plain text"
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "contentType": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "ticket": {
+              "id": 4812,
+              "subject": "VPN drops every few minutes from home",
+              "type": "Incident",
+              "status": "resolved",
+              "priority": "high",
+              "urgency": "medium",
+              "impact": "medium",
+              "source": "portal",
+              "requesterId": 14000000301,
+              "requestedForId": 14000000301,
+              "agentId": 14000000101,
+              "groupId": 14000000201,
+              "departmentId": 14000000401,
+              "category": "Network",
+              "subCategory": "VPN",
+              "itemCategory": null,
+              "workspaceId": 2,
+              "createdAt": "2026-12-19T09:12:44Z",
+              "updatedAt": "2026-12-20T09:05:00Z",
+              "dueBy": "2026-12-21T17:00:00Z",
+              "url": "https://acme.freshservice.com/helpdesk/tickets/4812"
+            },
+            "reply": {
+              "id": 14000050010,
+              "kind": "email",
+              "incoming": null,
+              "private": null,
+              "from": "helpdesk@acme.freshservice.com",
+              "to": [
+                "maya.patel@brightlane.io"
+              ],
+              "cc": [],
+              "userId": 14000000102,
+              "body": "The new VPN profile is pushed: please restart the client.\nReopen this ticket if it drops again.",
+              "createdAt": "2026-12-20T09:05:02Z",
+              "attachments": []
+            },
+            "note": null
+          },
+          {
+            "ticket": {
+              "id": 4812,
+              "subject": "VPN drops every few minutes from home",
+              "type": "Incident",
+              "status": "open",
+              "priority": "high",
+              "urgency": "medium",
+              "impact": "medium",
+              "source": "portal",
+              "requesterId": 14000000301,
+              "requestedForId": 14000000301,
+              "agentId": 14000000101,
+              "groupId": 14000000201,
+              "departmentId": 14000000401,
+              "category": "Network",
+              "subCategory": "VPN",
+              "itemCategory": null,
+              "workspaceId": 2,
+              "tags": [
+                "vpn",
+                "remote",
+                "known-issue"
+              ],
+              "createdAt": "2026-12-19T09:12:44Z",
+              "updatedAt": "2026-12-20T09:10:00Z",
+              "dueBy": "2026-12-21T17:00:00Z",
+              "url": "https://acme.freshservice.com/helpdesk/tickets/4812"
+            },
+            "reply": null,
+            "note": {
+              "id": 14000050011,
+              "kind": "note",
+              "incoming": false,
+              "private": true,
+              "from": null,
+              "to": [],
+              "cc": null,
+              "userId": 14000000102,
+              "body": "Linked to problem 9 (recurring VPN disconnects).",
+              "createdAt": "2026-12-20T09:10:03Z",
+              "attachments": []
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findCatalogItems",
+      "title": "Find service catalog items",
+      "description": "Finds service catalog items by words or category, lists them, or reads one with the fields its request form asks for.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "description": "Words to search published items for",
+            "examples": [
+              "laptop"
+            ]
+          },
+          "category": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "A catalog category: id or name",
+            "examples": [
+              "Hardware"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "description": "An item's display id: read it with its request form"
+          },
+          "workspace": {
+            "type": "integer",
+            "description": "The workspace (default: the primary one)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Items per page, 1 to 30 (default 30)",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "page": {
+            "type": "integer",
+            "description": "The page, from 1",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "term": "laptop"
+          },
+          {
+            "id": 12
+          },
+          {
+            "category": "Hardware",
+            "limit": 2
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "displayId": {
+                  "type": "integer",
+                  "description": "What requestCatalogItem takes"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "shortDescription": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "categoryId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "cost": {
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "deliveryTimeHours": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "allowQuantity": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "workspaceId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "published": {
+                  "type": "boolean"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "With id: plain text"
+                },
+                "allowAttachments": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "With id"
+                },
+                "isBundle": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "With id"
+                },
+                "fields": {
+                  "type": "array",
+                  "description": "With id: the request form's fields",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The key requestCatalogItem customFields takes"
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "required": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "choices": {
+                        "type": "array",
+                        "items": {}
+                      }
+                    }
+                  }
+                },
+                "childItems": {
+                  "type": "array",
+                  "description": "With id: bundled items",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "displayId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "examples": [
+          {
+            "items": [
+              {
+                "displayId": 12,
+                "name": "MacBook Pro 14",
+                "shortDescription": "M4 Pro, 24 GB, 1 TB, for engineering and finance",
+                "categoryId": 14000080001,
+                "cost": "2499.00",
+                "deliveryTimeHours": 72,
+                "allowQuantity": true,
+                "workspaceId": 2,
+                "published": true
+              },
+              {
+                "displayId": 13,
+                "name": "Dell Latitude 7450",
+                "shortDescription": "Standard Windows laptop",
+                "categoryId": 14000080001,
+                "cost": "1399.00",
+                "deliveryTimeHours": 48,
+                "allowQuantity": true,
+                "workspaceId": 2,
+                "published": true
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "items": [
+              {
+                "displayId": 12,
+                "name": "MacBook Pro 14",
+                "shortDescription": "M4 Pro, 24 GB, 1 TB, for engineering and finance",
+                "categoryId": 14000080001,
+                "cost": "2499.00",
+                "deliveryTimeHours": 72,
+                "allowQuantity": true,
+                "workspaceId": 2,
+                "published": true,
+                "description": "Apple MacBook Pro 14-inch.\nShipped to your office within 3 days.",
+                "allowAttachments": false,
+                "isBundle": false,
+                "fields": [
+                  {
+                    "name": "keyboard_layout",
+                    "label": "Keyboard layout",
+                    "type": "custom_dropdown",
+                    "required": true,
+                    "choices": [
+                      "US",
+                      "German",
+                      "UK"
+                    ]
+                  },
+                  {
+                    "name": "business_reason",
+                    "label": "Business reason",
+                    "type": "custom_paragraph",
+                    "required": false,
+                    "choices": []
+                  }
+                ],
+                "childItems": []
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "items": [
+              {
+                "displayId": 12,
+                "name": "MacBook Pro 14",
+                "shortDescription": "M4 Pro, 24 GB, 1 TB, for engineering and finance",
+                "categoryId": 14000080001,
+                "cost": "2499.00",
+                "deliveryTimeHours": 72,
+                "allowQuantity": true,
+                "workspaceId": 2,
+                "published": true
+              },
+              {
+                "displayId": 13,
+                "name": "Dell Latitude 7450",
+                "shortDescription": "Standard Windows laptop",
+                "categoryId": 14000080001,
+                "cost": "1399.00",
+                "deliveryTimeHours": 48,
+                "allowQuantity": true,
+                "workspaceId": 2,
+                "published": true
+              }
+            ],
+            "nextPage": 2
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "requestCatalogItem",
+      "title": "Request a catalog item",
+      "description": "Places a service request for a catalog item (by display id or name) for the API key's agent, a requester, or someone else, with the item's form fields and quantity.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The item: its display id (findCatalogItems) or its name",
+            "examples": [
+              "MacBook Pro 14"
+            ]
+          },
+          "email": {
+            "type": "string",
+            "description": "The requester's email (default: the API key's agent)"
+          },
+          "requestedFor": {
+            "type": "string",
+            "description": "The email of the person it is for, when not the requester"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "How many (when the item allows it)",
+            "minimum": 1
+          },
+          "customFields": {
+            "type": "object",
+            "description": "The item's form fields by name (findCatalogItems with id lists them)",
+            "examples": [
+              {
+                "keyboard_layout": "German"
+              }
+            ]
+          },
+          "workspace": {
+            "type": "integer",
+            "description": "The workspace (default: the primary one)"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "item": "MacBook Pro 14",
+            "email": "omar.haddad@brightlane.io",
+            "requestedFor": "maya.patel@brightlane.io",
+            "customFields": {
+              "keyboard_layout": "German",
+              "business_reason": "Replacing a 2019 laptop"
+            }
+          },
+          {
+            "item": 13,
+            "quantity": 2
+          }
+        ],
+        "required": [
+          "item"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "Incident",
+              "Service Request"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "open, pending, resolved, closed, or a custom status's number as text (getAccount names it)"
+          },
+          "priority": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent",
+              null
+            ]
+          },
+          "urgency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              null
+            ]
+          },
+          "impact": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              null
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "email, portal, phone, chat, feedback_widget, yammer, aws_cloudwatch, pagerduty, walkup, slack, chatbot, workplace, employee_onboarding, alerts, ms_teams, employee_offboarding, or a number as text"
+          },
+          "requesterId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "requestedForId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Who a service request is for"
+          },
+          "agentId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The assigned agent (getAccount names it)"
+          },
+          "groupId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "departmentId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subCategory": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "itemCategory": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workspaceId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "dueBy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "description": "The ticket in the agent portal"
+          },
+          "approvalStatus": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Not Requested, Requested, Approved, Rejected"
+          },
+          "item": {
+            "type": "object",
+            "properties": {
+              "displayId": {
+                "type": "integer"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "When the item was named"
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "id": 4823,
+            "subject": "Request for Maya Patel: MacBook Pro 14",
+            "type": "Service Request",
+            "status": "open",
+            "priority": "medium",
+            "urgency": "low",
+            "impact": "low",
+            "source": "portal",
+            "requesterId": 14000000302,
+            "requestedForId": 14000000301,
+            "agentId": null,
+            "groupId": 14000000202,
+            "departmentId": 14000000401,
+            "category": null,
+            "subCategory": null,
+            "itemCategory": null,
+            "workspaceId": 2,
+            "createdAt": "2026-12-20T09:20:00Z",
+            "updatedAt": "2026-12-20T09:20:00Z",
+            "dueBy": "2026-12-23T09:20:00Z",
+            "url": "https://acme.freshservice.com/helpdesk/tickets/4823",
+            "approvalStatus": "Requested",
+            "item": {
+              "displayId": 12,
+              "name": "MacBook Pro 14"
+            }
+          },
+          {
+            "id": 4824,
+            "subject": "Request for Priya Nair: Dell Latitude 7450",
+            "type": "Service Request",
+            "status": "open",
+            "priority": "medium",
+            "urgency": "low",
+            "impact": "low",
+            "source": "portal",
+            "requesterId": 14000000102,
+            "requestedForId": 14000000102,
+            "agentId": null,
+            "groupId": 14000000202,
+            "departmentId": 14000000401,
+            "category": null,
+            "subCategory": null,
+            "itemCategory": null,
+            "workspaceId": 2,
+            "createdAt": "2026-12-20T09:25:00Z",
+            "updatedAt": "2026-12-20T09:25:00Z",
+            "dueBy": "2026-12-22T09:25:00Z",
+            "url": "https://acme.freshservice.com/helpdesk/tickets/4824",
+            "approvalStatus": "Not Requested",
+            "item": {
+              "displayId": 13,
+              "name": null
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findAssets",
+      "title": "Find assets",
+      "description": "Finds assets by name, serial number or asset tag, filters them by type, state, user, department, location or a Freshservice filter query, lists them, or reads one with its type's fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "An asset's display id: read it with its type's fields"
+          },
+          "name": {
+            "type": "string",
+            "description": "Assets whose name matches"
+          },
+          "serialNumber": {
+            "type": "string",
+            "description": "Assets with this serial number"
+          },
+          "assetTag": {
+            "type": "string",
+            "description": "Assets with this asset tag"
+          },
+          "assetType": {
+            "type": "integer",
+            "description": "The asset type's id"
+          },
+          "state": {
+            "type": "string",
+            "description": "The asset state",
+            "examples": [
+              "In Use",
+              "In Stock"
+            ]
+          },
+          "user": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Assets used by this person: id or email",
+            "examples": [
+              "maya.patel@brightlane.io"
+            ]
+          },
+          "department": {
+            "type": "integer",
+            "description": "The department's id"
+          },
+          "location": {
+            "type": "integer",
+            "description": "The location's id"
+          },
+          "query": {
+            "type": "string",
+            "description": "More filter conditions in Freshservice's syntax (asset_type_id, asset_state, user_id, agent_id, created_at...)"
+          },
+          "workspace": {
+            "type": "integer",
+            "description": "The workspace (default: the primary one; 0: all)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Lists only: assets per page, 1 to 100 (default 30)",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "page": {
+            "type": "integer",
+            "description": "The page, from 1 (filters: up to 40)",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "user": "maya.patel@brightlane.io"
+          },
+          {
+            "serialNumber": "C02XK1Q4MD6T"
+          },
+          {
+            "id": 311
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "displayId": {
+                  "type": "integer",
+                  "description": "What findAssets id takes"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "assetTag": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "assetTypeId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "impact": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "examples": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "usageType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "examples": [
+                    "permanent",
+                    "loaner"
+                  ]
+                },
+                "userId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Used by"
+                },
+                "agentId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Managed by"
+                },
+                "groupId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Managed by group"
+                },
+                "departmentId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "locationId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "assignedOn": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "workspaceId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "type": "string"
+                },
+                "typeFields": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "With id: the asset type's fields (serial number, state, vendor, cost, warranty...), named with the type's id as suffix"
+                }
+              }
+            }
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "examples": [
+          {
+            "assets": [
+              {
+                "displayId": 311,
+                "id": 14000090311,
+                "name": "MacBook Pro - Maya Patel",
+                "assetTag": "ASSET-311",
+                "assetTypeId": 14000000611,
+                "impact": "medium",
+                "usageType": "permanent",
+                "userId": 14000000301,
+                "agentId": 14000000102,
+                "groupId": 14000000202,
+                "departmentId": 14000000401,
+                "locationId": 14000000501,
+                "assignedOn": "2025-05-20T09:00:00Z",
+                "description": "Issued 2025-05",
+                "workspaceId": 2,
+                "createdAt": "2025-05-19T16:00:00Z",
+                "updatedAt": "2026-11-03T10:12:00Z"
+              },
+              {
+                "displayId": 342,
+                "id": 14000090342,
+                "name": "Dell U2723QE - Maya Patel",
+                "assetTag": "ASSET-342",
+                "assetTypeId": 14000000612,
+                "impact": "low",
+                "usageType": "permanent",
+                "userId": 14000000301,
+                "agentId": 14000000102,
+                "groupId": 14000000202,
+                "departmentId": 14000000401,
+                "locationId": 14000000501,
+                "assignedOn": "2025-05-20T09:05:00Z",
+                "description": null,
+                "workspaceId": 2,
+                "createdAt": "2025-05-19T16:05:00Z",
+                "updatedAt": "2025-05-20T09:05:00Z"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "assets": [
+              {
+                "displayId": 311,
+                "id": 14000090311,
+                "name": "MacBook Pro - Maya Patel",
+                "assetTag": "ASSET-311",
+                "assetTypeId": 14000000611,
+                "impact": "medium",
+                "usageType": "permanent",
+                "userId": 14000000301,
+                "agentId": 14000000102,
+                "groupId": 14000000202,
+                "departmentId": 14000000401,
+                "locationId": 14000000501,
+                "assignedOn": "2025-05-20T09:00:00Z",
+                "description": "Issued 2025-05",
+                "workspaceId": 2,
+                "createdAt": "2025-05-19T16:00:00Z",
+                "updatedAt": "2026-11-03T10:12:00Z"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "assets": [
+              {
+                "displayId": 311,
+                "id": 14000090311,
+                "name": "MacBook Pro - Maya Patel",
+                "assetTag": "ASSET-311",
+                "assetTypeId": 14000000611,
+                "impact": "medium",
+                "usageType": "permanent",
+                "userId": 14000000301,
+                "agentId": 14000000102,
+                "groupId": 14000000202,
+                "departmentId": 14000000401,
+                "locationId": 14000000501,
+                "assignedOn": "2025-05-20T09:00:00Z",
+                "description": "Issued 2025-05",
+                "workspaceId": 2,
+                "createdAt": "2025-05-19T16:00:00Z",
+                "updatedAt": "2026-11-03T10:12:00Z",
+                "typeFields": {
+                  "product_611": 14000000701,
+                  "vendor_611": 14000000801,
+                  "cost_611": 2499,
+                  "warranty_611": 36,
+                  "acquisition_date_611": "2025-05-19T00:00:00Z",
+                  "warranty_expiry_date_611": "2028-05-19T00:00:00Z",
+                  "asset_state_611": "In Use",
+                  "serial_number_611": "C02XK1Q4MD6T",
+                  "last_audit_date_611": null
+                }
+              }
+            ],
+            "nextPage": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findPeople",
+      "title": "Find requesters and agents",
+      "description": "Finds requesters (employees) and agents by email, name, phone, department or a Freshservice filter query, lists them, or reads one by id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "A person's id: read them"
+          },
+          "email": {
+            "type": "string",
+            "description": "Their email"
+          },
+          "name": {
+            "type": "string",
+            "description": "Names starting with this (first or last name; the whole name when it has a space)",
+            "examples": [
+              "maya"
+            ]
+          },
+          "phone": {
+            "type": "string",
+            "description": "A work or mobile phone"
+          },
+          "kind": {
+            "type": "string",
+            "description": "Requesters, agents, or both (default)",
+            "enum": [
+              "requester",
+              "agent",
+              "any"
+            ]
+          },
+          "department": {
+            "type": "integer",
+            "description": "The department's id"
+          },
+          "query": {
+            "type": "string",
+            "description": "More filter conditions in Freshservice's syntax (job_title, location_id, reporting_manager_id, created_at, custom fields...)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Lists only: people per page and kind, 1 to 100 (default 30)",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "page": {
+            "type": "integer",
+            "description": "The page, from 1 (filters: up to 40)",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "maya"
+          },
+          {
+            "email": "sam.lee@acme.com",
+            "kind": "agent"
+          },
+          {
+            "id": 14000000302
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "people": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "requester",
+                    "agent"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "otherEmails": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "jobTitle": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "workPhone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "mobilePhone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "departmentIds": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "locationId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "reportingManagerId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "active": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "timeZone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "language": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "occasional": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "Agents only: an occasional agent"
+                },
+                "groupIds": {
+                  "type": "array",
+                  "description": "Agents only: the groups they are a member of",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "type": "string"
+                },
+                "customFields": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "errors": {
+            "type": "object",
+            "description": "Only when one kind was refused (agents need the Manage Agents permission): its refusal, by kind",
+            "properties": {
+              "requesters": {
+                "type": "string"
+              },
+              "agents": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "people": [
+              {
+                "id": 14000000301,
+                "kind": "requester",
+                "name": "Maya Patel",
+                "email": "maya.patel@brightlane.io",
+                "otherEmails": [],
+                "jobTitle": "Financial Analyst",
+                "workPhone": null,
+                "mobilePhone": "+49 151 5550 187",
+                "departmentIds": [
+                  14000000401
+                ],
+                "locationId": 14000000501,
+                "reportingManagerId": null,
+                "active": true,
+                "timeZone": "Berlin",
+                "language": "en",
+                "createdAt": "2025-05-14T09:00:00Z",
+                "updatedAt": "2026-10-01T12:00:00Z",
+                "customFields": {
+                  "employee_id": "E-1042"
+                }
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "people": [
+              {
+                "id": 14000000101,
+                "kind": "agent",
+                "name": "Sam Lee",
+                "email": "sam.lee@acme.com",
+                "otherEmails": [],
+                "jobTitle": "Network Engineer",
+                "workPhone": "+49 30 5550 101",
+                "mobilePhone": null,
+                "departmentIds": [],
+                "locationId": null,
+                "reportingManagerId": null,
+                "active": true,
+                "timeZone": "Berlin",
+                "language": "en",
+                "occasional": false,
+                "groupIds": [
+                  14000000201
+                ],
+                "createdAt": "2025-03-02T08:00:00Z",
+                "updatedAt": "2026-11-02T10:00:00Z",
+                "customFields": {}
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "people": [
+              {
+                "id": 14000000302,
+                "kind": "requester",
+                "name": "Omar Haddad",
+                "email": "omar.haddad@brightlane.io",
+                "otherEmails": [],
+                "jobTitle": "Account Manager",
+                "workPhone": "+351 21 555 0144",
+                "mobilePhone": null,
+                "departmentIds": [],
+                "locationId": 14000000502,
+                "reportingManagerId": null,
+                "active": true,
+                "timeZone": "Lisbon",
+                "language": "en",
+                "createdAt": "2025-05-14T09:00:00Z",
+                "updatedAt": "2026-10-01T12:00:00Z",
+                "customFields": {
+                  "employee_id": "E-1107"
+                }
+              }
+            ],
+            "nextPage": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findChanges",
+      "title": "Find changes and problems",
+      "description": "Finds changes by status, priority, impact, risk, type, agent, group, requester, a view or a Freshservice filter query, lists problems, or reads a change or a problem by id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "Changes (default) or problems",
+            "enum": [
+              "change",
+              "problem"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "description": "A change's or problem's number: read it"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                }
+              }
+            ],
+            "description": "Change status: open, planning, awaiting_approval, pending_release, pending_review, closed (or a number); a list matches any"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                }
+              }
+            ],
+            "description": "Priority: low, medium, high, urgent (or a number); a list matches any"
+          },
+          "impact": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                }
+              }
+            ],
+            "description": "Impact: low, medium, high (or a number); a list matches any"
+          },
+          "risk": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                }
+              }
+            ],
+            "description": "Risk: low, medium, high, very_high (or a number); a list matches any"
+          },
+          "changeType": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                }
+              }
+            ],
+            "description": "Change type: minor, standard, major, emergency (or a number); a list matches any"
+          },
+          "agent": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The change owner: id, email, name, or none"
+          },
+          "group": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The group: id, name, or none"
+          },
+          "requester": {
+            "type": "integer",
+            "description": "The requester's id"
+          },
+          "updatedSince": {
+            "type": "string",
+            "description": "Updated on or after this day. A day: 2026-12-01, today, yesterday or 7daysAgo"
+          },
+          "query": {
+            "type": "string",
+            "description": "More conditions in Freshservice's change filter syntax (planned_start_date, custom fields...; !: means not)"
+          },
+          "view": {
+            "type": "string",
+            "description": "A change view: its name (my_open, unassigned...) or a custom view's id (not with filters)"
+          },
+          "workspace": {
+            "type": "integer",
+            "description": "The workspace (default: the primary one; 0: all)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Lists only: records per page, 1 to 100 (default 30)",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "page": {
+            "type": "integer",
+            "description": "The page, from 1",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "status": [
+              "planning",
+              "awaiting_approval"
+            ],
+            "risk": [
+              "high",
+              "very_high"
+            ]
+          },
+          {
+            "kind": "problem"
+          },
+          {
+            "id": 57
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "change",
+                    "problem"
+                  ]
+                },
+                "subject": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "description": "Changes: open, planning, awaiting_approval, pending_release, pending_review, closed; problems: open, change_requested, closed"
+                },
+                "priority": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    "urgent",
+                    null
+                  ]
+                },
+                "impact": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    null
+                  ]
+                },
+                "risk": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Changes: low, medium, high, very_high"
+                },
+                "changeType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Changes: minor, standard, major, emergency"
+                },
+                "plannedStartDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Changes"
+                },
+                "plannedEndDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Changes"
+                },
+                "knownError": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "Problems"
+                },
+                "dueBy": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Problems"
+                },
+                "agentId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "groupId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "requesterId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "departmentId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "category": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "subCategory": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "itemCategory": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "workspaceId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "updatedAt": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "The record in the agent portal"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "With id"
+                },
+                "customFields": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "With id"
+                },
+                "analysis": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "With id, problems: cause, symptom and impact"
+                }
+              }
+            }
+          },
+          "nextPage": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "examples": [
+          {
+            "records": [
+              {
+                "id": 61,
+                "kind": "change",
+                "subject": "Upgrade the VPN concentrator firmware",
+                "status": "planning",
+                "priority": "medium",
+                "impact": "medium",
+                "risk": "very_high",
+                "changeType": "standard",
+                "plannedStartDate": "2027-01-05T21:00:00Z",
+                "plannedEndDate": "2027-01-05T23:00:00Z",
+                "agentId": 14000000101,
+                "groupId": 14000000201,
+                "requesterId": 14000000101,
+                "departmentId": null,
+                "category": "Network",
+                "subCategory": "VPN",
+                "itemCategory": null,
+                "workspaceId": 2,
+                "createdAt": "2026-12-17T08:30:00Z",
+                "updatedAt": "2026-12-19T09:10:00Z",
+                "url": "https://acme.freshservice.com/itil/changes/61"
+              },
+              {
+                "id": 57,
+                "kind": "change",
+                "subject": "Replace Berlin core firewalls",
+                "status": "awaiting_approval",
+                "priority": "high",
+                "impact": "high",
+                "risk": "high",
+                "changeType": "major",
+                "plannedStartDate": "2026-12-28T22:00:00Z",
+                "plannedEndDate": "2026-12-29T02:00:00Z",
+                "agentId": 14000000101,
+                "groupId": 14000000201,
+                "requesterId": 14000000101,
+                "departmentId": null,
+                "category": "Network",
+                "subCategory": "Firewall",
+                "itemCategory": null,
+                "workspaceId": 2,
+                "createdAt": "2026-12-10T09:00:00Z",
+                "updatedAt": "2026-12-18T16:20:00Z",
+                "url": "https://acme.freshservice.com/itil/changes/57"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "records": [
+              {
+                "id": 9,
+                "kind": "problem",
+                "subject": "Recurring VPN disconnects",
+                "status": "open",
+                "priority": "high",
+                "impact": "medium",
+                "knownError": true,
+                "dueBy": "2026-12-23T17:00:00Z",
+                "agentId": 14000000101,
+                "groupId": 14000000201,
+                "requesterId": 14000000101,
+                "departmentId": null,
+                "category": "Network",
+                "subCategory": "VPN",
+                "itemCategory": null,
+                "workspaceId": 2,
+                "createdAt": "2026-12-19T15:10:00Z",
+                "updatedAt": "2026-12-19T15:10:00Z",
+                "url": "https://acme.freshservice.com/itil/problems/9"
+              }
+            ],
+            "nextPage": null
+          },
+          {
+            "records": [
+              {
+                "id": 57,
+                "kind": "change",
+                "subject": "Replace Berlin core firewalls",
+                "status": "awaiting_approval",
+                "priority": "high",
+                "impact": "high",
+                "risk": "high",
+                "changeType": "major",
+                "plannedStartDate": "2026-12-28T22:00:00Z",
+                "plannedEndDate": "2026-12-29T02:00:00Z",
+                "agentId": 14000000101,
+                "groupId": 14000000201,
+                "requesterId": 14000000101,
+                "departmentId": null,
+                "category": "Network",
+                "subCategory": "Firewall",
+                "itemCategory": null,
+                "workspaceId": 2,
+                "createdAt": "2026-12-10T09:00:00Z",
+                "updatedAt": "2026-12-18T16:20:00Z",
+                "url": "https://acme.freshservice.com/itil/changes/57",
+                "description": "Replace the core firewall pair in Berlin with the new model.",
+                "customFields": {
+                  "rollback_plan": "Swap the old pair back in",
+                  "cab_date": "2026-12-22"
+                }
+              }
+            ],
+            "nextPage": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "searchSolutions",
+      "title": "Search solution articles",
+      "description": "Finds published knowledge base (solution) articles by words, or reads one by id, as plain text with their folder, category and portal link to send.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "description": "Words to search for",
+            "examples": [
+              "vpn"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "description": "An article's id: read it"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Articles to answer, 1 to 30 (default 10)",
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "term": "vpn drops"
+          },
+          {
+            "id": 14000003001
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "articles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The article as plain text"
+                },
+                "status": {
+                  "type": "string",
+                  "examples": [
+                    "published",
+                    "draft"
+                  ]
+                },
+                "folderId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "folderName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "When reading one by id"
+                },
+                "categoryId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "categoryName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "When reading one by id"
+                },
+                "tags": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "keywords": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "views": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "thumbsUp": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "thumbsDown": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "updatedAt": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "The article in the self-service portal, to send"
+                }
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "total": 1,
+            "articles": [
+              {
+                "id": 14000003001,
+                "title": "Fix VPN drops on home Wi-Fi",
+                "text": "1. Open the VPN client. 2. Choose Settings > Profiles and pick Home (full tunnel).",
+                "status": "published",
+                "folderId": 14000004001,
+                "folderName": null,
+                "categoryId": 14000005001,
+                "categoryName": null,
+                "tags": null,
+                "keywords": [
+                  "vpn",
+                  "wifi"
+                ],
+                "views": 830,
+                "thumbsUp": 41,
+                "thumbsDown": 2,
+                "updatedAt": "2026-11-20T14:30:00Z",
+                "url": "https://acme.freshservice.com/support/solutions/articles/14000003001"
+              }
+            ]
+          },
+          {
+            "total": 1,
+            "articles": [
+              {
+                "id": 14000003001,
+                "title": "Fix VPN drops on home Wi-Fi",
+                "text": "1. Open the VPN client. 2. Choose Settings > Profiles and pick Home (full tunnel).",
+                "status": "published",
+                "folderId": 14000004001,
+                "folderName": "Remote work",
+                "categoryId": 14000005001,
+                "categoryName": "Network",
+                "tags": [
+                  "vpn"
+                ],
+                "keywords": [
+                  "vpn",
+                  "wifi"
+                ],
+                "views": 830,
+                "thumbsUp": 41,
+                "thumbsDown": 2,
+                "updatedAt": "2026-11-20T14:30:00Z",
+                "url": "https://acme.freshservice.com/support/solutions/articles/14000003001"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getAccount",
+      "title": "Read the account",
+      "description": "Reads who the API key signs in as, the agents, groups, departments, ticket statuses (custom ones too), sources, categories and custom fields that other tools take, and the workspaces.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "examples": [
+          {}
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "me": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The agent the API key belongs to",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          "agents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "departments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "customerName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "What requesters see"
+                }
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "categories": {
+            "type": "array",
+            "description": "Category paths: Category > Sub-category > Item",
+            "items": {
+              "type": "string"
+            }
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The key customFields takes"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "requiredForClosure": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "Needed before resolving or closing"
+                },
+                "choices": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          },
+          "workspaces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "primary": {
+                  "type": "boolean"
+                },
+                "state": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "errors": {
+            "type": "object",
+            "description": "Only when a section was refused: its refusal",
+            "properties": {
+              "ticketFields": {
+                "type": "string"
+              },
+              "workspaces": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "me": {
+              "id": 14000000102,
+              "name": "Priya Nair"
+            },
+            "agents": [
+              {
+                "id": 14000000101,
+                "name": "Sam Lee",
+                "active": true
+              },
+              {
+                "id": 14000000102,
+                "name": "Priya Nair",
+                "active": true
+              },
+              {
+                "id": 14000000103,
+                "name": "Jon Weber",
+                "active": false
+              }
+            ],
+            "groups": [
+              {
+                "id": 14000000201,
+                "name": "Network Team"
+              },
+              {
+                "id": 14000000202,
+                "name": "Service Desk"
+              }
+            ],
+            "departments": [
+              {
+                "id": 14000000401,
+                "name": "Finance"
+              },
+              {
+                "id": 14000000402,
+                "name": "Engineering"
+              }
+            ],
+            "statuses": [
+              {
+                "id": 2,
+                "name": "Open",
+                "customerName": "Being Processed"
+              },
+              {
+                "id": 3,
+                "name": "Pending",
+                "customerName": "Awaiting your Reply"
+              },
+              {
+                "id": 4,
+                "name": "Resolved",
+                "customerName": "This ticket has been Resolved"
+              },
+              {
+                "id": 5,
+                "name": "Closed",
+                "customerName": "This ticket has been Closed"
+              },
+              {
+                "id": 6,
+                "name": "Waiting on Vendor",
+                "customerName": "Being Processed"
+              }
+            ],
+            "sources": [
+              {
+                "id": 1,
+                "name": "Email"
+              },
+              {
+                "id": 2,
+                "name": "Portal"
+              },
+              {
+                "id": 3,
+                "name": "Phone"
+              },
+              {
+                "id": 4,
+                "name": "Chat"
+              }
+            ],
+            "categories": [
+              "Hardware",
+              "Hardware > Computer",
+              "Hardware > Computer > Mac",
+              "Hardware > Computer > PC",
+              "Network",
+              "Network > VPN"
+            ],
+            "customFields": [
+              {
+                "name": "office_location",
+                "label": "Office location",
+                "type": "custom_dropdown",
+                "required": false,
+                "requiredForClosure": true,
+                "choices": [
+                  "Berlin",
+                  "Lisbon"
+                ]
+              },
+              {
+                "name": "laptop_model",
+                "label": "Laptop model",
+                "type": "custom_text",
+                "required": false,
+                "requiredForClosure": false,
+                "choices": []
+              }
+            ],
+            "workspaces": [
+              {
+                "id": 2,
+                "name": "IT",
+                "primary": true,
+                "state": "active"
+              },
+              {
+                "id": 3,
+                "name": "HR",
+                "primary": false,
+                "state": "active"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
