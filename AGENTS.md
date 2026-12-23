@@ -56,6 +56,8 @@ and durable: add an entry only when a future session needs to know it.
 - Tools take a `&mut impl Transport` and an `&impl Settings` from
   `mesher-connectors-kit`. Tests use `FakeTransport` and `FakeSettings`
   (feature `test-util`), so no test touches the network.
+- A tool that works offline (`language-detector`) takes neither, and its
+  manifest has no `permissions`, `auth` or `base_url`.
 - No `unwrap` in library code. `expect` only for a documented invariant,
   such as `Api::post` encoding a derived `Serialize` body (with a `# Panics`
   doc saying why it cannot).

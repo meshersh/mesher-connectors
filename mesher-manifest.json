@@ -14,6 +14,7 @@
     { "group": "social-media", "category": "social-media", "index": "connectors/social-media/social-media/mesher-manifest.json" },
     { "group": "software", "category": "databases", "index": "connectors/software/databases/mesher-manifest.json" },
     { "group": "software", "category": "developer-tools", "index": "connectors/software/developer-tools/mesher-manifest.json" },
+    { "group": "utilities", "category": "utilities", "index": "connectors/utilities/utilities/mesher-manifest.json" },
     { "group": "ai", "category": "design", "index": "remote-connectors/ai/design/mesher-manifest.json" },
     { "group": "ai", "category": "machine-learning", "index": "remote-connectors/ai/machine-learning/mesher-manifest.json" },
     { "group": "ai", "category": "video-audio", "index": "remote-connectors/ai/video-audio/mesher-manifest.json" },
@@ -35,8 +36,7 @@
     { "group": "software", "category": "search", "index": "remote-connectors/software/search/mesher-manifest.json" },
     { "group": "software", "category": "security", "index": "remote-connectors/software/security/mesher-manifest.json" },
     { "group": "travel", "category": "entertainment", "index": "remote-connectors/travel/entertainment/mesher-manifest.json" },
-    { "group": "travel", "category": "travel", "index": "remote-connectors/travel/travel/mesher-manifest.json" },
-    { "group": "utilities", "category": "utilities", "index": "remote-connectors/utilities/utilities/mesher-manifest.json" }
+    { "group": "travel", "category": "travel", "index": "remote-connectors/travel/travel/mesher-manifest.json" }
   ],
   "bundles": [
     {

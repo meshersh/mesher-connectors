@@ -256,9 +256,10 @@ for (const dir of connectors) {
 
     const baseUrl = manifest.inputs?.find((input) => input.name === 'base_url')?.default
     if (!manifest.auth && !baseUrl) {
-      // A connector that signs in nowhere and reads the addresses its calls
-      // name (rss-feeds' feeds) has no API host to default to.
-      assert.ok(manifest.permissions?.http?.allow?.length > 0, 'it names what it may reach')
+      // A connector that signs in nowhere has no API host to default to: it
+      // reads the addresses its calls name (rss-feeds' feeds), or works
+      // offline (language-detector) and asks for no permission at all.
+      assert.ok(!('permissions' in manifest) || manifest.permissions.http?.allow?.length > 0, 'it names what it may reach')
     } else {
       assert.ok(baseUrl, 'a base_url input with a default')
       // A self-hosted product (`https://{instance}`) has no host of its own: a
