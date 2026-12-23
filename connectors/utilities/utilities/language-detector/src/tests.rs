@@ -142,11 +142,12 @@ fn a_sentence_is_given_its_language_reliably() {
 
 #[test]
 fn probabilities_add_up_and_fall_in_order() {
-    let answer = ok("detectLanguage", &json!({"text": "Hej, tak", "limit": 10}));
+    let answer = ok("detectLanguage", &json!({"text": "Hej, tak", "limit": 5}));
     let shares: Vec<f64> = (answer["languages"].as_array().unwrap().iter())
         .map(|entry| entry["probability"].as_f64().unwrap())
         .collect();
-    assert_eq!(shares.len(), 10);
+    assert_eq!(shares.len(), 5);
+    assert_eq!(codes(&json!({"text": "Hej, tak"})).len(), 3);
     assert!(shares.is_sorted_by(|a, b| a >= b), "{shares:?}");
     assert!(shares.iter().sum::<f64>() <= 1.005, "{shares:?}");
     assert_eq!(answer["reliable"], false);
@@ -310,7 +311,7 @@ fn bad_input_is_refused() {
         (
             "detectLanguage",
             json!({"text": "a", "limit": 0}),
-            "limit is 0: use 1 to 10",
+            "limit is 0: use 1 to 5",
         ),
         (
             "detectLanguage",
@@ -330,8 +331,8 @@ fn bad_input_is_refused() {
         ("detectBatch", json!({}), "missing field `texts`"),
         (
             "detectBatch",
-            json!({"texts": ["a"], "limit": 11}),
-            "limit is 11",
+            json!({"texts": ["a"], "limit": 6}),
+            "limit is 6",
         ),
         (
             "detectBatch",

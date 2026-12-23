@@ -27,9 +27,9 @@ mesher_sdk::manifest!("manifest.json");
 mesher_sdk::skills!("skills");
 
 /// The most languages an answer ranks.
-const MAX_LIMIT: usize = 10;
+const MAX_LIMIT: usize = 5;
 /// The languages `detectLanguage` ranks unless the call says.
-const DEFAULT_LIMIT: usize = 5;
+const DEFAULT_LIMIT: usize = 3;
 /// The languages `detectBatch` ranks per text unless the call says.
 const DEFAULT_BATCH_LIMIT: usize = 1;
 /// The most texts `detectBatch` takes.

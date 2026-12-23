@@ -87,7 +87,7 @@ answers
 A short text: several languages are close, so `reliable` is false:
 
 ```json
-{"text": "Tak for hjælpen", "limit": 3}
+{"text": "Tak for hjælpen", "limit": 2}
 ```
 
 answers
@@ -106,12 +106,6 @@ answers
       "iso6393": "dan",
       "name": "Danish",
       "probability": 0.448
-    },
-    {
-      "code": "tr",
-      "iso6393": "tur",
-      "name": "Turkish",
-      "probability": 0.001
     }
   ],
   "reliable": false,
