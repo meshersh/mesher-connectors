@@ -95,6 +95,12 @@ Google's remote `gmail` server only drafts.
 | [`statuscake`](connectors/software/developer-tools/statuscake) | StatusCake API token (`Authorization: Bearer`, made at app.statuscake.com/User.php) | `listChecks` (uptime, pagespeed, SSL and heartbeat checks with status counts and SSL days left; by kind, status, tag, text), `getCheck` (every setting: servers, certificate, ping URL), `createCheck` (any kind, with sensible defaults; a heartbeat check's ping URL), `updateCheck` (changes only what you give; lists replaced or cleared), `pauseChecks` (by check or tag) and `deleteChecks` (a result for each), `getCheckHistory` (an uptime check's up and down periods with uptime percent and downtime, alerts sent and test results; a pagespeed check's runs and aggregates), `listMaintenanceWindows`, `saveMaintenanceWindow` (once or repeating, by check or tag, in local time), `deleteMaintenanceWindows`, `listContactGroups`, `saveContactGroup` (emails, mobile numbers, integrations, webhook), `deleteContactGroups`, `listLocations` (region codes and server IPs) |
 | [`teamcity`](connectors/software/developer-tools/teamcity) | `Authorization: Bearer` (a TeamCity access token; TeamCity Cloud or self-hosted, the server address asked at sign-in) | `listProjects` (projects and build configurations with each one's last build; which are failing), `listBuilds` (queued, running and finished builds by configuration, project, branch, state, status, user, agent, tag or time), `getBuild` (one build by id, build number or latest, with failed tests and stack traces, build problems, changes and the log tail), `listFailures` (tests and problems failing now under a project), `triggerBuild` (branch, parameters, comment, tags, agent, clean sources, rebuilt dependencies), `cancelBuild` (queued or running, optionally requeued), `listAgents` (busy, idle, disconnected, disabled with why; queue length), `updateAgent` (enable, disable, authorize) |
 
+### Utilities (`connectors/utilities/`)
+
+| Connector | Key | Tools |
+| --- | --- | --- |
+| [`language-detector`](connectors/utilities/utilities/language-detector) | None: works offline | `detectLanguage` (the likely languages of a text, ranked with calibrated probabilities, among 70 or the ones the call allows), `detectBatch` (the same for up to 500 texts, with a count per language) |
+
 ### Remote MCP servers (`remote-connectors/`)
 
 Hosted MCP servers that the catalog lists next to the components. Nothing is
@@ -642,6 +648,7 @@ connectors/
   social-media/social-media/{facebook-pages,instagram-business,youtube}/
   software/databases/{geckoboard-datasets,redash,snowflake}/
   software/developer-tools/{pingdom,statuscake,teamcity}/
+  utilities/utilities/language-detector/
 remote-connectors/
   productivity/cloud-storage/         group productivity, category cloud-storage
     mesher-manifest.json              the category index

@@ -3,6 +3,9 @@
   "manifestVersion": 1,
   "group": "utilities",
   "category": "utilities",
+  "connectors": [
+    { "manifest": "connectors/utilities/utilities/language-detector/manifest.json" }
+  ],
   "remotes": [
     { "file": "remote-connectors/utilities/utilities/airfield-directory/remote-connector.json" },
     { "file": "remote-connectors/utilities/utilities/deepl/remote-connector.json" },

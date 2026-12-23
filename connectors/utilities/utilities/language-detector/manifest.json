@@ -1,0 +1,519 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "language-detector",
+  "group": "utilities",
+  "category": "utilities",
+  "title": "Language detector",
+  "version": "0.1.0",
+  "description": "Detect which language a text is written in, offline: the likely languages ranked with calibrated probabilities, for one text or up to 500 at once, in 70 languages. No account needed, and the text never leaves mesher.",
+  "instructions": "Detects the language of a text inside the connector: no account, no network. detectLanguage ranks the likely languages of one text with a probability each (0 to 1) and says whether the first is reliable (0.9 or more); detectBatch does it for up to 500 texts and counts the texts per language. Pass languages when you know which ones are possible: it makes short texts far more accurate. A text in a language outside the 70 known ones is given the nearest known one. The skill skill://language-detector/language-detection/SKILL.md lists the languages and has a worked request and response for every tool; read it with MCP skills/get or resources/read, or on the CLI with `mesher skills export language-detector`.",
+  "websiteUrl": "https://github.com/meshersh/mesher-connectors/tree/main/connectors/utilities/utilities/language-detector",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzJGNkZFRCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01LjUgOS41aDExTTExIDd2Mi41TTE0IDkuNWMtMSA0LTQgNy04IDguNTAwTTggOS41MDBjMSAzLjUwMCA0IDYuNTAwIDcgNy41MDAiLz48cGF0aCBkPSJNMTUuNTAwIDI1LjUwMEwyMSAxMi41MDBsNS41MDAgMTNNMTcuMzAwIDIxLjUwMGg3LjQwMCIvPjwvZz48L3N2Zz4=",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "limits": {
+    "timeoutMs": 10000,
+    "memoryMb": 32
+  },
+  "tools": [
+    {
+      "name": "detectLanguage",
+      "title": "Detect a text's language",
+      "description": "The likely languages of a text, ranked, with a probability each, and its script.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The text, plain; its first 10,000 characters are read. Web and email addresses and @handles are ignored",
+            "examples": [
+              "Wo ist der Bahnhof?"
+            ]
+          },
+          "languages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "description": "Only consider these languages (ISO 639-1 or 639-3 codes, tags such as pt-BR, or English names); probabilities are then shares among them. Naming the languages a text can be in makes short texts far more accurate",
+            "examples": [
+              [
+                "en",
+                "de",
+                "fr"
+              ]
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Languages to rank, 1 to 10 (default 5)"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "text": "Toplantıyı yarın sabah saat ona aldık, lütfen takviminizi güncelleyin."
+          },
+          {
+            "text": "Tak for hjælpen",
+            "limit": 3
+          },
+          {
+            "text": "Tak for hjælpen",
+            "languages": [
+              "en",
+              "da",
+              "de"
+            ]
+          },
+          {
+            "text": "12345 https://example.com"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "languages": {
+            "type": "array",
+            "description": "Likely languages, likeliest first; empty when the text has no words, or none in a script of the languages allowed",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "description": "ISO 639-1 code"
+                },
+                "iso6393": {
+                  "type": "string",
+                  "description": "ISO 639-3 code"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "English name"
+                },
+                "probability": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "0 to 1, over all languages considered (ones beyond limit included)"
+                }
+              },
+              "required": [
+                "code",
+                "iso6393",
+                "name",
+                "probability"
+              ]
+            }
+          },
+          "reliable": {
+            "type": "boolean",
+            "description": "The first language's probability is 0.9 or more"
+          },
+          "script": {
+            "type": "string",
+            "description": "The script most letters are in, such as Latin, Cyrillic, Arabic or Han; absent when there are none"
+          }
+        },
+        "required": [
+          "languages",
+          "reliable"
+        ],
+        "examples": [
+          {
+            "languages": [
+              {
+                "code": "tr",
+                "iso6393": "tur",
+                "name": "Turkish",
+                "probability": 0.862
+              },
+              {
+                "code": "az",
+                "iso6393": "aze",
+                "name": "Azerbaijani",
+                "probability": 0.138
+              }
+            ],
+            "reliable": false,
+            "script": "Latin"
+          },
+          {
+            "languages": [
+              {
+                "code": "nb",
+                "iso6393": "nob",
+                "name": "Norwegian Bokmål",
+                "probability": 0.549
+              },
+              {
+                "code": "da",
+                "iso6393": "dan",
+                "name": "Danish",
+                "probability": 0.448
+              },
+              {
+                "code": "tr",
+                "iso6393": "tur",
+                "name": "Turkish",
+                "probability": 0.001
+              }
+            ],
+            "reliable": false,
+            "script": "Latin"
+          },
+          {
+            "languages": [
+              {
+                "code": "da",
+                "iso6393": "dan",
+                "name": "Danish",
+                "probability": 0.999
+              },
+              {
+                "code": "en",
+                "iso6393": "eng",
+                "name": "English",
+                "probability": 0.001
+              }
+            ],
+            "reliable": true,
+            "script": "Latin"
+          },
+          {
+            "languages": [],
+            "reliable": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "detectBatch",
+      "title": "Detect many texts' languages",
+      "description": "The likeliest language of each of up to 500 texts, with its probability, and how many texts are in each language.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "texts": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "type": "string"
+            },
+            "description": "The texts, plain; the first 10,000 characters of each are read",
+            "examples": [
+              [
+                "Good morning",
+                "Buenos días"
+              ]
+            ]
+          },
+          "languages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "description": "Only consider these languages (ISO 639-1 or 639-3 codes, tags such as pt-BR, or English names); probabilities are then shares among them. Naming the languages a text can be in makes short texts far more accurate",
+            "examples": [
+              [
+                "en",
+                "de",
+                "fr"
+              ]
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Languages to rank per text, 1 to 10 (default 1)"
+          }
+        },
+        "required": [
+          "texts"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "texts": [
+              "Where is my order? It should have arrived last week.",
+              "Ich habe eine falsche Rechnung bekommen und möchte mein Geld zurück.",
+              "注文した商品がまだ届いていません。",
+              "Where can I change my delivery address?",
+              "👍"
+            ]
+          },
+          {
+            "texts": [
+              "Onde fica a estação de comboios?",
+              "¿Dónde está la estación de tren?"
+            ],
+            "languages": [
+              "es",
+              "pt"
+            ],
+            "limit": 2
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "description": "One entry per text, in the order given",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "description": "The text's place in texts, from 0"
+                },
+                "languages": {
+                  "type": "array",
+                  "description": "Likely languages, likeliest first; empty when the text has no words, or none in a script of the languages allowed",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "description": "ISO 639-1 code"
+                      },
+                      "iso6393": {
+                        "type": "string",
+                        "description": "ISO 639-3 code"
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "English name"
+                      },
+                      "probability": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "0 to 1, over all languages considered (ones beyond limit included)"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "iso6393",
+                      "name",
+                      "probability"
+                    ]
+                  }
+                },
+                "reliable": {
+                  "type": "boolean",
+                  "description": "The first language's probability is 0.9 or more"
+                },
+                "script": {
+                  "type": "string",
+                  "description": "The script most letters are in, such as Latin, Cyrillic, Arabic or Han; absent when there are none"
+                }
+              },
+              "required": [
+                "index",
+                "languages",
+                "reliable"
+              ]
+            }
+          },
+          "counts": {
+            "type": "array",
+            "description": "Texts per likeliest language, most first",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "description": "ISO 639-1 code"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "code",
+                "name",
+                "count"
+              ]
+            }
+          },
+          "unreliable": {
+            "type": "integer",
+            "description": "Texts whose likeliest language is under 0.9"
+          },
+          "undetected": {
+            "type": "integer",
+            "description": "Texts with no likely language"
+          }
+        },
+        "required": [
+          "results",
+          "counts",
+          "unreliable",
+          "undetected"
+        ],
+        "examples": [
+          {
+            "results": [
+              {
+                "index": 0,
+                "languages": [
+                  {
+                    "code": "en",
+                    "iso6393": "eng",
+                    "name": "English",
+                    "probability": 1.0
+                  }
+                ],
+                "reliable": true,
+                "script": "Latin"
+              },
+              {
+                "index": 1,
+                "languages": [
+                  {
+                    "code": "de",
+                    "iso6393": "deu",
+                    "name": "German",
+                    "probability": 1.0
+                  }
+                ],
+                "reliable": true,
+                "script": "Latin"
+              },
+              {
+                "index": 2,
+                "languages": [
+                  {
+                    "code": "ja",
+                    "iso6393": "jpn",
+                    "name": "Japanese",
+                    "probability": 1.0
+                  }
+                ],
+                "reliable": true,
+                "script": "Hiragana"
+              },
+              {
+                "index": 3,
+                "languages": [
+                  {
+                    "code": "en",
+                    "iso6393": "eng",
+                    "name": "English",
+                    "probability": 0.904
+                  }
+                ],
+                "reliable": true,
+                "script": "Latin"
+              },
+              {
+                "index": 4,
+                "languages": [],
+                "reliable": false
+              }
+            ],
+            "counts": [
+              {
+                "code": "en",
+                "name": "English",
+                "count": 2
+              },
+              {
+                "code": "de",
+                "name": "German",
+                "count": 1
+              },
+              {
+                "code": "ja",
+                "name": "Japanese",
+                "count": 1
+              }
+            ],
+            "unreliable": 0,
+            "undetected": 1
+          },
+          {
+            "results": [
+              {
+                "index": 0,
+                "languages": [
+                  {
+                    "code": "pt",
+                    "iso6393": "por",
+                    "name": "Portuguese",
+                    "probability": 1.0
+                  }
+                ],
+                "reliable": true,
+                "script": "Latin"
+              },
+              {
+                "index": 1,
+                "languages": [
+                  {
+                    "code": "es",
+                    "iso6393": "spa",
+                    "name": "Spanish",
+                    "probability": 1.0
+                  }
+                ],
+                "reliable": true,
+                "script": "Latin"
+              }
+            ],
+            "counts": [
+              {
+                "code": "es",
+                "name": "Spanish",
+                "count": 1
+              },
+              {
+                "code": "pt",
+                "name": "Portuguese",
+                "count": 1
+              }
+            ],
+            "unreliable": 0,
+            "undetected": 0
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
