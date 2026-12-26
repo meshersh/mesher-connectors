@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.clerk.com/mcp",
+  "group": "software",
+  "category": "security",
+  "name": "clerk",
+  "title": "Clerk",
+  "description": "Clerk's own MCP server for the authentication and user management platform. Create and configure applications and their instances, find, create and update users, look up organizations and memberships, allowlist redirect URLs, check production domains and their DNS records, and get Clerk SDK code snippets. Signs in with OAuth to your Clerk account: you pick the workspaces, and your role in each one limits what it can do.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/clerk/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}

@@ -6,6 +6,8 @@
   "remotes": [
     { "file": "remote-connectors/software/security/atlasfindings/remote-connector.json" },
     { "file": "remote-connectors/software/security/bitsight/remote-connector.json" },
+    { "file": "remote-connectors/software/security/clerk/remote-connector.json" },
+    { "file": "remote-connectors/software/security/descope/remote-connector.json" },
     { "file": "remote-connectors/software/security/drata/remote-connector.json" },
     { "file": "remote-connectors/software/security/fingerprint/remote-connector.json" },
     { "file": "remote-connectors/software/security/horizon3-nodezero-au/remote-connector.json" },

@@ -1,0 +1,17 @@
+{
+  "url": "https://mcp.descope.com",
+  "group": "software",
+  "category": "security",
+  "name": "descope",
+  "title": "Descope",
+  "description": "Descope's own MCP server for the authentication and user management platform. Search and manage users, tenants, SSO, roles, access keys and login flows, set up social login and MFA, read audit logs, and search the Descope docs. Signs in with OAuth to your Descope account. Sessions start read-only; changes need you to allow writes for a limited time. This is the US server: for projects hosted in another region, add that region's server by URL, such as https://mcp.euc1.descope.com for the EU.",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/meshersh/mesher-connectors/main/remote-connectors/software/security/descope/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "48x48"
+      ]
+    }
+  ]
+}
