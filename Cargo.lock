@@ -783,6 +783,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "okta"
+version = "0.1.0"
+dependencies = [
+ "mesher-connectors-kit",
+ "mesher-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "openai"
 version = "0.2.0"
 dependencies = [

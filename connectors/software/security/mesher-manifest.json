@@ -3,6 +3,9 @@
   "manifestVersion": 1,
   "group": "software",
   "category": "security",
+  "connectors": [
+    { "manifest": "connectors/software/security/okta/manifest.json" }
+  ],
   "remotes": [
     { "file": "remote-connectors/software/security/atlasfindings/remote-connector.json" },
     { "file": "remote-connectors/software/security/bitsight/remote-connector.json" },

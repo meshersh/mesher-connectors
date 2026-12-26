@@ -1,0 +1,2914 @@
+{
+ "findUsers": [
+  {
+   "input": {
+    "query": "Ada Lovelace"
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/users?search=%28profile.firstName%20sw%20%22Ada%20Lovelace%22%20or%20profile.lastName%20sw%20%22Ada%20Lovelace%22%20or%20profile.displayName%20sw%20%22Ada%20Lovelace%22%20or%20profile.email%20sw%20%22Ada%20Lovelace%22%20or%20profile.login%20sw%20%22Ada%20Lovelace%22%20or%20%28profile.firstName%20sw%20%22Ada%22%20and%20profile.lastName%20sw%20%22Lovelace%22%29%29&limit=25"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00u1ada0LovelaceQA5d",
+       "status": "ACTIVE",
+       "created": "2024-03-04T08:00:00.000Z",
+       "activated": "2024-03-04T08:00:01.000Z",
+       "statusChanged": "2024-03-04T08:15:42.000Z",
+       "lastLogin": "2026-12-24T09:12:31.000Z",
+       "lastUpdated": "2026-11-30T10:20:00.000Z",
+       "passwordChanged": "2026-09-01T07:45:10.000Z",
+       "type": {
+        "id": "oty1defaultQA00005d6"
+       },
+       "profile": {
+        "firstName": "Ada",
+        "lastName": "Lovelace",
+        "mobilePhone": null,
+        "secondEmail": null,
+        "login": "ada.lovelace@acme.example",
+        "email": "ada.lovelace@acme.example",
+        "title": "Staff Engineer",
+        "department": "Engineering",
+        "managerId": "grace.hopper@acme.example",
+        "employeeNumber": "187"
+       },
+       "credentials": {
+        "password": {},
+        "provider": {
+         "type": "OKTA",
+         "name": "OKTA"
+        }
+       },
+       "_links": {
+        "self": {
+         "href": "https://acme.okta.com/api/v1/users/00u1ada0LovelaceQA5d"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "output": {
+    "users": [
+     {
+      "id": "00u1ada0LovelaceQA5d",
+      "login": "ada.lovelace@acme.example",
+      "name": "Ada Lovelace",
+      "email": "ada.lovelace@acme.example",
+      "status": "ACTIVE",
+      "title": "Staff Engineer",
+      "department": "Engineering",
+      "created": "2024-03-04T08:00:00.000Z",
+      "lastLogin": "2026-12-24T09:12:31.000Z"
+     }
+    ],
+    "nextCursor": null
+   }
+  },
+  {
+   "input": {
+    "status": [
+     "locked_out"
+    ],
+    "attributes": {
+     "department": "Engineering"
+    }
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/users?search=status%20eq%20%22LOCKED_OUT%22%20and%20profile.department%20eq%20%22Engineering%22&limit=25"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00u1bob0MartinezQA5d",
+       "status": "LOCKED_OUT",
+       "created": "2024-03-04T08:00:00.000Z",
+       "activated": "2024-03-04T08:00:01.000Z",
+       "statusChanged": "2024-03-04T08:15:42.000Z",
+       "lastLogin": "2026-12-24T09:12:31.000Z",
+       "lastUpdated": "2026-11-30T10:20:00.000Z",
+       "passwordChanged": "2026-09-01T07:45:10.000Z",
+       "type": {
+        "id": "oty1defaultQA00005d6"
+       },
+       "profile": {
+        "firstName": "Bob",
+        "lastName": "Martinez",
+        "mobilePhone": null,
+        "secondEmail": null,
+        "login": "bob.martinez@acme.example",
+        "email": "bob.martinez@acme.example",
+        "title": "Backend Engineer",
+        "department": "Engineering"
+       },
+       "credentials": {
+        "password": {},
+        "provider": {
+         "type": "OKTA",
+         "name": "OKTA"
+        }
+       },
+       "_links": {
+        "self": {
+         "href": "https://acme.okta.com/api/v1/users/00u1bob0MartinezQA5d"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "output": {
+    "users": [
+     {
+      "id": "00u1bob0MartinezQA5d",
+      "login": "bob.martinez@acme.example",
+      "name": "Bob Martinez",
+      "email": "bob.martinez@acme.example",
+      "status": "LOCKED_OUT",
+      "title": "Backend Engineer",
+      "department": "Engineering",
+      "created": "2024-03-04T08:00:00.000Z",
+      "lastLogin": "2026-12-24T09:12:31.000Z"
+     }
+    ],
+    "nextCursor": null
+   }
+  },
+  {
+   "input": {
+    "group": "Contractors",
+    "limit": 1
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/groups?q=Contractors&limit=200"
+    },
+    {
+     "request": "GET /api/v1/groups/00g1contractorsQA05d/users?limit=1"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00g1contractorsQA05d",
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-06-02T12:00:00.000Z",
+       "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+       "objectClass": [
+        "okta:user_group"
+       ],
+       "type": "OKTA_GROUP",
+       "profile": {
+        "name": "Contractors",
+        "description": "External staff"
+       },
+       "_links": {}
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00u1cat0NakamuraQA5d",
+       "status": "ACTIVE",
+       "created": "2024-03-04T08:00:00.000Z",
+       "activated": "2024-03-04T08:00:01.000Z",
+       "statusChanged": "2024-03-04T08:15:42.000Z",
+       "lastLogin": null,
+       "lastUpdated": "2026-11-30T10:20:00.000Z",
+       "passwordChanged": "2026-09-01T07:45:10.000Z",
+       "type": {
+        "id": "oty1defaultQA00005d6"
+       },
+       "profile": {
+        "firstName": "Cat",
+        "lastName": "Nakamura",
+        "mobilePhone": null,
+        "secondEmail": null,
+        "login": "cat.nakamura@acme.example",
+        "email": "cat.nakamura@acme.example",
+        "title": "Contractor",
+        "department": "Engineering"
+       },
+       "credentials": {
+        "password": {},
+        "provider": {
+         "type": "OKTA",
+         "name": "OKTA"
+        }
+       },
+       "_links": {
+        "self": {
+         "href": "https://acme.okta.com/api/v1/users/00u1cat0NakamuraQA5d"
+        }
+       }
+      }
+     ],
+     "headers": {
+      "link": "<https://acme.okta.com/api/v1/x?after=00u1cat0%2Bnext&limit=2>; rel=\"next\""
+     }
+    }
+   ],
+   "output": {
+    "users": [
+     {
+      "id": "00u1cat0NakamuraQA5d",
+      "login": "cat.nakamura@acme.example",
+      "name": "Cat Nakamura",
+      "email": "cat.nakamura@acme.example",
+      "status": "ACTIVE",
+      "title": "Contractor",
+      "department": "Engineering",
+      "created": "2024-03-04T08:00:00.000Z",
+      "lastLogin": null
+     }
+    ],
+    "nextCursor": "00u1cat0+next"
+   }
+  }
+ ],
+ "getUser": [
+  {
+   "input": {
+    "user": "ada.lovelace@acme.example"
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/users/ada.lovelace%40acme.example"
+    },
+    {
+     "request": "GET /api/v1/users/00u1ada0LovelaceQA5d/groups"
+    },
+    {
+     "request": "GET /api/v1/users/00u1ada0LovelaceQA5d/appLinks"
+    },
+    {
+     "request": "GET /api/v1/users/00u1ada0LovelaceQA5d/factors"
+    },
+    {
+     "request": "GET /api/v1/users/00u1ada0LovelaceQA5d/roles"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1ada0LovelaceQA5d",
+      "status": "ACTIVE",
+      "created": "2024-03-04T08:00:00.000Z",
+      "activated": "2024-03-04T08:00:01.000Z",
+      "statusChanged": "2024-03-04T08:15:42.000Z",
+      "lastLogin": "2026-12-24T09:12:31.000Z",
+      "lastUpdated": "2026-11-30T10:20:00.000Z",
+      "passwordChanged": "2026-09-01T07:45:10.000Z",
+      "type": {
+       "id": "oty1defaultQA00005d6"
+      },
+      "profile": {
+       "firstName": "Ada",
+       "lastName": "Lovelace",
+       "mobilePhone": null,
+       "secondEmail": null,
+       "login": "ada.lovelace@acme.example",
+       "email": "ada.lovelace@acme.example",
+       "title": "Staff Engineer",
+       "department": "Engineering",
+       "managerId": "grace.hopper@acme.example",
+       "employeeNumber": "187"
+      },
+      "credentials": {
+       "password": {},
+       "provider": {
+        "type": "OKTA",
+        "name": "OKTA"
+       }
+      },
+      "_links": {
+       "self": {
+        "href": "https://acme.okta.com/api/v1/users/00u1ada0LovelaceQA5d"
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00g1everyoneAcmeQA5d",
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-06-02T12:00:00.000Z",
+       "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+       "objectClass": [
+        "okta:user_group"
+       ],
+       "type": "BUILT_IN",
+       "profile": {
+        "name": "Everyone",
+        "description": "All users in your organization"
+       },
+       "_links": {}
+      },
+      {
+       "id": "00g1engineeringQA05d",
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-06-02T12:00:00.000Z",
+       "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+       "objectClass": [
+        "okta:user_group"
+       ],
+       "type": "OKTA_GROUP",
+       "profile": {
+        "name": "Engineering",
+        "description": "Everyone who ships code"
+       },
+       "_links": {}
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00u1ada0LovelaceQA5d",
+       "label": "GitHub Enterprise",
+       "linkUrl": "https://acme.okta.com/home/githubcloud/0oa1githubAcmeQA005d/1",
+       "logoUrl": "https://acme.okta.com/logo.png",
+       "appName": "githubcloud",
+       "appInstanceId": "0oa1githubAcmeQA005d",
+       "appAssignmentId": "0ua1x",
+       "credentialsSetup": false,
+       "hidden": false,
+       "sortOrder": 0
+      },
+      {
+       "id": "00u1ada0LovelaceQA5d",
+       "label": "Google Workspace Mail",
+       "linkUrl": "https://acme.okta.com/home/google/0oa1googleAcmeQA005d/1",
+       "logoUrl": "https://acme.okta.com/logo.png",
+       "appName": "google",
+       "appInstanceId": "0oa1googleAcmeQA005d",
+       "appAssignmentId": "0ua1x",
+       "credentialsSetup": false,
+       "hidden": false,
+       "sortOrder": 0
+      },
+      {
+       "id": "00u1ada0LovelaceQA5d",
+       "label": "Google Workspace Calendar",
+       "linkUrl": "https://acme.okta.com/home/google/0oa1googleAcmeQA005d/1",
+       "logoUrl": "https://acme.okta.com/logo.png",
+       "appName": "google",
+       "appInstanceId": "0oa1googleAcmeQA005d",
+       "appAssignmentId": "0ua1x",
+       "credentialsSetup": false,
+       "hidden": false,
+       "sortOrder": 0
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "opf1verifyQA00005d67",
+       "factorType": "push",
+       "provider": "OKTA",
+       "vendorName": "OKTA",
+       "status": "ACTIVE",
+       "profile": {
+        "credentialId": "ada.lovelace@acme.example",
+        "name": "Ada's iPhone"
+       }
+      },
+      {
+       "id": "ufs1questionQA0005d6",
+       "factorType": "question",
+       "provider": "OKTA",
+       "vendorName": "OKTA",
+       "status": "ACTIVE",
+       "profile": {
+        "question": "favorite_art_piece"
+       }
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": []
+    }
+   ],
+   "output": {
+    "id": "00u1ada0LovelaceQA5d",
+    "status": "ACTIVE",
+    "name": "Ada Lovelace",
+    "created": "2024-03-04T08:00:00.000Z",
+    "activated": "2024-03-04T08:00:01.000Z",
+    "statusChanged": "2024-03-04T08:15:42.000Z",
+    "lastLogin": "2026-12-24T09:12:31.000Z",
+    "lastUpdated": "2026-11-30T10:20:00.000Z",
+    "passwordChanged": "2026-09-01T07:45:10.000Z",
+    "signInWith": "OKTA",
+    "profile": {
+     "firstName": "Ada",
+     "lastName": "Lovelace",
+     "login": "ada.lovelace@acme.example",
+     "email": "ada.lovelace@acme.example",
+     "title": "Staff Engineer",
+     "department": "Engineering",
+     "managerId": "grace.hopper@acme.example",
+     "employeeNumber": "187"
+    },
+    "groups": [
+     {
+      "id": "00g1everyoneAcmeQA5d",
+      "name": "Everyone",
+      "type": "BUILT_IN"
+     },
+     {
+      "id": "00g1engineeringQA05d",
+      "name": "Engineering",
+      "type": "OKTA_GROUP"
+     }
+    ],
+    "apps": [
+     {
+      "id": "0oa1githubAcmeQA005d",
+      "label": "GitHub Enterprise",
+      "name": "githubcloud"
+     },
+     {
+      "id": "0oa1googleAcmeQA005d",
+      "label": "Google Workspace Mail",
+      "name": "google"
+     }
+    ],
+    "factors": [
+     {
+      "id": "opf1verifyQA00005d67",
+      "factorType": "push",
+      "provider": "OKTA",
+      "status": "ACTIVE",
+      "on": "Ada's iPhone"
+     },
+     {
+      "id": "ufs1questionQA0005d6",
+      "factorType": "question",
+      "provider": "OKTA",
+      "status": "ACTIVE",
+      "on": null
+     }
+    ],
+    "roles": [],
+    "errors": {}
+   }
+  },
+  {
+   "input": {
+    "user": "00u1bob0MartinezQA5d",
+    "include": [
+     "groups"
+    ]
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/users/00u1bob0MartinezQA5d"
+    },
+    {
+     "request": "GET /api/v1/users/00u1bob0MartinezQA5d/groups"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1bob0MartinezQA5d",
+      "status": "LOCKED_OUT",
+      "created": "2024-03-04T08:00:00.000Z",
+      "activated": "2024-03-04T08:00:01.000Z",
+      "statusChanged": "2024-03-04T08:15:42.000Z",
+      "lastLogin": "2026-12-24T09:12:31.000Z",
+      "lastUpdated": "2026-11-30T10:20:00.000Z",
+      "passwordChanged": "2026-09-01T07:45:10.000Z",
+      "type": {
+       "id": "oty1defaultQA00005d6"
+      },
+      "profile": {
+       "firstName": "Bob",
+       "lastName": "Martinez",
+       "mobilePhone": null,
+       "secondEmail": null,
+       "login": "bob.martinez@acme.example",
+       "email": "bob.martinez@acme.example",
+       "title": "Backend Engineer",
+       "department": "Engineering"
+      },
+      "credentials": {
+       "password": {},
+       "provider": {
+        "type": "OKTA",
+        "name": "OKTA"
+       }
+      },
+      "_links": {
+       "self": {
+        "href": "https://acme.okta.com/api/v1/users/00u1bob0MartinezQA5d"
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00g1everyoneAcmeQA5d",
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-06-02T12:00:00.000Z",
+       "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+       "objectClass": [
+        "okta:user_group"
+       ],
+       "type": "BUILT_IN",
+       "profile": {
+        "name": "Everyone",
+        "description": "All users in your organization"
+       },
+       "_links": {}
+      }
+     ]
+    }
+   ],
+   "output": {
+    "id": "00u1bob0MartinezQA5d",
+    "status": "LOCKED_OUT",
+    "name": "Bob Martinez",
+    "created": "2024-03-04T08:00:00.000Z",
+    "activated": "2024-03-04T08:00:01.000Z",
+    "statusChanged": "2024-03-04T08:15:42.000Z",
+    "lastLogin": "2026-12-24T09:12:31.000Z",
+    "lastUpdated": "2026-11-30T10:20:00.000Z",
+    "passwordChanged": "2026-09-01T07:45:10.000Z",
+    "signInWith": "OKTA",
+    "profile": {
+     "firstName": "Bob",
+     "lastName": "Martinez",
+     "login": "bob.martinez@acme.example",
+     "email": "bob.martinez@acme.example",
+     "title": "Backend Engineer",
+     "department": "Engineering"
+    },
+    "groups": [
+     {
+      "id": "00g1everyoneAcmeQA5d",
+      "name": "Everyone",
+      "type": "BUILT_IN"
+     }
+    ],
+    "errors": {}
+   }
+  }
+ ],
+ "createUser": [
+  {
+   "input": {
+    "firstName": "Cat",
+    "lastName": "Nakamura",
+    "email": "cat.nakamura@acme.example",
+    "profile": {
+     "title": "Contractor",
+     "department": "Engineering"
+    },
+    "groups": [
+     "Contractors"
+    ]
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/groups?q=Contractors&limit=200"
+    },
+    {
+     "request": "POST /api/v1/users?activate=true",
+     "body": {
+      "profile": {
+       "firstName": "Cat",
+       "lastName": "Nakamura",
+       "email": "cat.nakamura@acme.example",
+       "login": "cat.nakamura@acme.example",
+       "title": "Contractor",
+       "department": "Engineering"
+      },
+      "groupIds": [
+       "00g1contractorsQA05d"
+      ]
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00g1contractorsQA05d",
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-06-02T12:00:00.000Z",
+       "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+       "objectClass": [
+        "okta:user_group"
+       ],
+       "type": "OKTA_GROUP",
+       "profile": {
+        "name": "Contractors",
+        "description": "External staff"
+       },
+       "_links": {}
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1cat0NakamuraQA5d",
+      "status": "PROVISIONED",
+      "created": "2024-03-04T08:00:00.000Z",
+      "activated": "2024-03-04T08:00:01.000Z",
+      "statusChanged": "2024-03-04T08:15:42.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-30T10:20:00.000Z",
+      "passwordChanged": null,
+      "type": {
+       "id": "oty1defaultQA00005d6"
+      },
+      "profile": {
+       "firstName": "Cat",
+       "lastName": "Nakamura",
+       "mobilePhone": null,
+       "secondEmail": null,
+       "login": "cat.nakamura@acme.example",
+       "email": "cat.nakamura@acme.example",
+       "title": "Contractor",
+       "department": "Engineering"
+      },
+      "credentials": {
+       "password": {},
+       "provider": {
+        "type": "OKTA",
+        "name": "OKTA"
+       }
+      },
+      "_links": {
+       "self": {
+        "href": "https://acme.okta.com/api/v1/users/00u1cat0NakamuraQA5d"
+       }
+      }
+     }
+    }
+   ],
+   "output": {
+    "id": "00u1cat0NakamuraQA5d",
+    "status": "PROVISIONED",
+    "name": "Cat Nakamura",
+    "created": "2024-03-04T08:00:00.000Z",
+    "activated": "2024-03-04T08:00:01.000Z",
+    "statusChanged": "2024-03-04T08:15:42.000Z",
+    "lastLogin": null,
+    "lastUpdated": "2026-11-30T10:20:00.000Z",
+    "passwordChanged": null,
+    "signInWith": "OKTA",
+    "profile": {
+     "firstName": "Cat",
+     "lastName": "Nakamura",
+     "login": "cat.nakamura@acme.example",
+     "email": "cat.nakamura@acme.example",
+     "title": "Contractor",
+     "department": "Engineering"
+    },
+    "groupIds": [
+     "00g1contractorsQA05d"
+    ]
+   }
+  },
+  {
+   "input": {
+    "firstName": "Dan",
+    "lastName": "Osei",
+    "email": "dan.osei@acme.example",
+    "login": "dosei@acme.example",
+    "activate": false
+   },
+   "requests": [
+    {
+     "request": "POST /api/v1/users?activate=false",
+     "body": {
+      "profile": {
+       "firstName": "Dan",
+       "lastName": "Osei",
+       "email": "dan.osei@acme.example",
+       "login": "dosei@acme.example"
+      }
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1dan0OseiAcmeQA5d",
+      "status": "STAGED",
+      "created": "2026-12-26T09:00:00.000Z",
+      "activated": null,
+      "statusChanged": null,
+      "lastLogin": null,
+      "lastUpdated": "2026-12-26T09:00:00.000Z",
+      "passwordChanged": null,
+      "profile": {
+       "firstName": "Dan",
+       "lastName": "Osei",
+       "mobilePhone": null,
+       "secondEmail": null,
+       "login": "dosei@acme.example",
+       "email": "dan.osei@acme.example"
+      },
+      "credentials": {
+       "provider": {
+        "type": "OKTA",
+        "name": "OKTA"
+       }
+      }
+     }
+    }
+   ],
+   "output": {
+    "id": "00u1dan0OseiAcmeQA5d",
+    "status": "STAGED",
+    "name": "Dan Osei",
+    "created": "2026-12-26T09:00:00.000Z",
+    "activated": null,
+    "statusChanged": null,
+    "lastLogin": null,
+    "lastUpdated": "2026-12-26T09:00:00.000Z",
+    "passwordChanged": null,
+    "signInWith": "OKTA",
+    "profile": {
+     "firstName": "Dan",
+     "lastName": "Osei",
+     "login": "dosei@acme.example",
+     "email": "dan.osei@acme.example"
+    },
+    "groupIds": []
+   }
+  }
+ ],
+ "updateUser": [
+  {
+   "input": {
+    "user": "ada.lovelace@acme.example",
+    "profile": {
+     "title": "Principal Engineer",
+     "managerId": null
+    }
+   },
+   "requests": [
+    {
+     "request": "POST /api/v1/users/ada.lovelace%40acme.example",
+     "body": {
+      "profile": {
+       "title": "Principal Engineer",
+       "managerId": null
+      }
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1ada0LovelaceQA5d",
+      "status": "ACTIVE",
+      "created": "2024-03-04T08:00:00.000Z",
+      "activated": "2024-03-04T08:00:01.000Z",
+      "statusChanged": "2024-03-04T08:15:42.000Z",
+      "lastLogin": "2026-12-24T09:12:31.000Z",
+      "lastUpdated": "2026-11-30T10:20:00.000Z",
+      "passwordChanged": "2026-09-01T07:45:10.000Z",
+      "type": {
+       "id": "oty1defaultQA00005d6"
+      },
+      "profile": {
+       "firstName": "Ada",
+       "lastName": "Lovelace",
+       "mobilePhone": null,
+       "secondEmail": null,
+       "login": "ada.lovelace@acme.example",
+       "email": "ada.lovelace@acme.example",
+       "title": "Principal Engineer",
+       "department": "Engineering",
+       "managerId": null,
+       "employeeNumber": "187"
+      },
+      "credentials": {
+       "password": {},
+       "provider": {
+        "type": "OKTA",
+        "name": "OKTA"
+       }
+      },
+      "_links": {
+       "self": {
+        "href": "https://acme.okta.com/api/v1/users/00u1ada0LovelaceQA5d"
+       }
+      }
+     }
+    }
+   ],
+   "output": {
+    "id": "00u1ada0LovelaceQA5d",
+    "status": "ACTIVE",
+    "name": "Ada Lovelace",
+    "created": "2024-03-04T08:00:00.000Z",
+    "activated": "2024-03-04T08:00:01.000Z",
+    "statusChanged": "2024-03-04T08:15:42.000Z",
+    "lastLogin": "2026-12-24T09:12:31.000Z",
+    "lastUpdated": "2026-11-30T10:20:00.000Z",
+    "passwordChanged": "2026-09-01T07:45:10.000Z",
+    "signInWith": "OKTA",
+    "profile": {
+     "firstName": "Ada",
+     "lastName": "Lovelace",
+     "login": "ada.lovelace@acme.example",
+     "email": "ada.lovelace@acme.example",
+     "title": "Principal Engineer",
+     "department": "Engineering",
+     "employeeNumber": "187"
+    }
+   }
+  }
+ ],
+ "changeUserStatus": [
+  {
+   "input": {
+    "user": "bob.martinez@acme.example",
+    "action": "unlock"
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/users/bob.martinez%40acme.example"
+    },
+    {
+     "request": "POST /api/v1/users/00u1bob0MartinezQA5d/lifecycle/unlock"
+    },
+    {
+     "request": "GET /api/v1/users/00u1bob0MartinezQA5d"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1bob0MartinezQA5d",
+      "status": "LOCKED_OUT",
+      "created": "2024-03-04T08:00:00.000Z",
+      "activated": "2024-03-04T08:00:01.000Z",
+      "statusChanged": "2024-03-04T08:15:42.000Z",
+      "lastLogin": "2026-12-24T09:12:31.000Z",
+      "lastUpdated": "2026-11-30T10:20:00.000Z",
+      "passwordChanged": "2026-09-01T07:45:10.000Z",
+      "type": {
+       "id": "oty1defaultQA00005d6"
+      },
+      "profile": {
+       "firstName": "Bob",
+       "lastName": "Martinez",
+       "mobilePhone": null,
+       "secondEmail": null,
+       "login": "bob.martinez@acme.example",
+       "email": "bob.martinez@acme.example",
+       "title": "Backend Engineer",
+       "department": "Engineering"
+      },
+      "credentials": {
+       "password": {},
+       "provider": {
+        "type": "OKTA",
+        "name": "OKTA"
+       }
+      },
+      "_links": {
+       "self": {
+        "href": "https://acme.okta.com/api/v1/users/00u1bob0MartinezQA5d"
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {}
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1bob0MartinezQA5d",
+      "status": "ACTIVE",
+      "created": "2024-03-04T08:00:00.000Z",
+      "activated": "2024-03-04T08:00:01.000Z",
+      "statusChanged": "2024-03-04T08:15:42.000Z",
+      "lastLogin": "2026-12-24T09:12:31.000Z",
+      "lastUpdated": "2026-11-30T10:20:00.000Z",
+      "passwordChanged": "2026-09-01T07:45:10.000Z",
+      "type": {
+       "id": "oty1defaultQA00005d6"
+      },
+      "profile": {
+       "firstName": "Bob",
+       "lastName": "Martinez",
+       "mobilePhone": null,
+       "secondEmail": null,
+       "login": "bob.martinez@acme.example",
+       "email": "bob.martinez@acme.example",
+       "title": "Backend Engineer",
+       "department": "Engineering"
+      },
+      "credentials": {
+       "password": {},
+       "provider": {
+        "type": "OKTA",
+        "name": "OKTA"
+       }
+      },
+      "_links": {
+       "self": {
+        "href": "https://acme.okta.com/api/v1/users/00u1bob0MartinezQA5d"
+       }
+      }
+     }
+    }
+   ],
+   "output": {
+    "id": "00u1bob0MartinezQA5d",
+    "login": "bob.martinez@acme.example",
+    "name": "Bob Martinez",
+    "action": "unlock",
+    "signedOut": false,
+    "statusBefore": "LOCKED_OUT",
+    "status": "ACTIVE",
+    "changingTo": null,
+    "link": null,
+    "readError": null
+   }
+  },
+  {
+   "input": {
+    "user": "00u1cat0NakamuraQA5d",
+    "action": "deactivate",
+    "signOut": true
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/users/00u1cat0NakamuraQA5d"
+    },
+    {
+     "request": "DELETE /api/v1/users/00u1cat0NakamuraQA5d/sessions?oauthTokens=true"
+    },
+    {
+     "request": "POST /api/v1/users/00u1cat0NakamuraQA5d/lifecycle/deactivate"
+    },
+    {
+     "request": "GET /api/v1/users/00u1cat0NakamuraQA5d"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1cat0NakamuraQA5d",
+      "status": "ACTIVE",
+      "created": "2024-03-04T08:00:00.000Z",
+      "activated": "2024-03-04T08:00:01.000Z",
+      "statusChanged": "2024-03-04T08:15:42.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-30T10:20:00.000Z",
+      "passwordChanged": "2026-09-01T07:45:10.000Z",
+      "type": {
+       "id": "oty1defaultQA00005d6"
+      },
+      "profile": {
+       "firstName": "Cat",
+       "lastName": "Nakamura",
+       "mobilePhone": null,
+       "secondEmail": null,
+       "login": "cat.nakamura@acme.example",
+       "email": "cat.nakamura@acme.example",
+       "title": "Contractor",
+       "department": "Engineering"
+      },
+      "credentials": {
+       "password": {},
+       "provider": {
+        "type": "OKTA",
+        "name": "OKTA"
+       }
+      },
+      "_links": {
+       "self": {
+        "href": "https://acme.okta.com/api/v1/users/00u1cat0NakamuraQA5d"
+       }
+      }
+     }
+    },
+    {
+     "status": 204,
+     "body": null
+    },
+    {
+     "status": 200,
+     "body": null
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1cat0NakamuraQA5d",
+      "status": "ACTIVE",
+      "created": "2024-03-04T08:00:00.000Z",
+      "activated": "2024-03-04T08:00:01.000Z",
+      "statusChanged": "2024-03-04T08:15:42.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-30T10:20:00.000Z",
+      "passwordChanged": "2026-09-01T07:45:10.000Z",
+      "type": {
+       "id": "oty1defaultQA00005d6"
+      },
+      "profile": {
+       "firstName": "Cat",
+       "lastName": "Nakamura",
+       "mobilePhone": null,
+       "secondEmail": null,
+       "login": "cat.nakamura@acme.example",
+       "email": "cat.nakamura@acme.example",
+       "title": "Contractor",
+       "department": "Engineering"
+      },
+      "credentials": {
+       "password": {},
+       "provider": {
+        "type": "OKTA",
+        "name": "OKTA"
+       }
+      },
+      "_links": {
+       "self": {
+        "href": "https://acme.okta.com/api/v1/users/00u1cat0NakamuraQA5d"
+       }
+      },
+      "transitioningToStatus": "DEPROVISIONED"
+     }
+    }
+   ],
+   "output": {
+    "id": "00u1cat0NakamuraQA5d",
+    "login": "cat.nakamura@acme.example",
+    "name": "Cat Nakamura",
+    "action": "deactivate",
+    "signedOut": true,
+    "statusBefore": "ACTIVE",
+    "status": "ACTIVE",
+    "changingTo": "DEPROVISIONED",
+    "link": null,
+    "readError": null
+   }
+  },
+  {
+   "input": {
+    "user": "00u1ada0LovelaceQA5d",
+    "action": "resetPassword",
+    "sendEmail": false
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/users/00u1ada0LovelaceQA5d"
+    },
+    {
+     "request": "POST /api/v1/users/00u1ada0LovelaceQA5d/lifecycle/reset_password?sendEmail=false"
+    },
+    {
+     "request": "GET /api/v1/users/00u1ada0LovelaceQA5d"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1ada0LovelaceQA5d",
+      "status": "ACTIVE",
+      "created": "2024-03-04T08:00:00.000Z",
+      "activated": "2024-03-04T08:00:01.000Z",
+      "statusChanged": "2024-03-04T08:15:42.000Z",
+      "lastLogin": "2026-12-24T09:12:31.000Z",
+      "lastUpdated": "2026-11-30T10:20:00.000Z",
+      "passwordChanged": "2026-09-01T07:45:10.000Z",
+      "type": {
+       "id": "oty1defaultQA00005d6"
+      },
+      "profile": {
+       "firstName": "Ada",
+       "lastName": "Lovelace",
+       "mobilePhone": null,
+       "secondEmail": null,
+       "login": "ada.lovelace@acme.example",
+       "email": "ada.lovelace@acme.example",
+       "title": "Staff Engineer",
+       "department": "Engineering",
+       "managerId": "grace.hopper@acme.example",
+       "employeeNumber": "187"
+      },
+      "credentials": {
+       "password": {},
+       "provider": {
+        "type": "OKTA",
+        "name": "OKTA"
+       }
+      },
+      "_links": {
+       "self": {
+        "href": "https://acme.okta.com/api/v1/users/00u1ada0LovelaceQA5d"
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "resetPasswordUrl": "https://acme.okta.com/reset_password/XE6wE17zmphl3KqAPFxO"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1ada0LovelaceQA5d",
+      "status": "RECOVERY",
+      "created": "2024-03-04T08:00:00.000Z",
+      "activated": "2024-03-04T08:00:01.000Z",
+      "statusChanged": "2024-03-04T08:15:42.000Z",
+      "lastLogin": "2026-12-24T09:12:31.000Z",
+      "lastUpdated": "2026-11-30T10:20:00.000Z",
+      "passwordChanged": "2026-09-01T07:45:10.000Z",
+      "type": {
+       "id": "oty1defaultQA00005d6"
+      },
+      "profile": {
+       "firstName": "Ada",
+       "lastName": "Lovelace",
+       "mobilePhone": null,
+       "secondEmail": null,
+       "login": "ada.lovelace@acme.example",
+       "email": "ada.lovelace@acme.example",
+       "title": "Staff Engineer",
+       "department": "Engineering",
+       "managerId": "grace.hopper@acme.example",
+       "employeeNumber": "187"
+      },
+      "credentials": {
+       "password": {},
+       "provider": {
+        "type": "OKTA",
+        "name": "OKTA"
+       }
+      },
+      "_links": {
+       "self": {
+        "href": "https://acme.okta.com/api/v1/users/00u1ada0LovelaceQA5d"
+       }
+      }
+     }
+    }
+   ],
+   "output": {
+    "id": "00u1ada0LovelaceQA5d",
+    "login": "ada.lovelace@acme.example",
+    "name": "Ada Lovelace",
+    "action": "resetPassword",
+    "signedOut": false,
+    "statusBefore": "ACTIVE",
+    "status": "RECOVERY",
+    "changingTo": null,
+    "link": "https://acme.okta.com/reset_password/XE6wE17zmphl3KqAPFxO",
+    "readError": null
+   }
+  }
+ ],
+ "findGroups": [
+  {
+   "input": {
+    "query": "eng",
+    "type": "okta_group"
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/groups?search=profile.name%20co%20%22eng%22%20and%20type%20eq%20%22OKTA_GROUP%22&expand=stats&limit=25"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00g1engineeringQA05d",
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-06-02T12:00:00.000Z",
+       "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+       "objectClass": [
+        "okta:user_group"
+       ],
+       "type": "OKTA_GROUP",
+       "profile": {
+        "name": "Engineering",
+        "description": "Everyone who ships code"
+       },
+       "_links": {},
+       "_embedded": {
+        "stats": {
+         "usersCount": 42,
+         "appsCount": 6,
+         "groupPushMappingsCount": 0,
+         "hasAdminPrivilege": false
+        }
+       }
+      },
+      {
+       "id": "00g1engManagersQA005",
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-06-02T12:00:00.000Z",
+       "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+       "objectClass": [
+        "okta:user_group"
+       ],
+       "type": "OKTA_GROUP",
+       "profile": {
+        "name": "Engineering Managers",
+        "description": null
+       },
+       "_links": {},
+       "_embedded": {
+        "stats": {
+         "usersCount": 5,
+         "appsCount": 1,
+         "groupPushMappingsCount": 0,
+         "hasAdminPrivilege": false
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "output": {
+    "groups": [
+     {
+      "id": "00g1engineeringQA05d",
+      "name": "Engineering",
+      "description": "Everyone who ships code",
+      "type": "OKTA_GROUP",
+      "created": "2024-01-10T09:00:00.000Z",
+      "lastUpdated": "2026-06-02T12:00:00.000Z",
+      "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+      "usersCount": 42,
+      "appsCount": 6
+     },
+     {
+      "id": "00g1engManagersQA005",
+      "name": "Engineering Managers",
+      "description": null,
+      "type": "OKTA_GROUP",
+      "created": "2024-01-10T09:00:00.000Z",
+      "lastUpdated": "2026-06-02T12:00:00.000Z",
+      "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+      "usersCount": 5,
+      "appsCount": 1
+     }
+    ],
+    "nextCursor": null
+   }
+  },
+  {
+   "input": {},
+   "requests": [
+    {
+     "request": "GET /api/v1/groups?expand=stats&limit=25"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00g1everyoneAcmeQA5d",
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-06-02T12:00:00.000Z",
+       "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+       "objectClass": [
+        "okta:user_group"
+       ],
+       "type": "BUILT_IN",
+       "profile": {
+        "name": "Everyone",
+        "description": "All users in your organization"
+       },
+       "_links": {},
+       "_embedded": {
+        "stats": {
+         "usersCount": 310,
+         "appsCount": 3,
+         "groupPushMappingsCount": 0,
+         "hasAdminPrivilege": false
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "output": {
+    "groups": [
+     {
+      "id": "00g1everyoneAcmeQA5d",
+      "name": "Everyone",
+      "description": "All users in your organization",
+      "type": "BUILT_IN",
+      "created": "2024-01-10T09:00:00.000Z",
+      "lastUpdated": "2026-06-02T12:00:00.000Z",
+      "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+      "usersCount": 310,
+      "appsCount": 3
+     }
+    ],
+    "nextCursor": null
+   }
+  }
+ ],
+ "getGroup": [
+  {
+   "input": {
+    "group": "Engineering",
+    "limit": 2
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/groups?q=Engineering&limit=200"
+    },
+    {
+     "request": "GET /api/v1/groups/00g1engineeringQA05d"
+    },
+    {
+     "request": "GET /api/v1/groups/00g1engineeringQA05d/users?limit=2"
+    },
+    {
+     "request": "GET /api/v1/groups/00g1engineeringQA05d/apps?limit=200"
+    },
+    {
+     "request": "GET /api/v1/groups/rules?limit=200"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00g1engineeringQA05d",
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-06-02T12:00:00.000Z",
+       "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+       "objectClass": [
+        "okta:user_group"
+       ],
+       "type": "OKTA_GROUP",
+       "profile": {
+        "name": "Engineering",
+        "description": "Everyone who ships code"
+       },
+       "_links": {}
+      },
+      {
+       "id": "00g1engManagersQA005",
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-06-02T12:00:00.000Z",
+       "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+       "objectClass": [
+        "okta:user_group"
+       ],
+       "type": "OKTA_GROUP",
+       "profile": {
+        "name": "Engineering Managers",
+        "description": null
+       },
+       "_links": {}
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": "00g1engineeringQA05d",
+      "created": "2024-01-10T09:00:00.000Z",
+      "lastUpdated": "2026-06-02T12:00:00.000Z",
+      "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+      "objectClass": [
+       "okta:user_group"
+      ],
+      "type": "OKTA_GROUP",
+      "profile": {
+       "name": "Engineering",
+       "description": "Everyone who ships code"
+      },
+      "_links": {}
+     }
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00u1ada0LovelaceQA5d",
+       "status": "ACTIVE",
+       "created": "2024-03-04T08:00:00.000Z",
+       "activated": "2024-03-04T08:00:01.000Z",
+       "statusChanged": "2024-03-04T08:15:42.000Z",
+       "lastLogin": "2026-12-24T09:12:31.000Z",
+       "lastUpdated": "2026-11-30T10:20:00.000Z",
+       "passwordChanged": "2026-09-01T07:45:10.000Z",
+       "type": {
+        "id": "oty1defaultQA00005d6"
+       },
+       "profile": {
+        "firstName": "Ada",
+        "lastName": "Lovelace",
+        "mobilePhone": null,
+        "secondEmail": null,
+        "login": "ada.lovelace@acme.example",
+        "email": "ada.lovelace@acme.example",
+        "title": "Staff Engineer",
+        "department": "Engineering",
+        "managerId": "grace.hopper@acme.example",
+        "employeeNumber": "187"
+       },
+       "credentials": {
+        "password": {},
+        "provider": {
+         "type": "OKTA",
+         "name": "OKTA"
+        }
+       },
+       "_links": {
+        "self": {
+         "href": "https://acme.okta.com/api/v1/users/00u1ada0LovelaceQA5d"
+        }
+       }
+      },
+      {
+       "id": "00u1bob0MartinezQA5d",
+       "status": "LOCKED_OUT",
+       "created": "2024-03-04T08:00:00.000Z",
+       "activated": "2024-03-04T08:00:01.000Z",
+       "statusChanged": "2024-03-04T08:15:42.000Z",
+       "lastLogin": "2026-12-24T09:12:31.000Z",
+       "lastUpdated": "2026-11-30T10:20:00.000Z",
+       "passwordChanged": "2026-09-01T07:45:10.000Z",
+       "type": {
+        "id": "oty1defaultQA00005d6"
+       },
+       "profile": {
+        "firstName": "Bob",
+        "lastName": "Martinez",
+        "mobilePhone": null,
+        "secondEmail": null,
+        "login": "bob.martinez@acme.example",
+        "email": "bob.martinez@acme.example",
+        "title": "Backend Engineer",
+        "department": "Engineering"
+       },
+       "credentials": {
+        "password": {},
+        "provider": {
+         "type": "OKTA",
+         "name": "OKTA"
+        }
+       },
+       "_links": {
+        "self": {
+         "href": "https://acme.okta.com/api/v1/users/00u1bob0MartinezQA5d"
+        }
+       }
+      }
+     ],
+     "headers": {
+      "link": "<https://acme.okta.com/api/v1/x?after=00u1bob0next&limit=2>; rel=\"next\""
+     }
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "0oa1githubAcmeQA005d",
+       "name": "githubcloud",
+       "label": "GitHub Enterprise",
+       "status": "ACTIVE",
+       "created": "2024-02-01T10:00:00.000Z",
+       "lastUpdated": "2026-10-15T14:00:00.000Z",
+       "accessibility": {
+        "selfService": false
+       },
+       "visibility": {
+        "autoLaunch": false
+       },
+       "features": [
+        "PUSH_NEW_USERS",
+        "PUSH_USER_DEACTIVATION"
+       ],
+       "signOnMode": "SAML_2_0",
+       "credentials": {
+        "signing": {
+         "kid": "k1"
+        }
+       },
+       "settings": {
+        "app": {}
+       },
+       "_links": {}
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "type": "group_rule",
+       "id": "0pr1engByDeptQA0005d",
+       "status": "ACTIVE",
+       "name": "Engineering by department",
+       "conditions": {
+        "people": {
+         "users": {
+          "exclude": []
+         }
+        },
+        "expression": {
+         "value": "user.department==\"Engineering\"",
+         "type": "urn:okta:expression:1.0"
+        }
+       },
+       "actions": {
+        "assignUserToGroups": {
+         "groupIds": [
+          "00g1engineeringQA05d"
+         ]
+        }
+       }
+      },
+      {
+       "type": "group_rule",
+       "id": "0pr1salesQA000005d67",
+       "status": "ACTIVE",
+       "name": "Sales",
+       "conditions": {
+        "expression": {
+         "value": "user.department==\"Sales\"",
+         "type": "urn:okta:expression:1.0"
+        }
+       },
+       "actions": {
+        "assignUserToGroups": {
+         "groupIds": [
+          "00g1salesEmeaQA0005d"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "output": {
+    "id": "00g1engineeringQA05d",
+    "name": "Engineering",
+    "description": "Everyone who ships code",
+    "type": "OKTA_GROUP",
+    "created": "2024-01-10T09:00:00.000Z",
+    "lastUpdated": "2026-06-02T12:00:00.000Z",
+    "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+    "members": [
+     {
+      "id": "00u1ada0LovelaceQA5d",
+      "login": "ada.lovelace@acme.example",
+      "name": "Ada Lovelace",
+      "email": "ada.lovelace@acme.example",
+      "status": "ACTIVE",
+      "title": "Staff Engineer",
+      "department": "Engineering",
+      "created": "2024-03-04T08:00:00.000Z",
+      "lastLogin": "2026-12-24T09:12:31.000Z"
+     },
+     {
+      "id": "00u1bob0MartinezQA5d",
+      "login": "bob.martinez@acme.example",
+      "name": "Bob Martinez",
+      "email": "bob.martinez@acme.example",
+      "status": "LOCKED_OUT",
+      "title": "Backend Engineer",
+      "department": "Engineering",
+      "created": "2024-03-04T08:00:00.000Z",
+      "lastLogin": "2026-12-24T09:12:31.000Z"
+     }
+    ],
+    "nextCursor": "00u1bob0next",
+    "apps": [
+     {
+      "id": "0oa1githubAcmeQA005d",
+      "label": "GitHub Enterprise",
+      "name": "githubcloud",
+      "status": "ACTIVE"
+     }
+    ],
+    "rules": [
+     {
+      "id": "0pr1engByDeptQA0005d",
+      "name": "Engineering by department",
+      "status": "ACTIVE",
+      "expression": "user.department==\"Engineering\""
+     }
+    ],
+    "errors": {}
+   }
+  }
+ ],
+ "saveGroup": [
+  {
+   "input": {
+    "name": "On-call",
+    "description": "Who answers the pager this month"
+   },
+   "requests": [
+    {
+     "request": "POST /api/v1/groups",
+     "body": {
+      "profile": {
+       "name": "On-call",
+       "description": "Who answers the pager this month"
+      }
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "00g1oncallAcmeQA0005",
+      "created": "2024-01-10T09:00:00.000Z",
+      "lastUpdated": "2026-06-02T12:00:00.000Z",
+      "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+      "objectClass": [
+       "okta:user_group"
+      ],
+      "type": "OKTA_GROUP",
+      "profile": {
+       "name": "On-call",
+       "description": "Who answers the pager this month"
+      },
+      "_links": {}
+     }
+    }
+   ],
+   "output": {
+    "id": "00g1oncallAcmeQA0005",
+    "name": "On-call",
+    "description": "Who answers the pager this month",
+    "type": "OKTA_GROUP",
+    "created": "2024-01-10T09:00:00.000Z",
+    "lastUpdated": "2026-06-02T12:00:00.000Z",
+    "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+    "createdNow": true
+   }
+  },
+  {
+   "input": {
+    "group": "00g1contractorsQA05d",
+    "description": "External staff, reviewed quarterly"
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/groups/00g1contractorsQA05d"
+    },
+    {
+     "request": "PUT /api/v1/groups/00g1contractorsQA05d",
+     "body": {
+      "profile": {
+       "name": "Contractors",
+       "description": "External staff, reviewed quarterly"
+      }
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "00g1contractorsQA05d",
+      "created": "2024-01-10T09:00:00.000Z",
+      "lastUpdated": "2026-06-02T12:00:00.000Z",
+      "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+      "objectClass": [
+       "okta:user_group"
+      ],
+      "type": "OKTA_GROUP",
+      "profile": {
+       "name": "Contractors",
+       "description": "External staff"
+      },
+      "_links": {}
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": "00g1contractorsQA05d",
+      "created": "2024-01-10T09:00:00.000Z",
+      "lastUpdated": "2026-06-02T12:00:00.000Z",
+      "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+      "objectClass": [
+       "okta:user_group"
+      ],
+      "type": "OKTA_GROUP",
+      "profile": {
+       "name": "Contractors",
+       "description": "External staff, reviewed quarterly"
+      },
+      "_links": {}
+     }
+    }
+   ],
+   "output": {
+    "id": "00g1contractorsQA05d",
+    "name": "Contractors",
+    "description": "External staff, reviewed quarterly",
+    "type": "OKTA_GROUP",
+    "created": "2024-01-10T09:00:00.000Z",
+    "lastUpdated": "2026-06-02T12:00:00.000Z",
+    "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+    "createdNow": false
+   }
+  }
+ ],
+ "changeGroupMembers": [
+  {
+   "input": {
+    "group": "00g1contractorsQA05d",
+    "add": [
+     "cat.nakamura@acme.example",
+     "dan@acme.example"
+    ],
+    "remove": [
+     "00u1ada0LovelaceQA5d"
+    ]
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/users/cat.nakamura%40acme.example"
+    },
+    {
+     "request": "PUT /api/v1/groups/00g1contractorsQA05d/users/00u1cat0NakamuraQA5d"
+    },
+    {
+     "request": "GET /api/v1/users/dan%40acme.example"
+    },
+    {
+     "request": "DELETE /api/v1/groups/00g1contractorsQA05d/users/00u1ada0LovelaceQA5d"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1cat0NakamuraQA5d",
+      "status": "ACTIVE",
+      "created": "2024-03-04T08:00:00.000Z",
+      "activated": "2024-03-04T08:00:01.000Z",
+      "statusChanged": "2024-03-04T08:15:42.000Z",
+      "lastLogin": null,
+      "lastUpdated": "2026-11-30T10:20:00.000Z",
+      "passwordChanged": "2026-09-01T07:45:10.000Z",
+      "type": {
+       "id": "oty1defaultQA00005d6"
+      },
+      "profile": {
+       "firstName": "Cat",
+       "lastName": "Nakamura",
+       "mobilePhone": null,
+       "secondEmail": null,
+       "login": "cat.nakamura@acme.example",
+       "email": "cat.nakamura@acme.example",
+       "title": "Contractor",
+       "department": "Engineering"
+      },
+      "credentials": {
+       "password": {},
+       "provider": {
+        "type": "OKTA",
+        "name": "OKTA"
+       }
+      },
+      "_links": {
+       "self": {
+        "href": "https://acme.okta.com/api/v1/users/00u1cat0NakamuraQA5d"
+       }
+      }
+     }
+    },
+    {
+     "status": 204,
+     "body": null
+    },
+    {
+     "status": 404,
+     "body": {
+      "errorCode": "E0000007",
+      "errorSummary": "Not found: Resource not found: dan@acme.example (User)",
+      "errorLink": "E0000007",
+      "errorId": "oaeX",
+      "errorCauses": []
+     }
+    },
+    {
+     "status": 204,
+     "body": null
+    }
+   ],
+   "output": {
+    "groupId": "00g1contractorsQA05d",
+    "changed": 2,
+    "failed": 1,
+    "results": [
+     {
+      "action": "add",
+      "user": "cat.nakamura@acme.example",
+      "ok": true
+     },
+     {
+      "action": "add",
+      "user": "dan@acme.example",
+      "ok": false,
+      "error": "Okta answered 404: Not found: Resource not found: dan@acme.example (User) (E0000007)"
+     },
+     {
+      "action": "remove",
+      "user": "00u1ada0LovelaceQA5d",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "findApps": [
+  {
+   "input": {
+    "query": "git",
+    "status": "active"
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/apps?q=git&filter=status%20eq%20%22ACTIVE%22&includeNonDeleted=true&limit=25"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "0oa1githubAcmeQA005d",
+       "name": "githubcloud",
+       "label": "GitHub Enterprise",
+       "status": "ACTIVE",
+       "created": "2024-02-01T10:00:00.000Z",
+       "lastUpdated": "2026-10-15T14:00:00.000Z",
+       "accessibility": {
+        "selfService": false
+       },
+       "visibility": {
+        "autoLaunch": false
+       },
+       "features": [
+        "PUSH_NEW_USERS",
+        "PUSH_USER_DEACTIVATION"
+       ],
+       "signOnMode": "SAML_2_0",
+       "credentials": {
+        "signing": {
+         "kid": "k1"
+        }
+       },
+       "settings": {
+        "app": {}
+       },
+       "_links": {}
+      }
+     ]
+    }
+   ],
+   "output": {
+    "apps": [
+     {
+      "id": "0oa1githubAcmeQA005d",
+      "label": "GitHub Enterprise",
+      "name": "githubcloud",
+      "status": "ACTIVE",
+      "signOnMode": "SAML_2_0",
+      "features": [
+       "PUSH_NEW_USERS",
+       "PUSH_USER_DEACTIVATION"
+      ],
+      "created": "2024-02-01T10:00:00.000Z",
+      "lastUpdated": "2026-10-15T14:00:00.000Z"
+     }
+    ],
+    "nextCursor": null
+   }
+  },
+  {
+   "input": {
+    "status": "inactive",
+    "limit": 1
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/apps?filter=status%20eq%20%22INACTIVE%22&includeNonDeleted=true&limit=1"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "0oa1oldWikiAcmeQA05d",
+       "name": "template_wsfed",
+       "label": "Old Wiki",
+       "status": "INACTIVE",
+       "created": "2024-02-01T10:00:00.000Z",
+       "lastUpdated": "2026-10-15T14:00:00.000Z",
+       "accessibility": {
+        "selfService": false
+       },
+       "visibility": {
+        "autoLaunch": false
+       },
+       "features": [],
+       "signOnMode": "WS_FEDERATION",
+       "credentials": {
+        "signing": {
+         "kid": "k1"
+        }
+       },
+       "settings": {
+        "app": {}
+       },
+       "_links": {}
+      }
+     ],
+     "headers": {
+      "link": "<https://acme.okta.com/api/v1/x?after=0oa1oldWikiAcmeQA05d&limit=2>; rel=\"next\""
+     }
+    }
+   ],
+   "output": {
+    "apps": [
+     {
+      "id": "0oa1oldWikiAcmeQA05d",
+      "label": "Old Wiki",
+      "name": "template_wsfed",
+      "status": "INACTIVE",
+      "signOnMode": "WS_FEDERATION",
+      "features": [],
+      "created": "2024-02-01T10:00:00.000Z",
+      "lastUpdated": "2026-10-15T14:00:00.000Z"
+     }
+    ],
+    "nextCursor": "0oa1oldWikiAcmeQA05d"
+   }
+  }
+ ],
+ "getApp": [
+  {
+   "input": {
+    "app": "GitHub Enterprise"
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/apps?q=GitHub%20Enterprise&includeNonDeleted=true&limit=200"
+    },
+    {
+     "request": "GET /api/v1/apps/0oa1githubAcmeQA005d"
+    },
+    {
+     "request": "GET /api/v1/apps/0oa1githubAcmeQA005d/groups?expand=group&limit=200"
+    },
+    {
+     "request": "GET /api/v1/apps/0oa1githubAcmeQA005d/users?limit=50"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "0oa1githubAcmeQA005d",
+       "name": "githubcloud",
+       "label": "GitHub Enterprise",
+       "status": "ACTIVE",
+       "created": "2024-02-01T10:00:00.000Z",
+       "lastUpdated": "2026-10-15T14:00:00.000Z",
+       "accessibility": {
+        "selfService": false
+       },
+       "visibility": {
+        "autoLaunch": false
+       },
+       "features": [
+        "PUSH_NEW_USERS",
+        "PUSH_USER_DEACTIVATION"
+       ],
+       "signOnMode": "SAML_2_0",
+       "credentials": {
+        "signing": {
+         "kid": "k1"
+        }
+       },
+       "settings": {
+        "app": {}
+       },
+       "_links": {}
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": "0oa1githubAcmeQA005d",
+      "name": "githubcloud",
+      "label": "GitHub Enterprise",
+      "status": "ACTIVE",
+      "created": "2024-02-01T10:00:00.000Z",
+      "lastUpdated": "2026-10-15T14:00:00.000Z",
+      "accessibility": {
+       "selfService": false
+      },
+      "visibility": {
+       "autoLaunch": false
+      },
+      "features": [
+       "PUSH_NEW_USERS",
+       "PUSH_USER_DEACTIVATION"
+      ],
+      "signOnMode": "SAML_2_0",
+      "credentials": {
+       "signing": {
+        "kid": "k1"
+       }
+      },
+      "settings": {
+       "app": {}
+      },
+      "_links": {}
+     }
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00g1engineeringQA05d",
+       "priority": 0,
+       "lastUpdated": "2026-06-02T13:17:57.000Z",
+       "profile": {},
+       "_embedded": {
+        "group": {
+         "id": "00g1engineeringQA05d",
+         "created": "2024-01-10T09:00:00.000Z",
+         "lastUpdated": "2026-06-02T12:00:00.000Z",
+         "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+         "objectClass": [
+          "okta:user_group"
+         ],
+         "type": "OKTA_GROUP",
+         "profile": {
+          "name": "Engineering",
+          "description": "Everyone who ships code"
+         },
+         "_links": {}
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00u1ada0LovelaceQA5d",
+       "externalId": null,
+       "created": "2025-01-31T18:25:01.000Z",
+       "lastUpdated": "2025-01-31T18:25:03.000Z",
+       "scope": "GROUP",
+       "status": "PROVISIONED",
+       "statusChanged": "2025-01-31T18:25:03.000Z",
+       "syncState": "SYNCHRONIZED",
+       "lastSync": "2026-12-01T18:25:03.000Z",
+       "credentials": {
+        "userName": "ada.lovelace@acme.example"
+       },
+       "profile": {
+        "firstName": "Ada",
+        "lastName": "Lovelace",
+        "email": "ada.lovelace@acme.example"
+       }
+      },
+      {
+       "id": "00u1cat0NakamuraQA5d",
+       "externalId": null,
+       "created": "2025-01-31T18:25:01.000Z",
+       "lastUpdated": "2025-01-31T18:25:03.000Z",
+       "scope": "USER",
+       "status": "PROVISIONED",
+       "statusChanged": "2025-01-31T18:25:03.000Z",
+       "syncState": "SYNCHRONIZED",
+       "lastSync": "2026-12-01T18:25:03.000Z",
+       "credentials": {
+        "userName": "cat.nakamura@acme.example"
+       },
+       "profile": {
+        "firstName": "Cat",
+        "lastName": "Nakamura",
+        "email": "cat.nakamura@acme.example"
+       }
+      }
+     ]
+    }
+   ],
+   "output": {
+    "id": "0oa1githubAcmeQA005d",
+    "label": "GitHub Enterprise",
+    "name": "githubcloud",
+    "status": "ACTIVE",
+    "signOnMode": "SAML_2_0",
+    "features": [
+     "PUSH_NEW_USERS",
+     "PUSH_USER_DEACTIVATION"
+    ],
+    "created": "2024-02-01T10:00:00.000Z",
+    "lastUpdated": "2026-10-15T14:00:00.000Z",
+    "groups": [
+     {
+      "id": "00g1engineeringQA05d",
+      "name": "Engineering",
+      "priority": 0
+     }
+    ],
+    "users": [
+     {
+      "id": "00u1ada0LovelaceQA5d",
+      "userName": "ada.lovelace@acme.example",
+      "name": "Ada Lovelace",
+      "assignedBy": "group",
+      "status": "PROVISIONED",
+      "created": "2025-01-31T18:25:01.000Z",
+      "lastSync": "2026-12-01T18:25:03.000Z"
+     },
+     {
+      "id": "00u1cat0NakamuraQA5d",
+      "userName": "cat.nakamura@acme.example",
+      "name": "Cat Nakamura",
+      "assignedBy": "user",
+      "status": "PROVISIONED",
+      "created": "2025-01-31T18:25:01.000Z",
+      "lastSync": "2026-12-01T18:25:03.000Z"
+     }
+    ],
+    "nextCursor": null
+   }
+  }
+ ],
+ "changeAppAssignments": [
+  {
+   "input": {
+    "app": "0oa1salesforceQA0005",
+    "assignUsers": [
+     "00u1ada0LovelaceQA5d"
+    ],
+    "unassignUsers": [
+     "00u1cat0NakamuraQA5d"
+    ],
+    "assignGroups": [
+     "Engineering"
+    ],
+    "unassignGroups": [
+     "00g1contractorsQA05d"
+    ]
+   },
+   "requests": [
+    {
+     "request": "POST /api/v1/apps/0oa1salesforceQA0005/users",
+     "body": {
+      "id": "00u1ada0LovelaceQA5d",
+      "scope": "USER"
+     }
+    },
+    {
+     "request": "DELETE /api/v1/apps/0oa1salesforceQA0005/users/00u1cat0NakamuraQA5d"
+    },
+    {
+     "request": "GET /api/v1/groups?q=Engineering&limit=200"
+    },
+    {
+     "request": "PUT /api/v1/apps/0oa1salesforceQA0005/groups/00g1engineeringQA05d",
+     "body": {}
+    },
+    {
+     "request": "DELETE /api/v1/apps/0oa1salesforceQA0005/groups/00g1contractorsQA05d"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1ada0LovelaceQA5d",
+      "externalId": null,
+      "created": "2025-01-31T18:25:01.000Z",
+      "lastUpdated": "2025-01-31T18:25:03.000Z",
+      "scope": "USER",
+      "status": "PROVISIONED",
+      "statusChanged": "2025-01-31T18:25:03.000Z",
+      "syncState": "SYNCHRONIZED",
+      "lastSync": "2026-12-01T18:25:03.000Z",
+      "credentials": {
+       "userName": "ada.lovelace@acme.example"
+      },
+      "profile": {
+       "firstName": "Ada",
+       "lastName": "Lovelace",
+       "email": "ada.lovelace@acme.example"
+      }
+     }
+    },
+    {
+     "status": 204,
+     "body": null
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "00g1engineeringQA05d",
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-06-02T12:00:00.000Z",
+       "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+       "objectClass": [
+        "okta:user_group"
+       ],
+       "type": "OKTA_GROUP",
+       "profile": {
+        "name": "Engineering",
+        "description": "Everyone who ships code"
+       },
+       "_links": {}
+      },
+      {
+       "id": "00g1engManagersQA005",
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-06-02T12:00:00.000Z",
+       "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+       "objectClass": [
+        "okta:user_group"
+       ],
+       "type": "OKTA_GROUP",
+       "profile": {
+        "name": "Engineering Managers",
+        "description": null
+       },
+       "_links": {}
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": "00g1engineeringQA05d",
+      "priority": 0
+     }
+    },
+    {
+     "status": 403,
+     "body": {
+      "errorCode": "E0000006",
+      "errorSummary": "You do not have permission to perform the requested action",
+      "errorLink": "E0000006",
+      "errorId": "oaeY",
+      "errorCauses": []
+     }
+    }
+   ],
+   "output": {
+    "appId": "0oa1salesforceQA0005",
+    "changed": 3,
+    "failed": 1,
+    "results": [
+     {
+      "action": "assign",
+      "user": "00u1ada0LovelaceQA5d",
+      "ok": true
+     },
+     {
+      "action": "unassign",
+      "user": "00u1cat0NakamuraQA5d",
+      "ok": true
+     },
+     {
+      "action": "assign",
+      "group": "Engineering",
+      "ok": true
+     },
+     {
+      "action": "unassign",
+      "group": "00g1contractorsQA05d",
+      "ok": false,
+      "error": "Okta answered 403: You do not have permission to perform the requested action (E0000006). The token acts as the admin who made it: that admin's role may not allow this"
+     }
+    ]
+   }
+  }
+ ],
+ "searchSystemLog": [
+  {
+   "input": {
+    "user": "bob.martinez@acme.example",
+    "eventTypes": [
+     "user.session.start",
+     "user.account.*"
+    ],
+    "outcome": "failure",
+    "since": "24h"
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/logs?since=2026-12-25T09%3A00%3A00.000Z&filter=%28actor.alternateId%20eq%20%22bob.martinez%40acme.example%22%20or%20target.alternateId%20eq%20%22bob.martinez%40acme.example%22%29%20and%20%28eventType%20eq%20%22user.session.start%22%20or%20eventType%20sw%20%22user.account.%22%29%20and%20outcome.result%20eq%20%22FAILURE%22&sortOrder=DESCENDING&limit=50"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "actor": {
+        "id": "00u1bob0MartinezQA5d",
+        "type": "User",
+        "alternateId": "bob.martinez@acme.example",
+        "displayName": "Bob Martinez",
+        "detailEntry": null
+       },
+       "client": {
+        "userAgent": {
+         "rawUserAgent": "Mozilla/5.0",
+         "os": "Mac OS X",
+         "browser": "CHROME"
+        },
+        "zone": "null",
+        "device": "Computer",
+        "id": null,
+        "ipAddress": "203.0.113.7",
+        "geographicalContext": {
+         "city": "Lisbon",
+         "state": "Lisbon",
+         "country": "Portugal",
+         "postalCode": "1000",
+         "geolocation": {
+          "lat": 38.7,
+          "lon": -9.1
+         }
+        }
+       },
+       "authenticationContext": {
+        "authenticationStep": 0,
+        "externalSessionId": "idx1x2y3z"
+       },
+       "displayMessage": "User login to Okta",
+       "eventType": "user.session.start",
+       "outcome": {
+        "result": "FAILURE",
+        "reason": "INVALID_CREDENTIALS"
+       },
+       "published": "2026-12-26T08:41:20.353Z",
+       "severity": "WARN",
+       "debugContext": {
+        "debugData": {}
+       },
+       "transaction": {
+        "type": "WEB",
+        "id": "ab609228fe84ce59",
+        "detail": {}
+       },
+       "uuid": "dc9fd3c0-598c-11ef-8478-2b7584bf8d5a",
+       "version": "0",
+       "target": [
+        {
+         "id": "lae1pwd",
+         "type": "AuthenticatorEnrollment",
+         "alternateId": "unknown",
+         "displayName": "Password",
+         "detailEntry": null
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "output": {
+    "since": "2026-12-25T09:00:00.000Z",
+    "until": null,
+    "events": [
+     {
+      "uuid": "dc9fd3c0-598c-11ef-8478-2b7584bf8d5a",
+      "published": "2026-12-26T08:41:20.353Z",
+      "eventType": "user.session.start",
+      "message": "User login to Okta",
+      "severity": "WARN",
+      "outcome": "FAILURE",
+      "reason": "INVALID_CREDENTIALS",
+      "actor": {
+       "type": "User",
+       "id": "00u1bob0MartinezQA5d",
+       "name": "Bob Martinez",
+       "login": "bob.martinez@acme.example"
+      },
+      "ip": "203.0.113.7",
+      "place": "Lisbon, Lisbon, Portugal",
+      "device": "CHROME, Mac OS X, Computer",
+      "targets": [
+       {
+        "type": "AuthenticatorEnrollment",
+        "id": "lae1pwd",
+        "name": "Password",
+        "login": "unknown"
+       }
+      ],
+      "sessionId": "idx1x2y3z",
+      "transactionId": "ab609228fe84ce59"
+     }
+    ],
+    "nextCursor": null
+   }
+  },
+  {
+   "input": {
+    "eventTypes": [
+     "group.user_membership.add"
+    ],
+    "target": "00g1contractorsQA05d",
+    "since": "2026-12-01",
+    "until": "2026-12-26",
+    "limit": 1
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/logs?since=2026-12-01T00%3A00%3A00.000Z&until=2026-12-26T00%3A00%3A00.000Z&filter=eventType%20eq%20%22group.user_membership.add%22%20and%20target.id%20eq%20%2200g1contractorsQA05d%22&sortOrder=DESCENDING&limit=1"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "actor": {
+        "id": "00u1ada0LovelaceQA5d",
+        "type": "User",
+        "alternateId": "ada.lovelace@acme.example",
+        "displayName": "Ada Lovelace"
+       },
+       "client": {
+        "userAgent": null,
+        "device": null,
+        "ipAddress": null,
+        "geographicalContext": null
+       },
+       "authenticationContext": {
+        "authenticationStep": 0,
+        "externalSessionId": "idx1x2y3z"
+       },
+       "displayMessage": "Add user to group membership",
+       "eventType": "group.user_membership.add",
+       "outcome": {
+        "result": "SUCCESS",
+        "reason": null
+       },
+       "published": "2026-12-20T16:30:00.000Z",
+       "severity": "INFO",
+       "debugContext": {
+        "debugData": {}
+       },
+       "transaction": {
+        "type": "WEB",
+        "id": "ab609228fe84ce59",
+        "detail": {}
+       },
+       "uuid": "e1a2b3c4-598c-11ef-8478-2b7584bf8d5a",
+       "version": "0",
+       "target": [
+        {
+         "id": "00u1cat0NakamuraQA5d",
+         "type": "User",
+         "alternateId": "cat.nakamura@acme.example",
+         "displayName": "Cat Nakamura"
+        },
+        {
+         "id": "00g1contractorsQA05d",
+         "type": "UserGroup",
+         "alternateId": "unknown",
+         "displayName": "Contractors"
+        }
+       ]
+      }
+     ],
+     "headers": {
+      "link": "<https://acme.okta.com/api/v1/x?after=1766248200000_1&limit=2>; rel=\"next\""
+     }
+    }
+   ],
+   "output": {
+    "since": "2026-12-01T00:00:00.000Z",
+    "until": "2026-12-26T00:00:00.000Z",
+    "events": [
+     {
+      "uuid": "e1a2b3c4-598c-11ef-8478-2b7584bf8d5a",
+      "published": "2026-12-20T16:30:00.000Z",
+      "eventType": "group.user_membership.add",
+      "message": "Add user to group membership",
+      "severity": "INFO",
+      "outcome": "SUCCESS",
+      "reason": null,
+      "actor": {
+       "type": "User",
+       "id": "00u1ada0LovelaceQA5d",
+       "name": "Ada Lovelace",
+       "login": "ada.lovelace@acme.example"
+      },
+      "ip": null,
+      "place": "",
+      "device": "",
+      "targets": [
+       {
+        "type": "User",
+        "id": "00u1cat0NakamuraQA5d",
+        "name": "Cat Nakamura",
+        "login": "cat.nakamura@acme.example"
+       },
+       {
+        "type": "UserGroup",
+        "id": "00g1contractorsQA05d",
+        "name": "Contractors",
+        "login": "unknown"
+       }
+      ],
+      "sessionId": "idx1x2y3z",
+      "transactionId": "ab609228fe84ce59"
+     }
+    ],
+    "nextCursor": "1796083200:1798243200:1766248200000_1"
+   }
+  }
+ ],
+ "listPolicies": [
+  {
+   "input": {
+    "type": "okta_sign_on"
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/policies?type=OKTA_SIGN_ON&limit=10"
+    },
+    {
+     "request": "GET /api/v1/policies/00p1defaultQA0005d67/rules"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "type": "OKTA_SIGN_ON",
+       "id": "00p1defaultQA0005d67",
+       "status": "ACTIVE",
+       "name": "Default Policy",
+       "description": "The default policy applies in all situations if no other policy applies.",
+       "priority": 1,
+       "system": true,
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-01-15T09:00:00.000Z",
+       "conditions": {
+        "people": {
+         "groups": {
+          "include": [
+           "00g1everyoneAcmeQA5d"
+          ]
+         }
+        }
+       },
+       "_links": {}
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "0pr1officeQA00005d67",
+       "status": "ACTIVE",
+       "name": "Require MFA",
+       "priority": 1,
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-01-15T09:00:00.000Z",
+       "system": false,
+       "conditions": {
+        "network": {
+         "connection": "ANYWHERE"
+        },
+        "authContext": {
+         "authType": "ANY"
+        }
+       },
+       "actions": {
+        "signon": {
+         "access": "ALLOW",
+         "requireFactor": true,
+         "factorPromptMode": "SESSION",
+         "session": {
+          "usePersistentCookie": false,
+          "maxSessionIdleMinutes": 120,
+          "maxSessionLifetimeMinutes": 0
+         }
+        }
+       },
+       "type": "SIGN_ON",
+       "_links": {}
+      }
+     ]
+    }
+   ],
+   "output": {
+    "policies": [
+     {
+      "id": "00p1defaultQA0005d67",
+      "name": "Default Policy",
+      "description": "The default policy applies in all situations if no other policy applies.",
+      "status": "ACTIVE",
+      "priority": 1,
+      "system": true,
+      "lastUpdated": "2026-01-15T09:00:00.000Z",
+      "conditions": {
+       "people": {
+        "groups": {
+         "include": [
+          "00g1everyoneAcmeQA5d"
+         ]
+        }
+       }
+      },
+      "settings": null,
+      "rules": [
+       {
+        "id": "0pr1officeQA00005d67",
+        "name": "Require MFA",
+        "status": "ACTIVE",
+        "priority": 1,
+        "system": false,
+        "conditions": {
+         "network": {
+          "connection": "ANYWHERE"
+         },
+         "authContext": {
+          "authType": "ANY"
+         }
+        },
+        "actions": {
+         "signon": {
+          "access": "ALLOW",
+          "requireFactor": true,
+          "factorPromptMode": "SESSION",
+          "session": {
+           "usePersistentCookie": false,
+           "maxSessionIdleMinutes": 120,
+           "maxSessionLifetimeMinutes": 0
+          }
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "nextCursor": null
+   }
+  },
+  {
+   "input": {
+    "type": "password",
+    "query": "Staff",
+    "rules": false
+   },
+   "requests": [
+    {
+     "request": "GET /api/v1/policies?type=PASSWORD&q=Staff&limit=10"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "type": "PASSWORD",
+       "id": "00p1passwordQA005d67",
+       "status": "ACTIVE",
+       "name": "Staff passwords",
+       "description": null,
+       "priority": 1,
+       "system": false,
+       "created": "2024-01-10T09:00:00.000Z",
+       "lastUpdated": "2026-01-15T09:00:00.000Z",
+       "conditions": {
+        "people": {
+         "groups": {
+          "include": [
+           "00g1everyoneAcmeQA5d"
+          ]
+         }
+        }
+       },
+       "_links": {},
+       "settings": {
+        "password": {
+         "complexity": {
+          "minLength": 14
+         },
+         "age": {
+          "historyCount": 4
+         },
+         "lockout": {
+          "maxAttempts": 5
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "output": {
+    "policies": [
+     {
+      "id": "00p1passwordQA005d67",
+      "name": "Staff passwords",
+      "description": null,
+      "status": "ACTIVE",
+      "priority": 1,
+      "system": false,
+      "lastUpdated": "2026-01-15T09:00:00.000Z",
+      "conditions": {
+       "people": {
+        "groups": {
+         "include": [
+          "00g1everyoneAcmeQA5d"
+         ]
+        }
+       }
+      },
+      "settings": {
+       "password": {
+        "complexity": {
+         "minLength": 14
+        },
+        "age": {
+         "historyCount": 4
+        },
+        "lockout": {
+         "maxAttempts": 5
+        }
+       }
+      }
+     }
+    ],
+    "nextCursor": null
+   }
+  }
+ ],
+ "getAccount": [
+  {
+   "input": {},
+   "requests": [
+    {
+     "request": "GET /api/v1/users/me"
+    },
+    {
+     "request": "GET /api/v1/users/00u1svc0MesherBotQA5/roles"
+    },
+    {
+     "request": "GET /api/v1/org"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "00u1svc0MesherBotQA5",
+      "status": "ACTIVE",
+      "created": "2024-03-04T08:00:00.000Z",
+      "activated": "2024-03-04T08:00:01.000Z",
+      "statusChanged": "2024-03-04T08:15:42.000Z",
+      "lastLogin": "2026-12-24T09:12:31.000Z",
+      "lastUpdated": "2026-11-30T10:20:00.000Z",
+      "passwordChanged": "2026-09-01T07:45:10.000Z",
+      "type": {
+       "id": "oty1defaultQA00005d6"
+      },
+      "profile": {
+       "firstName": "Mesher",
+       "lastName": "Bot",
+       "mobilePhone": null,
+       "secondEmail": null,
+       "login": "mesher.bot@acme.example",
+       "email": "mesher.bot@acme.example",
+       "title": null,
+       "department": null
+      },
+      "credentials": {
+       "password": {},
+       "provider": {
+        "type": "OKTA",
+        "name": "OKTA"
+       }
+      },
+      "_links": {
+       "self": {
+        "href": "https://acme.okta.com/api/v1/users/00u1svc0MesherBotQA5"
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "ra1orgadminQA0005d67",
+       "label": "Organization Administrator",
+       "type": "ORG_ADMIN",
+       "status": "ACTIVE",
+       "created": "2026-12-01T09:00:00.000Z",
+       "lastUpdated": "2026-12-01T09:00:00.000Z",
+       "assignmentType": "USER"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": "00o1acmeQA00000005d6",
+      "companyName": "Acme",
+      "subdomain": "acme",
+      "status": "ACTIVE",
+      "created": "2024-01-10T09:00:00.000Z",
+      "website": "https://acme.example",
+      "phoneNumber": null
+     }
+    }
+   ],
+   "output": {
+    "me": {
+     "id": "00u1svc0MesherBotQA5",
+     "login": "mesher.bot@acme.example",
+     "name": "Mesher Bot",
+     "status": "ACTIVE"
+    },
+    "roles": [
+     {
+      "id": "ra1orgadminQA0005d67",
+      "label": "Organization Administrator",
+      "type": "ORG_ADMIN",
+      "status": "ACTIVE",
+      "assignmentType": "USER"
+     }
+    ],
+    "org": {
+     "id": "00o1acmeQA00000005d6",
+     "companyName": "Acme",
+     "subdomain": "acme",
+     "status": "ACTIVE",
+     "created": "2024-01-10T09:00:00.000Z"
+    },
+    "errors": {}
+   }
+  }
+ ]
+}
