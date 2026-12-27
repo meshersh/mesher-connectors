@@ -1,0 +1,24 @@
+[package]
+name = "okta"
+version = "0.1.0"
+description = "Okta for mesher.sh: find, read, create and update users; activate, suspend, unlock, deactivate, reset passwords and factors and sign users out; find, read, create and update groups and change their members; find apps, see who has them and assign or unassign users and groups; search the System Log; and read policies with their rules"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"] # cdylib for the component, rlib for host tests
+
+[dependencies]
+mesher-connectors-kit.workspace = true
+mesher-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mesher-connectors-kit = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

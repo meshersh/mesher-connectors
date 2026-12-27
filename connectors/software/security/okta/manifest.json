@@ -1,0 +1,3253 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "okta",
+  "group": "software",
+  "category": "security",
+  "title": "Okta",
+  "version": "0.1.0",
+  "description": "Okta: find, create and update users; suspend, unlock, deactivate and reset them; manage groups and app assignments; search the System Log; read policies.",
+  "instructions": "Okta through its management API. Setup: create an API token in the Admin Console (Security > API > Tokens); mesher okta tools auth login takes the token and your org, the acme of acme.okta.com. Calls act as the admin who made the token, with that admin's roles, and count against the org's rate limits; a token unused for 30 days expires. Use: findUsers and getUser to read people, with their groups, apps, factors and admin roles; createUser and updateUser; changeUserStatus to activate, suspend, unlock, deactivate, reset a password or factors, or sign out; findGroups, getGroup, saveGroup and changeGroupMembers; findApps, getApp (who has an app) and changeAppAssignments; searchSystemLog for sign-ins and admin changes; listPolicies for sign-on, password and MFA rules; getAccount to check the sign-in. Users are named by login or id, groups and apps by exact name or id. Confirm with the user before a change that takes access away, above all deactivate. Errors quote Okta. Every tool returns structured JSON matching its outputSchema. Worked examples, request and response for every tool, are in the skill skill://okta/okta-admin/SKILL.md (MCP skills/get or resources/read; CLI: mesher skills export okta); read it before the first call.",
+  "websiteUrl": "https://developer.okta.com/docs/api/",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDA3REMxIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+T2t0YTwvdGl0bGU+PHBhdGggZD0iTTEyIDBDNS4zODkgMCAwIDUuMzUgMCAxMnM1LjM1IDEyIDEyIDEyIDEyLTUuMzUgMTItMTJTMTguNjExIDAgMTIgMHptMCAxOGMtMy4zMjUgMC02LTIuNjc1LTYtNnMyLjY3NS02IDYtNiA2IDIuNjc1IDYgNi0yLjY3NSA2LTYgNnoiLz48L3N2Zz4=",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "skills": true,
+  "auth": {
+    "required": true,
+    "keyUrl": "https://developer.okta.com/docs/guides/create-an-api-token/main/",
+    "schemes": [
+      {
+        "type": "header",
+        "name": "Authorization",
+        "prefix": "SSWS "
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "token",
+      "title": "Okta API token",
+      "description": "From the Admin Console: Security > API > Tokens; it acts as the admin who makes it",
+      "type": "string",
+      "secret": true
+    },
+    {
+      "name": "org",
+      "title": "Okta org",
+      "description": "The acme of acme.okta.com, or a full address such as acme.oktapreview.com",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "base_url",
+      "title": "API base URL",
+      "description": "Where Okta is (requests go to <base>/api/v1); {org} stands for the org input, and it must be allowed below",
+      "type": "string",
+      "default": "https://{org}.okta.com"
+    }
+  ],
+  "permissions": {
+    "http": {
+      "allow": [
+        "https://*.okta.com",
+        "https://*.oktapreview.com",
+        "https://*.okta-emea.com",
+        "https://*.okta-gov.com",
+        "https://*.okta.mil"
+      ]
+    }
+  },
+  "limits": {
+    "timeoutMs": 120000,
+    "cli": {
+      "timeoutMs": 120000
+    }
+  },
+  "tools": [
+    {
+      "name": "findUsers",
+      "title": "Find users",
+      "description": "Finds users by name or email, status, profile attribute or group, a page at a time.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The start of a first, last or display name, email or login; or a first and last name",
+            "examples": [
+              "Ada Lovelace"
+            ]
+          },
+          "status": {
+            "type": "array",
+            "description": "Any of these; deprovisioned means deactivated",
+            "items": {
+              "type": "string",
+              "enum": [
+                "staged",
+                "provisioned",
+                "active",
+                "recovery",
+                "password_expired",
+                "locked_out",
+                "suspended",
+                "deprovisioned"
+              ]
+            }
+          },
+          "attributes": {
+            "type": "object",
+            "description": "Profile attributes and the values they must have, by variable name",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            },
+            "examples": [
+              {
+                "department": "Engineering"
+              }
+            ]
+          },
+          "group": {
+            "type": "string",
+            "description": "List this group's members instead; takes no other filter: its exact name or its id (00g...)",
+            "examples": [
+              "Engineering",
+              "00g1engineeringQA05d"
+            ]
+          },
+          "search": {
+            "type": "string",
+            "description": "More conditions in Okta's filter syntax, joined with the others by and",
+            "examples": [
+              "created gt \"2026-12-01T00:00:00.000Z\""
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The most users to answer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "nextCursor of the previous answer, with the same other fields"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "query": "Ada Lovelace"
+          },
+          {
+            "status": [
+              "locked_out"
+            ],
+            "attributes": {
+              "department": "Engineering"
+            }
+          },
+          {
+            "group": "Contractors",
+            "limit": 1
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "login": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "STAGED, PROVISIONED, ACTIVE, RECOVERY, PASSWORD_EXPIRED, LOCKED_OUT, SUSPENDED or DEPROVISIONED (deactivated)"
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "department": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "created": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lastLogin": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Null when the user never signed in"
+                }
+              }
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Give it as cursor for the next page; null on the last"
+          }
+        },
+        "examples": [
+          {
+            "users": [
+              {
+                "id": "00u1ada0LovelaceQA5d",
+                "login": "ada.lovelace@acme.example",
+                "name": "Ada Lovelace",
+                "email": "ada.lovelace@acme.example",
+                "status": "ACTIVE",
+                "title": "Staff Engineer",
+                "department": "Engineering",
+                "created": "2024-03-04T08:00:00.000Z",
+                "lastLogin": "2026-12-24T09:12:31.000Z"
+              }
+            ],
+            "nextCursor": null
+          },
+          {
+            "users": [
+              {
+                "id": "00u1bob0MartinezQA5d",
+                "login": "bob.martinez@acme.example",
+                "name": "Bob Martinez",
+                "email": "bob.martinez@acme.example",
+                "status": "LOCKED_OUT",
+                "title": "Backend Engineer",
+                "department": "Engineering",
+                "created": "2024-03-04T08:00:00.000Z",
+                "lastLogin": "2026-12-24T09:12:31.000Z"
+              }
+            ],
+            "nextCursor": null
+          },
+          {
+            "users": [
+              {
+                "id": "00u1cat0NakamuraQA5d",
+                "login": "cat.nakamura@acme.example",
+                "name": "Cat Nakamura",
+                "email": "cat.nakamura@acme.example",
+                "status": "ACTIVE",
+                "title": "Contractor",
+                "department": "Engineering",
+                "created": "2024-03-04T08:00:00.000Z",
+                "lastLogin": null
+              }
+            ],
+            "nextCursor": "00u1cat0+next"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getUser",
+      "title": "Read a user",
+      "description": "Reads a user's status, dates and whole profile with their groups, apps, enrolled factors and admin roles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "description": "The user: a login (usually the email) or an id (00u...)",
+            "examples": [
+              "ada.lovelace@acme.example",
+              "00u1ada0LovelaceQA5d"
+            ]
+          },
+          "include": {
+            "type": "array",
+            "description": "What to read beside the profile; all four when left out",
+            "items": {
+              "type": "string",
+              "enum": [
+                "groups",
+                "apps",
+                "factors",
+                "roles"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "user"
+        ],
+        "examples": [
+          {
+            "user": "ada.lovelace@acme.example"
+          },
+          {
+            "user": "00u1bob0MartinezQA5d",
+            "include": [
+              "groups"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "STAGED, PROVISIONED, ACTIVE, RECOVERY, PASSWORD_EXPIRED, LOCKED_OUT, SUSPENDED or DEPROVISIONED (deactivated)"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "activated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "statusChanged": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastLogin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastUpdated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "passwordChanged": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "signInWith": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who checks the password: OKTA, ACTIVE_DIRECTORY, LDAP, FEDERATION, SOCIAL or IMPORT"
+          },
+          "profile": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Every profile attribute that is set, custom ones too"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "apps": {
+            "type": "array",
+            "description": "Assigned directly or through a group",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "factors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "factorType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "push, sms, token:software:totp, webauthn, question..."
+                },
+                "provider": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "on": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The phone, device, email or account it is on"
+                }
+              }
+            }
+          },
+          "roles": {
+            "type": "array",
+            "description": "Admin roles",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "SUPER_ADMIN, ORG_ADMIN, USER_ADMIN, HELP_DESK_ADMIN, CUSTOM..."
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "assignmentType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "USER, or GROUP when it comes from a group"
+                }
+              }
+            }
+          },
+          "errors": {
+            "type": "object",
+            "description": "Okta's refusal for each part it did not let the token read",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "examples": [
+          {
+            "id": "00u1ada0LovelaceQA5d",
+            "status": "ACTIVE",
+            "name": "Ada Lovelace",
+            "created": "2024-03-04T08:00:00.000Z",
+            "activated": "2024-03-04T08:00:01.000Z",
+            "statusChanged": "2024-03-04T08:15:42.000Z",
+            "lastLogin": "2026-12-24T09:12:31.000Z",
+            "lastUpdated": "2026-11-30T10:20:00.000Z",
+            "passwordChanged": "2026-09-01T07:45:10.000Z",
+            "signInWith": "OKTA",
+            "profile": {
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "login": "ada.lovelace@acme.example",
+              "email": "ada.lovelace@acme.example",
+              "title": "Staff Engineer",
+              "department": "Engineering",
+              "managerId": "grace.hopper@acme.example",
+              "employeeNumber": "187"
+            },
+            "groups": [
+              {
+                "id": "00g1everyoneAcmeQA5d",
+                "name": "Everyone",
+                "type": "BUILT_IN"
+              },
+              {
+                "id": "00g1engineeringQA05d",
+                "name": "Engineering",
+                "type": "OKTA_GROUP"
+              }
+            ],
+            "apps": [
+              {
+                "id": "0oa1githubAcmeQA005d",
+                "label": "GitHub Enterprise",
+                "name": "githubcloud"
+              },
+              {
+                "id": "0oa1googleAcmeQA005d",
+                "label": "Google Workspace Mail",
+                "name": "google"
+              }
+            ],
+            "factors": [
+              {
+                "id": "opf1verifyQA00005d67",
+                "factorType": "push",
+                "provider": "OKTA",
+                "status": "ACTIVE",
+                "on": "Ada's iPhone"
+              },
+              {
+                "id": "ufs1questionQA0005d6",
+                "factorType": "question",
+                "provider": "OKTA",
+                "status": "ACTIVE",
+                "on": null
+              }
+            ],
+            "roles": [],
+            "errors": {}
+          },
+          {
+            "id": "00u1bob0MartinezQA5d",
+            "status": "LOCKED_OUT",
+            "name": "Bob Martinez",
+            "created": "2024-03-04T08:00:00.000Z",
+            "activated": "2024-03-04T08:00:01.000Z",
+            "statusChanged": "2024-03-04T08:15:42.000Z",
+            "lastLogin": "2026-12-24T09:12:31.000Z",
+            "lastUpdated": "2026-11-30T10:20:00.000Z",
+            "passwordChanged": "2026-09-01T07:45:10.000Z",
+            "signInWith": "OKTA",
+            "profile": {
+              "firstName": "Bob",
+              "lastName": "Martinez",
+              "login": "bob.martinez@acme.example",
+              "email": "bob.martinez@acme.example",
+              "title": "Backend Engineer",
+              "department": "Engineering"
+            },
+            "groups": [
+              {
+                "id": "00g1everyoneAcmeQA5d",
+                "name": "Everyone",
+                "type": "BUILT_IN"
+              }
+            ],
+            "errors": {}
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "createUser",
+      "title": "Create a user",
+      "description": "Creates a user without a password, optionally in groups, and activates them, which emails them a link to set one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "examples": [
+              "cat.nakamura@acme.example"
+            ]
+          },
+          "login": {
+            "type": "string",
+            "description": "What they sign in with; the email when left out"
+          },
+          "profile": {
+            "type": "object",
+            "description": "More profile attributes by variable name",
+            "examples": [
+              {
+                "title": "Contractor",
+                "department": "Engineering"
+              }
+            ]
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A group: its exact name or its id (00g...)",
+              "examples": [
+                "Engineering",
+                "00g1engineeringQA05d"
+              ]
+            }
+          },
+          "activate": {
+            "type": "boolean",
+            "description": "false leaves them staged, with no email, until changeUserStatus activates them",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "firstName",
+          "lastName",
+          "email"
+        ],
+        "examples": [
+          {
+            "firstName": "Cat",
+            "lastName": "Nakamura",
+            "email": "cat.nakamura@acme.example",
+            "profile": {
+              "title": "Contractor",
+              "department": "Engineering"
+            },
+            "groups": [
+              "Contractors"
+            ]
+          },
+          {
+            "firstName": "Dan",
+            "lastName": "Osei",
+            "email": "dan.osei@acme.example",
+            "login": "dosei@acme.example",
+            "activate": false
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "STAGED, PROVISIONED, ACTIVE, RECOVERY, PASSWORD_EXPIRED, LOCKED_OUT, SUSPENDED or DEPROVISIONED (deactivated)"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "activated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "statusChanged": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastLogin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastUpdated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "passwordChanged": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "signInWith": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who checks the password: OKTA, ACTIVE_DIRECTORY, LDAP, FEDERATION, SOCIAL or IMPORT"
+          },
+          "profile": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Every profile attribute that is set, custom ones too"
+          },
+          "groupIds": {
+            "type": "array",
+            "description": "The groups they were put in",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "examples": [
+          {
+            "id": "00u1cat0NakamuraQA5d",
+            "status": "PROVISIONED",
+            "name": "Cat Nakamura",
+            "created": "2024-03-04T08:00:00.000Z",
+            "activated": "2024-03-04T08:00:01.000Z",
+            "statusChanged": "2024-03-04T08:15:42.000Z",
+            "lastLogin": null,
+            "lastUpdated": "2026-11-30T10:20:00.000Z",
+            "passwordChanged": null,
+            "signInWith": "OKTA",
+            "profile": {
+              "firstName": "Cat",
+              "lastName": "Nakamura",
+              "login": "cat.nakamura@acme.example",
+              "email": "cat.nakamura@acme.example",
+              "title": "Contractor",
+              "department": "Engineering"
+            },
+            "groupIds": [
+              "00g1contractorsQA05d"
+            ]
+          },
+          {
+            "id": "00u1dan0OseiAcmeQA5d",
+            "status": "STAGED",
+            "name": "Dan Osei",
+            "created": "2026-12-26T09:00:00.000Z",
+            "activated": null,
+            "statusChanged": null,
+            "lastLogin": null,
+            "lastUpdated": "2026-12-26T09:00:00.000Z",
+            "passwordChanged": null,
+            "signInWith": "OKTA",
+            "profile": {
+              "firstName": "Dan",
+              "lastName": "Osei",
+              "login": "dosei@acme.example",
+              "email": "dan.osei@acme.example"
+            },
+            "groupIds": []
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "updateUser",
+      "title": "Change a user's profile",
+      "description": "Changes the profile attributes given, such as title, department, manager or email, and keeps the rest.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "description": "The user: a login (usually the email) or an id (00u...)",
+            "examples": [
+              "ada.lovelace@acme.example",
+              "00u1ada0LovelaceQA5d"
+            ]
+          },
+          "profile": {
+            "type": "object",
+            "description": "The attributes to change, by variable name; null clears one",
+            "minProperties": 1,
+            "examples": [
+              {
+                "title": "Principal Engineer"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "user",
+          "profile"
+        ],
+        "examples": [
+          {
+            "user": "ada.lovelace@acme.example",
+            "profile": {
+              "title": "Principal Engineer",
+              "managerId": null
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "STAGED, PROVISIONED, ACTIVE, RECOVERY, PASSWORD_EXPIRED, LOCKED_OUT, SUSPENDED or DEPROVISIONED (deactivated)"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "activated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "statusChanged": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastLogin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastUpdated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "passwordChanged": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "signInWith": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who checks the password: OKTA, ACTIVE_DIRECTORY, LDAP, FEDERATION, SOCIAL or IMPORT"
+          },
+          "profile": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Every profile attribute that is set, custom ones too"
+          }
+        },
+        "examples": [
+          {
+            "id": "00u1ada0LovelaceQA5d",
+            "status": "ACTIVE",
+            "name": "Ada Lovelace",
+            "created": "2024-03-04T08:00:00.000Z",
+            "activated": "2024-03-04T08:00:01.000Z",
+            "statusChanged": "2024-03-04T08:15:42.000Z",
+            "lastLogin": "2026-12-24T09:12:31.000Z",
+            "lastUpdated": "2026-11-30T10:20:00.000Z",
+            "passwordChanged": "2026-09-01T07:45:10.000Z",
+            "signInWith": "OKTA",
+            "profile": {
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "login": "ada.lovelace@acme.example",
+              "email": "ada.lovelace@acme.example",
+              "title": "Principal Engineer",
+              "department": "Engineering",
+              "employeeNumber": "187"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "changeUserStatus",
+      "title": "Change a user's status or credentials",
+      "description": "Activates, suspends, unsuspends, unlocks or deactivates a user, resets or expires their password, resets their factors, or signs them out of Okta.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "description": "The user: a login (usually the email) or an id (00u...)",
+            "examples": [
+              "ada.lovelace@acme.example",
+              "00u1ada0LovelaceQA5d"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "description": "What to do; deactivate cannot be undone for their data in provisioned apps",
+            "enum": [
+              "activate",
+              "reactivate",
+              "suspend",
+              "unsuspend",
+              "unlock",
+              "deactivate",
+              "resetPassword",
+              "expirePassword",
+              "resetFactors",
+              "signOut"
+            ]
+          },
+          "sendEmail": {
+            "type": "boolean",
+            "description": "For activate, reactivate and resetPassword: false answers the one-time link instead of emailing it",
+            "default": true
+          },
+          "signOut": {
+            "type": "boolean",
+            "description": "End their Okta sessions and revoke OAuth tokens too, before the action",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "user",
+          "action"
+        ],
+        "examples": [
+          {
+            "user": "bob.martinez@acme.example",
+            "action": "unlock"
+          },
+          {
+            "user": "00u1cat0NakamuraQA5d",
+            "action": "deactivate",
+            "signOut": true
+          },
+          {
+            "user": "00u1ada0LovelaceQA5d",
+            "action": "resetPassword",
+            "sendEmail": false
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "login": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "action": {
+            "type": "string"
+          },
+          "signedOut": {
+            "type": "boolean",
+            "description": "Their Okta sessions were ended and OAuth tokens revoked"
+          },
+          "statusBefore": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "STAGED, PROVISIONED, ACTIVE, RECOVERY, PASSWORD_EXPIRED, LOCKED_OUT, SUSPENDED or DEPROVISIONED (deactivated)"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The status now; null when readError says why"
+          },
+          "changingTo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The status Okta is still moving them to"
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The one-time activation or password link, with sendEmail false: a secret for that user only"
+          },
+          "readError": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The change was made, but reading the user back was refused"
+          }
+        },
+        "examples": [
+          {
+            "id": "00u1bob0MartinezQA5d",
+            "login": "bob.martinez@acme.example",
+            "name": "Bob Martinez",
+            "action": "unlock",
+            "signedOut": false,
+            "statusBefore": "LOCKED_OUT",
+            "status": "ACTIVE",
+            "changingTo": null,
+            "link": null,
+            "readError": null
+          },
+          {
+            "id": "00u1cat0NakamuraQA5d",
+            "login": "cat.nakamura@acme.example",
+            "name": "Cat Nakamura",
+            "action": "deactivate",
+            "signedOut": true,
+            "statusBefore": "ACTIVE",
+            "status": "ACTIVE",
+            "changingTo": "DEPROVISIONED",
+            "link": null,
+            "readError": null
+          },
+          {
+            "id": "00u1ada0LovelaceQA5d",
+            "login": "ada.lovelace@acme.example",
+            "name": "Ada Lovelace",
+            "action": "resetPassword",
+            "signedOut": false,
+            "statusBefore": "ACTIVE",
+            "status": "RECOVERY",
+            "changingTo": null,
+            "link": "https://acme.okta.com/reset_password/XE6wE17zmphl3KqAPFxO",
+            "readError": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findGroups",
+      "title": "Find groups",
+      "description": "Finds groups by a part of their name and type, with how many users and apps each has.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A part of the name",
+            "examples": [
+              "eng"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "description": "okta_group: managed in Okta; app_group: imported from an app or directory",
+            "enum": [
+              "okta_group",
+              "app_group",
+              "built_in"
+            ]
+          },
+          "search": {
+            "type": "string",
+            "description": "More conditions in Okta's filter syntax, joined with the others by and",
+            "examples": [
+              "lastMembershipUpdated gt \"2026-12-01T00:00:00.000Z\""
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The most groups to answer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "nextCursor of the previous answer, with the same other fields"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "query": "eng",
+            "type": "okta_group"
+          },
+          {}
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "OKTA_GROUP (managed here), APP_GROUP (imported, such as from Active Directory) or BUILT_IN"
+                },
+                "created": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lastUpdated": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lastMembershipUpdated": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "usersCount": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "appsCount": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Give it as cursor for the next page; null on the last"
+          }
+        },
+        "examples": [
+          {
+            "groups": [
+              {
+                "id": "00g1engineeringQA05d",
+                "name": "Engineering",
+                "description": "Everyone who ships code",
+                "type": "OKTA_GROUP",
+                "created": "2024-01-10T09:00:00.000Z",
+                "lastUpdated": "2026-06-02T12:00:00.000Z",
+                "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+                "usersCount": 42,
+                "appsCount": 6
+              },
+              {
+                "id": "00g1engManagersQA005",
+                "name": "Engineering Managers",
+                "description": null,
+                "type": "OKTA_GROUP",
+                "created": "2024-01-10T09:00:00.000Z",
+                "lastUpdated": "2026-06-02T12:00:00.000Z",
+                "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+                "usersCount": 5,
+                "appsCount": 1
+              }
+            ],
+            "nextCursor": null
+          },
+          {
+            "groups": [
+              {
+                "id": "00g1everyoneAcmeQA5d",
+                "name": "Everyone",
+                "description": "All users in your organization",
+                "type": "BUILT_IN",
+                "created": "2024-01-10T09:00:00.000Z",
+                "lastUpdated": "2026-06-02T12:00:00.000Z",
+                "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+                "usersCount": 310,
+                "appsCount": 3
+              }
+            ],
+            "nextCursor": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getGroup",
+      "title": "Read a group",
+      "description": "Reads a group with a page of its members, the apps it gives, and the group rules that add members to it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "description": "The group: its exact name or its id (00g...)",
+            "examples": [
+              "Engineering",
+              "00g1engineeringQA05d"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The most members to answer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          },
+          "cursor": {
+            "type": "string",
+            "description": "nextCursor of the previous answer, for more members"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "group"
+        ],
+        "examples": [
+          {
+            "group": "Engineering",
+            "limit": 2
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "OKTA_GROUP (managed here), APP_GROUP (imported, such as from Active Directory) or BUILT_IN"
+          },
+          "created": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastUpdated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastMembershipUpdated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "login": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "STAGED, PROVISIONED, ACTIVE, RECOVERY, PASSWORD_EXPIRED, LOCKED_OUT, SUSPENDED or DEPROVISIONED (deactivated)"
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "department": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "created": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lastLogin": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Null when the user never signed in"
+                }
+              }
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Give it as cursor for more members; null on the last page"
+          },
+          "apps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "rules": {
+            "type": "array",
+            "description": "Of the org's first 200 rules",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "ACTIVE, INACTIVE or INVALID"
+                },
+                "expression": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Who the rule adds"
+                }
+              }
+            }
+          },
+          "errors": {
+            "type": "object",
+            "description": "Okta's refusal for each part it did not let the token read",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "examples": [
+          {
+            "id": "00g1engineeringQA05d",
+            "name": "Engineering",
+            "description": "Everyone who ships code",
+            "type": "OKTA_GROUP",
+            "created": "2024-01-10T09:00:00.000Z",
+            "lastUpdated": "2026-06-02T12:00:00.000Z",
+            "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+            "members": [
+              {
+                "id": "00u1ada0LovelaceQA5d",
+                "login": "ada.lovelace@acme.example",
+                "name": "Ada Lovelace",
+                "email": "ada.lovelace@acme.example",
+                "status": "ACTIVE",
+                "title": "Staff Engineer",
+                "department": "Engineering",
+                "created": "2024-03-04T08:00:00.000Z",
+                "lastLogin": "2026-12-24T09:12:31.000Z"
+              },
+              {
+                "id": "00u1bob0MartinezQA5d",
+                "login": "bob.martinez@acme.example",
+                "name": "Bob Martinez",
+                "email": "bob.martinez@acme.example",
+                "status": "LOCKED_OUT",
+                "title": "Backend Engineer",
+                "department": "Engineering",
+                "created": "2024-03-04T08:00:00.000Z",
+                "lastLogin": "2026-12-24T09:12:31.000Z"
+              }
+            ],
+            "nextCursor": "00u1bob0next",
+            "apps": [
+              {
+                "id": "0oa1githubAcmeQA005d",
+                "label": "GitHub Enterprise",
+                "name": "githubcloud",
+                "status": "ACTIVE"
+              }
+            ],
+            "rules": [
+              {
+                "id": "0pr1engByDeptQA0005d",
+                "name": "Engineering by department",
+                "status": "ACTIVE",
+                "expression": "user.department==\"Engineering\""
+              }
+            ],
+            "errors": {}
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "saveGroup",
+      "title": "Create or change a group",
+      "description": "Creates a group, or renames or describes one that is managed in Okta.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "description": "The group to change; leave out to create one: its exact name or its id (00g...)",
+            "examples": [
+              "Engineering",
+              "00g1engineeringQA05d"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The name, or the new name",
+            "examples": [
+              "On-call"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "An empty text clears it"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "On-call",
+            "description": "Who answers the pager this month"
+          },
+          {
+            "group": "00g1contractorsQA05d",
+            "description": "External staff, reviewed quarterly"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "OKTA_GROUP (managed here), APP_GROUP (imported, such as from Active Directory) or BUILT_IN"
+          },
+          "created": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastUpdated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastMembershipUpdated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdNow": {
+            "type": "boolean",
+            "description": "true when this call created it"
+          }
+        },
+        "examples": [
+          {
+            "id": "00g1oncallAcmeQA0005",
+            "name": "On-call",
+            "description": "Who answers the pager this month",
+            "type": "OKTA_GROUP",
+            "created": "2024-01-10T09:00:00.000Z",
+            "lastUpdated": "2026-06-02T12:00:00.000Z",
+            "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+            "createdNow": true
+          },
+          {
+            "id": "00g1contractorsQA05d",
+            "name": "Contractors",
+            "description": "External staff, reviewed quarterly",
+            "type": "OKTA_GROUP",
+            "created": "2024-01-10T09:00:00.000Z",
+            "lastUpdated": "2026-06-02T12:00:00.000Z",
+            "lastMembershipUpdated": "2026-12-20T16:30:00.000Z",
+            "createdNow": false
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "changeGroupMembers",
+      "title": "Add or remove group members",
+      "description": "Adds users to a group and removes others, up to 50 in one call, with a result for each.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "description": "The group; Okta must manage it (OKTA_GROUP): its exact name or its id (00g...)",
+            "examples": [
+              "Engineering",
+              "00g1engineeringQA05d"
+            ]
+          },
+          "add": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A user to add: a login (usually the email) or an id (00u...)",
+              "examples": [
+                "ada.lovelace@acme.example",
+                "00u1ada0LovelaceQA5d"
+              ]
+            }
+          },
+          "remove": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A user to remove: a login (usually the email) or an id (00u...)",
+              "examples": [
+                "ada.lovelace@acme.example",
+                "00u1ada0LovelaceQA5d"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "group"
+        ],
+        "examples": [
+          {
+            "group": "00g1contractorsQA05d",
+            "add": [
+              "cat.nakamura@acme.example",
+              "dan@acme.example"
+            ],
+            "remove": [
+              "00u1ada0LovelaceQA5d"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "groupId": {
+            "type": "string"
+          },
+          "changed": {
+            "type": "integer",
+            "description": "Changes that went through"
+          },
+          "failed": {
+            "type": "integer",
+            "description": "Changes Okta refused"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "add",
+                    "remove"
+                  ]
+                },
+                "user": {
+                  "type": "string",
+                  "description": "As you gave it"
+                },
+                "ok": {
+                  "type": "boolean"
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Why not, when ok is false"
+                }
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "groupId": "00g1contractorsQA05d",
+            "changed": 2,
+            "failed": 1,
+            "results": [
+              {
+                "action": "add",
+                "user": "cat.nakamura@acme.example",
+                "ok": true
+              },
+              {
+                "action": "add",
+                "user": "dan@acme.example",
+                "ok": false,
+                "error": "Okta answered 404: Not found: Resource not found: dan@acme.example (User) (E0000007)"
+              },
+              {
+                "action": "remove",
+                "user": "00u1ada0LovelaceQA5d",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "findApps",
+      "title": "Find apps",
+      "description": "Finds the org's app integrations by the start of their label and status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The start of the label or name",
+            "examples": [
+              "git"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "inactive"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The most apps to answer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "description": "nextCursor of the previous answer, with the same other fields"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "query": "git",
+            "status": "active"
+          },
+          {
+            "status": "inactive",
+            "limit": 1
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "apps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The name people see"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The kind of app, such as githubcloud"
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "ACTIVE or INACTIVE"
+                },
+                "signOnMode": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "SAML_2_0, OPENID_CONNECT, BOOKMARK, AUTO_LOGIN..."
+                },
+                "features": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Provisioning turned on, such as PUSH_NEW_USERS"
+                },
+                "created": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lastUpdated": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Give it as cursor for the next page; null on the last"
+          }
+        },
+        "examples": [
+          {
+            "apps": [
+              {
+                "id": "0oa1githubAcmeQA005d",
+                "label": "GitHub Enterprise",
+                "name": "githubcloud",
+                "status": "ACTIVE",
+                "signOnMode": "SAML_2_0",
+                "features": [
+                  "PUSH_NEW_USERS",
+                  "PUSH_USER_DEACTIVATION"
+                ],
+                "created": "2024-02-01T10:00:00.000Z",
+                "lastUpdated": "2026-10-15T14:00:00.000Z"
+              }
+            ],
+            "nextCursor": null
+          },
+          {
+            "apps": [
+              {
+                "id": "0oa1oldWikiAcmeQA05d",
+                "label": "Old Wiki",
+                "name": "template_wsfed",
+                "status": "INACTIVE",
+                "signOnMode": "WS_FEDERATION",
+                "features": [],
+                "created": "2024-02-01T10:00:00.000Z",
+                "lastUpdated": "2026-10-15T14:00:00.000Z"
+              }
+            ],
+            "nextCursor": "0oa1oldWikiAcmeQA05d"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getApp",
+      "title": "Read an app and who has it",
+      "description": "Reads an app with the groups it is assigned to and a page of the users who have it, directly or through a group.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string",
+            "description": "The app: its exact label or its id (0oa...)",
+            "examples": [
+              "GitHub Enterprise",
+              "0oa1githubAcmeQA005d"
+            ]
+          },
+          "userQuery": {
+            "type": "string",
+            "description": "Only users whose name, email or user name starts with this",
+            "examples": [
+              "ada"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The most users to answer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          },
+          "cursor": {
+            "type": "string",
+            "description": "nextCursor of the previous answer, for more users"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "app"
+        ],
+        "examples": [
+          {
+            "app": "GitHub Enterprise"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name people see"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The kind of app, such as githubcloud"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ACTIVE or INACTIVE"
+          },
+          "signOnMode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "SAML_2_0, OPENID_CONNECT, BOOKMARK, AUTO_LOGIN..."
+          },
+          "features": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Provisioning turned on, such as PUSH_NEW_USERS"
+          },
+          "created": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastUpdated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "groups": {
+            "type": "array",
+            "description": "Up to 200",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "priority": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "userName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Their user name in the app"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "assignedBy": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "user: on their own; group: through a group"
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Such as PROVISIONED or STAGED"
+                },
+                "created": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lastSync": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Give it as cursor for more users; null on the last page"
+          }
+        },
+        "examples": [
+          {
+            "id": "0oa1githubAcmeQA005d",
+            "label": "GitHub Enterprise",
+            "name": "githubcloud",
+            "status": "ACTIVE",
+            "signOnMode": "SAML_2_0",
+            "features": [
+              "PUSH_NEW_USERS",
+              "PUSH_USER_DEACTIVATION"
+            ],
+            "created": "2024-02-01T10:00:00.000Z",
+            "lastUpdated": "2026-10-15T14:00:00.000Z",
+            "groups": [
+              {
+                "id": "00g1engineeringQA05d",
+                "name": "Engineering",
+                "priority": 0
+              }
+            ],
+            "users": [
+              {
+                "id": "00u1ada0LovelaceQA5d",
+                "userName": "ada.lovelace@acme.example",
+                "name": "Ada Lovelace",
+                "assignedBy": "group",
+                "status": "PROVISIONED",
+                "created": "2025-01-31T18:25:01.000Z",
+                "lastSync": "2026-12-01T18:25:03.000Z"
+              },
+              {
+                "id": "00u1cat0NakamuraQA5d",
+                "userName": "cat.nakamura@acme.example",
+                "name": "Cat Nakamura",
+                "assignedBy": "user",
+                "status": "PROVISIONED",
+                "created": "2025-01-31T18:25:01.000Z",
+                "lastSync": "2026-12-01T18:25:03.000Z"
+              }
+            ],
+            "nextCursor": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "changeAppAssignments",
+      "title": "Assign or unassign an app",
+      "description": "Gives an app to users and groups and takes it from others, up to 50 in one call, with a result for each.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string",
+            "description": "The app: its exact label or its id (0oa...)",
+            "examples": [
+              "GitHub Enterprise",
+              "0oa1githubAcmeQA005d"
+            ]
+          },
+          "assignUsers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A user to give it to: a login (usually the email) or an id (00u...)",
+              "examples": [
+                "ada.lovelace@acme.example",
+                "00u1ada0LovelaceQA5d"
+              ]
+            }
+          },
+          "unassignUsers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A user to take it from; their app profile is lost: a login (usually the email) or an id (00u...)",
+              "examples": [
+                "ada.lovelace@acme.example",
+                "00u1ada0LovelaceQA5d"
+              ]
+            }
+          },
+          "assignGroups": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A group to give it to: its exact name or its id (00g...)",
+              "examples": [
+                "Engineering",
+                "00g1engineeringQA05d"
+              ]
+            }
+          },
+          "unassignGroups": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A group to take it from: its exact name or its id (00g...)",
+              "examples": [
+                "Engineering",
+                "00g1engineeringQA05d"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "app"
+        ],
+        "examples": [
+          {
+            "app": "0oa1salesforceQA0005",
+            "assignUsers": [
+              "00u1ada0LovelaceQA5d"
+            ],
+            "unassignUsers": [
+              "00u1cat0NakamuraQA5d"
+            ],
+            "assignGroups": [
+              "Engineering"
+            ],
+            "unassignGroups": [
+              "00g1contractorsQA05d"
+            ]
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "appId": {
+            "type": "string"
+          },
+          "changed": {
+            "type": "integer",
+            "description": "Changes that went through"
+          },
+          "failed": {
+            "type": "integer",
+            "description": "Changes Okta refused"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "assign",
+                    "unassign"
+                  ]
+                },
+                "user": {
+                  "type": "string",
+                  "description": "As you gave it"
+                },
+                "group": {
+                  "type": "string",
+                  "description": "As you gave it"
+                },
+                "ok": {
+                  "type": "boolean"
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Why not, when ok is false"
+                }
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "appId": "0oa1salesforceQA0005",
+            "changed": 3,
+            "failed": 1,
+            "results": [
+              {
+                "action": "assign",
+                "user": "00u1ada0LovelaceQA5d",
+                "ok": true
+              },
+              {
+                "action": "unassign",
+                "user": "00u1cat0NakamuraQA5d",
+                "ok": true
+              },
+              {
+                "action": "assign",
+                "group": "Engineering",
+                "ok": true
+              },
+              {
+                "action": "unassign",
+                "group": "00g1contractorsQA05d",
+                "ok": false,
+                "error": "Okta answered 403: You do not have permission to perform the requested action (E0000006). The token acts as the admin who made it: that admin's role may not allow this"
+              }
+            ]
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "searchSystemLog",
+      "title": "Search the System Log",
+      "description": "Finds events in the last 90 days, newest first, by user, type, outcome, IP address, target or words: sign-ins, admin changes, app access.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "description": "Who did it or had it done to them: a login (usually the email) or an id (00u...)",
+            "examples": [
+              "ada.lovelace@acme.example",
+              "00u1ada0LovelaceQA5d"
+            ]
+          },
+          "eventTypes": {
+            "type": "array",
+            "description": "Any of these",
+            "items": {
+              "type": "string",
+              "description": "An event type, or the start of one with *",
+              "examples": [
+                "user.session.start",
+                "user.lifecycle.*"
+              ]
+            }
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "success",
+              "failure",
+              "allow",
+              "deny",
+              "challenge",
+              "skipped",
+              "unknown"
+            ]
+          },
+          "ip": {
+            "type": "string",
+            "description": "The client's IP address",
+            "examples": [
+              "203.0.113.7"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "description": "The id of a user, group, app or policy it was done to",
+            "examples": [
+              "00g1contractorsQA05d"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "description": "Up to 10 words to look for in any field, at most 40 characters each"
+          },
+          "filter": {
+            "type": "string",
+            "description": "More conditions in Okta's filter syntax, joined with the others by and",
+            "examples": [
+              "severity eq \"WARN\""
+            ]
+          },
+          "since": {
+            "type": "string",
+            "description": "A time ago or a date",
+            "default": "7d",
+            "examples": [
+              "24h",
+              "2026-12-01"
+            ]
+          },
+          "until": {
+            "type": "string",
+            "description": "The same; now when left out",
+            "examples": [
+              "2026-12-26"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The most events to answer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          },
+          "cursor": {
+            "type": "string",
+            "description": "nextCursor of the previous answer, with the same filters; it keeps the first call's since and until"
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "user": "bob.martinez@acme.example",
+            "eventTypes": [
+              "user.session.start",
+              "user.account.*"
+            ],
+            "outcome": "failure",
+            "since": "24h"
+          },
+          {
+            "eventTypes": [
+              "group.user_membership.add"
+            ],
+            "target": "00g1contractorsQA05d",
+            "since": "2026-12-01",
+            "until": "2026-12-26",
+            "limit": 1
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string"
+          },
+          "until": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uuid": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "published": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "eventType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "message": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "severity": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "DEBUG, INFO, WARN or ERROR"
+                },
+                "outcome": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "actor": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "User, UserGroup, AppInstance, SystemPrincipal..."
+                    },
+                    "id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "login": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "ip": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "place": {
+                  "type": "string",
+                  "description": "City, state, country as Okta places the IP address"
+                },
+                "device": {
+                  "type": "string",
+                  "description": "Browser, system, kind of device"
+                },
+                "targets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "User, UserGroup, AppInstance, SystemPrincipal..."
+                      },
+                      "id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "login": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "sessionId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The same for all events of one session"
+                },
+                "transactionId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The same for all events of one request"
+                }
+              }
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Give it as cursor for the next page; null on the last"
+          }
+        },
+        "examples": [
+          {
+            "since": "2026-12-25T09:00:00.000Z",
+            "until": null,
+            "events": [
+              {
+                "uuid": "dc9fd3c0-598c-11ef-8478-2b7584bf8d5a",
+                "published": "2026-12-26T08:41:20.353Z",
+                "eventType": "user.session.start",
+                "message": "User login to Okta",
+                "severity": "WARN",
+                "outcome": "FAILURE",
+                "reason": "INVALID_CREDENTIALS",
+                "actor": {
+                  "type": "User",
+                  "id": "00u1bob0MartinezQA5d",
+                  "name": "Bob Martinez",
+                  "login": "bob.martinez@acme.example"
+                },
+                "ip": "203.0.113.7",
+                "place": "Lisbon, Lisbon, Portugal",
+                "device": "CHROME, Mac OS X, Computer",
+                "targets": [
+                  {
+                    "type": "AuthenticatorEnrollment",
+                    "id": "lae1pwd",
+                    "name": "Password",
+                    "login": "unknown"
+                  }
+                ],
+                "sessionId": "idx1x2y3z",
+                "transactionId": "ab609228fe84ce59"
+              }
+            ],
+            "nextCursor": null
+          },
+          {
+            "since": "2026-12-01T00:00:00.000Z",
+            "until": "2026-12-26T00:00:00.000Z",
+            "events": [
+              {
+                "uuid": "e1a2b3c4-598c-11ef-8478-2b7584bf8d5a",
+                "published": "2026-12-20T16:30:00.000Z",
+                "eventType": "group.user_membership.add",
+                "message": "Add user to group membership",
+                "severity": "INFO",
+                "outcome": "SUCCESS",
+                "reason": null,
+                "actor": {
+                  "type": "User",
+                  "id": "00u1ada0LovelaceQA5d",
+                  "name": "Ada Lovelace",
+                  "login": "ada.lovelace@acme.example"
+                },
+                "ip": null,
+                "place": "",
+                "device": "",
+                "targets": [
+                  {
+                    "type": "User",
+                    "id": "00u1cat0NakamuraQA5d",
+                    "name": "Cat Nakamura",
+                    "login": "cat.nakamura@acme.example"
+                  },
+                  {
+                    "type": "UserGroup",
+                    "id": "00g1contractorsQA05d",
+                    "name": "Contractors",
+                    "login": "unknown"
+                  }
+                ],
+                "sessionId": "idx1x2y3z",
+                "transactionId": "ab609228fe84ce59"
+              }
+            ],
+            "nextCursor": "1796083200:1798243200:1766248200000_1"
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listPolicies",
+      "title": "List policies and their rules",
+      "description": "Lists the policies of one type (sign-on, app access, password, MFA enrollment...) with their conditions, settings and rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "okta_sign_on: the org session; access_policy: app sign-in (Identity Engine); mfa_enroll: which factors to enroll",
+            "enum": [
+              "okta_sign_on",
+              "access_policy",
+              "password",
+              "mfa_enroll",
+              "profile_enrollment",
+              "idp_discovery",
+              "post_auth_session",
+              "entity_risk"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "description": "The start of the name"
+          },
+          "rules": {
+            "type": "boolean",
+            "description": "Read each policy's rules too, one request each",
+            "default": true
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The most policies to answer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          },
+          "cursor": {
+            "type": "string",
+            "description": "nextCursor of the previous answer, with the same other fields"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "type"
+        ],
+        "examples": [
+          {
+            "type": "okta_sign_on"
+          },
+          {
+            "type": "password",
+            "query": "Staff",
+            "rules": false
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "policies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "priority": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "1 is tried first"
+                },
+                "system": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "Okta's own default policy"
+                },
+                "lastUpdated": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "conditions": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "Who and what it applies to, by ids"
+                },
+                "settings": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "Such as a password policy's complexity"
+                },
+                "rules": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "status": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "priority": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "system": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "conditions": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "When it applies"
+                      },
+                      "actions": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "What it does"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Give it as cursor for the next page; null on the last"
+          }
+        },
+        "examples": [
+          {
+            "policies": [
+              {
+                "id": "00p1defaultQA0005d67",
+                "name": "Default Policy",
+                "description": "The default policy applies in all situations if no other policy applies.",
+                "status": "ACTIVE",
+                "priority": 1,
+                "system": true,
+                "lastUpdated": "2026-01-15T09:00:00.000Z",
+                "conditions": {
+                  "people": {
+                    "groups": {
+                      "include": [
+                        "00g1everyoneAcmeQA5d"
+                      ]
+                    }
+                  }
+                },
+                "settings": null,
+                "rules": [
+                  {
+                    "id": "0pr1officeQA00005d67",
+                    "name": "Require MFA",
+                    "status": "ACTIVE",
+                    "priority": 1,
+                    "system": false,
+                    "conditions": {
+                      "network": {
+                        "connection": "ANYWHERE"
+                      },
+                      "authContext": {
+                        "authType": "ANY"
+                      }
+                    },
+                    "actions": {
+                      "signon": {
+                        "access": "ALLOW",
+                        "requireFactor": true,
+                        "factorPromptMode": "SESSION",
+                        "session": {
+                          "usePersistentCookie": false,
+                          "maxSessionIdleMinutes": 120,
+                          "maxSessionLifetimeMinutes": 0
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "nextCursor": null
+          },
+          {
+            "policies": [
+              {
+                "id": "00p1passwordQA005d67",
+                "name": "Staff passwords",
+                "description": null,
+                "status": "ACTIVE",
+                "priority": 1,
+                "system": false,
+                "lastUpdated": "2026-01-15T09:00:00.000Z",
+                "conditions": {
+                  "people": {
+                    "groups": {
+                      "include": [
+                        "00g1everyoneAcmeQA5d"
+                      ]
+                    }
+                  }
+                },
+                "settings": {
+                  "password": {
+                    "complexity": {
+                      "minLength": 14
+                    },
+                    "age": {
+                      "historyCount": 4
+                    },
+                    "lockout": {
+                      "maxAttempts": 5
+                    }
+                  }
+                }
+              }
+            ],
+            "nextCursor": null
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "getAccount",
+      "title": "Read the account",
+      "description": "Reads who the token acts as, their admin roles, and the org: a quick check that the sign-in works.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "examples": [
+          {}
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "me": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "login": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "SUPER_ADMIN, ORG_ADMIN, USER_ADMIN, HELP_DESK_ADMIN, CUSTOM..."
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "assignmentType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "USER, or GROUP when it comes from a group"
+                }
+              }
+            }
+          },
+          "org": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "companyName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "subdomain": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "created": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "errors": {
+            "type": "object",
+            "description": "Okta's refusal for each part it did not let the token read",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "examples": [
+          {
+            "me": {
+              "id": "00u1svc0MesherBotQA5",
+              "login": "mesher.bot@acme.example",
+              "name": "Mesher Bot",
+              "status": "ACTIVE"
+            },
+            "roles": [
+              {
+                "id": "ra1orgadminQA0005d67",
+                "label": "Organization Administrator",
+                "type": "ORG_ADMIN",
+                "status": "ACTIVE",
+                "assignmentType": "USER"
+              }
+            ],
+            "org": {
+              "id": "00o1acmeQA00000005d6",
+              "companyName": "Acme",
+              "subdomain": "acme",
+              "status": "ACTIVE",
+              "created": "2024-01-10T09:00:00.000Z"
+            },
+            "errors": {}
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
