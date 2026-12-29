@@ -1,0 +1,1335 @@
+{
+ "readPage": [
+  {
+   "input": {
+    "url": "https://example.com/"
+   },
+   "requests": [
+    {
+     "request": "POST /markdown",
+     "body": {
+      "url": "https://example.com/",
+      "actionTimeout": 25000
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "headers": {
+      "x-browser-ms-used": "312"
+     },
+     "body": {
+      "success": true,
+      "result": "# Example Domain\n\nThis domain is for use in documentation examples without needing permission.\n\n[Learn more](https://iana.org/domains/example)",
+      "meta": {
+       "status": 200,
+       "title": "Example Domain",
+       "finalUrl": "https://example.com/",
+       "headers": {
+        "content-type": "text/html"
+       }
+      }
+     }
+    }
+   ],
+   "output": {
+    "url": "https://example.com/",
+    "status": 200,
+    "title": "Example Domain",
+    "markdown": "# Example Domain\n\nThis domain is for use in documentation examples without needing permission.\n\n[Learn more](https://iana.org/domains/example)",
+    "browserMs": 312
+   }
+  },
+  {
+   "input": {
+    "url": "https://shop.example.com/lamp",
+    "formats": [
+     "markdown",
+     "links",
+     "accessibilityTree",
+     "screenshot"
+    ],
+    "elements": [
+     ".price"
+    ],
+    "waitForSelector": ".price",
+    "internalLinksOnly": true,
+    "treeRoot": "main"
+   },
+   "requests": [
+    {
+     "request": "POST /snapshot",
+     "body": {
+      "url": "https://shop.example.com/lamp",
+      "actionTimeout": 25000,
+      "waitForSelector": {
+       "selector": ".price"
+      },
+      "elements": [
+       {
+        "selector": ".price"
+       }
+      ],
+      "excludeExternalLinks": true,
+      "root": "main",
+      "interestingOnly": true,
+      "formats": [
+       "markdown",
+       "links",
+       "accessibilityTree",
+       "screenshot",
+       "scrape"
+      ]
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "headers": {
+      "x-browser-ms-used": "1204"
+     },
+     "body": {
+      "success": true,
+      "result": {
+       "markdown": "# Desk lamp\n\n49.00 EUR",
+       "links": [
+        "https://shop.example.com/",
+        "https://shop.example.com/cart"
+       ],
+       "accessibilityTree": {
+        "role": "main",
+        "children": [
+         {
+          "role": "heading",
+          "name": "Desk lamp",
+          "level": 1
+         },
+         {
+          "role": "button",
+          "name": "Add to cart"
+         }
+        ]
+       },
+       "screenshot": "iVBORw0KGgotcGl4ZWxzLQ==",
+       "scrape": [
+        {
+         "selector": ".price",
+         "results": [
+          {
+           "attributes": [
+            {
+             "name": "class",
+             "value": "price"
+            }
+           ],
+           "html": "49.00 EUR",
+           "text": "49.00 EUR",
+           "left": 100,
+           "top": 240,
+           "height": 20,
+           "width": 90
+          }
+         ]
+        }
+       ]
+      },
+      "meta": {
+       "status": 200,
+       "title": "Desk lamp",
+       "finalUrl": "https://shop.example.com/lamp"
+      }
+     }
+    }
+   ],
+   "output": {
+    "url": "https://shop.example.com/lamp",
+    "status": 200,
+    "title": "Desk lamp",
+    "markdown": "# Desk lamp\n\n49.00 EUR",
+    "links": [
+     "https://shop.example.com/",
+     "https://shop.example.com/cart"
+    ],
+    "accessibilityTree": {
+     "role": "main",
+     "children": [
+      {
+       "role": "heading",
+       "name": "Desk lamp",
+       "level": 1
+      },
+      {
+       "role": "button",
+       "name": "Add to cart"
+      }
+     ]
+    },
+    "screenshot": "image/png",
+    "elements": [
+     {
+      "selector": ".price",
+      "matches": [
+       {
+        "text": "49.00 EUR",
+        "html": "49.00 EUR",
+        "attributes": {
+         "class": "price"
+        }
+       }
+      ]
+     }
+    ],
+    "browserMs": 1204
+   }
+  }
+ ],
+ "takeScreenshot": [
+  {
+   "input": {
+    "url": "https://example.com/"
+   },
+   "requests": [
+    {
+     "request": "POST /screenshot",
+     "body": {
+      "url": "https://example.com/",
+      "actionTimeout": 25000,
+      "screenshotOptions": {
+       "type": "png"
+      }
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "headers": {
+      "content-type": "image/png",
+      "x-browser-ms-used": "640"
+     },
+     "base64": "iVBORw0KGgotcGl4ZWxzLQ=="
+    }
+   ],
+   "output": {
+    "url": "https://example.com/",
+    "mimeType": "image/png",
+    "bytes": 16,
+    "browserMs": 640
+   }
+  },
+  {
+   "input": {
+    "url": "https://shop.example.com/",
+    "fullPage": true,
+    "format": "jpeg",
+    "quality": 80,
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "scale": 2,
+     "mobile": true
+    },
+    "waitUntil": "networkidle2",
+    "bestEffort": true,
+    "injectCss": ".cookie-banner { display: none }"
+   },
+   "requests": [
+    {
+     "request": "POST /screenshot",
+     "body": {
+      "url": "https://shop.example.com/",
+      "actionTimeout": 25000,
+      "bestAttempt": true,
+      "gotoOptions": {
+       "waitUntil": "networkidle2",
+       "timeout": 12500
+      },
+      "viewport": {
+       "width": 390,
+       "height": 844,
+       "deviceScaleFactor": 2.0,
+       "isMobile": true,
+       "hasTouch": true
+      },
+      "addStyleTag": [
+       {
+        "content": ".cookie-banner { display: none }"
+       }
+      ],
+      "screenshotOptions": {
+       "type": "jpeg",
+       "quality": 80,
+       "fullPage": true
+      }
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "headers": {
+      "content-type": "image/jpeg",
+      "x-browser-ms-used": "2310"
+     },
+     "base64": "/9j/LWpwZWct"
+    }
+   ],
+   "output": {
+    "url": "https://shop.example.com/",
+    "mimeType": "image/jpeg",
+    "bytes": 9,
+    "browserMs": 2310
+   }
+  }
+ ],
+ "createPdf": [
+  {
+   "input": {
+    "html": "<h1>Invoice 1042</h1><p>Total: 49.00 EUR</p>",
+    "paper": "a4",
+    "margin": "1.5cm",
+    "footerHtml": "<span class=\"pageNumber\"></span>"
+   },
+   "requests": [
+    {
+     "request": "POST /pdf",
+     "body": {
+      "html": "<h1>Invoice 1042</h1><p>Total: 49.00 EUR</p>",
+      "actionTimeout": 25000,
+      "pdfOptions": {
+       "format": "a4",
+       "margin": {
+        "top": "1.5cm",
+        "right": "1.5cm",
+        "bottom": "1.5cm",
+        "left": "1.5cm"
+       },
+       "printBackground": true,
+       "displayHeaderFooter": true,
+       "headerTemplate": "<span></span>",
+       "footerTemplate": "<span class=\"pageNumber\"></span>",
+       "timeout": 25000
+      }
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "headers": {
+      "content-type": "application/pdf",
+      "x-browser-ms-used": "480"
+     },
+     "base64": "JVBERi0xLjcgcGFnZXM="
+    }
+   ],
+   "output": {
+    "mimeType": "application/pdf",
+    "bytes": 14,
+    "browserMs": 480
+   }
+  }
+ ],
+ "extractData": [
+  {
+   "input": {
+    "url": "https://shop.example.com/lamp",
+    "prompt": "The product's name, price and whether it is in stock",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "price": {
+       "type": "number"
+      },
+      "inStock": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "name",
+      "price"
+     ]
+    }
+   },
+   "requests": [
+    {
+     "request": "POST /json",
+     "body": {
+      "url": "https://shop.example.com/lamp",
+      "actionTimeout": 25000,
+      "prompt": "The product's name, price and whether it is in stock",
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "price": {
+          "type": "number"
+         },
+         "inStock": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "name",
+         "price"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "headers": {
+      "x-browser-ms-used": "905"
+     },
+     "body": {
+      "success": true,
+      "result": {
+       "name": "Desk lamp",
+       "price": 49,
+       "inStock": true
+      },
+      "meta": {
+       "status": 200,
+       "title": "Desk lamp",
+       "finalUrl": "https://shop.example.com/lamp"
+      }
+     }
+    }
+   ],
+   "output": {
+    "url": "https://shop.example.com/lamp",
+    "status": 200,
+    "title": "Desk lamp",
+    "data": {
+     "name": "Desk lamp",
+     "price": 49,
+     "inStock": true
+    },
+    "browserMs": 905
+   }
+  }
+ ],
+ "crawlSite": [
+  {
+   "input": {
+    "url": "https://docs.example.com/",
+    "maxPages": 20,
+    "include": [
+     "https://docs.example.com/**"
+    ],
+    "modifiedSince": "2026-12-01",
+    "render": false
+   },
+   "requests": [
+    {
+     "request": "POST /crawl",
+     "body": {
+      "render": false,
+      "url": "https://docs.example.com/",
+      "limit": 20,
+      "formats": [
+       "markdown"
+      ],
+      "options": {
+       "includePatterns": [
+        "https://docs.example.com/**"
+       ]
+      },
+      "modifiedSince": 1796083200,
+      "crawlPurposes": [
+       "ai-input"
+      ],
+      "contentUse": "reference"
+     }
+    },
+    {
+     "request": "GET /crawl/c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e?limit=1&cacheTTL=0"
+    },
+    {
+     "request": "GET /crawl/c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e?limit=1&cacheTTL=0"
+    },
+    {
+     "request": "GET /crawl/c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e?limit=10&cacheTTL=0"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "success": true,
+      "result": "c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "success": true,
+      "result": {
+       "id": "c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e",
+       "status": "running",
+       "browserSecondsUsed": 6.2,
+       "total": 2,
+       "finished": 1,
+       "skipped": 0,
+       "robots": [
+        {
+         "origin": "https://docs.example.com",
+         "state": "available",
+         "status": 200
+        }
+       ],
+       "records": [
+        {
+         "id": 1,
+         "url": "https://docs.example.com/",
+         "status": "completed",
+         "outcome": "success",
+         "markdown": "# Example Docs\n\nStart with the quickstart.",
+         "metadata": {
+          "status": 200,
+          "title": "Example Docs",
+          "url": "https://docs.example.com/"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "success": true,
+      "result": {
+       "id": "c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e",
+       "status": "completed",
+       "browserSecondsUsed": 6.2,
+       "total": 3,
+       "finished": 3,
+       "skipped": 0,
+       "robots": [
+        {
+         "origin": "https://docs.example.com",
+         "state": "available",
+         "status": 200
+        }
+       ],
+       "records": [
+        {
+         "id": 1,
+         "url": "https://docs.example.com/",
+         "status": "completed",
+         "outcome": "success",
+         "markdown": "# Example Docs\n\nStart with the quickstart.",
+         "metadata": {
+          "status": 200,
+          "title": "Example Docs",
+          "url": "https://docs.example.com/"
+         }
+        }
+       ],
+       "cursor": 1
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "success": true,
+      "result": {
+       "id": "c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e",
+       "status": "completed",
+       "browserSecondsUsed": 0,
+       "total": 3,
+       "finished": 3,
+       "skipped": 0,
+       "robots": [
+        {
+         "origin": "https://docs.example.com",
+         "state": "available",
+         "status": 200
+        }
+       ],
+       "records": [
+        {
+         "id": 1,
+         "url": "https://docs.example.com/",
+         "status": "completed",
+         "outcome": "success",
+         "markdown": "# Example Docs\n\nStart with the quickstart.",
+         "metadata": {
+          "status": 200,
+          "title": "Example Docs",
+          "url": "https://docs.example.com/"
+         }
+        },
+        {
+         "id": 2,
+         "url": "https://docs.example.com/quickstart",
+         "status": "completed",
+         "outcome": "success",
+         "markdown": "# Quickstart\n\nInstall the client, then log in.",
+         "metadata": {
+          "status": 200,
+          "title": "Quickstart",
+          "url": "https://docs.example.com/quickstart"
+         }
+        },
+        {
+         "id": 3,
+         "url": "https://docs.example.com/private/",
+         "status": "disallowed",
+         "outcome": "robots_disallowed"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "output": {
+    "crawlId": "c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e",
+    "status": "completed",
+    "found": 3,
+    "finished": 3,
+    "skipped": 0,
+    "browserSeconds": 0,
+    "pages": [
+     {
+      "url": "https://docs.example.com/",
+      "status": "completed",
+      "outcome": "success",
+      "httpStatus": 200,
+      "title": "Example Docs",
+      "markdown": "# Example Docs\n\nStart with the quickstart."
+     },
+     {
+      "url": "https://docs.example.com/quickstart",
+      "status": "completed",
+      "outcome": "success",
+      "httpStatus": 200,
+      "title": "Quickstart",
+      "markdown": "# Quickstart\n\nInstall the client, then log in."
+     },
+     {
+      "url": "https://docs.example.com/private/",
+      "status": "disallowed",
+      "outcome": "robots_disallowed"
+     }
+    ],
+    "robots": [
+     {
+      "origin": "https://docs.example.com",
+      "state": "available",
+      "status": 200
+     }
+    ]
+   }
+  }
+ ],
+ "getCrawl": [
+  {
+   "input": {
+    "crawlId": "c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e",
+    "pageStatus": "completed",
+    "limit": 1,
+    "cursor": "1"
+   },
+   "requests": [
+    {
+     "request": "GET /crawl/c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e?limit=1&cursor=1&status=completed&cacheTTL=0"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "success": true,
+      "result": {
+       "id": "c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e",
+       "status": "running",
+       "browserSecondsUsed": 6.2,
+       "total": 14,
+       "finished": 5,
+       "skipped": 0,
+       "robots": [
+        {
+         "origin": "https://docs.example.com",
+         "state": "available",
+         "status": 200
+        }
+       ],
+       "records": [
+        {
+         "id": 2,
+         "url": "https://docs.example.com/quickstart",
+         "status": "completed",
+         "outcome": "success",
+         "markdown": "# Quickstart\n\nInstall the client, then log in.",
+         "metadata": {
+          "status": 200,
+          "title": "Quickstart",
+          "url": "https://docs.example.com/quickstart"
+         }
+        }
+       ],
+       "cursor": 2
+      }
+     }
+    }
+   ],
+   "output": {
+    "crawlId": "c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e",
+    "status": "running",
+    "found": 14,
+    "finished": 5,
+    "skipped": 0,
+    "browserSeconds": 6.2,
+    "pages": [
+     {
+      "url": "https://docs.example.com/quickstart",
+      "status": "completed",
+      "outcome": "success",
+      "httpStatus": 200,
+      "title": "Quickstart",
+      "markdown": "# Quickstart\n\nInstall the client, then log in."
+     }
+    ],
+    "nextCursor": "2",
+    "robots": [
+     {
+      "origin": "https://docs.example.com",
+      "state": "available",
+      "status": 200
+     }
+    ]
+   }
+  }
+ ],
+ "cancelCrawl": [
+  {
+   "input": {
+    "crawlId": "c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e"
+   },
+   "requests": [
+    {
+     "request": "DELETE /crawl/c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "success": true,
+      "result": {
+       "job_id": "c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e",
+       "message": "Job cancelled"
+      }
+     }
+    }
+   ],
+   "output": {
+    "crawlId": "c7f8c2d9-a8e7-4b6e-8e4d-3d4a1b2c3f4e",
+    "cancelled": true,
+    "message": "Job cancelled"
+   }
+  }
+ ],
+ "runBrowserScript": [
+  {
+   "input": {
+    "code": "async ({ page }) => { await page.goto(\"https://books.example.com/\"); await page.getByRole(\"searchbox\").fill(\"tide tables\"); await page.getByRole(\"button\", { name: \"Search\" }).click(); await page.waitForURL(\"**/search**\", { timeout: 10000 }); return { results: await page.locator(\".result\").count() }; }",
+    "keepOpen": true,
+    "snapshot": true,
+    "allowedDomains": [
+     "books.example.com"
+    ]
+   },
+   "requests": [
+    {
+     "request": "POST /devtools/browser?keep_alive=300000&targets=true",
+     "body": {
+      "guardrails": {
+       "allowedDomains": [
+        "books.example.com"
+       ]
+      }
+     }
+    },
+    {
+     "request": "POST /script/1909cef7-23e8-4394-bc31-27404bf4348f",
+     "body": {
+      "code": "async ({ page }) => { await page.goto(\"https://books.example.com/\"); await page.getByRole(\"searchbox\").fill(\"tide tables\"); await page.getByRole(\"button\", { name: \"Search\" }).click(); await page.waitForURL(\"**/search**\", { timeout: 10000 }); return { results: await page.locator(\".result\").count() }; }",
+      "timeout": 25000,
+      "library": "playwright",
+      "targetId": "8E598E996530FB09E46A22B8B7754F7F"
+     }
+    },
+    {
+     "request": "POST /script/1909cef7-23e8-4394-bc31-27404bf4348f",
+     "body": {
+      "code": "async ({ page }) => ({ url: page.url(), title: await page.title(), snapshot: await page.locator('body').ariaSnapshot() })",
+      "timeout": 15000,
+      "library": "playwright",
+      "targetId": "8E598E996530FB09E46A22B8B7754F7F"
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+      "webSocketDebuggerUrl": "wss://api.cloudflare.com/x",
+      "targets": [
+       {
+        "id": "8E598E996530FB09E46A22B8B7754F7F",
+        "type": "page",
+        "url": "about:blank",
+        "title": "about:blank",
+        "description": "",
+        "devtoolsFrontendUrl": "https://live.browser.run/ui/inspector?wss=x",
+        "webSocketDebuggerUrl": "wss://live.browser.run/x"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json",
+      "x-browser-ms-used": "1840"
+     },
+     "body": {
+      "success": true,
+      "result": {
+       "results": 2
+      },
+      "meta": {
+       "console": [],
+       "consoleTruncated": false
+      }
+     }
+    },
+    {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json",
+      "x-browser-ms-used": "1840"
+     },
+     "body": {
+      "success": true,
+      "result": {
+       "url": "https://books.example.com/search?q=tide+tables",
+       "title": "Search: tide tables",
+       "snapshot": "- heading \"2 results\" [level=1]\n- link \"Tide Tables 2027\"\n- link \"Tide Tables 2026\""
+      },
+      "meta": {
+       "console": [],
+       "consoleTruncated": false
+      }
+     }
+    }
+   ],
+   "output": {
+    "result": {
+     "results": 2
+    },
+    "url": "https://books.example.com/search?q=tide+tables",
+    "title": "Search: tide tables",
+    "snapshot": "- heading \"2 results\" [level=1]\n- link \"Tide Tables 2027\"\n- link \"Tide Tables 2026\"",
+    "browserMs": 1840,
+    "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+    "targetId": "8E598E996530FB09E46A22B8B7754F7F",
+    "open": true
+   }
+  },
+  {
+   "input": {
+    "code": "async ({ page }) => { await page.getByRole(\"link\", { name: \"Tide Tables 2027\" }).click(); return { price: await page.locator(\".price\").innerText() }; }",
+    "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+    "targetId": "8E598E996530FB09E46A22B8B7754F7F",
+    "keepOpen": false,
+    "screenshot": true
+   },
+   "requests": [
+    {
+     "request": "POST /script/1909cef7-23e8-4394-bc31-27404bf4348f",
+     "body": {
+      "code": "async ({ page }) => { await page.getByRole(\"link\", { name: \"Tide Tables 2027\" }).click(); return { price: await page.locator(\".price\").innerText() }; }",
+      "timeout": 25000,
+      "library": "playwright",
+      "targetId": "8E598E996530FB09E46A22B8B7754F7F"
+     }
+    },
+    {
+     "request": "POST /script/1909cef7-23e8-4394-bc31-27404bf4348f",
+     "body": {
+      "code": "async ({ page }) => await page.screenshot()",
+      "timeout": 15000,
+      "library": "playwright",
+      "targetId": "8E598E996530FB09E46A22B8B7754F7F"
+     }
+    },
+    {
+     "request": "DELETE /devtools/browser/1909cef7-23e8-4394-bc31-27404bf4348f"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json",
+      "x-browser-ms-used": "6120"
+     },
+     "body": {
+      "success": true,
+      "result": {
+       "price": "14.90 EUR"
+      },
+      "meta": {
+       "console": [
+        {
+         "level": "log",
+         "args": [
+          "price found",
+          {
+           "n": 1
+          }
+         ],
+         "timestamp": 1798531200000
+        }
+       ],
+       "consoleTruncated": false
+      }
+     }
+    },
+    {
+     "status": 200,
+     "headers": {
+      "content-type": "application/octet-stream"
+     },
+     "base64": "iVBORw0KGgotcGl4ZWxzLQ=="
+    },
+    {
+     "status": 200,
+     "body": {
+      "status": "closing"
+     }
+    }
+   ],
+   "output": {
+    "result": {
+     "price": "14.90 EUR"
+    },
+    "console": [
+     "log: price found {\"n\":1}"
+    ],
+    "screenshot": "image/png",
+    "browserMs": 6120,
+    "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+    "targetId": "8E598E996530FB09E46A22B8B7754F7F",
+    "open": false
+   }
+  }
+ ],
+ "openBrowser": [
+  {
+   "input": {
+    "url": "https://app.example.com/login",
+    "keepAliveSeconds": 900
+   },
+   "requests": [
+    {
+     "request": "POST /devtools/browser?keep_alive=900000&targets=true"
+    },
+    {
+     "request": "PUT /devtools/browser/1909cef7-23e8-4394-bc31-27404bf4348f/json/new?url=https%3A%2F%2Fapp.example.com%2Flogin"
+    },
+    {
+     "request": "POST /devtools/browser/1909cef7-23e8-4394-bc31-27404bf4348f/live_view",
+     "body": {
+      "mode": "tab",
+      "expiresInMs": 600000,
+      "targetId": "A1B2C3D4E5F60718293A4B5C6D7E8F90"
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+      "webSocketDebuggerUrl": "wss://api.cloudflare.com/x",
+      "targets": [
+       {
+        "id": "8E598E996530FB09E46A22B8B7754F7F",
+        "type": "page",
+        "url": "about:blank",
+        "title": "about:blank",
+        "description": "",
+        "devtoolsFrontendUrl": "https://live.browser.run/ui/inspector?wss=x",
+        "webSocketDebuggerUrl": "wss://live.browser.run/x"
+       }
+      ]
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": "A1B2C3D4E5F60718293A4B5C6D7E8F90",
+      "type": "page",
+      "url": "https://app.example.com/login",
+      "title": "Log in",
+      "devtoolsFrontendUrl": "https://live.browser.run/x"
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "id": "A1B2C3D4E5F60718293A4B5C6D7E8F90",
+      "options": {
+       "mode": "tab"
+      },
+      "devtoolsFrontendUrl": "https://live.browser.run/ui/view?mode=tab&wss=live.browser.run/api/devtools/browser/1909cef7-23e8-4394-bc31-27404bf4348f/page/A1B2C3D4E5F60718293A4B5C6D7E8F90?jwt=eyJhbGciOi",
+      "webSocketDebuggerUrl": "wss://live.browser.run/x"
+     }
+    }
+   ],
+   "output": {
+    "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+    "targetId": "A1B2C3D4E5F60718293A4B5C6D7E8F90",
+    "liveViewUrl": "https://live.browser.run/ui/view?mode=tab&wss=live.browser.run/api/devtools/browser/1909cef7-23e8-4394-bc31-27404bf4348f/page/A1B2C3D4E5F60718293A4B5C6D7E8F90?jwt=eyJhbGciOi",
+    "readOnly": false,
+    "linkMinutes": 10,
+    "url": "https://app.example.com/login",
+    "keepAliveSeconds": 900
+   }
+  }
+ ],
+ "getLiveView": [
+  {
+   "input": {
+    "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+    "targetId": "A1B2C3D4E5F60718293A4B5C6D7E8F90",
+    "readOnly": true
+   },
+   "requests": [
+    {
+     "request": "POST /devtools/browser/1909cef7-23e8-4394-bc31-27404bf4348f/live_view",
+     "body": {
+      "mode": "tab",
+      "expiresInMs": 600000,
+      "targetId": "A1B2C3D4E5F60718293A4B5C6D7E8F90",
+      "guardrails": {
+       "mode": "readonly"
+      }
+     }
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "id": "A1B2C3D4E5F60718293A4B5C6D7E8F90",
+      "options": {
+       "mode": "tab"
+      },
+      "devtoolsFrontendUrl": "https://live.browser.run/ui/view?mode=tab&wss=live.browser.run/api/devtools/browser/1909cef7-23e8-4394-bc31-27404bf4348f/page/A1B2C3D4E5F60718293A4B5C6D7E8F90?jwt=eyJhbGciOi",
+      "webSocketDebuggerUrl": "wss://live.browser.run/x"
+     }
+    }
+   ],
+   "output": {
+    "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+    "targetId": "A1B2C3D4E5F60718293A4B5C6D7E8F90",
+    "liveViewUrl": "https://live.browser.run/ui/view?mode=tab&wss=live.browser.run/api/devtools/browser/1909cef7-23e8-4394-bc31-27404bf4348f/page/A1B2C3D4E5F60718293A4B5C6D7E8F90?jwt=eyJhbGciOi",
+    "readOnly": true,
+    "linkMinutes": 10
+   }
+  }
+ ],
+ "listBrowsers": [
+  {
+   "input": {},
+   "requests": [
+    {
+     "request": "GET /devtools/session?limit=50"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": [
+      {
+       "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+       "startTime": 1798531200000,
+       "connectionId": "2a2246fa-e234-4dc1-8433-87e6cee80145",
+       "connectionStartTime": 1798531201000,
+       "webSocketDebuggerUrl": "wss://x"
+      },
+      {
+       "sessionId": "2b7c1d90-5a3e-4f6b-8c21-0e9d4a7b6c55",
+       "startTime": 1798527600000,
+       "endTime": 1798527660000,
+       "closeReason": 2,
+       "closeReasonText": "BrowserIdle"
+      }
+     ]
+    }
+   ],
+   "output": {
+    "browsers": [
+     {
+      "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+      "open": true,
+      "inUse": true,
+      "startedAt": "2026-12-29T08:00:00Z"
+     },
+     {
+      "sessionId": "2b7c1d90-5a3e-4f6b-8c21-0e9d4a7b6c55",
+      "open": false,
+      "inUse": false,
+      "startedAt": "2026-12-29T07:00:00Z",
+      "endedAt": "2026-12-29T07:01:00Z",
+      "closeReason": "BrowserIdle"
+     }
+    ]
+   }
+  },
+  {
+   "input": {
+    "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f"
+   },
+   "requests": [
+    {
+     "request": "GET /devtools/session/1909cef7-23e8-4394-bc31-27404bf4348f"
+    },
+    {
+     "request": "GET /devtools/browser/1909cef7-23e8-4394-bc31-27404bf4348f/json/list"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+      "startTime": 1798531200000
+     }
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "id": "A1B2C3D4E5F60718293A4B5C6D7E8F90",
+       "type": "page",
+       "url": "https://app.example.com/home",
+       "title": "Home",
+       "description": "",
+       "devtoolsFrontendUrl": "https://live.browser.run/x?jwt=eyJ",
+       "webSocketDebuggerUrl": "wss://x?jwt=eyJ"
+      }
+     ]
+    }
+   ],
+   "output": {
+    "browsers": [
+     {
+      "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+      "open": true,
+      "inUse": false,
+      "startedAt": "2026-12-29T08:00:00Z",
+      "tabs": [
+       {
+        "targetId": "A1B2C3D4E5F60718293A4B5C6D7E8F90",
+        "type": "page",
+        "url": "https://app.example.com/home",
+        "title": "Home"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "closeBrowsers": [
+  {
+   "input": {
+    "sessionIds": [
+     "1909cef7-23e8-4394-bc31-27404bf4348f",
+     "2b7c1d90-5a3e-4f6b-8c21-0e9d4a7b6c55"
+    ]
+   },
+   "requests": [
+    {
+     "request": "DELETE /devtools/browser/1909cef7-23e8-4394-bc31-27404bf4348f"
+    },
+    {
+     "request": "DELETE /devtools/browser/2b7c1d90-5a3e-4f6b-8c21-0e9d4a7b6c55"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "status": "closing"
+     }
+    },
+    {
+     "status": 404,
+     "body": {
+      "success": false,
+      "errors": [
+       {
+        "code": 2004,
+        "message": "Session not found"
+       }
+      ]
+     }
+    }
+   ],
+   "output": {
+    "results": [
+     {
+      "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+      "status": "closing"
+     },
+     {
+      "sessionId": "2b7c1d90-5a3e-4f6b-8c21-0e9d4a7b6c55",
+      "error": "Cloudflare answered 404: Session not found (2004)"
+     }
+    ]
+   }
+  }
+ ],
+ "getRecording": [
+  {
+   "input": {
+    "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+    "requests": true,
+    "failedOnly": true
+   },
+   "requests": [
+    {
+     "request": "GET /recording/1909cef7-23e8-4394-bc31-27404bf4348f"
+    },
+    {
+     "request": "GET /recording/1909cef7-23e8-4394-bc31-27404bf4348f/network?target=8E598E996530FB09E46A22B8B7754F7F&format=har"
+    }
+   ],
+   "answers": [
+    {
+     "status": 200,
+     "body": {
+      "success": true,
+      "result": {
+       "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+       "duration": 4380,
+       "events": {
+        "8E598E996530FB09E46A22B8B7754F7F": [
+         {
+          "type": 4,
+          "data": {
+           "href": "https://app.example.com/login",
+           "width": 1920,
+           "height": 1080
+          },
+          "timestamp": 1798531201000
+         },
+         {
+          "type": 3,
+          "data": {},
+          "timestamp": 1798531202000
+         },
+         {
+          "type": 4,
+          "data": {
+           "href": "https://app.example.com/home"
+          },
+          "timestamp": 1798531203000
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "status": 200,
+     "body": {
+      "log": {
+       "version": "1.2",
+       "entries": [
+        {
+         "startedDateTime": "2026-12-29T08:00:01.000Z",
+         "time": 84.2,
+         "request": {
+          "method": "GET",
+          "url": "https://app.example.com/home"
+         },
+         "response": {
+          "status": 200,
+          "content": {
+           "size": 5120,
+           "mimeType": "text/html"
+          }
+         }
+        },
+        {
+         "startedDateTime": "2026-12-29T08:00:02.000Z",
+         "time": 31.5,
+         "request": {
+          "method": "GET",
+          "url": "https://app.example.com/api/me"
+         },
+         "response": {
+          "status": 500,
+          "content": {
+           "size": 41,
+           "mimeType": "application/json"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "output": {
+    "sessionId": "1909cef7-23e8-4394-bc31-27404bf4348f",
+    "durationMs": 4380,
+    "tabs": [
+     {
+      "targetId": "8E598E996530FB09E46A22B8B7754F7F",
+      "pages": [
+       "https://app.example.com/login",
+       "https://app.example.com/home"
+      ]
+     }
+    ],
+    "requestsTargetId": "8E598E996530FB09E46A22B8B7754F7F",
+    "requestCount": 1,
+    "requests": [
+     {
+      "method": "GET",
+      "url": "https://app.example.com/api/me",
+      "status": 500,
+      "mimeType": "application/json",
+      "bytes": 41,
+      "ms": 31.5,
+      "startedAt": "2026-12-29T08:00:02.000Z"
+     }
+    ]
+   }
+  }
+ ]
+}

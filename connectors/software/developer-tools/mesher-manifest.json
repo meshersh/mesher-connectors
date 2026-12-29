@@ -4,6 +4,7 @@
   "group": "software",
   "category": "developer-tools",
   "connectors": [
+    { "manifest": "connectors/software/developer-tools/cloudflare-browser-run/manifest.json" },
     { "manifest": "connectors/software/developer-tools/pingdom/manifest.json" },
     { "manifest": "connectors/software/developer-tools/statuscake/manifest.json" },
     { "manifest": "connectors/software/developer-tools/teamcity/manifest.json" }
