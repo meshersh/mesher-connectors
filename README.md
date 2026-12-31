@@ -205,7 +205,7 @@ with the same logo, and both entries name their region in the title:
 "Datadog (US1)" and "Datadog (EU)", "Honeycomb (US)" and "Honeycomb (EU)",
 "New Relic (US)" and "New Relic (EU)". The other sites (Datadog US3, US5,
 AP1, AP2 and UK1, New Relic JP) are named in the descriptions, to add by URL
-in Advanced mode. Their `icons` are the logos the hooks in
+in Advanced mode. Their `icons` are the logos the intakes in
 meshersh/mesher-hooks use (Netlify's from its own site, a white mark on a
 dark tile that stays visible on dark backgrounds), 48x48.
 
@@ -281,7 +281,7 @@ sign-in asks for `offline_access` with `prompt=consent`
 ([Login & tokens](https://docs.railway.com/integrations/oauth/login-and-tokens)),
 so its `oauth` asks for `workspace:member` (the scope the server names) and
 `offline_access`, with `prompt=consent`. Its icon is the logo of the
-`railway` hook in meshersh/mesher-hooks, 48x48.
+`railway` intake in meshersh/mesher-hooks, 48x48.
 
 The `clickhouse`, `cockroachdb`, `neon` and `planetscale` servers are the database vendors' own hosted MCP servers
 ([ClickHouse Cloud](https://clickhouse.com/docs/products/cloud/features/ai-ml/remote-mcp),
@@ -534,7 +534,7 @@ key then fails at once with Render's "unauthorized" instead of on the
 first call (mesher#84 and later; an older mesher refuses the file and
 leaves Render out). Their icons are
 the vendors' own marks (Render's and HashiCorp's brand kits, Checkly's site
-logo; SonarQube Cloud's, from Simple Icons, as its hook in
+logo; SonarQube Cloud's, from Simple Icons, as its intake in
 meshersh/mesher-hooks uses), 48x48.
 
 The `dixa` server takes only a key as well
@@ -671,7 +671,8 @@ scripts/                              ci.sh (every CI job), check-coverage.mjs, 
 schemas/                              copies of meshersh/mesher's workflow package, index and manifest schemas
 test/                                 the repository rules below, and the scripts' tests
 catalog.json                          the public connector catalog (generated, see Catalog)
-hooks-catalog.json                    the public hooks catalog (generated, see Hooks catalog)
+intakes-catalog.json                  the public intakes catalog (generated, see Intakes catalog)
+hooks-catalog.json                    the same list for mesher servers that read the former name (generated)
 workflows-catalog.json                the public workflows catalog (generated, see Workflows catalog)
 catalog-excluded.json                 the repositories the catalog left out, and why
 ```
@@ -809,50 +810,69 @@ Problems that don't keep a repository out, such as unknown keys, a missing
 description or a connector left out, are listed in its row's `warnings`.
 Each connector on a row carries its `release` (tag and asset).
 
-### Hooks catalog
+### Intakes catalog
 
-[hooks-catalog.json](hooks-catalog.json) lists webhook hooks (WASI commands a
-host runs for each delivery, such as meshersh/mesher-hooks): every public
-repository with the `mesher-hook` topic, built by
+[intakes-catalog.json](intakes-catalog.json) lists intakes (WASI commands a
+host runs for each webhook delivery, such as meshersh/mesher-hooks): every
+public repository with the `mesher-intake` topic, built by
 [`scripts/build-hooks-catalog.mjs`](scripts/build-hooks-catalog.mjs) in the
-same Update catalog run (`npm run build:hooks-catalog` locally). Its rows hold
-GitHub's fields as above, then `rank`, `score`, `warnings` and `hooks`; the
-repositories not listed are in its `excluded`, each with the reason. A hook is
-listed when:
+same Update catalog run (`npm run build:intakes-catalog` locally). Its rows
+hold GitHub's fields as above, then `rank`, `score`, `warnings` and `intakes`;
+the repositories not listed are in its `excluded`, each with the reason.
+
+Intakes were called hooks, and the old names are still accepted:
+
+| | Now | Still accepted |
+| --- | --- | --- |
+| Topic | `mesher-intake` | `mesher-hook` (a repository with both is listed once) |
+| Index | `mesher-intakes.json`, its list under `intakes` | `mesher-hooks.json`, under `hooks` (with both files, the new one is read) |
+| Manifest | `intake.json` | `hook.json`, in either index |
+
+[hooks-catalog.json](hooks-catalog.json) is the same list, written by the same
+build, with `hooks` where the other says `intakes`. mesher servers from before
+the rename read it, so its shape does not change. Those servers skip a row
+whose `file` is not a `hook.json`: they list an intake only while its latest
+release has one.
+
+An intake is listed when:
 
 - its repository is licensed MIT or Apache-2.0, and has a
-  `mesher-hooks.json` at its root listing each hook's `hook.json` in path
-  order (`{ "manifestVersion": 1, "hooks": [{ "manifest": "hooks/<name>/hook.json" }] }`,
+  `mesher-intakes.json` at its root listing each intake's `intake.json` in path
+  order (`{ "manifestVersion": 1, "intakes": [{ "manifest": "intakes/<name>/intake.json" }] }`,
   up to 1000);
-- its `hook.json` is what the hook prints for `manifest`, held to mesher's
-  hook rules (`scripts/hook-rules.mjs`: name, version, at most 32 inputs with
+- its `intake.json` is what the intake prints for `manifest`, held to mesher's
+  rules (`scripts/hook-rules.mjs`: name, version, at most 32 inputs with
   a required secret, 1 to 64 events, texts of at most 512 bytes), filed under
   a `group` and `category` from the table, with `icon` naming a `.svg` or
   `.png` file next to it that is a safe icon (the rules above) and fits the
-  16 KiB `data:` URI a hook prints. An optional `setup`,
+  16 KiB `data:` URI an intake prints. An optional `setup`,
   `{ "vendor", "docs", "steps" }`, is the vendor's name (1 to 64 bytes), the
   https URL of its documentation (at most 512 bytes, no white space), and 1 to
   12 steps, each a `text` (1 to 512 bytes, not blank, markdown with bold and
   code only: no `<` or `[`) plus, optionally, a `copy` value (1 to 512 bytes),
   the vendor's `events` to tick (1 to 64 names of 1 to 512 bytes), the `input`
-  the step yields (one the hook declares), or a `template` (1 to 4096 bytes)
+  the step yields (one the intake declares), or a `template` (1 to 4096 bytes)
   with its `language` (lowercase letters, such as `json`). In `copy` and
   `template` a host replaces exactly `{{url}}` and `{{input.<name>}}`, which
   must name a declared input that is not secret; any other `{{` is the
   vendor's own and copied as is. The row carries the setup as is; one that
-  breaks a rule is left off with a warning, and the hook is still listed;
+  breaks a rule is left off with a warning, and the intake is still listed;
 - the release `<name>-v<version>` of the version it names exists and carries
   `<name>.wasm` and `<name>.wasm.sha256`, which a host checks the module
   against. On install, mesher refuses a component whose own manifest is not
-  its `hook.json` at that tag.
+  its `intake.json` at that tag.
 
-The row is read at that release's tag: the `hook.json` and icon a host
-installs, not what the default branch holds since. A hook that fails is left
+The row is read at that release's tag: the `intake.json` and icon a host
+installs, not what the default branch holds since. The tag may have the other
+layout, from before or after the repository moved from `hooks/<name>/hook.json`
+to `intakes/<name>/intake.json`: the path the index lists is looked for first,
+then the same path under the other names, and the row's `file` is the one
+found. An intake that fails is left
 out with a warning on its row; a repository left with none is excluded. A
-read that fails (a timeout, a 5xx, a rate limit) leaves nothing out: the hook,
-or the row, stays as the last catalog had it, with a warning. Each listed hook
+read that fails (a timeout, a 5xx, a rate limit) leaves nothing out: the intake,
+or the row, stays as the last catalog had it, with a warning. Each listed intake
 carries its `release`, and its `icon` as a raw URL at the tag. Two
-repositories listing a hook of one name are both listed, each with
+repositories listing an intake of one name are both listed, each with
 `nameConflicts`; a host installs one of them, and refuses the other while it
 is installed.
 
@@ -871,7 +891,10 @@ per workflow:
 
 - the repository: `repo`, `html_url`, `license`, `stars`;
 - what the package says: `name`, `title`, `summary`, `group`, `category`,
-  `connectors`, `triggers`, `schedules` and `examples`;
+  `connectors`, `triggers`, `schedules` and `examples` (a trigger's intake is
+  always in `hook` here, whichever key the package uses, because released
+  mesher servers read that; those servers also refuse to import a package that
+  uses `intake`);
 - the release: `version`, `tag`, `release` (asset and checksum);
 - raw URLs at the tag: `icon`, `readme`;
 - the package and manifest paths: `file`, `manifest`;
@@ -930,7 +953,9 @@ keywords the builder checks. A workflow is listed when:
   - paths of at most 255 bytes with no control character, and repository
     names that are not `.` or `..`;
   - each connector (options included), choice, choice `setting` and
-    trigger hook listed once;
+    trigger intake listed once;
+  - each trigger's intake named in `intake`, or in `hook`, the key's older
+    name, but not in both;
   - mesher's cron for each schedule (five fields or a macro, and one that
     fires), an IANA time zone, and an input of at most 64 KiB;
   - a `settingsExample` of at most 64 KiB;
@@ -964,14 +989,14 @@ keywords the builder checks. A workflow is listed when:
   component or a remote server of that repository
   (`package-unknown-connector`). That holds for optional ones and for every
   option of a choice too, from any repository: the `agentrq` server comes
-  from agentrq/agentrq. Every `triggers[].hook` is listed in
+  from agentrq/agentrq. Every trigger's intake is listed in
   `hooks-catalog.json` under that repository (`package-unknown-hook`), and
   so is each of its `events` (`package-hook-event`).
 
 Once its manifest is read, a workflow's exclusion lists every rule it
 breaks, not just the first.
 
-The row is read at the release tag, like a hook's. A read that fails (a
+The row is read at the release tag, like an intake's. A read that fails (a
 timeout, a 5xx, a rate limit) leaves nothing out: the workflow, or the whole
 repository, stays as the last catalog had it, with a warning. If
 `catalog.json` or `hooks-catalog.json` can't be read, the build fails, and

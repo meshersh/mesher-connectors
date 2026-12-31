@@ -3,41 +3,53 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * The files a hooks repository publishes, and whether they are those files.
+ * The files an intakes repository publishes, and whether they are those files.
  *
- * A hook is a WASI command a host runs for every webhook delivery
- * (meshersh/mesher-hooks). A repository with the `mesher-hook` topic lists its
- * hooks in a `mesher-hooks.json` at its root, each by its `hook.json`: what the
- * hook prints for `<name> manifest`, with `icon` naming the icon file next to
- * it instead of a `data:` URI, plus the `group` and `category` the catalog
- * files it under and, optionally, the `setup` steps that show how to point the
- * vendor at the hook. A hook may also declare a verification `handshake`,
- * which a host answers itself (`crates/domain/src/hook/handshake.rs`, the
- * same shape and rules as `mesher_hook_sdk::Handshake`). The hook rules below are mesher's
- * (`crates/domain/src/hook/manifest.rs`, `HookManifest::check`), word for
- * word, so a hook listed here is one a host accepts; the index rules are
- * `crates/hook-file` of meshersh/mesher-hooks. When those change, this changes
- * with them.
+ * An intake is a WASI command a host runs for every webhook delivery
+ * (meshersh/mesher-hooks). A repository with the `mesher-intake` topic lists
+ * its intakes in a `mesher-intakes.json` at its root, each by its
+ * `intake.json`: what the intake prints for `<name> manifest`, with `icon`
+ * naming the icon file next to it instead of a `data:` URI, plus the `group`
+ * and `category` the catalog files it under and, optionally, the `setup` steps
+ * that show how to point the vendor at the intake. An intake may also declare
+ * a verification `handshake`, which a host answers itself
+ * (`crates/domain/src/hook/handshake.rs`, the same shape and rules as
+ * `mesher_intake_sdk::Handshake`).
+ *
+ * Intakes were called hooks, and everything published under that name is still
+ * read: the topic `mesher-hook`, the index `mesher-hooks.json` with its key
+ * `hooks`, and the file `hook.json`. The names in this code are the old ones
+ * too, as in mesher's.
+ *
+ * The rules below are mesher's (`crates/domain/src/hook/manifest.rs`,
+ * `HookManifest::check`), in its words but for "intake", so an intake listed
+ * here is one a host accepts; the index rules are `crates/hook-file` of
+ * meshersh/mesher-hooks. When those change, this changes with them.
  */
 
 import { parseClassification, parseFilePath } from './catalog-rules.mjs'
 
-/** The file at a repository's root that lists its hooks. */
+/** The file at a repository's root that lists its intakes, and its former name. */
+export const INTAKE_INDEX_FILE = 'mesher-intakes.json'
 export const HOOK_INDEX_FILE = 'mesher-hooks.json'
 
-/** The file each hook is described by. */
+/** Both, in the order they are looked for: with both there, the new one is read. */
+export const INDEX_FILES = Object.freeze([INTAKE_INDEX_FILE, HOOK_INDEX_FILE])
+
+/** The file each intake is described by, and its former name. */
+export const INTAKE_FILE = 'intake.json'
 export const HOOK_FILE = 'hook.json'
 
 /** The only index version there is. */
 export const HOOK_INDEX_VERSION = 1
 
-/** The most hooks one repository lists. */
+/** The most intakes one repository lists. */
 export const HOOK_INDEX_MAX = 1000
 
-/** The keys an index holds. */
-export const HOOK_INDEX_KEYS = new Set(['manifestVersion', 'hooks'])
+/** The key each index lists its intakes under. */
+const INDEX_KEY = { [INTAKE_INDEX_FILE]: 'intakes', [HOOK_INDEX_FILE]: 'hooks' }
 
-/** The keys a `hook.json` holds. */
+/** The keys an `intake.json` holds. */
 export const HOOK_KEYS = new Set(['abiVersion', 'name', 'version', 'description', 'group', 'category', 'icon', 'inputs', 'events', 'setup', 'handshake'])
 
 /** The keys of one input, and of one event. */
@@ -50,13 +62,13 @@ export const MAX_INPUTS = 32
 export const MAX_EVENTS = 64
 export const MAX_TEXT = 512
 
-/** mesher's `MAX_HOOK_FILE`: the most bytes of a `hook.json` a host reads. */
+/** mesher's `MAX_HOOK_FILE`: the most bytes of an `intake.json` a host reads. */
 export const HOOK_FILE_MAX_BYTES = 256 * 1024
 
-/** mesher's `MAX_ICON`: the most bytes of the `data:` URI a hook prints as its icon. */
+/** mesher's `MAX_ICON`: the most bytes of the `data:` URI an intake prints as its icon. */
 export const HOOK_ICON_URI_MAX = 16 * 1024
 
-/** The `data:` URI prefix a hook's icon has, by MIME type. */
+/** The `data:` URI prefix an intake's icon has, by MIME type. */
 const ICON_URI_PREFIX = { 'image/svg+xml': 'data:image/svg+xml;base64,', 'image/png': 'data:image/png;base64,' }
 
 /** The keys of a `handshake`, of its `when` and of its `respond`. */
@@ -71,7 +83,7 @@ export const MAX_HANDSHAKE_KEYS = 8
 export const HOOK_SETUP_KEYS = new Set(['vendor', 'docs', 'steps', 'sendsUnticked'])
 export const HOOK_STEP_KEYS = new Set(['text', 'copy', 'events', 'input', 'template', 'language'])
 
-/** The keys of a box in a step's `events` that says which of the hook's events it sends. */
+/** The keys of a box in a step's `events` that says which of the intake's events it sends. */
 export const HOOK_BOX_KEYS = new Set(['name', 'sends'])
 
 /** `crates/hook-file/src/setup.rs` limits of meshersh/mesher-hooks. */
@@ -104,26 +116,53 @@ function object(source, path) {
   return isPlainObject(doc) ? { ok: true, doc } : fail(`${path} must be a JSON object.`)
 }
 
+/** Where a path's file name starts: after its directory. */
+const nameAt = (path) => path.lastIndexOf('/') + 1
+
+/** Each name of a repository's layout, and its other one. */
+const OTHER_DIR = new Map([['intakes', 'hooks'], ['hooks', 'intakes']])
+const OTHER_FILE = new Map([[INTAKE_FILE, HOOK_FILE], [HOOK_FILE, INTAKE_FILE]])
+
 /**
- * Reads a repository's `mesher-hooks.json`: `{ ok, hooks: [path, …] }`, the
- * `hook.json` paths it lists, or why it lists none.
+ * Where the intake at `path` may be at another commit of its repository:
+ * `path` itself first, then with the directory (`hooks/` or `intakes/`) and
+ * the file (`hook.json` or `intake.json`) under their other names, both and
+ * then either. A release's tag keeps the layout of its day, whichever the
+ * default branch has now.
  */
-export function parseHookIndex(source) {
-  const read = object(source, HOOK_INDEX_FILE)
+export function layoutPaths(path) {
+  const dir = path.slice(0, nameAt(path))
+  const file = path.slice(nameAt(path))
+  const segments = dir.split('/')
+  const at = segments.findIndex((segment) => OTHER_DIR.has(segment))
+  const otherDir = at === -1 ? dir : segments.with(at, OTHER_DIR.get(segments[at])).join('/')
+  const otherFile = OTHER_FILE.get(file)
+  return [...new Set([path, `${otherDir}${otherFile}`, `${dir}${otherFile}`, `${otherDir}${file}`])]
+}
+
+/**
+ * Reads a repository's index, its `mesher-intakes.json` or
+ * `mesher-hooks.json` as `file` says: `{ ok, hooks: [path, …] }`, the
+ * `intake.json` or `hook.json` paths it lists, or why it lists none.
+ */
+export function parseHookIndex(source, { file = HOOK_INDEX_FILE } = {}) {
+  const read = object(source, file)
   if (!read.ok) return read
   const { doc } = read
-  const bad = (why) => fail(`${HOOK_INDEX_FILE}: ${why}`)
-  const unknown = unknownKeys(doc, HOOK_INDEX_KEYS)
-  if (unknown.length > 0) return bad(`holds only "manifestVersion" and "hooks", not ${unknown.map((key) => `"${key}"`).join(', ')}.`)
+  const key = INDEX_KEY[file]
+  const bad = (why) => fail(`${file}: ${why}`)
+  const unknown = unknownKeys(doc, new Set(['manifestVersion', key]))
+  if (unknown.length > 0) return bad(`holds only "manifestVersion" and "${key}", not ${unknown.map((name) => `"${name}"`).join(', ')}.`)
   if (doc.manifestVersion !== HOOK_INDEX_VERSION) return bad(`"manifestVersion" must be ${HOOK_INDEX_VERSION}.`)
-  if (!Array.isArray(doc.hooks) || doc.hooks.length === 0) return bad('"hooks" lists each hook as { "manifest": "hooks/<name>/hook.json" }, at least one.')
-  if (doc.hooks.length > HOOK_INDEX_MAX) return bad(`lists ${doc.hooks.length} hooks, at most ${HOOK_INDEX_MAX} are allowed.`)
+  const listed = doc[key]
+  if (!Array.isArray(listed) || listed.length === 0) return bad(`"${key}" lists each intake as { "manifest": "intakes/<name>/${INTAKE_FILE}" }, at least one.`)
+  if (listed.length > HOOK_INDEX_MAX) return bad(`lists ${listed.length} intakes, at most ${HOOK_INDEX_MAX} are allowed.`)
   const paths = []
-  for (const entry of doc.hooks) {
-    if (!isPlainObject(entry) || Object.keys(entry).length !== 1) return bad('each hook is { "manifest": "<path>/hook.json" } and nothing else.')
+  for (const entry of listed) {
+    if (!isPlainObject(entry) || Object.keys(entry).length !== 1) return bad(`each intake is { "manifest": "<path>/${INTAKE_FILE}" } and nothing else.`)
     const parsed = parseFilePath(entry.manifest)
     if (!parsed.ok) return bad(parsed.reason)
-    if (!parsed.path.endsWith(`/${HOOK_FILE}`)) return bad(`"${parsed.path}" is not a ${HOOK_FILE}.`)
+    if (!parsed.path.includes('/') || !OTHER_FILE.has(parsed.path.slice(nameAt(parsed.path)))) return bad(`"${parsed.path}" is not an ${INTAKE_FILE} or a ${HOOK_FILE}.`)
     if (paths.length > 0 && paths.at(-1) >= parsed.path) return bad(`"${parsed.path}" is listed twice or out of path order.`)
     paths.push(parsed.path)
   }
@@ -155,7 +194,7 @@ function inputProblem(input) {
   return input.items === undefined ? null : `input ${JSON.stringify(name)}: items is for an array`
 }
 
-/** mesher's `HookManifest::check` on what the hook prints: null, or why it is refused. */
+/** mesher's `HookManifest::check` on what the intake prints: null, or why it is refused. */
 export function hookProblem(doc) {
   if (doc.abiVersion !== ABI_VERSION) return `abiVersion ${JSON.stringify(doc.abiVersion ?? null)} is not supported; want ${ABI_VERSION}`
   if (typeof doc.name !== 'string' || !HOOK_NAME_RE.test(doc.name)) {
@@ -177,7 +216,7 @@ export function hookProblem(doc) {
     if (seen.has(input.name)) return `input ${JSON.stringify(input.name)} is declared twice`
     seen.add(input.name)
   }
-  if (!inputs.some((input) => input.secret && input.required)) return 'must declare a required secret input, which the hook checks'
+  if (!inputs.some((input) => input.secret && input.required)) return 'must declare a required secret input, which the intake checks'
   seen.clear()
   for (const event of events) {
     if (!isPlainObject(event)) return 'each event must be an object'
@@ -246,7 +285,7 @@ export function handshakeProblem(handshake) {
   return null
 }
 
-/** The row's copy of a checked `handshake`: as the hook.json has it, without a null `json` or `text`. */
+/** The row's copy of a checked `handshake`: as the intake.json has it, without a null `json` or `text`. */
 function handshakeRow({ when, respond }) {
   return {
     when: { pointer: when.pointer, equals: when.equals },
@@ -264,7 +303,7 @@ const firstUnknown = (object, keys) => {
 
 /**
  * Each `{{input.<name>}}` in `value`, which a host fills in: null, or why
- * it may not (not an input the hook declares, or a secret one).
+ * it may not (not an input the intake declares, or a secret one).
  */
 function fillsProblem(value, inputs) {
   const open = '{{input.'
@@ -273,22 +312,22 @@ function fillsProblem(value, inputs) {
     if (end === -1) return 'opens {{input. and never closes it'
     const name = value.slice(at + open.length, end)
     const input = inputs.find((candidate) => candidate.name === name)
-    if (!input) return `fills in {{input.${name}}}, not an input the hook declares`
+    if (!input) return `fills in {{input.${name}}}, not an input the intake declares`
     if (input.secret) return `fills in {{input.${name}}}, a secret, which no step shows`
   }
   return null
 }
 
 /**
- * The names in `list`: 1 to MAX_EVENTS of the hook's `events`, each once.
+ * The names in `list`: 1 to MAX_EVENTS of the intake's `events`, each once.
  * `{ names }`, or `{ problem }`.
  */
 function hookEvents(list, events) {
   const items = Array.isArray(list) ? list : []
-  if (items.length === 0 || items.length > MAX_EVENTS) return { problem: `lists 1 to ${MAX_EVENTS} of the hook's events` }
+  if (items.length === 0 || items.length > MAX_EVENTS) return { problem: `lists 1 to ${MAX_EVENTS} of the intake's events` }
   const names = []
   for (const name of items) {
-    if (typeof name !== 'string' || !events.includes(name)) return { problem: `names ${JSON.stringify(name)}, not one of the hook's events` }
+    if (typeof name !== 'string' || !events.includes(name)) return { problem: `names ${JSON.stringify(name)}, not one of the intake's events` }
     if (names.includes(name)) return { problem: `names ${JSON.stringify(name)} twice` }
     names.push(name)
   }
@@ -333,7 +372,7 @@ function stepProblem(step, inputs, events, sent) {
     }
   }
   if (step.input !== undefined && !inputs.some((input) => input.name === text(step.input))) {
-    return `"input" ${JSON.stringify(text(step.input))} is not an input the hook declares`
+    return `"input" ${JSON.stringify(text(step.input))} is not an input the intake declares`
   }
   if (step.template === undefined && step.language === undefined) return null
   if (step.template === undefined || step.language === undefined) return '"template" and "language" go together'
@@ -344,15 +383,15 @@ function stepProblem(step, inputs, events, sent) {
 
 /**
  * meshersh/mesher-hooks' `setup::check` (`crates/hook-file/src/setup.rs`):
- * null, or why `setup` is refused, given the hook's inputs (`{ name, secret }`)
+ * null, or why `setup` is refused, given the intake's inputs (`{ name, secret }`)
  * and the names of its events.
  *
  * A box in a step's `events` is the vendor's name, or `{ name, sends }`: the
- * hook's events ticking it makes the vendor send. `sendsUnticked` names the
- * hook's events no box sends: the vendor sends them from another of its
+ * intake's events ticking it makes the vendor send. `sendsUnticked` names the
+ * intake's events no box sends: the vendor sends them from another of its
  * settings (an alert rule, another kind of webhook), not with nothing set
  * up. Once either says
- * anything, every event of the hook is sent by a box or named there, and
+ * anything, every event of the intake is sent by a box or named there, and
  * none is both.
  */
 export function setupProblem(setup, inputs, events) {
@@ -388,10 +427,10 @@ export function setupProblem(setup, inputs, events) {
 }
 
 /**
- * Reads one `hook.json` at `path`: `{ ok, hook, warnings }`, what the
+ * Reads one `intake.json` or `hook.json` at `path`: `{ ok, hook, warnings }`, what the
  * catalog row shows of it and where its icon is, or why it is not listed.
  */
-export function parseHookFile(source, { path = HOOK_FILE } = {}) {
+export function parseHookFile(source, { path = INTAKE_FILE } = {}) {
   if (typeof source === 'string' && bytes(source) > HOOK_FILE_MAX_BYTES) {
     return fail(`${path} has ${bytes(source)} bytes, and a host reads at most ${HOOK_FILE_MAX_BYTES}.`)
   }
@@ -399,7 +438,7 @@ export function parseHookFile(source, { path = HOOK_FILE } = {}) {
   if (!read.ok) return read
   const { doc } = read
   const unknown = unknownKeys(doc, HOOK_KEYS)
-  if (unknown.length > 0) return fail(`${path}: a hook.json holds no ${unknown.map((key) => `"${key}"`).join(', ')}.`)
+  if (unknown.length > 0) return fail(`${path}: holds no ${unknown.map((key) => `"${key}"`).join(', ')}.`)
   const filed = parseClassification(doc.group, doc.category)
   if (!filed.ok) return fail(`${path}: ${filed.reason}`)
   if (typeof doc.icon !== 'string' || !ICON_FILE_RE.test(doc.icon)) {
@@ -411,11 +450,11 @@ export function parseHookFile(source, { path = HOOK_FILE } = {}) {
     return fail(`${path}: version ${JSON.stringify(doc.version)} cannot name a release tag: letters, digits, '.', '+', '_' and '-' only.`)
   }
   // A setup that breaks a rule is left off the row, with a warning: it only
-  // shows how to set the vendor up, so the hook is still listed (a host
+  // shows how to set the vendor up, so the intake is still listed (a host
   // reading a setup it cannot check drops it the same way).
   const why = doc.setup === undefined ? null : setupProblem(doc.setup, doc.inputs, doc.events.map((event) => event.name))
   const setup = why ? undefined : doc.setup
-  const dir = path.slice(0, path.length - HOOK_FILE.length)
+  const dir = path.slice(0, nameAt(path))
   return {
     ok: true,
     warnings: why ? [`${path}: setup: ${why}; listed without it.`] : [],
@@ -427,7 +466,7 @@ export function parseHookFile(source, { path = HOOK_FILE } = {}) {
       category: filed.category,
       file: path,
       icon: `${dir}${doc.icon}`,
-      // hookProblem holds every hook to a required secret input, so inputs is there.
+      // hookProblem holds every intake to a required secret input, so inputs is there.
       inputs: doc.inputs.map((input) => ({
         name: input.name,
         ...(input.label ? { label: input.label } : {}),
@@ -455,12 +494,12 @@ export function parseHookFile(source, { path = HOOK_FILE } = {}) {
 }
 
 /**
- * Whether a hook can print the icon file `bytes` of type `mime` as its
+ * Whether an intake can print the icon file `bytes` of type `mime` as its
  * icon: its base64 `data:` URI must fit mesher's `MAX_ICON`. null, or why not.
  */
 export function hookIconProblem(mime, bytes) {
   const length = ICON_URI_PREFIX[mime].length + 4 * Math.ceil(bytes.length / 3)
   return length > HOOK_ICON_URI_MAX
-    ? `as a data: URI it has ${length} bytes, and a hook's icon may have at most ${HOOK_ICON_URI_MAX}`
+    ? `as a data: URI it has ${length} bytes, and an intake's icon may have at most ${HOOK_ICON_URI_MAX}`
     : null
 }

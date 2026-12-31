@@ -4,7 +4,7 @@
 
 /**
  * Tests for scripts/hook-rules.mjs: a hooks repository's `mesher-hooks.json`
- * and each `hook.json`, held to mesher's `HookManifest::check`, word for word.
+ * and each `hook.json`, held to mesher's `HookManifest::check`, in its words but for "intake".
  */
 
 import assert from 'node:assert/strict'
@@ -13,7 +13,10 @@ import test from 'node:test'
 import { hookDoc } from './fixtures/hooks.mjs'
 import {
   HOOK_FILE_MAX_BYTES,
+  HOOK_INDEX_FILE,
   HOOK_INDEX_MAX,
+  INDEX_FILES,
+  INTAKE_INDEX_FILE,
   MAX_EVENTS,
   MAX_HANDSHAKE_KEYS,
   MAX_INPUTS,
@@ -22,6 +25,7 @@ import {
   handshakeProblem,
   hookIconProblem,
   hookProblem,
+  layoutPaths,
   parseHookFile,
   parseHookIndex,
 } from '../scripts/hook-rules.mjs'
@@ -38,16 +42,45 @@ test('an index lists hook.json paths in path order', () => {
   assert.equal(reason('[]'), 'mesher-hooks.json must be a JSON object.')
   assert.equal(reason(index(['hooks/a/hook.json'], { group: 'x' })), 'mesher-hooks.json: holds only "manifestVersion" and "hooks", not "group".')
   assert.equal(reason(JSON.stringify({ manifestVersion: 2, hooks: [] })), 'mesher-hooks.json: "manifestVersion" must be 1.')
-  assert.match(reason(index([])), /"hooks" lists each hook as \{ "manifest": "hooks\/<name>\/hook\.json" \}, at least one\.$/)
+  assert.match(reason(index([])), /"hooks" lists each intake as \{ "manifest": "intakes\/<name>\/intake\.json" \}, at least one\.$/)
   assert.match(reason(JSON.stringify({ manifestVersion: 1, hooks: 'x' })), /at least one/)
   const many = Array.from({ length: HOOK_INDEX_MAX + 1 }, (_, i) => `hooks/h${String(i).padStart(4, '0')}/hook.json`)
-  assert.equal(reason(index(many)), 'mesher-hooks.json: lists 1001 hooks, at most 1000 are allowed.')
-  assert.match(reason(JSON.stringify({ manifestVersion: 1, hooks: [{ manifest: 'hooks/a/hook.json', x: 1 }] })), /each hook is \{ "manifest": "<path>\/hook\.json" \} and nothing else\./)
+  assert.equal(reason(index(many)), 'mesher-hooks.json: lists 1001 intakes, at most 1000 are allowed.')
+  assert.match(reason(JSON.stringify({ manifestVersion: 1, hooks: [{ manifest: 'hooks/a/hook.json', x: 1 }] })), /each intake is \{ "manifest": "<path>\/intake\.json" \} and nothing else\./)
   assert.match(reason(JSON.stringify({ manifestVersion: 1, hooks: ['hooks/a/hook.json'] })), /and nothing else/)
   assert.match(reason(index(['../a/hook.json'])), /no empty, "\." or "\.\." segment/)
-  assert.equal(reason(index(['hooks/a/manifest.json'])), 'mesher-hooks.json: "hooks/a/manifest.json" is not a hook.json.')
+  assert.equal(reason(index(['hooks/a/manifest.json'])), 'mesher-hooks.json: "hooks/a/manifest.json" is not an intake.json or a hook.json.')
   assert.equal(reason(index(['hooks/b/hook.json', 'hooks/a/hook.json'])), 'mesher-hooks.json: "hooks/a/hook.json" is listed twice or out of path order.')
   assert.match(reason(index(['hooks/a/hook.json', 'hooks/a/hook.json'])), /listed twice/)
+})
+
+test('an index under either name lists files under either name, by its own key', () => {
+  const read = (file, doc) => parseHookIndex(JSON.stringify({ manifestVersion: 1, ...doc }), { file })
+  const paths = ['hooks/a/hook.json', 'intakes/b/intake.json']
+  const listed = paths.map((manifest) => ({ manifest }))
+  assert.deepEqual(INDEX_FILES, ['mesher-intakes.json', 'mesher-hooks.json'])
+  assert.deepEqual(read(INTAKE_INDEX_FILE, { intakes: listed }), { ok: true, hooks: paths })
+  assert.deepEqual(read(HOOK_INDEX_FILE, { hooks: listed }), { ok: true, hooks: paths })
+  assert.equal(read(INTAKE_INDEX_FILE, { hooks: listed }).reason, 'mesher-intakes.json: holds only "manifestVersion" and "intakes", not "hooks".')
+  assert.equal(read(HOOK_INDEX_FILE, { intakes: listed }).reason, 'mesher-hooks.json: holds only "manifestVersion" and "hooks", not "intakes".')
+  assert.match(read(INTAKE_INDEX_FILE, { intakes: [] }).reason, /^mesher-intakes\.json: "intakes" lists each intake as/)
+  for (const path of ['intake.json', 'intakes/a/my-intake.json']) {
+    assert.equal(read(INTAKE_INDEX_FILE, { intakes: [{ manifest: path }] }).reason, `mesher-intakes.json: "${path}" is not an intake.json or a hook.json.`)
+  }
+})
+
+test('a path is looked for in the other layout too, the listed one first', () => {
+  assert.deepEqual(layoutPaths('intakes/a/intake.json'), ['intakes/a/intake.json', 'hooks/a/hook.json', 'intakes/a/hook.json', 'hooks/a/intake.json'])
+  assert.deepEqual(layoutPaths('hooks/a/hook.json'), ['hooks/a/hook.json', 'intakes/a/intake.json', 'hooks/a/intake.json', 'intakes/a/hook.json'])
+  // Only the outer directory is the layout's: an intake may be called "hooks".
+  assert.deepEqual(layoutPaths('pkg/hooks/hooks/hook.json')[1], 'pkg/intakes/hooks/intake.json')
+  assert.deepEqual(layoutPaths('a/hook.json'), ['a/hook.json', 'a/intake.json'])
+})
+
+test('an intake.json has its icon next to it, as a hook.json does', () => {
+  const parsed = parseHookFile(JSON.stringify(hookDoc()), { path: 'intakes/demo/intake.json' })
+  assert.equal(parsed.hook.file, 'intakes/demo/intake.json')
+  assert.equal(parsed.hook.icon, 'intakes/demo/icon.svg')
 })
 
 test('a hook.json is read into the row the catalog shows', () => {
@@ -83,7 +116,7 @@ test('a hook.json is read into the row the catalog shows', () => {
 test('a hook.json is filed, names its icon file, and holds no other key', () => {
   const reason = (doc) => parseHookFile(typeof doc === 'string' ? doc : JSON.stringify(doc), { path: 'hooks/demo/hook.json' }).reason
   assert.equal(parseHookFile(null, { path: 'hooks/demo/hook.json' }).reason, 'No hooks/demo/hook.json in this repository.')
-  assert.equal(reason(hookDoc({ extra: 1 })), 'hooks/demo/hook.json: a hook.json holds no "extra".')
+  assert.equal(reason(hookDoc({ extra: 1 })), 'hooks/demo/hook.json: holds no "extra".')
   assert.match(reason(hookDoc({ group: 'nope' })), /^hooks\/demo\/hook\.json: "nope" is not a group/)
   for (const icon of [undefined, 'icon.gif', '../icon.svg', 'art/icon.svg', '.svg', 'data:image/svg+xml;base64,AA==']) {
     assert.equal(reason(hookDoc({ icon })), 'hooks/demo/hook.json: "icon" is the name of a .svg or .png file next to it, such as "icon.svg".', String(icon))
@@ -125,8 +158,8 @@ test('a hook is held to mesher\'s HookManifest::check, word for word', () => {
     [input({ type: 'array', items: 'boolean' }), 'input "x": an array\'s items must be string or number'],
     [input({ items: 'string' }), 'input "x": items is for an array'],
     [{ inputs: [secret, secret] }, 'input "webhookSecret" is declared twice'],
-    [{ inputs: [{ ...secret, required: false }] }, 'must declare a required secret input, which the hook checks'],
-    [{ inputs: undefined }, 'must declare a required secret input, which the hook checks'],
+    [{ inputs: [{ ...secret, required: false }] }, 'must declare a required secret input, which the intake checks'],
+    [{ inputs: undefined }, 'must declare a required secret input, which the intake checks'],
     [{ events: ['x'] }, 'each event must be an object'],
     [{ events: [{ name: 'x', at: 1 }] }, 'an event holds no "at"'],
     [{ events: [{ name: 'X' }] }, 'event name "X" must be lowercase letters, digits, \'.\', \'_\' and \'-\', starting with a letter, at most 64'],
@@ -156,15 +189,15 @@ test('a hook.json larger than a host reads is not listed', () => {
   const doc = JSON.stringify(hookDoc())
   const padded = doc + ' '.repeat(HOOK_FILE_MAX_BYTES - doc.length)
   assert.equal(parseHookFile(padded).ok, true)
-  assert.equal(parseHookFile(`${padded} `).reason, `hook.json has ${HOOK_FILE_MAX_BYTES + 1} bytes, and a host reads at most ${HOOK_FILE_MAX_BYTES}.`)
+  assert.equal(parseHookFile(`${padded} `).reason, `intake.json has ${HOOK_FILE_MAX_BYTES + 1} bytes, and a host reads at most ${HOOK_FILE_MAX_BYTES}.`)
 })
 
 test('an icon must fit the 16 KiB data: URI a hook prints', () => {
   // "data:image/png;base64," is 22 bytes; 12,270 bytes encode to 16,360.
   assert.equal(hookIconProblem('image/png', Buffer.alloc(12270)), null)
-  assert.equal(hookIconProblem('image/png', Buffer.alloc(12273)), "as a data: URI it has 16386 bytes, and a hook's icon may have at most 16384")
+  assert.equal(hookIconProblem('image/png', Buffer.alloc(12273)), "as a data: URI it has 16386 bytes, and an intake's icon may have at most 16384")
   // The SVG prefix is 4 bytes longer.
-  assert.equal(hookIconProblem('image/svg+xml', Buffer.alloc(12270)), "as a data: URI it has 16386 bytes, and a hook's icon may have at most 16384")
+  assert.equal(hookIconProblem('image/svg+xml', Buffer.alloc(12270)), "as a data: URI it has 16386 bytes, and an intake's icon may have at most 16384")
 })
 
 const setup = (overrides = {}) => ({
@@ -236,7 +269,7 @@ test('a hook.json\'s setup is held to mesher-hooks\' setup::check, word for word
     [step({ text: 'é'.repeat(257) }), 'step 1: "text" is 1 to 512 bytes'],
     [step({ text: 'Open <b>Settings</b>.' }), 'step 1: "text" is markdown with bold and code only: no "<" or "["'],
     [step({ text: 'Open [Settings](javascript:alert(1)).' }), 'step 1: "text" is markdown with bold and code only: no "<" or "["'],
-    [step({ copy: '{{input.apiKey}}' }), 'step 1: "copy" fills in {{input.apiKey}}, not an input the hook declares'],
+    [step({ copy: '{{input.apiKey}}' }), 'step 1: "copy" fills in {{input.apiKey}}, not an input the intake declares'],
     [step({ copy: '{{url}}&s={{input.webhookSecret}}' }), 'step 1: "copy" fills in {{input.webhookSecret}}, a secret, which no step shows'],
     [step({ template: '{"s": "{{input.webhookSecret"}', language: 'json' }), 'step 1: "template" opens {{input. and never closes it'],
     [step({ copy: '' }), 'step 1: "copy" is 1 to 512 bytes'],
@@ -248,8 +281,8 @@ test('a hook.json\'s setup is held to mesher-hooks\' setup::check, word for word
     [step({ events: ['a', ''] }), 'step 1: "events" lists 1 to 64 of the vendor\'s event names, each a name or {"name", "sends"}'],
     [step({ events: ['a', 1] }), 'step 1: "events" lists 1 to 64 of the vendor\'s event names, each a name or {"name", "sends"}'],
     [step({ events: ['x'.repeat(513)] }), 'step 1: "events" lists 1 to 64 of the vendor\'s event names, each a name or {"name", "sends"}'],
-    [step({ input: 'apiKey' }), 'step 1: "input" "apiKey" is not an input the hook declares'],
-    [step({ input: 1 }), 'step 1: "input" "" is not an input the hook declares'],
+    [step({ input: 'apiKey' }), 'step 1: "input" "apiKey" is not an input the intake declares'],
+    [step({ input: 1 }), 'step 1: "input" "" is not an input the intake declares'],
     [step({ template: '{}' }), 'step 1: "template" and "language" go together'],
     [step({ language: 'json' }), 'step 1: "template" and "language" go together'],
     [step({ template: '', language: 'json' }), 'step 1: "template" is 1 to 4096 bytes'],
@@ -272,7 +305,7 @@ const ticks = (boxes, unticked) => {
   return unticked === undefined ? value : { ...value, sendsUnticked: unticked }
 }
 
-test('a box may say which of the hook\'s events it sends, and the row carries it', () => {
+test('a box may say which of the intake\'s events it sends, and the row carries it', () => {
   const cases = [
     // Every event sent by a box, beside a box that says nothing.
     ticks([{ name: 'Demos', sends: ['demo.happened', 'demo.ended'] }, 'Other demos']),
@@ -298,14 +331,14 @@ test('what a box sends is held to mesher-hooks\' setup::check, word for word', (
     [ticks([1]), wrong],
     [ticks([null]), wrong],
     [ticks(['Demos', { name: 'Demos', sends: ['demo.happened'] }]), 'step 3: "events" names the box "Demos" twice'],
-    [ticks([{ name: 'Demos' }]), 'step 3: the box "Demos": "sends" lists 1 to 64 of the hook\'s events'],
-    [ticks([{ name: 'Demos', sends: [] }]), 'step 3: the box "Demos": "sends" lists 1 to 64 of the hook\'s events'],
-    [ticks([{ name: 'Demos', sends: Array(MAX_EVENTS + 1).fill('demo.happened') }]), 'step 3: the box "Demos": "sends" lists 1 to 64 of the hook\'s events'],
-    [ticks([{ name: 'Demos', sends: ['demo.gone'] }]), 'step 3: the box "Demos": "sends" names "demo.gone", not one of the hook\'s events'],
-    [ticks([{ name: 'Demos', sends: [7] }]), 'step 3: the box "Demos": "sends" names 7, not one of the hook\'s events'],
+    [ticks([{ name: 'Demos' }]), 'step 3: the box "Demos": "sends" lists 1 to 64 of the intake\'s events'],
+    [ticks([{ name: 'Demos', sends: [] }]), 'step 3: the box "Demos": "sends" lists 1 to 64 of the intake\'s events'],
+    [ticks([{ name: 'Demos', sends: Array(MAX_EVENTS + 1).fill('demo.happened') }]), 'step 3: the box "Demos": "sends" lists 1 to 64 of the intake\'s events'],
+    [ticks([{ name: 'Demos', sends: ['demo.gone'] }]), 'step 3: the box "Demos": "sends" names "demo.gone", not one of the intake\'s events'],
+    [ticks([{ name: 'Demos', sends: [7] }]), 'step 3: the box "Demos": "sends" names 7, not one of the intake\'s events'],
     [ticks([{ name: 'Demos', sends: ['demo.ended', 'demo.ended'] }]), 'step 3: the box "Demos": "sends" names "demo.ended" twice'],
-    [ticks([both], 'demo.ended'), '"sendsUnticked" lists 1 to 64 of the hook\'s events'],
-    [ticks([both], ['demo.gone']), '"sendsUnticked" names "demo.gone", not one of the hook\'s events'],
+    [ticks([both], 'demo.ended'), '"sendsUnticked" lists 1 to 64 of the intake\'s events'],
+    [ticks([both], ['demo.gone']), '"sendsUnticked" names "demo.gone", not one of the intake\'s events'],
     [ticks([both], ['demo.ended']), '"sendsUnticked" names "demo.ended", which the box "Demos" sends'],
     [ticks([{ name: 'Demos', sends: ['demo.happened'] }, 'Ends']), 'no box sends the event "demo.ended": name it in a box\'s "sends", or in "sendsUnticked" if the vendor sends it with none ticked'],
     [ticks(['Demos'], ['demo.ended']), 'no box sends the event "demo.happened": name it in a box\'s "sends", or in "sendsUnticked" if the vendor sends it with none ticked'],

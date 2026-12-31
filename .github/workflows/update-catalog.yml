@@ -6,9 +6,10 @@ name: Update catalog
 
 # Rebuilds catalog.json, the public connector catalog mesher reads for public
 # discovery (MESHER_PUBLIC_CATALOG_URL overrides where it reads it from), and
-# its companion catalog-excluded.json; then hooks-catalog.json, and
-# workflows-catalog.json, whose workflows are resolved against the two
-# catalogs built just before it.
+# its companion catalog-excluded.json; then the intakes catalog, as
+# intakes-catalog.json and, for mesher servers that read the former name, as
+# hooks-catalog.json; and workflows-catalog.json, whose workflows are resolved
+# against the catalogs built just before it.
 #
 # Runs on a schedule rather than on demand because mesher reads the committed
 # file, not GitHub's search API: one machine spends the rate limit once a day
@@ -71,10 +72,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/build-catalog.mjs
 
-      # A hooks catalog that cannot be built today (the search itself
+      # An intakes catalog that cannot be built today (the search itself
       # failing) must not hold back the connector catalog: the step fails,
-      # the job goes on, and hooks-catalog.json stays as it was.
-      - name: Build the hooks catalog
+      # the job goes on, and both its files stay as they were.
+      - name: Build the intakes catalog, under both its names
         id: hooks
         continue-on-error: true
         env:
@@ -99,8 +100,8 @@ jobs:
           fi
           node scripts/sync-schemas.mjs --check
 
-      # After both: a workflow is listed only when its connectors and hooks
-      # are in the catalogs on disk now. Like the hooks catalog, one that
+      # After both: a workflow is listed only when its connectors and intakes
+      # are in the catalogs on disk now. Like the intakes catalog, one that
       # cannot be built today holds back neither of the others, and
       # workflows-catalog.json stays as it was.
       - name: Build the workflows catalog
@@ -133,11 +134,11 @@ jobs:
           done
           branch="catalog/update-$RUN_ID"
           git checkout -b "$branch"
-          git add catalog.json catalog-excluded.json hooks-catalog.json workflows-catalog.json
-          git commit -m 'Update the connector, hooks and workflows catalogs'
+          git add catalog.json catalog-excluded.json hooks-catalog.json intakes-catalog.json workflows-catalog.json
+          git commit -m 'Update the connector, intakes and workflows catalogs'
           git push -u origin "$branch"
-          gh pr create --title 'Update the connector, hooks and workflows catalogs' \
-            --body 'Daily rebuild of catalog.json, hooks-catalog.json and workflows-catalog.json by the Update catalog workflow.' \
+          gh pr create --title 'Update the connector, intakes and workflows catalogs' \
+            --body 'Daily rebuild of catalog.json, intakes-catalog.json, hooks-catalog.json and workflows-catalog.json by the Update catalog workflow.' \
             --head "$branch" --base main
           gh pr merge "$branch" --merge --delete-branch
 
@@ -158,14 +159,14 @@ jobs:
           fi
           jq -r '"\(.counts.listed) listed, \(.counts.warned) with warnings, \(.counts.excluded) excluded, generated \(.generatedAt)"' catalog.json >> "$GITHUB_STEP_SUMMARY"
           if [ "$HOOKS_OUTCOME" != success ]; then
-            echo "### The hooks catalog could not be built: it is unchanged (see the step's log)" >> "$GITHUB_STEP_SUMMARY"
+            echo "### The intakes catalog could not be built: it is unchanged (see the step's log)" >> "$GITHUB_STEP_SUMMARY"
           else
             if [ "$HOOKS_CHANGED" = true ]; then
-              echo "### Hooks catalog updated" >> "$GITHUB_STEP_SUMMARY"
+              echo "### Intakes catalog updated" >> "$GITHUB_STEP_SUMMARY"
             else
-              echo "### No change to the hooks catalog" >> "$GITHUB_STEP_SUMMARY"
+              echo "### No change to the intakes catalog" >> "$GITHUB_STEP_SUMMARY"
             fi
-            jq -r '"\(.counts.hooks) hooks in \(.counts.listed) repositories, \(.counts.warned) with warnings, \(.counts.excluded) excluded"' hooks-catalog.json >> "$GITHUB_STEP_SUMMARY"
+            jq -r '"\(.counts.intakes) intakes in \(.counts.listed) repositories, \(.counts.warned) with warnings, \(.counts.excluded) excluded"' intakes-catalog.json >> "$GITHUB_STEP_SUMMARY"
           fi
           if [ "$SCHEMAS_OUTCOME" != success ]; then
             echo "### schemas/ differs from meshersh/mesher: run node scripts/sync-schemas.mjs --write (see the step's log)" >> "$GITHUB_STEP_SUMMARY"
