@@ -4,7 +4,6 @@
   "group": "software",
   "category": "cloud-platforms",
   "remotes": [
-    { "file": "remote-connectors/software/cloud-platforms/alpic/remote-connector.json" },
     { "file": "remote-connectors/software/cloud-platforms/ample-computer/remote-connector.json" },
     { "file": "remote-connectors/software/cloud-platforms/archera/remote-connector.json" },
     { "file": "remote-connectors/software/cloud-platforms/aws-ap-northeast-1/remote-connector.json" },
