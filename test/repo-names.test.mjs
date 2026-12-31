@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { RENAMED_REPOS, repoKey, underBothNames } from '../scripts/repo-names.mjs'
+import { RENAMED_REPOS, oldName, repoKey, underBothNames } from '../scripts/repo-names.mjs'
 
 const [OLD, NEW] = ['meshersh/mesher-hooks', 'meshersh/mesher-intakes']
 
@@ -16,6 +16,11 @@ test('both names of a renamed repository have one key, and every other name its 
   for (const name of [OLD, NEW, 'Meshersh/Mesher-Hooks', 'MESHERSH/MESHER-INTAKES']) assert.equal(repoKey(name), OLD)
   for (const name of ['acme/mesher-hooks', 'acme/mesher-intakes', `${OLD}-2`, 'mesher-hooks', '']) assert.equal(repoKey(name), name)
   assert.equal(repoKey('Acme/Hooks'), 'acme/hooks')
+})
+
+test('either name of a renamed repository gives its old one, and every other name stays as written', () => {
+  for (const name of [OLD, NEW, 'Meshersh/Mesher-Hooks', 'MESHERSH/MESHER-INTAKES']) assert.equal(oldName(name), OLD)
+  for (const name of ['Acme/Hooks', 'acme/mesher-hooks', 'acme/mesher-intakes', `${NEW}-2`, 'mesher-intakes', '']) assert.equal(oldName(name), name)
 })
 
 test('an index holds a renamed repository under both names, and a name of its own wins', () => {

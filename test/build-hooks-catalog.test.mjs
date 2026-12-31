@@ -30,8 +30,10 @@ import {
   readHook,
   toHookEntry,
   toHookRow,
+  toHooksCatalog,
   toIntakesCatalog,
 } from '../scripts/build-hooks-catalog.mjs'
+import { hookIndex } from '../scripts/build-workflows-catalog.mjs'
 import { hookDoc } from './fixtures/hooks.mjs'
 
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg"/>'
@@ -481,10 +483,34 @@ test('repositories with either topic are found, one with both once, and the seco
   assert.equal(new Set(catalog.repositories.map((row) => row.score)).size, 1)
 })
 
+/** The two names of the renamed repository. */
+const [OLD_NAME, NEW_NAME] = ['meshersh/mesher-hooks', 'meshersh/mesher-intakes']
+
+/** Every value that differs between two JSON values: `[path, in a, in b]`. */
+function differences(a, b, path = '') {
+  if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') return Object.is(a, b) ? [] : [[path, a, b]]
+  // The keys in order: the files must have the same shape too.
+  if (JSON.stringify(Object.keys(a)) !== JSON.stringify(Object.keys(b))) return [[path, Object.keys(a), Object.keys(b)]]
+  return Object.keys(a).flatMap((key) => differences(a[key], b[key], `${path}/${key}`))
+}
+
+/** What the two files list, compared: the header and the key `hooks` are each file's own. */
+function listedDifferently(hooks, intakes) {
+  const rows = hooks.repositories.map(({ hooks: listed, ...row }) => ({ ...row, intakes: listed }))
+  return differences({ repositories: rows, excluded: hooks.excluded }, { repositories: intakes.repositories, excluded: intakes.excluded })
+}
+
+/** One build over repositories that share an intake name, one of them `renamed`, listed or (GPL) excluded. */
+async function builtWith(renamed, license) {
+  const names = ['acme/one', 'acme/two', renamed]
+  const urls = Object.fromEntries(names.flatMap((name) => [...fetchersFor(name, ['demo', 'gone'], { [tagUrl(name, 'gone-v1.0.0')]: null }).urls]))
+  const items = [item('acme/one'), item('acme/two'), item(renamed, license), item('acme/gpl', 'GPL-3.0')]
+  return buildHooksCatalog({ ...searching(items, fetchersFor('acme/one', ['demo'], urls)), now: () => NOW })
+}
+
 test('intakes-catalog.json lists what hooks-catalog.json does, under the new names, and hooks-catalog.json keeps its shape', async () => {
-  const urls = Object.fromEntries(['acme/one', 'acme/two'].flatMap((name) => [...fetchersFor(name, ['demo', 'gone'], { [tagUrl(name, 'gone-v1.0.0')]: null }).urls]))
-  const hooks = await buildHooksCatalog({ ...searching([item('acme/one'), item('acme/two'), item('acme/gpl', 'GPL-3.0')], fetchersFor('acme/one', ['demo'], urls)), now: () => NOW })
-  const intakes = toIntakesCatalog(hooks)
+  const built = await builtWith(OLD_NAME)
+  const [hooks, intakes] = [toHooksCatalog(built), toIntakesCatalog(built)]
   const keys = ['$comment', 'schemaVersion', 'generatedAt', 'topic', 'acceptedLicenses', 'weights', 'truncated', 'counts', 'repositories', 'excluded']
   assert.deepEqual(Object.keys(hooks), keys)
   assert.deepEqual(Object.keys(intakes), keys)
@@ -494,19 +520,74 @@ test('intakes-catalog.json lists what hooks-catalog.json does, under the new nam
   assert.match(intakes.$comment, /^The intakes catalog, /)
   assert.equal(intakes.topic, 'mesher-intake')
   assert.deepEqual(Object.keys(hooks.counts), ['found', 'listed', 'hooks', 'excluded', 'warned'])
-  assert.deepEqual(intakes.counts, { found: 3, listed: 2, intakes: 2, excluded: 1, warned: 2 })
+  assert.deepEqual(intakes.counts, { found: 4, listed: 3, intakes: 3, excluded: 1, warned: 3 })
+  for (const row of hooks.repositories) assert.deepEqual([Object.keys(row).at(-1), row.hooks.length], ['hooks', 1])
 
-  const last = (row) => Object.keys(row).at(-1)
-  assert.equal(hooks.repositories.length, 2)
-  hooks.repositories.forEach((row, i) => {
-    const { hooks: listed, ...rest } = row
-    const { intakes: same, ...others } = intakes.repositories[i]
-    assert.deepEqual([last(row), last(intakes.repositories[i])], ['hooks', 'intakes'])
-    assert.equal(listed.length, 1)
-    assert.deepEqual(same, listed)
-    assert.deepEqual(others, rest)
-  })
-  assert.deepEqual(intakes.excluded, hooks.excluded)
+  // Before the rename the two list the very same, and the build is hooks-catalog.json as it is.
+  assert.deepEqual(listedDifferently(hooks, intakes), [])
+  assert.equal(JSON.stringify(hooks), JSON.stringify(built))
+})
+
+test('after the rename the two files differ in the name of the renamed repository, and in nothing else', async () => {
+  const listed = await builtWith(NEW_NAME)
+  const [hooks, intakes] = [toHooksCatalog(listed), toIntakesCatalog(listed)]
+  assert.deepEqual(hooks.repositories.map((row) => row.full_name), ['acme/one', 'acme/two', OLD_NAME])
+  assert.deepEqual(intakes.repositories.map((row) => row.full_name), ['acme/one', 'acme/two', NEW_NAME])
+  // The rows it shares an intake name with name it as its own row does.
+  assert.deepEqual(listedDifferently(hooks, intakes), [
+    ['/repositories/0/nameConflicts/0/with/1', OLD_NAME, NEW_NAME],
+    ['/repositories/1/nameConflicts/0/with/1', OLD_NAME, NEW_NAME],
+    ['/repositories/2/full_name', OLD_NAME, NEW_NAME],
+  ])
+  // Its URLs are GitHub's in both.
+  assert.equal(hooks.repositories[2].html_url, `https://github.com/${NEW_NAME}`)
+  assert.equal(hooks.repositories[2].hooks[0].icon, atTag(NEW_NAME, 'demo-v1.0.0', 'hooks/demo/icon.svg'))
+
+  const excluded = await builtWith(NEW_NAME, 'GPL-3.0')
+  assert.deepEqual(listedDifferently(toHooksCatalog(excluded), toIntakesCatalog(excluded)), [['/excluded/0/full_name', OLD_NAME, NEW_NAME]])
+})
+
+test('only a renamed repository gets another name in hooks-catalog.json: every other one is as GitHub reports it', async () => {
+  for (const name of ['Acme/Mesher-Intakes', 'meshersh/mesher-intakes-2', 'acme/mesher-hooks']) {
+    const built = await builtWith(name)
+    assert.deepEqual(toHooksCatalog(built), built)
+    assert.ok(built.repositories.some((row) => row.full_name === name))
+  }
+})
+
+test('over the rename, main keeps rows whose reads fail and finds intakes under both names, in both files', async () => {
+  let files = {}
+  const run = async (name, extra = {}) => {
+    const { changed } = await main({
+      fetchers: searching([item(name)], fetchersFor(name, ['alpha', 'gamma'], extra)),
+      log: () => {},
+      readPrevious: async (path) => files[path],
+      write: async (path, contents) => (files = { ...files, [path]: contents }),
+      setOutput: async () => {},
+    })
+    const [hooks, intakes] = [HOOKS_CATALOG_FILE, INTAKES_CATALOG_FILE].map((path) => JSON.parse(files[path]))
+    assert.equal(hooks.repositories[0].full_name, OLD_NAME)
+    assert.equal(intakes.repositories[0].full_name, name)
+    assert.deepEqual(intakes.repositories[0].intakes, hooks.repositories[0].hooks)
+    // A workflow's trigger is resolved in either file, by either name.
+    for (const index of [hookIndex(hooks), hookIndex(intakes)]) {
+      for (const either of [OLD_NAME, NEW_NAME]) assert.deepEqual([...index.get(either).keys()], ['alpha', 'gamma'])
+    }
+    return { changed, row: hooks.repositories[0] }
+  }
+  const icons = ({ row }) => row.hooks.map((hook) => hook.icon.split('/').slice(3, 5).join('/'))
+
+  assert.deepEqual(icons(await run(OLD_NAME)), [OLD_NAME, OLD_NAME])
+  // The first build after the rename cannot read one intake, the next not even the index.
+  const one = await run(NEW_NAME, { [tagUrl(NEW_NAME, 'gamma-v1.0.0')]: new Error('502 Bad Gateway') })
+  assert.deepEqual(one.row.warnings, ['hooks/gamma/hook.json could not be read: 502 Bad Gateway; listed as the last catalog had it.'])
+  assert.deepEqual(icons(one), [NEW_NAME, OLD_NAME])
+  const none = await run(NEW_NAME, { [raw(NEW_NAME, OLD.index)]: new Error('503 Service Unavailable') })
+  assert.deepEqual(none.row.hooks, one.row.hooks)
+  // Then all is read again, and a build that finds the same writes nothing.
+  const all = await run(NEW_NAME)
+  assert.deepEqual([all.changed, all.row.warnings, icons(all)], [true, [], [NEW_NAME, NEW_NAME]])
+  assert.equal((await run(NEW_NAME)).changed, false)
 })
 
 test('the Update catalog workflow commits every catalog, and runs on a change to what builds them', async () => {

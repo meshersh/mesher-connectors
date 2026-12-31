@@ -830,7 +830,11 @@ Intakes were called hooks, and the old names are still accepted:
 
 [hooks-catalog.json](hooks-catalog.json) is the same list, written by the same
 build, with `hooks` where the other says `intakes`. mesher servers from before
-the rename read it, so its shape does not change. Those servers skip a row
+the rename read it, so its shape does not change. Those servers compare
+repository names exactly, so a repository in `RENAMED_REPOS`
+([`scripts/repo-names.mjs`](scripts/repo-names.mjs)) keeps its old name there
+in `full_name` and `nameConflicts`; its URLs are the ones GitHub reports, and
+everything else is the same in both files. Those servers skip a row
 whose `file` is not a `hook.json`: they list an intake only while its latest
 release has one.
 
