@@ -9,7 +9,7 @@
  * A workflow is a mesher component whose manifest has a `workflow` block
  * (mesher-sdk `workflow`). Its package, `workflow.json`, sits next to that
  * manifest and says what an import sets up around it: the connectors it
- * calls, the hooks and schedules that start it, an example of its settings
+ * calls, the intakes and schedules that start it, an example of its settings
  * and inputs to try it with. A repository with the `mesher-workflow` topic
  * lists its packages in a `mesher-workflows.json` at its root.
  *
@@ -30,6 +30,9 @@
  * mesher and in their own CI. A broken rule of the linked manifest is a
  * `package-manifest` violation that quotes the manifest's own code
  * (`workflow-graph`, …).
+ *
+ * A trigger names its intake in `intake`, or in `hook`, the key's older name.
+ * What is read here has it in `hook`, as the catalog still writes it.
  */
 
 import { readFileSync } from 'node:fs'
@@ -675,6 +678,30 @@ function packageViolation(error, doc) {
   return violation(path, rule, message)
 }
 
+/**
+ * `doc` with each trigger's intake in `hook`, the key the schema copied from
+ * mesher has always had: `{ doc, violations, keyAt }`. A trigger with both
+ * keys is a violation, as in mesher-manifest. `keyAt` puts a violation about
+ * a trigger's name back at the key the package uses.
+ */
+function readTriggers(doc) {
+  if (!Array.isArray(doc?.triggers)) return { doc, violations: [], keyAt: (found) => found }
+  const violations = []
+  const renamed = new Set()
+  const triggers = doc.triggers.map((trigger, i) => {
+    if (!isPlainObject(trigger) || !Object.hasOwn(trigger, 'intake')) return trigger
+    const { intake, ...rest } = trigger
+    if (Object.hasOwn(trigger, 'hook')) {
+      violations.push(violation(`/triggers/${i}`, RULE.shape, 'a trigger names its intake in `intake` or in `hook`, not in both'))
+      return rest
+    }
+    renamed.add(`/triggers/${i}/hook`)
+    return { hook: intake, ...rest }
+  })
+  const keyAt = (found) => (renamed.has(found.path) ? { ...found, path: found.path.replace(/hook$/, 'intake') } : found)
+  return { doc: { ...doc, triggers }, violations, keyAt }
+}
+
 /** A schema error of an index as a violation, with the code `validate_index` gives it. */
 function indexViolation(error, doc) {
   const { path, keyword, message } = error
@@ -798,10 +825,10 @@ export function parseWorkflowFile(source, { path = WORKFLOW_FILE, schema = SCHEM
   }
   const read = parseJson(source, path, { missing: RULE.file, invalid: RULE.shape })
   if (!read.ok) return read
-  const { doc } = read
-  const shape = once(schemaErrors(schema, doc).errors.map((error) => packageViolation(error, doc)))
+  const { doc, violations, keyAt } = readTriggers(read.doc)
+  const shape = once([...violations, ...schemaErrors(schema, doc).errors.map((error) => keyAt(packageViolation(error, doc)))])
   if (shape.length > 0) return refused(shape)
-  const beyond = beyondSchema(doc)
+  const beyond = beyondSchema(doc).map(keyAt)
   if (beyond.length > 0) return refused(beyond)
 
   const entries = (doc.connectors ?? []).map((entry, index) =>

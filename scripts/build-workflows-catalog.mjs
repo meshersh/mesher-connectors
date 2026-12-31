@@ -22,8 +22,8 @@
  * - its readme is there and at most 64 KiB, its icon is a safe SVG or PNG,
  *   and each example input is there and holds to the workflow's input schema;
  * - every connector it lists (each option of a choice too, and the optional
- *   ones) is in the connector catalog, and every hook and event of its
- *   triggers in the hooks catalog, both built earlier in the same run
+ *   ones) is in the connector catalog, and every intake and event of its
+ *   triggers in the intakes catalog, both built earlier in the same run
  *   (`catalog.json`, `hooks-catalog.json`), from any repository: `agentrq`
  *   comes from agentrq/agentrq. mesher-manifest's `validate_package` holds
  *   them to the same, a repository the catalog does not list being one that
@@ -124,15 +124,16 @@ export function connectorIndex(catalog) {
 }
 
 /**
- * What the hooks catalog lists, by repository (lowercase) and hook: the
- * names of its events. A renamed repository is there under both its names
+ * What the intakes catalog lists, by repository (lowercase) and intake: the
+ * names of its events. `catalog` is `hooks-catalog.json` or
+ * `intakes-catalog.json`. A renamed repository is there under both its names
  * (`scripts/repo-names.mjs`), whichever the catalog and a trigger use.
  */
 export function hookIndex(catalog) {
   const index = new Map()
   for (const row of Array.isArray(catalog?.repositories) ? catalog.repositories : []) {
     const hooks = new Map()
-    for (const hook of row.hooks ?? []) hooks.set(hook.name, new Set((hook.events ?? []).map((event) => event.name)))
+    for (const hook of row.intakes ?? row.hooks ?? []) hooks.set(hook.name, new Set((hook.events ?? []).map((event) => event.name)))
     index.set(lower(String(row.full_name)), hooks)
   }
   return underBothNames(index)
@@ -160,11 +161,11 @@ export function resolve(workflow, { connectors, hooks }) {
   workflow.triggers.forEach((trigger, i) => {
     const events = hooks.get(lower(trigger.repo))?.get(trigger.hook)
     if (!events) {
-      violations.push(violation(`/triggers/${i}`, RULE.unknownHook, `${trigger.repo} publishes no hook ${trigger.hook} that ${HOOKS_CATALOG_FILE} lists`))
+      violations.push(violation(`/triggers/${i}`, RULE.unknownHook, `${trigger.repo} publishes no intake ${trigger.hook} that ${HOOKS_CATALOG_FILE} lists`))
       return
     }
     trigger.events.forEach((event, n) => {
-      if (!events.has(event)) violations.push(violation(`/triggers/${i}/events/${n}`, RULE.hookEvent, `the hook ${trigger.hook} declares no event ${event}`))
+      if (!events.has(event)) violations.push(violation(`/triggers/${i}/events/${n}`, RULE.hookEvent, `the intake ${trigger.hook} declares no event ${event}`))
     })
   })
   return { connectors: resolved, triggers: workflow.triggers, violations }
@@ -175,7 +176,7 @@ const releaseViolation = (message) => violation(null, CATALOG_RULE.release, mess
 
 /**
  * The newest release of the workflow named in the package at `path`, as
- * mesher finds a hook's or connector's: `{ tag, release, asset, checksum }`,
+ * mesher finds an intake's or connector's: `{ tag, release, asset, checksum }`,
  * or `{ violations }`.
  */
 async function releaseOf(repo, name, fetchJson) {
@@ -278,7 +279,7 @@ async function readManifest(tagged, tag, workflow, fetchText) {
  * One workflow of `repo`, its package at `path`: `{ ok, workflow, warnings }`,
  * the row as read at its release tag, or `{ ok: false, violations, tag? }`,
  * every rule it breaks at the stage it stopped (the tag, when it got that
- * far). `catalogs` are the connector and hooks indexes it is resolved
+ * far). `catalogs` are the connector and intakes indexes it is resolved
  * against.
  */
 export async function readWorkflow(repo, path, { fetchJson, fetchText, fetchBytes }, catalogs) {

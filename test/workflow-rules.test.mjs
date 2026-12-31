@@ -425,6 +425,25 @@ test("every rule of the package beyond its schema, broken, carries validate_pack
   assert.equal(describeViolation(pkg({ schedules: [{ title: 't', schedule: '0 0 30 2 *' }] }).violations[0]), '/schedules/0/schedule: it never fires [package-cron]')
 })
 
+test('a trigger names its intake in `intake` or `hook`, and a violation is at the key it uses', () => {
+  const triggers = (...list) => pkg({ triggers: list.map((trigger) => ({ repo: 'o/r', events: ['a'], ...trigger })) })
+  const read = triggers({ intake: 'github', optional: true }, { hook: 'sentry' })
+  assert.deepEqual(read.workflow.triggers, [{ hook: 'github', repo: 'o/r', events: ['a'], optional: true }, { hook: 'sentry', repo: 'o/r', events: ['a'] }])
+  assert.deepEqual(triggers({ intake: 'github', hook: 'github' }).violations.map(describeViolation), [
+    '/triggers/0: a trigger names its intake in `intake` or in `hook`, not in both [package-shape]',
+  ])
+  assert.deepEqual(where(triggers({ intake: 'a', hook: 'b' }, { intake: 'c', hook: null })), [['/triggers/0', 'package-shape'], ['/triggers/1', 'package-shape'], ['/triggers/1/hook', 'package-shape']])
+  assert.deepEqual(where(triggers({ intake: 'GitHub' }, { hook: 'GitHub' })), [['/triggers/0/intake', 'package-trigger'], ['/triggers/1/hook', 'package-trigger']])
+  assert.deepEqual(where(triggers({ intake: null })), [['/triggers/0/intake', 'package-shape']])
+  assert.deepEqual(where(triggers({})), [['/triggers/0', 'package-shape']])
+  // The same intake under either key is one trigger, listed twice.
+  assert.deepEqual(where(triggers({ hook: 'github' }, { intake: 'github' })), [['/triggers/1/intake', 'package-trigger']])
+  assert.deepEqual(where(triggers({ intake: 'github' }, { hook: 'github' })), [['/triggers/1/hook', 'package-trigger']])
+  // What is not a trigger at all is still the schema's to refuse.
+  assert.deepEqual(where(pkg({ triggers: ['github'] })), [['/triggers/0', 'package-shape']])
+  assert.deepEqual(where(pkg({ triggers: { intake: 'github' } })), [['/triggers', 'package-shape']])
+})
+
 test('one hook under both names of a renamed repository is a trigger twice', () => {
   const triggers = (...repos) => pkg({ triggers: repos.map((repo) => ({ hook: 'github', repo, events: ['a'] })) })
   assert.deepEqual(triggers('meshersh/mesher-hooks', 'Meshersh/Mesher-Intakes').violations.map(describeViolation), [

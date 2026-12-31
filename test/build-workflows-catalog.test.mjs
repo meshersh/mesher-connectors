@@ -249,10 +249,10 @@ test('connectors and triggers resolve against the catalogs, from any repository'
       ],
     }),
     [
-      '/triggers/0: meshersh/mesher-hooks publishes no hook agentrq that hooks-catalog.json lists [package-unknown-hook]',
-      '/triggers/1: meshersh/mesher-hooks publishes no hook circleci that hooks-catalog.json lists [package-unknown-hook]',
-      '/triggers/2/events/1: the hook github declares no event ci.broke [package-hook-event]',
-      '/triggers/2/events/2: the hook github declares no event x.y [package-hook-event]',
+      '/triggers/0: meshersh/mesher-hooks publishes no intake agentrq that hooks-catalog.json lists [package-unknown-hook]',
+      '/triggers/1: meshersh/mesher-hooks publishes no intake circleci that hooks-catalog.json lists [package-unknown-hook]',
+      '/triggers/2/events/1: the intake github declares no event ci.broke [package-hook-event]',
+      '/triggers/2/events/2: the intake github declares no event x.y [package-hook-event]',
     ],
   )
   const optional = [{ hook: 'buildkite', repo: 'Meshersh/Mesher-Hooks', events: ['build.failed'], optional: true }]
@@ -264,6 +264,22 @@ test('the catalogs are indexed by repository, whatever they hold', () => {
   assert.deepEqual(connectorIndex({ repositories: [{ full_name: 'A/B', remote: {} }, { full_name: 'c/d' }] }), new Map([['a/b', new Map()], ['c/d', new Map()]]))
   assert.deepEqual(hookIndex({ repositories: [{ full_name: 'a/b', hooks: [{ name: 'h' }] }, { full_name: 'c/d' }] }), new Map([['a/b', new Map([['h', new Set()]])], ['c/d', new Map()]]))
   assert.deepEqual(hookIndex({}), new Map())
+  // intakes-catalog.json reads the same.
+  const renamed = { repositories: hooksCatalog().repositories.map(({ hooks, ...row }) => ({ ...row, intakes: hooks })) }
+  assert.deepEqual(hookIndex(renamed), hookIndex(hooksCatalog()))
+})
+
+test('a trigger that names its intake in `intake` is listed with `hook`, which released servers read', async () => {
+  const build = (trigger) => {
+    const source = JSON.stringify(packageDoc({ triggers: [{ ...trigger, repo: 'meshersh/mesher-hooks', events: ['ci.failed'] }] }))
+    return buildWorkflowsCatalog({ ...searching([item(REPO)], { [raw(REPO, PATH)]: source, [atTag(REPO, TAG, PATH)]: source }), catalog: connectorCatalog(), hooksCatalog: hooksCatalog(), now: () => NOW })
+  }
+  const [renamed, old] = [await build({ intake: 'github' }), await build({ hook: 'github' })]
+  assert.deepEqual(renamed.workflows[0].triggers, [{ hook: 'github', repo: 'meshersh/mesher-hooks', events: ['ci.failed'] }])
+  assert.deepEqual(renamed, old)
+  const both = await build({ intake: 'github', hook: 'github' })
+  assert.deepEqual(both.workflows, [])
+  assert.deepEqual(both.excluded[0].rules, ['package-shape'])
 })
 
 test('a trigger names a renamed hooks repository by either name, and an unrelated one is still refused', async () => {
@@ -289,7 +305,7 @@ test('a trigger names a renamed hooks repository by either name, and an unrelate
   }
   // An event the hook does not declare is still one, under either name.
   const event = resolve({ entries: [], triggers: [{ hook: 'github', repo: oldName, events: ['x.y'] }] }, { connectors: new Map(), hooks: hookIndex(listedAs(newName)) })
-  assert.deepEqual(event.violations.map(describeViolation), ['/triggers/0/events/0: the hook github declares no event x.y [package-hook-event]'])
+  assert.deepEqual(event.violations.map(describeViolation), ['/triggers/0/events/0: the intake github declares no event x.y [package-hook-event]'])
 })
 
 test('a repository lists the workflows that check out and excludes the others, each with why', async () => {

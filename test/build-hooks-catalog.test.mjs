@@ -5,7 +5,8 @@
 /**
  * Tests for scripts/build-hooks-catalog.mjs: what makes a hook listable
  * (index, hook.json, a safe icon, its own release with `<name>.wasm`), what
- * leaves it or its repository out, and the file written.
+ * leaves it or its repository out, under the old names (hook) and the new
+ * ones (intake), and the two files written.
  */
 
 import assert from 'node:assert/strict'
@@ -20,6 +21,8 @@ import { fileURLToPath } from 'node:url'
 import {
   HOOKS_CATALOG_FILE,
   HOOK_TOPIC,
+  INTAKES_CATALOG_FILE,
+  INTAKE_TOPIC,
   buildHooksCatalog,
   hookCompleteness,
   main,
@@ -27,6 +30,7 @@ import {
   readHook,
   toHookEntry,
   toHookRow,
+  toIntakesCatalog,
 } from '../scripts/build-hooks-catalog.mjs'
 import { hookDoc } from './fixtures/hooks.mjs'
 
@@ -53,19 +57,26 @@ const raw = (fullName, path) => `https://raw.githubusercontent.com/${fullName}/m
 const atTag = (fullName, tag, path) => `https://raw.githubusercontent.com/${fullName}/refs/tags/${tag}/${path}`
 const tagUrl = (fullName, tag) => `https://api.github.com/repos/${fullName}/releases/tags/${tag}`
 
+/** A repository's layout before and after the rename: its index, the key there, and where an intake is. */
+const OLD = { index: 'mesher-hooks.json', key: 'hooks', dir: 'hooks', file: 'hook.json' }
+const NEW = { index: 'mesher-intakes.json', key: 'intakes', dir: 'intakes', file: 'intake.json' }
+const at = ({ dir, file }, name) => `${dir}/${name}/${file}`
+const indexOf = ({ key }, paths) => JSON.stringify({ manifestVersion: 1, [key]: paths.map((manifest) => ({ manifest })) })
+
 /**
  * Fetchers over one repository holding `names` as hooks, each released,
- * with `extra` URLs overriding (null for a 404, an Error to throw).
+ * with `extra` URLs overriding (null for a 404, an Error to throw). `head`
+ * is the layout of the default branch, `tagged` of the release tags.
  */
-function fetchersFor(fullName, names, extra = {}) {
+function fetchersFor(fullName, names, extra = {}, { head = OLD, tagged = head } = {}) {
   const urls = new Map()
-  urls.set(raw(fullName, 'mesher-hooks.json'), JSON.stringify({ manifestVersion: 1, hooks: names.map((name) => ({ manifest: `hooks/${name}/hook.json` })) }))
+  urls.set(raw(fullName, head.index), indexOf(head, names.map((name) => at(head, name))))
   for (const name of names) {
     const tag = `${name}-v1.0.0`
-    for (const url of [raw(fullName, `hooks/${name}/hook.json`), atTag(fullName, tag, `hooks/${name}/hook.json`)]) {
+    for (const url of [raw(fullName, at(head, name)), atTag(fullName, tag, at(tagged, name))]) {
       urls.set(url, JSON.stringify(hookDoc({ name })))
     }
-    urls.set(atTag(fullName, tag, `hooks/${name}/icon.svg`), Buffer.from(SVG))
+    urls.set(atTag(fullName, tag, `${tagged.dir}/${name}/icon.svg`), Buffer.from(SVG))
     urls.set(tagUrl(fullName, tag), {
       tag_name: tag,
       published_at: '2026-12-02T00:00:00Z',
@@ -122,7 +133,7 @@ test('a hook whose icon, release or tagged hook.json is missing or wrong is not 
   assert.equal((await readHook(repoOf(), path, png)).reason, 'hooks/demo/icon.png: not a safe icon: not a PNG: its signature is wrong.')
   // A safe icon too big for the data: URI a hook prints (mesher's MAX_ICON).
   const big = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg"><desc>${'x'.repeat(13 * 1024)}</desc></svg>`)
-  assert.match(await reason({ [atTag('acme/hooks', tag, 'hooks/demo/icon.svg')]: big }), /^hooks\/demo\/icon\.svg: as a data: URI it has \d+ bytes, and a hook's icon may have at most 16384\.$/)
+  assert.match(await reason({ [atTag('acme/hooks', tag, 'hooks/demo/icon.svg')]: big }), /^hooks\/demo\/icon\.svg: as a data: URI it has \d+ bytes, and an intake's icon may have at most 16384\.$/)
   assert.equal(await reason({ [tagUrl('acme/hooks', tag)]: null }), '"demo" 1.0.0 has no release demo-v1.0.0, so there is no component to install.')
   assert.equal(await reason({ [tagUrl('acme/hooks', tag)]: { assets: [{ name: 'other.wasm' }] } }), 'Release "demo-v1.0.0" has no "demo.wasm" asset.')
   assert.equal(await reason({ [tagUrl('acme/hooks', tag)]: {} }), 'Release "demo-v1.0.0" has no "demo.wasm" asset.')
@@ -168,7 +179,7 @@ test('a repository lists the hooks that check out, and says why it left the othe
   assert.deepEqual(entry.warnings, [
     'Left out of the catalog: "beta" 1.0.0 has no release beta-v1.0.0, so there is no component to install.',
     'Left out of the catalog: hooks/gamma/hook.json could not be read: timeout',
-    'Left out of the catalog: hooks/zeta/hook.json: another hook of this repository is already named "alpha".',
+    'Left out of the catalog: hooks/zeta/hook.json: another intake of this repository is already named "alpha".',
   ])
 })
 
@@ -228,7 +239,7 @@ test('a repository with no accepted licence, no index or no listable hook is exc
   assert.equal(gpl.ok, false)
   assert.match(gpl.reason, /GPL-3\.0/)
   const noIndex = await toHookEntry(repoOf('acme/none'), fetchersFor('acme/other', ['demo']))
-  assert.equal(noIndex.reason, 'No mesher-hooks.json in this repository.')
+  assert.equal(noIndex.reason, 'No mesher-intakes.json or mesher-hooks.json in this repository.')
   const none = await toHookEntry(repoOf(), fetchersFor('acme/hooks', ['a', 'b'], { [tagUrl('acme/hooks', 'a-v1.0.0')]: null, [tagUrl('acme/hooks', 'b-v1.0.0')]: null }))
   assert.equal(none.ok, false)
   assert.equal(none.reason, '"a" 1.0.0 has no release a-v1.0.0, so there is no component to install. "b" 1.0.0 has no release b-v1.0.0, so there is no component to install.')
@@ -254,25 +265,27 @@ test('rows are ranked, and a hook name two repositories use is flagged on both',
   assert.deepEqual(tied.map((entry) => entry.fullName), ['a/a', 'z/z'])
 })
 
-/** Search results for `items` under the hook topic, then every other URL from `fetchers`. */
+/** Search results for the `items` that hold the topic searched for, then every other URL from `fetchers`. */
 function searching(items, fetchers) {
   const fetchJson = async (url) => {
     if (url.startsWith('https://api.github.com/search/repositories?')) {
-      assert.match(url, /q=topic%3Amesher-hook\+is%3Apublic|q=topic:mesher-hook\+is:public/)
-      return { total_count: items.length, items }
+      const topic = /q=topic(?:%3A|:)(mesher-hook|mesher-intake)\+is(?:%3A|:)public/.exec(url)?.[1]
+      assert.ok(topic, url)
+      const found = items.filter((candidate) => candidate.topics.includes(topic))
+      return { total_count: found.length, items: found }
     }
     return fetchers.fetchJson(url)
   }
   return { ...fetchers, fetchJson }
 }
 
-const item = (fullName, license = 'Apache-2.0') => ({
+const item = (fullName, license = 'Apache-2.0', topics = [HOOK_TOPIC]) => ({
   full_name: fullName,
   name: fullName.split('/')[1],
   owner: { login: fullName.split('/')[0] },
   description: 'Hooks.',
   license: { spdx_id: license },
-  topics: [HOOK_TOPIC],
+  topics,
   stargazers_count: 3,
   pushed_at: '2026-12-01T00:00:00Z',
   default_branch: 'main',
@@ -291,29 +304,36 @@ test('the hooks catalog lists, counts and excludes', async () => {
   assert.equal(catalog.truncated, false)
 })
 
-test('main writes hooks-catalog.json only when something changed', async () => {
+test('main writes both catalogs, and only when something changed', async () => {
   const fetchers = searching([item('acme/hooks')], fetchersFor('acme/hooks', ['demo']))
   const written = []
   const logs = []
   const outputs = []
-  const run = (previous) =>
+  const run = (files) =>
     main({
       fetchers,
       log: (line) => logs.push(line),
-      readPrevious: async () => previous,
-      write: async (contents) => written.push(contents),
+      readPrevious: async (path) => files[path],
+      write: async (path, contents) => written.push([path, contents]),
       setOutput: async (changed) => outputs.push(changed),
     })
-  const first = await run('not json')
+  const first = await run({ [HOOKS_CATALOG_FILE]: 'not json' })
   assert.equal(first.changed, true)
-  assert.equal(written.length, 1)
-  assert.match(logs[0], /^1 hooks in 1 repositories \(0 with warnings\), 0 excluded\. Hooks catalog updated\.$/)
-  const again = await run(written[0])
+  assert.deepEqual(written.map(([path]) => path), ['hooks-catalog.json', 'intakes-catalog.json'])
+  assert.match(logs[0], /^1 intakes in 1 repositories \(0 with warnings\), 0 excluded\. Intakes and hooks catalogs updated\.$/)
+  const files = Object.fromEntries(written)
+  assert.deepEqual(toIntakesCatalog(JSON.parse(files[HOOKS_CATALOG_FILE])), JSON.parse(files[INTAKES_CATALOG_FILE]))
+  const again = await run(files)
   assert.equal(again.changed, false)
-  assert.equal(written.length, 1)
+  assert.equal(written.length, 2)
   assert.match(logs[1], /No change\.$/)
-  assert.deepEqual(outputs, [true, false])
-  assert.equal(HOOKS_CATALOG_FILE, 'hooks-catalog.json')
+  // One of the two missing, or not of the other's build: both are written again.
+  for (const stale of [{ [HOOKS_CATALOG_FILE]: files[HOOKS_CATALOG_FILE] }, { ...files, [INTAKES_CATALOG_FILE]: files[INTAKES_CATALOG_FILE].replace('Demo events.', 'x') }]) {
+    written.length = 0
+    assert.equal((await run(stale)).changed, true)
+    assert.deepEqual(written.map(([path]) => path), [HOOKS_CATALOG_FILE, INTAKES_CATALOG_FILE])
+  }
+  assert.deepEqual(outputs, [true, false, true, true])
 })
 
 test('main tells the Actions step whether to commit', async () => {
@@ -344,12 +364,13 @@ function runCli(cwd, env = {}) {
   })
 }
 
-test('run as a program, it writes hooks-catalog.json, and fails loudly offline', async () => {
+test('run as a program, it writes both catalogs, and fails loudly offline', async () => {
   const cwd = await mkdtemp(join(tmpdir(), 'hooks-catalog-cli-'))
   const { code, out } = await runCli(cwd)
   assert.equal(code, 0, out)
   const catalog = JSON.parse(await readFile(join(cwd, HOOKS_CATALOG_FILE), 'utf8'))
   assert.deepEqual(catalog.repositories, [])
+  assert.deepEqual(JSON.parse(await readFile(join(cwd, INTAKES_CATALOG_FILE), 'utf8')), toIntakesCatalog(catalog))
   const failed = await runCli(cwd, { OFFLINE_GITHUB_FAIL: '1' })
   assert.equal(failed.code, 1)
   assert.match(failed.out, /fetch failed/)
@@ -366,7 +387,7 @@ test('main warns when the search was cut short', async () => {
     setOutput: async () => {},
   })
   assert.equal(catalog.truncated, true)
-  assert.equal(logs[0], 'Warning: the search found more repositories than GitHub returns; the hooks catalog is incomplete.')
+  assert.equal(logs[0], 'Warning: the search found more repositories than GitHub returns; the intakes catalog is incomplete.')
 })
 
 test('a setup breaking a rule is left off the row with a warning, and the hook is still listed', async () => {
@@ -389,4 +410,111 @@ test('a handshake goes on the row as the tagged hook.json has it, and a broken o
   assert.deepEqual(read.hook.handshake, handshake)
   const broken = await readHook(repoOf(), path, at(hookDoc({ handshake: { ...handshake, respond: { status: 302, text: '/challenge' } } })))
   assert.deepEqual(broken, { ok: false, reason: 'At demo-v1.0.0: hooks/demo/hook.json: handshake: status 302 is not a success status, 200 to 299.' })
+})
+
+test('an intake is listed whichever layout its release tag has, with the path that is there', async () => {
+  const fullName = 'acme/hooks'
+  const mixed = { ...NEW, file: 'hook.json' }
+  for (const head of [OLD, NEW, mixed]) {
+    for (const tagged of [OLD, NEW, mixed, { ...OLD, file: 'intake.json' }]) {
+      const label = `${at(head, 'x')} -> ${at(tagged, 'x')}`
+      const entry = await toHookEntry(repoOf(fullName), fetchersFor(fullName, ['alpha', 'beta'], {}, { head, tagged }))
+      assert.equal(entry.ok, true, `${label}: ${entry.reason}`)
+      assert.deepEqual(entry.warnings, [], label)
+      // A host reads `file` at the tag, and the icon next to it.
+      assert.deepEqual(entry.hooks.map((hook) => hook.file), ['alpha', 'beta'].map((name) => at(tagged, name)), label)
+      assert.equal(entry.hooks[0].icon, atTag(fullName, 'alpha-v1.0.0', `${tagged.dir}/alpha/icon.svg`), label)
+    }
+  }
+})
+
+test('after the move, released intakes stay listed beside ones released since', async () => {
+  const fullName = 'acme/hooks'
+  const old = fetchersFor(fullName, ['alpha'], {}, { head: NEW, tagged: OLD })
+  const both = fetchersFor(fullName, ['beta'], Object.fromEntries(old.urls), { head: NEW })
+  both.urls.set(raw(fullName, NEW.index), indexOf(NEW, [at(NEW, 'alpha'), at(NEW, 'beta')]))
+  const entry = await toHookEntry(repoOf(fullName), both)
+  assert.deepEqual(entry.hooks.map((hook) => hook.file), ['hooks/alpha/hook.json', 'intakes/beta/intake.json'])
+
+  // The checks at the tag hold in the other layout too, and name the file read.
+  const tag = 'alpha-v1.0.0'
+  const reason = async (extra) => (await readHook(repoOf(fullName), at(NEW, 'alpha'), fetchersFor(fullName, ['alpha'], extra, { head: NEW, tagged: OLD }))).reason
+  assert.equal(await reason({ [atTag(fullName, tag, at(OLD, 'alpha'))]: JSON.stringify(hookDoc({ name: 'other' })) }), 'hooks/alpha/hook.json at alpha-v1.0.0 is "other" 1.0.0, not "alpha" 1.0.0.')
+  assert.equal(await reason({ [atTag(fullName, tag, 'hooks/alpha/icon.svg')]: null }), 'hooks/alpha/hook.json: its icon hooks/alpha/icon.svg is not in alpha-v1.0.0.')
+  assert.equal(await reason({ [atTag(fullName, tag, at(OLD, 'alpha'))]: null }), 'At alpha-v1.0.0: No intakes/alpha/intake.json in this repository.')
+  // With both at the tag, the path the index lists is read.
+  const two = await readHook(repoOf(fullName), at(NEW, 'alpha'), fetchersFor(fullName, ['alpha'], { [atTag(fullName, tag, at(OLD, 'alpha'))]: '{' }, { head: NEW }))
+  assert.equal(two.hook.file, 'intakes/alpha/intake.json')
+})
+
+test('a read that fails after the move keeps the row the last catalog had in the old layout, and the reverse', async () => {
+  const fullName = 'acme/hooks'
+  for (const [head, tagged] of [[NEW, OLD], [OLD, NEW]]) {
+    const { hooks } = await toHookEntry(repoOf(fullName), fetchersFor(fullName, ['alpha'], {}, { head: tagged }))
+    const flaky = fetchersFor(fullName, ['alpha'], { [tagUrl(fullName, 'alpha-v1.0.0')]: new Error('502 Bad Gateway') }, { head, tagged })
+    const entry = await toHookEntry(repoOf(fullName), flaky, { previous: { hooks } })
+    assert.deepEqual(entry.hooks, hooks)
+    assert.deepEqual(entry.warnings, [`${at(head, 'alpha')} could not be read: 502 Bad Gateway; listed as the last catalog had it.`])
+  }
+  // A path that fails at the tag is not taken as missing: the other layout is not tried.
+  const down = fetchersFor(fullName, ['alpha'], { [atTag(fullName, 'alpha-v1.0.0', at(NEW, 'alpha'))]: new Error('timeout') }, { head: NEW, tagged: OLD })
+  assert.equal((await toHookEntry(repoOf(fullName), down)).reason, 'intakes/alpha/intake.json could not be read: timeout')
+})
+
+test('with both indexes the new one is read, even when it is broken or cannot be read', async () => {
+  const fullName = 'acme/hooks'
+  const withNew = (value) => fetchersFor(fullName, ['alpha', 'beta'], { [raw(fullName, NEW.index)]: value })
+  const entry = await toHookEntry(repoOf(fullName), withNew(indexOf(NEW, [at(OLD, 'beta')])))
+  assert.deepEqual(entry.hooks.map((hook) => hook.name), ['beta'])
+  assert.match((await toHookEntry(repoOf(fullName), withNew('{'))).reason, /^mesher-intakes\.json is not valid JSON: /)
+  assert.equal((await toHookEntry(repoOf(fullName), withNew(new Error('timeout')))).reason, 'mesher-intakes.json could not be read: timeout')
+})
+
+test('repositories with either topic are found, one with both once, and the second topic earns no score', async () => {
+  const both = [HOOK_TOPIC, INTAKE_TOPIC]
+  const items = [item('acme/old'), item('acme/new', 'Apache-2.0', [INTAKE_TOPIC]), item('acme/both', 'Apache-2.0', both)]
+  const urls = Object.fromEntries(['acme/old', 'acme/new', 'acme/both'].flatMap((name) => [...fetchersFor(name, ['demo']).urls]))
+  const catalog = await buildHooksCatalog({ ...searching(items, fetchersFor('acme/old', ['demo'], urls)), now: () => NOW })
+  assert.equal(catalog.counts.found, 3)
+  assert.deepEqual(catalog.repositories.map((row) => row.full_name).sort(), ['acme/both', 'acme/new', 'acme/old'])
+  assert.deepEqual(catalog.repositories.find((row) => row.full_name === 'acme/both').topics, both)
+  assert.equal(new Set(catalog.repositories.map((row) => row.score)).size, 1)
+})
+
+test('intakes-catalog.json lists what hooks-catalog.json does, under the new names, and hooks-catalog.json keeps its shape', async () => {
+  const urls = Object.fromEntries(['acme/one', 'acme/two'].flatMap((name) => [...fetchersFor(name, ['demo', 'gone'], { [tagUrl(name, 'gone-v1.0.0')]: null }).urls]))
+  const hooks = await buildHooksCatalog({ ...searching([item('acme/one'), item('acme/two'), item('acme/gpl', 'GPL-3.0')], fetchersFor('acme/one', ['demo'], urls)), now: () => NOW })
+  const intakes = toIntakesCatalog(hooks)
+  const keys = ['$comment', 'schemaVersion', 'generatedAt', 'topic', 'acceptedLicenses', 'weights', 'truncated', 'counts', 'repositories', 'excluded']
+  assert.deepEqual(Object.keys(hooks), keys)
+  assert.deepEqual(Object.keys(intakes), keys)
+  assert.equal(hooks.$comment, 'Generated by scripts/build-hooks-catalog.mjs every day at 00:00 UTC; do not edit.')
+  assert.equal(hooks.schemaVersion, 1)
+  assert.equal(hooks.topic, 'mesher-hook')
+  assert.match(intakes.$comment, /^The intakes catalog, /)
+  assert.equal(intakes.topic, 'mesher-intake')
+  assert.deepEqual(Object.keys(hooks.counts), ['found', 'listed', 'hooks', 'excluded', 'warned'])
+  assert.deepEqual(intakes.counts, { found: 3, listed: 2, intakes: 2, excluded: 1, warned: 2 })
+
+  const last = (row) => Object.keys(row).at(-1)
+  assert.equal(hooks.repositories.length, 2)
+  hooks.repositories.forEach((row, i) => {
+    const { hooks: listed, ...rest } = row
+    const { intakes: same, ...others } = intakes.repositories[i]
+    assert.deepEqual([last(row), last(intakes.repositories[i])], ['hooks', 'intakes'])
+    assert.equal(listed.length, 1)
+    assert.deepEqual(same, listed)
+    assert.deepEqual(others, rest)
+  })
+  assert.deepEqual(intakes.excluded, hooks.excluded)
+})
+
+test('the Update catalog workflow commits every catalog, and runs on a change to what builds them', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/update-catalog.yml', import.meta.url), 'utf8')
+  const added = /^ +git add (.*)$/m.exec(workflow)[1].split(' ')
+  assert.deepEqual(added, ['catalog.json', 'catalog-excluded.json', HOOKS_CATALOG_FILE, INTAKES_CATALOG_FILE, 'workflows-catalog.json'])
+  for (const script of ['build-hooks-catalog', 'hook-rules', 'repo-names']) {
+    assert.ok(workflow.includes(`- "scripts/${script}.mjs"`), script)
+    assert.ok(workflow.includes(`test/${script}.test.mjs`), script)
+  }
 })
