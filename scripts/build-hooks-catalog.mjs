@@ -9,7 +9,9 @@
  *
  * One build writes it to two files that list the same: `intakes-catalog.json`,
  * and `hooks-catalog.json`, the shape mesher servers from before the rename
- * read. The second must not change: those servers are still running.
+ * read. The second must not change: those servers are still running. They
+ * compare repository names exactly, so it also keeps the old name of a renamed
+ * repository (`toHooksCatalog`), where the first has the one GitHub reports.
  *
  * An intake is listed only when everything a host would check holds:
  *
@@ -57,7 +59,7 @@ import {
 import { ACCEPTED_LICENSES, isAcceptedLicense, licenseReason } from './catalog-rules.mjs'
 import { INDEX_FILES, hookIconProblem, layoutPaths, parseHookFile, parseHookIndex } from './hook-rules.mjs'
 import { checkIcon } from './icon-rules.mjs'
-import { underBothNames } from './repo-names.mjs'
+import { oldName, underBothNames } from './repo-names.mjs'
 
 /** The topic an intakes repository carries, and its former name. */
 export const INTAKE_TOPIC = 'mesher-intake'
@@ -66,7 +68,7 @@ export const HOOK_TOPIC = 'mesher-hook'
 /** Both: a repository with either is found, and one with both is listed once. */
 export const INTAKE_TOPICS = [INTAKE_TOPIC, HOOK_TOPIC]
 
-/** The files this writes, next to `catalog.json`: the same list under each name. */
+/** The files this writes, next to `catalog.json`: the same list in each. */
 export const INTAKES_CATALOG_FILE = 'intakes-catalog.json'
 export const HOOKS_CATALOG_FILE = 'hooks-catalog.json'
 
@@ -262,7 +264,7 @@ export function rankHooks(entries, now) {
   })
 }
 
-/** The published row, as `hooks-catalog.json` has it. */
+/** The published row, in the shape of `hooks-catalog.json`. */
 export function toHookRow(entry) {
   return {
     ...entry.repo,
@@ -275,9 +277,11 @@ export function toHookRow(entry) {
 }
 
 /**
- * The whole catalog, as `hooks-catalog.json` has it: search, read, rank.
- * `previous` is the last one, whose rows stand in for reads that fail, a renamed repository's
- * under its old name too.
+ * The whole catalog, in the shape of `hooks-catalog.json`: search, read, rank.
+ * Its rows have the names GitHub reports; `toHooksCatalog` and
+ * `toIntakesCatalog` make the two files of it. `previous` is the last
+ * `hooks-catalog.json`, whose rows stand in for reads that fail, whichever
+ * name a renamed repository has in it and now.
  */
 export async function buildHooksCatalog({ fetchJson, fetchText, fetchBytes, now = () => Date.now(), concurrency = 6, previous = null }) {
   const at = now()
@@ -311,21 +315,44 @@ export async function buildHooksCatalog({ fetchJson, fetchText, fetchBytes, now 
   }
 }
 
+/**
+ * `hooks-catalog.json`, from a build: each renamed repository under its old
+ * name, wherever a row is named (`full_name`, and `nameConflicts`, which name
+ * other rows). A released mesher server matches `full_name` with the source of
+ * an installed hook and the `repo` of a workflow's trigger, and asks GitHub for
+ * files and releases by it, which GitHub redirects.
+ *
+ * URLs stay as GitHub reports them, as in `intakes-catalog.json`: such a server
+ * does not read `html_url`, and only shows `icon`, so neither has to match
+ * anything, and the current address needs no redirect.
+ */
+export function toHooksCatalog(built) {
+  const named = (row) => ({ ...row, full_name: oldName(row.full_name) })
+  return {
+    ...built,
+    repositories: built.repositories.map((row) => ({
+      ...named(row),
+      ...(row.nameConflicts ? { nameConflicts: row.nameConflicts.map((conflict) => ({ ...conflict, with: conflict.with.map(oldName) })) } : {}),
+    })),
+    excluded: built.excluded.map(named),
+  }
+}
+
 /** `object` with its key `hooks` called `intakes`, in the same place. */
 const sayIntakes = (object) => Object.fromEntries(Object.entries(object).map(([key, value]) => [key === 'hooks' ? 'intakes' : key, value]))
 
 /**
- * `intakes-catalog.json`, from the `hooks-catalog.json` of the same build:
- * the same rows and exclusions, under the new names.
+ * `intakes-catalog.json`, from the same build: the same rows and exclusions,
+ * under the new keys, each repository under the name GitHub reports.
  */
-export function toIntakesCatalog(hooksCatalog) {
+export function toIntakesCatalog(built) {
   return {
-    ...hooksCatalog,
+    ...built,
     $comment: INTAKES_COMMENT,
     schemaVersion: INTAKES_SCHEMA_VERSION,
     topic: INTAKE_TOPIC,
-    counts: sayIntakes(hooksCatalog.counts),
-    repositories: hooksCatalog.repositories.map(sayIntakes),
+    counts: sayIntakes(built.counts),
+    repositories: built.repositories.map(sayIntakes),
   }
 }
 
@@ -352,8 +379,9 @@ export async function main({
     }
   }
   const previous = await last(HOOKS_CATALOG_FILE)
-  const catalog = await buildHooksCatalog({ ...fetchers, previous })
-  const intakesCatalog = toIntakesCatalog(catalog)
+  const built = await buildHooksCatalog({ ...fetchers, previous })
+  const catalog = toHooksCatalog(built)
+  const intakesCatalog = toIntakesCatalog(built)
   if (catalog.truncated) {
     log('Warning: the search found more repositories than GitHub returns; the intakes catalog is incomplete.')
   }
