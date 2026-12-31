@@ -266,6 +266,32 @@ test('the catalogs are indexed by repository, whatever they hold', () => {
   assert.deepEqual(hookIndex({}), new Map())
 })
 
+test('a trigger names a renamed hooks repository by either name, and an unrelated one is still refused', async () => {
+  const listedAs = (full_name) => ({ repositories: [{ ...hooksCatalog().repositories[0], full_name }] })
+  const [oldName, newName] = ['meshersh/mesher-hooks', 'meshersh/mesher-intakes']
+  const build = async (repo, catalogName) => {
+    const source = JSON.stringify(packageDoc({ triggers: [{ hook: 'github', repo, events: ['ci.failed'] }] }))
+    const fetchers = searching([item(REPO)], { [raw(REPO, PATH)]: source, [atTag(REPO, TAG, PATH)]: source })
+    return buildWorkflowsCatalog({ ...fetchers, catalog: connectorCatalog(), hooksCatalog: listedAs(catalogName), now: () => NOW })
+  }
+  for (const repo of [oldName, newName, 'Meshersh/Mesher-Hooks']) {
+    for (const catalogName of [oldName, newName, 'Meshersh/Mesher-Intakes']) {
+      const { workflows, excluded } = await build(repo, catalogName)
+      assert.deepEqual(excluded, [], `${repo} against ${catalogName}`)
+      // The row says what the package says.
+      assert.deepEqual(workflows[0].triggers, [{ hook: 'github', repo, events: ['ci.failed'] }])
+    }
+  }
+  for (const [repo, catalogName] of [['acme/mesher-hooks', newName], ['acme/mesher-intakes', oldName], ['meshersh/mesher-hooks-2', newName], [oldName, 'acme/mesher-intakes']]) {
+    const { counts, excluded } = await build(repo, catalogName)
+    assert.equal(counts.listed, 0, `${repo} against ${catalogName}`)
+    assert.deepEqual(excluded[0].rules, ['package-unknown-hook'])
+  }
+  // An event the hook does not declare is still one, under either name.
+  const event = resolve({ entries: [], triggers: [{ hook: 'github', repo: oldName, events: ['x.y'] }] }, { connectors: new Map(), hooks: hookIndex(listedAs(newName)) })
+  assert.deepEqual(event.violations.map(describeViolation), ['/triggers/0/events/0: the hook github declares no event x.y [package-hook-event]'])
+})
+
 test('a repository lists the workflows that check out and excludes the others, each with why', async () => {
   const index = JSON.stringify({ manifestVersion: 1, workflows: [{ package: 'broken/workflow.json' }, { package: PATH }] })
   const fetchers = fetchersFor(REPO, { [raw(REPO, 'mesher-workflows.json')]: index })

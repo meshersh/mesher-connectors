@@ -61,6 +61,7 @@ import {
 import { HOOKS_CATALOG_FILE } from './build-hooks-catalog.mjs'
 import { ACCEPTED_LICENSES, isAcceptedLicense, licenseReason, parseManifest } from './catalog-rules.mjs'
 import { checkIcon } from './icon-rules.mjs'
+import { underBothNames } from './repo-names.mjs'
 import {
   CATALOG_RULE,
   EXAMPLE_MAX_BYTES,
@@ -122,7 +123,11 @@ export function connectorIndex(catalog) {
   return index
 }
 
-/** What the hooks catalog lists, by repository (lowercase) and hook: the names of its events. */
+/**
+ * What the hooks catalog lists, by repository (lowercase) and hook: the
+ * names of its events. A renamed repository is there under both its names
+ * (`scripts/repo-names.mjs`), whichever the catalog and a trigger use.
+ */
 export function hookIndex(catalog) {
   const index = new Map()
   for (const row of Array.isArray(catalog?.repositories) ? catalog.repositories : []) {
@@ -130,7 +135,7 @@ export function hookIndex(catalog) {
     for (const hook of row.hooks ?? []) hooks.set(hook.name, new Set((hook.events ?? []).map((event) => event.name)))
     index.set(lower(String(row.full_name)), hooks)
   }
-  return index
+  return underBothNames(index)
 }
 
 /**

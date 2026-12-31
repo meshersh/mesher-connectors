@@ -50,6 +50,7 @@ import {
 import { ACCEPTED_LICENSES, isAcceptedLicense, licenseReason } from './catalog-rules.mjs'
 import { HOOK_INDEX_FILE, hookIconProblem, parseHookFile, parseHookIndex } from './hook-rules.mjs'
 import { checkIcon } from './icon-rules.mjs'
+import { underBothNames } from './repo-names.mjs'
 
 /** The topic a hooks repository carries. */
 export const HOOK_TOPIC = 'mesher-hook'
@@ -240,15 +241,16 @@ export function toHookRow(entry) {
 
 /**
  * The whole hooks catalog: search, read, rank. `previous` is the last
- * catalog, whose rows stand in for reads that fail.
+ * catalog, whose rows stand in for reads that fail, a renamed repository's
+ * under its old name too.
  */
 export async function buildHooksCatalog({ fetchJson, fetchText, fetchBytes, now = () => Date.now(), concurrency = 6, previous = null }) {
   const at = now()
   const found = await searchRepos(fetchJson, [HOOK_TOPIC])
   const rows = Array.isArray(previous?.repositories) ? previous.repositories : []
-  const before = new Map(rows.map((row) => [row?.full_name, row]))
+  const before = underBothNames(new Map(rows.map((row) => [String(row?.full_name).toLowerCase(), row])))
   const entries = await pooled(found.repos, concurrency, (repo) =>
-    toHookEntry(repo, { fetchJson, fetchText, fetchBytes }, { previous: before.get(repo.fullName) ?? null }),
+    toHookEntry(repo, { fetchJson, fetchText, fetchBytes }, { previous: before.get(repo.fullName.toLowerCase()) ?? null }),
   )
   const ranked = rankHooks(entries.filter((entry) => entry.ok), at)
   const excluded = entries

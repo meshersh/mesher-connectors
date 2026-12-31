@@ -202,6 +202,27 @@ test('a read that fails keeps what the last catalog listed, rather than delistin
   assert.equal(broken.counts.excluded, 1)
 })
 
+test('a renamed repository keeps what the last catalog listed under its other name, and no other repository does', async () => {
+  const [oldName, newName] = ['meshersh/mesher-hooks', 'meshersh/mesher-intakes']
+  const build = async (now, last) => {
+    const listed = (await toHookEntry(repoOf(last), fetchersFor(last, ['alpha', 'gamma']))).hooks
+    const flaky = fetchersFor(now, ['alpha', 'gamma'], { [tagUrl(now, 'gamma-v1.0.0')]: new Error('502 Bad Gateway') })
+    const catalog = await buildHooksCatalog({ ...searching([item(now)], flaky), now: () => NOW, previous: { repositories: [{ full_name: last, hooks: listed }] } })
+    return { listed, row: catalog.repositories[0] }
+  }
+  for (const [now, last] of [[newName, oldName], [oldName, newName], [newName, 'Meshersh/Mesher-Hooks']]) {
+    const { listed, row } = await build(now, last)
+    assert.equal(row.full_name, now)
+    assert.deepEqual(row.hooks.map((hook) => hook.name), ['alpha', 'gamma'])
+    assert.deepEqual(row.hooks[1], listed[1])
+    assert.deepEqual(row.warnings, ['hooks/gamma/hook.json could not be read: 502 Bad Gateway; listed as the last catalog had it.'])
+  }
+  for (const last of ['meshersh/mesher-hooks-2', 'acme/mesher-hooks', 'acme/mesher-intakes']) {
+    const { row } = await build(newName, last)
+    assert.deepEqual(row.hooks.map((hook) => hook.name), ['alpha'], last)
+  }
+})
+
 test('a repository with no accepted licence, no index or no listable hook is excluded', async () => {
   const gpl = await toHookEntry(repoOf('acme/gpl', { license: 'GPL-3.0' }), fetchersFor('acme/gpl', ['demo']))
   assert.equal(gpl.ok, false)
