@@ -6,7 +6,7 @@
  * The files an intakes repository publishes, and whether they are those files.
  *
  * An intake is a WASI command a host runs for every webhook delivery
- * (meshersh/mesher-hooks). A repository with the `mesher-intake` topic lists
+ * (meshersh/mesher-intakes). A repository with the `mesher-intake` topic lists
  * its intakes in a `mesher-intakes.json` at its root, each by its
  * `intake.json`: what the intake prints for `<name> manifest`, with `icon`
  * naming the icon file next to it instead of a `data:` URI, plus the `group`
@@ -24,7 +24,7 @@
  * The rules below are mesher's (`crates/domain/src/hook/manifest.rs`,
  * `HookManifest::check`), in its words but for "intake", so an intake listed
  * here is one a host accepts; the index rules are `crates/hook-file` of
- * meshersh/mesher-hooks. When those change, this changes with them.
+ * meshersh/mesher-intakes. When those change, this changes with them.
  */
 
 import { parseClassification, parseFilePath } from './catalog-rules.mjs'
@@ -86,7 +86,7 @@ export const HOOK_STEP_KEYS = new Set(['text', 'copy', 'events', 'input', 'templ
 /** The keys of a box in a step's `events` that says which of the intake's events it sends. */
 export const HOOK_BOX_KEYS = new Set(['name', 'sends'])
 
-/** `crates/hook-file/src/setup.rs` limits of meshersh/mesher-hooks. */
+/** `crates/hook-file/src/setup.rs` limits of meshersh/mesher-intakes. */
 export const MAX_VENDOR = 64
 export const MAX_STEPS = 12
 export const MAX_TEMPLATE = 4096
@@ -295,7 +295,7 @@ function handshakeRow({ when, respond }) {
 
 const text = (value) => (typeof value === 'string' ? value : '')
 const sized = (value, max) => typeof value === 'string' && value.length > 0 && bytes(value) <= max
-// mesher-hooks names the first unknown key in key order (a serde_json Map).
+// mesher-intakes names the first unknown key in key order (a serde_json Map).
 const firstUnknown = (object, keys) => {
   const [key] = unknownKeys(object, keys).sort()
   return key === undefined ? null : `holds no ${JSON.stringify(key)}`
@@ -382,7 +382,7 @@ function stepProblem(step, inputs, events, sent) {
 }
 
 /**
- * meshersh/mesher-hooks' `setup::check` (`crates/hook-file/src/setup.rs`):
+ * meshersh/mesher-intakes' `setup::check` (`crates/hook-file/src/setup.rs`):
  * null, or why `setup` is refused, given the intake's inputs (`{ name, secret }`)
  * and the names of its events.
  *

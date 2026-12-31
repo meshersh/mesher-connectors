@@ -231,7 +231,7 @@ test('a hook.json\'s setup is carried on the row as is, and left off without one
   assert.deepEqual(parseHookFile(JSON.stringify(hookDoc({ setup: edges }))).hook.setup, edges)
 })
 
-test('a hook.json\'s setup is held to mesher-hooks\' setup::check, word for word', () => {
+test('a hook.json\'s setup is held to mesher-intakes\' setup::check, word for word', () => {
   const reason = (value) => {
     const parsed = parseHookFile(JSON.stringify(hookDoc({ setup: value })), { path: 'hooks/demo/hook.json' })
     // A setup breaking a rule is left off; the hook is still listed.
@@ -261,7 +261,7 @@ test('a hook.json\'s setup is held to mesher-hooks\' setup::check, word for word
     [steps(MAX_STEPS + 1), '"steps" lists 1 to 12 steps'],
     [setup({ steps: [{ text: 'Do it.' }, 'x'] }), 'step 2: must be an object'],
     [step({ link: 'x' }), 'step 1: holds no "link"'],
-    // The first unknown key in key order, as mesher-hooks names it.
+    // The first unknown key in key order, as mesher-intakes names it.
     [step({ zeta: 1, alpha: 2 }), 'step 1: holds no "alpha"'],
     [setup({ steps: [{}] }), 'step 1: "text" is 1 to 512 bytes'],
     [step({ text: ' \n\t' }), 'step 1: "text" is 1 to 512 bytes'],
@@ -321,7 +321,7 @@ test('a box may say which of the intake\'s events it sends, and the row carries 
   }
 })
 
-test('what a box sends is held to mesher-hooks\' setup::check, word for word', () => {
+test('what a box sends is held to mesher-intakes\' setup::check, word for word', () => {
   const reason = (value) => parseHookFile(JSON.stringify({ ...twoEvents, setup: value }), { path: 'hooks/demo/hook.json' }).warnings[0]
   const both = { name: 'Demos', sends: ['demo.happened', 'demo.ended'] }
   const wrong = 'step 3: "events" lists 1 to 64 of the vendor\'s event names, each a name or {"name", "sends"}'
@@ -359,7 +359,7 @@ test('a setup fills in only inputs it may show, and leaves a vendor\'s own templ
   assert.deepEqual(parsed.hook.setup, value)
 })
 
-// AgentRQ's, as meshersh/mesher-hooks' agentrq hook declares it.
+// AgentRQ's, as meshersh/mesher-intakes' agentrq intake declares it.
 const handshake = (respond = { status: 200, json: { challenge: '/data/challenge' } }, when = { pointer: '/type', equals: 'webhook.verification' }) => ({ when, respond })
 
 test('a handshake is carried on the row as is, and left off without one', () => {

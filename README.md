@@ -206,7 +206,7 @@ with the same logo, and both entries name their region in the title:
 "New Relic (US)" and "New Relic (EU)". The other sites (Datadog US3, US5,
 AP1, AP2 and UK1, New Relic JP) are named in the descriptions, to add by URL
 in Advanced mode. Their `icons` are the logos the intakes in
-meshersh/mesher-hooks use (Netlify's from its own site, a white mark on a
+meshersh/mesher-intakes use (Netlify's from its own site, a white mark on a
 dark tile that stays visible on dark backgrounds), 48x48.
 
 The incident and on-call servers are each vendor's own hosted MCP server
@@ -281,7 +281,7 @@ sign-in asks for `offline_access` with `prompt=consent`
 ([Login & tokens](https://docs.railway.com/integrations/oauth/login-and-tokens)),
 so its `oauth` asks for `workspace:member` (the scope the server names) and
 `offline_access`, with `prompt=consent`. Its icon is the logo of the
-`railway` intake in meshersh/mesher-hooks, 48x48.
+`railway` intake in meshersh/mesher-intakes, 48x48.
 
 The `clickhouse`, `cockroachdb`, `neon` and `planetscale` servers are the database vendors' own hosted MCP servers
 ([ClickHouse Cloud](https://clickhouse.com/docs/products/cloud/features/ai-ml/remote-mcp),
@@ -535,7 +535,7 @@ first call (mesher#84 and later; an older mesher refuses the file and
 leaves Render out). Their icons are
 the vendors' own marks (Render's and HashiCorp's brand kits, Checkly's site
 logo; SonarQube Cloud's, from Simple Icons, as its intake in
-meshersh/mesher-hooks uses), 48x48.
+meshersh/mesher-intakes uses), 48x48.
 
 The `dixa` server takes only a key as well
 ([Dixa MCP](https://docs.dixa.io/docs/dixamcp/dixa-mcp),
@@ -813,7 +813,7 @@ Each connector on a row carries its `release` (tag and asset).
 ### Intakes catalog
 
 [intakes-catalog.json](intakes-catalog.json) lists intakes (WASI commands a
-host runs for each webhook delivery, such as meshersh/mesher-hooks): every
+host runs for each webhook delivery, such as meshersh/mesher-intakes): every
 public repository with the `mesher-intake` topic, built by
 [`scripts/build-hooks-catalog.mjs`](scripts/build-hooks-catalog.mjs) in the
 same Update catalog run (`npm run build:intakes-catalog` locally). Its rows
