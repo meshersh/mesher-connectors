@@ -425,6 +425,15 @@ test("every rule of the package beyond its schema, broken, carries validate_pack
   assert.equal(describeViolation(pkg({ schedules: [{ title: 't', schedule: '0 0 30 2 *' }] }).violations[0]), '/schedules/0/schedule: it never fires [package-cron]')
 })
 
+test('one hook under both names of a renamed repository is a trigger twice', () => {
+  const triggers = (...repos) => pkg({ triggers: repos.map((repo) => ({ hook: 'github', repo, events: ['a'] })) })
+  assert.deepEqual(triggers('meshersh/mesher-hooks', 'Meshersh/Mesher-Intakes').violations.map(describeViolation), [
+    '/triggers/1/hook: github of Meshersh/Mesher-Intakes is a trigger twice: list its events once [package-trigger]',
+  ])
+  assert.deepEqual(where(triggers('meshersh/mesher-intakes', 'meshersh/mesher-hooks')), [['/triggers/1/hook', 'package-trigger']])
+  assert.equal(triggers('meshersh/mesher-hooks', 'acme/mesher-intakes').ok, true)
+})
+
 test('the package and its manifest agree', () => {
   const workflow = pkg().workflow
   assert.deepEqual(packageAgainstSpec(workflow, specDoc()), { violations: [], warnings: [] })

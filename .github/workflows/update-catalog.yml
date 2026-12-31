@@ -36,6 +36,7 @@ on:
       - "scripts/build-hooks-catalog.mjs"
       - "scripts/build-workflows-catalog.mjs"
       - "scripts/workflow-rules.mjs"
+      - "scripts/repo-names.mjs"
       - "schemas/**"
       - ".github/workflows/update-catalog.yml"
 
@@ -61,7 +62,7 @@ jobs:
           node-version: "22"
 
       - name: Test the builder before trusting its output
-        run: node --test test/build-catalog.test.mjs test/catalog-rules.test.mjs test/icon-rules.test.mjs test/hook-rules.test.mjs test/build-hooks-catalog.test.mjs test/workflow-rules.test.mjs test/build-workflows-catalog.test.mjs test/sync-schemas.test.mjs
+        run: node --test test/build-catalog.test.mjs test/catalog-rules.test.mjs test/icon-rules.test.mjs test/hook-rules.test.mjs test/repo-names.test.mjs test/build-hooks-catalog.test.mjs test/workflow-rules.test.mjs test/build-workflows-catalog.test.mjs test/sync-schemas.test.mjs
 
       - name: Build the catalog
         id: build

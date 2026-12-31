@@ -35,6 +35,7 @@
 import { readFileSync } from 'node:fs'
 
 import { CONNECTOR_ID_RE } from './catalog-rules.mjs'
+import { repoKey } from './repo-names.mjs'
 
 /** The file at a repository's root that lists its workflows. */
 export const WORKFLOW_INDEX_FILE = 'mesher-workflows.json'
@@ -722,7 +723,8 @@ export function parseWorkflowIndex(source, { schema = SCHEMAS.index } = {}) {
  * that is not blank, paths in bytes and with no control character,
  * repository names, connectors, choices, settings and triggers each listed
  * once, cron and time zones, and the size of a schedule's input and of the
- * settings example.
+ * settings example. A renamed repository's two names are one repository here
+ * (`scripts/repo-names.mjs`), which mesher-manifest does not know.
  */
 function beyondSchema(doc) {
   const found = []
@@ -759,7 +761,7 @@ function beyondSchema(doc) {
 
   const hooks = new Set()
   for (const [i, trigger] of (doc.triggers ?? []).entries()) {
-    const key = `${trigger.repo.toLowerCase()} ${trigger.hook}`
+    const key = `${repoKey(trigger.repo)} ${trigger.hook}`
     if (hooks.has(key)) push(`/triggers/${i}/hook`, RULE.trigger, `${trigger.hook} of ${trigger.repo} is a trigger twice: list its events once`)
     hooks.add(key)
     repo(`/triggers/${i}/repo`, trigger.repo)
