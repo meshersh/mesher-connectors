@@ -1,4 +1,4 @@
-// Copyright 2026 Contextual, Inc. https://mesher.sh
+// Copyright 2027 Contextual, Inc. https://mesher.sh
 // This notice may not be modified or removed.
 // SPDX-License-Identifier: Apache-2.0
 
@@ -330,7 +330,7 @@ test('no connector depends on another connector', () => {
 })
 
 test('every source file carries the copyright notice', () => {
-  const notice = 'Copyright 2026 Contextual, Inc. https://mesher.sh'
+  const notice = 'Copyright 2027 Contextual, Inc. https://mesher.sh'
   const skip = new Set(['.git', 'target', 'dist', 'node_modules'])
   const sources = /\.(rs|mjs|sh|yml)$/
   const missing = []

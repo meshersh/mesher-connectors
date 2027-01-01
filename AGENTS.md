@@ -142,7 +142,7 @@ and durable: add an entry only when a future session needs to know it.
   yet, so bump the version (manifest and Cargo.toml) to release a change.
   A shared crate's change releases nothing until the connectors' versions
   are bumped.
-- Every source file starts with the notice: `Copyright 2026 Contextual, Inc.
+- Every source file starts with the notice: `Copyright 2027 Contextual, Inc.
   https://mesher.sh`, `This notice may not be modified or removed.` and
   `SPDX-License-Identifier: Apache-2.0`.
 - An API on a per-account host (`zendesk-qa`): a required `subdomain`
