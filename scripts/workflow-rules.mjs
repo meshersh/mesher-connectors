@@ -336,6 +336,8 @@ const CHECKED = new Set([
 const ANNOTATIONS = new Set([
   '$schema', '$id', '$comment', '$defs', 'definitions', 'title', 'description', 'default', 'examples', 'format',
   'readOnly', 'writeOnly', 'deprecated', 'contentMediaType', 'contentEncoding', 'x-order',
+  // Which tool lists a setting's values: mesher-manifest checks it.
+  'x-options',
 ])
 /** Where a schema holds schemas: in a map, in a list, or as the value itself. */
 const SCHEMA_MAPS = new Set(['properties', 'patternProperties', '$defs', 'definitions'])

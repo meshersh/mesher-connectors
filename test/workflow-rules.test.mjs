@@ -58,6 +58,8 @@ test("mesher's schemas are here, and use only keywords the checks know", () => {
   assert.equal(SCHEMAS.manifest.$id, 'https://mesher.sh/schemas/manifest/v1.json')
   assert.ok(SCHEMAS.manifest.$defs.workflow.properties.settings)
   for (const schema of Object.values(SCHEMAS)) assert.deepEqual(uncheckedKeywords(schema), [])
+  // What lists a setting's values is mesher-manifest's to check.
+  assert.deepEqual(uncheckedKeywords({ type: 'string', 'x-options': { connector: 'agentrq' } }), [])
   const odd = { $defs: { a: { dependentRequired: {} } }, anyOf: [{ unevaluatedProperties: false }], items: true, not: { $dynamicRef: '#x' }, properties: 7 }
   assert.deepEqual(uncheckedKeywords(odd), ['dependentRequired', 'unevaluatedProperties', '$dynamicRef'])
 })
